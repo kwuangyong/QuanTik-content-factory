@@ -28,6 +28,21 @@ Hook = 1–2 giây đầu quyết định người xem có ở lại. Kho này c
 
 Tránh: hứa lãi (“x2 tài khoản”), giật tít sai (“bí kíp bắt đáy”), nhắc mã cụ thể kèm kỳ vọng giá.
 
+## Triple Hook (Context → Lean → Snapback)
+
+Khung 3 lớp cho 3–5 giây đầu, mỗi lớp một câu ngắn (tổng ≤ 18 từ), chữ lớn trên màn đi cùng lời đọc. Đây là khung viết hook, không phải hook đã kiểm chứng.
+
+| Lớp | Thời điểm | Làm gì | Ví dụ (Sharpe) |
+| --- | --- | --- | --- |
+| **1. Context** | ~0–1,5 s | Đặt tình huống cụ thể: ai, cái gì, con số nào | “Hai chiến lược, cùng một năm.” |
+| **2. Lean** | ~1,5–3 s | Kéo người xem nghiêng vào: mở khoảng trống tò mò, cho họ đoán | “B lãi 25,2%, A chỉ 21,3%.” |
+| **3. Snapback** | ~3–5 s | Bẻ ngược kỳ vọng bằng sự thật trái trực giác | “Nhưng A mới là chiến lược tốt hơn.” |
+
+Luật:
+- Snapback phải là sự thật mà video chứng minh ngay sau đó bằng phép tính hoặc chart, không giật tít, không hứa lãi (`brand/identity.md`).
+- Ghép được với các mẫu ở bảng trên: “Nghịch lý có số” và “Hiểu lầm phổ biến” hợp nhất với Snapback.
+- Với quiz TikTok: Context = tình huống, Lean = hai lựa chọn + nhịp đoán, Snapback = lật đáp án.
+
 ## Ứng viên (chưa kiểm chứng)
 
 Lấy từ `video_defaults.hook` của từng mô hình; số trong hook là placeholder, điền từ code lúc dựng.
