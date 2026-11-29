@@ -126,7 +126,7 @@
   "edit": {
     "voice": {
       "engine": "VieNeu-TTS v3 Turbo",
-      "preset": "Phạm Tuyên",
+      "preset": "Hải Đăng",
       "locale": "vi-VN",
       "region": "Miền Bắc",
       "mix": "Lọc dải trầm, tăng độ rõ ở dải trung-cao, nén động và đặt giọng nổi trên nhạc nền."
