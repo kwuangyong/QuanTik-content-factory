@@ -4,7 +4,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 ## Tiến độ
 
-Chưa bắt đầu triển khai theo lộ trình này. Tập đầu tiên là **01**.
+Đã bàn giao video và thumbnail cho tập **01**. Tập tiếp theo là **02**.
 
 ## Tiếp tục series
 
@@ -16,7 +16,7 @@ Chưa bắt đầu triển khai theo lộ trình này. Tập đầu tiên là **
 
 Đặt giả thuyết có thể kiểm định, đọc giá và khối lượng, tính lợi suất kép và chọn chỉ số tham chiếu. Hiểu bán khống, đòn bẩy, giá bid/ask và cơ chế khớp lệnh.
 
-- [ ] **01** Một quant làm gì khi có ý tưởng giao dịch mới?
+- [x] **01** Một quant làm gì khi có ý tưởng giao dịch mới? · [Kịch bản và dữ liệu mô phỏng](.claude/skills/quantik-video-factory/episodes/01-quant-workflow.json)
 - [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định
 - [ ] **03** Nến giá và khối lượng cho biết gì về một phiên giao dịch?
 - [ ] **04** Lãi 10% rồi lỗ 10%, vốn còn bao nhiêu?

@@ -1,0 +1,55 @@
+{
+  "id": "01-quant-workflow",
+  "series": "Quant Edu",
+  "episode": 1,
+  "title": "Một quant làm gì khi có ý tưởng giao dịch mới?",
+  "hypothesis": "Sau một phiên tăng ít nhất 3%, cổ phiếu có vượt chỉ số từ giá mở cửa đến giá đóng cửa phiên kế tiếp không?",
+  "execution": "Quan sát tín hiệu sau khi phiên kết thúc. Mô phỏng vào ở giá mở cửa phiên kế tiếp và thoát ở giá đóng cửa cùng phiên.",
+  "example": {
+    "unit": "basis points",
+    "signal_threshold_bps": 300,
+    "signal_day_close_to_close_bps": [310, 390, 140, 350, 455, -80, 302],
+    "strategy_gross_bps": [60, -20, 32, 70, -10, -35, 50],
+    "index_returns_bps": [20, -10, 13, 35, -20, 20, 35],
+    "round_trip_cost_bps": 25,
+    "method": "So sánh lợi suất trung bình mỗi giao dịch sau chi phí với lợi suất trung bình của chỉ số trong cùng các phiên và cùng khung mở cửa đến đóng cửa."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "title": ["Có lãi sau phí.", "Đã thắng thị trường?"],
+      "lines": ["Chiến lược của bạn có lãi sau phí.", "Vậy là thắng thị trường rồi à?"],
+      "choices": ["Có", "Chưa chắc"]
+    },
+    {
+      "id": "hypothesis",
+      "title": ["Đặt giả thuyết"],
+      "lines": ["Quant bắt đầu bằng một câu có thể kiểm định.", "Sau một phiên tăng mạnh,", "cổ phiếu có vượt chỉ số ở phiên kế tiếp không?"]
+    },
+    {
+      "id": "execution",
+      "title": ["Chốt luật", "trước khi test"],
+      "lines": ["Chốt tín hiệu khi phiên kết thúc.", "Mô phỏng vào lúc mở cửa hôm sau,", "thoát lúc đóng cửa rồi trừ phí hai chiều."]
+    },
+    {
+      "id": "result",
+      "title": ["Có lãi.", "Vẫn kém chỉ số."],
+      "lines": ["Trong ví dụ này, chiến lược lãi {net} mỗi lệnh sau phí.", "Cùng khung giờ, chỉ số tăng trung bình {index}."]
+    },
+    {
+      "id": "oos",
+      "title": ["Kiểm định", "trên dữ liệu mới"],
+      "lines": ["Có lãi vẫn chưa đủ để thắng chỉ số.", "Giữ nguyên quy tắc rồi kiểm tra lại", "trên một giai đoạn chưa dùng để xây chiến lược."]
+    },
+    {
+      "id": "cta",
+      "title": ["Học Quant", "cùng QuanTik"],
+      "lines": ["Thả tim và theo dõi QuanTik", "để học một kiến thức quant mỗi ngày."]
+    }
+  ],
+  "thumbnail": {
+    "tag": "TƯ DUY QUANT",
+    "headline": ["Ý TƯỞNG HAY", "QUA NỔI", "BACKTEST?"],
+    "pill": "Từ ý tưởng giao dịch đến giả thuyết"
+  }
+}
