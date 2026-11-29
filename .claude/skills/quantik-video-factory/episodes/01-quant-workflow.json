@@ -46,8 +46,8 @@
         "Đã thắng chưa?"
       ],
       "lines": [
-        "Có lãi sau phí.",
-        "Vậy đã thắng thị trường chưa?"
+        "Có lãi sau phí. Vậy đã thắng thị trường chưa?",
+        "Chọn có, hay chưa chắc?"
       ],
       "choices": [
         "Có",
@@ -60,9 +60,9 @@
         "Đặt giả thuyết"
       ],
       "lines": [
-        "Đầu tiên, đặt một giả thuyết có thể kiểm định.",
-        "Sau một phiên tăng ít nhất {threshold},",
-        "cổ phiếu có vượt chỉ số ở phiên kế tiếp không?"
+        "Khi có một ý tưởng, quant viết nó thành câu có thể kiểm định.",
+        "Giả sử ta chỉ xét cổ phiếu vừa có một phiên tăng ít nhất {threshold}.",
+        "Câu hỏi là liệu nó có vượt chỉ số ngay phiên kế tiếp không?"
       ]
     },
     {
@@ -72,20 +72,23 @@
         "trước khi test"
       ],
       "lines": [
-        "Chốt tín hiệu sau khi phiên kết thúc.",
-        "Mô phỏng vào ở giá mở cửa hôm sau.",
-        "Thoát ở giá đóng cửa, rồi trừ phí hai chiều."
+        "Chốt quy tắc trước khi xem kết quả.",
+        "Ta đợi phiên hiện tại kết thúc rồi mới ghi tín hiệu.",
+        "Ở phiên kế tiếp, mô phỏng vào tại giá mở cửa, thoát tại giá đóng cửa.",
+        "Lợi suất của chỉ số cũng đo từ mở cửa đến đóng cửa cùng phiên."
       ]
     },
     {
       "id": "result",
       "title": [
-        "Có lãi.",
-        "Vẫn kém chỉ số."
+        "Từ lãi gộp",
+        "đến lãi sau phí"
       ],
       "lines": [
-        "Trong ví dụ này, chiến lược lời {net} mỗi giao dịch sau phí.",
-        "Cùng khung giờ, chỉ số tăng trung bình {index}."
+        "Trong mẫu giả lập, lợi suất gộp trung bình là {gross} mỗi lệnh.",
+        "Trừ {cost} chi phí hai chiều, chỉ còn {net}.",
+        "Cùng những phiên đó, chỉ số tăng trung bình {index}.",
+        "Vậy chiến lược có lãi, nhưng vẫn kém chỉ số."
       ]
     },
     {
@@ -95,9 +98,9 @@
         "dữ liệu mới"
       ],
       "lines": [
-        "Thế là có lãi, nhưng vẫn kém chỉ số.",
-        "Giữ nguyên quy tắc đã chốt.",
-        "Rồi kiểm tra trên một giai đoạn mới."
+        "Muốn biết tín hiệu còn hiệu quả không, hãy giữ nguyên quy tắc.",
+        "Rồi chạy lại trên dữ liệu của một giai đoạn chưa dùng để xây chiến lược.",
+        "Đó là kiểm định ngoài mẫu."
       ]
     },
     {
@@ -107,8 +110,7 @@
         "cùng QuanTik"
       ],
       "lines": [
-        "Thả tim và theo dõi QuanTik",
-        "để học một kiến thức quant mỗi ngày."
+        "Thả tim và theo dõi QuanTik để học quant mỗi ngày."
       ]
     }
   ],
@@ -126,7 +128,8 @@
       "engine": "VieNeu-TTS v3 Turbo",
       "preset": "Phạm Tuyên",
       "locale": "vi-VN",
-      "region": "Miền Bắc"
+      "region": "Miền Bắc",
+      "mix": "Lọc dải trầm, tăng độ rõ ở dải trung-cao, nén động và đặt giọng nổi trên nhạc nền."
     },
     "b_roll": [
       {
@@ -147,10 +150,13 @@
     ],
     "illustration": "Kính lúp và dấu hỏi",
     "animation": [
-      "Thẻ giả thuyết",
-      "Dòng thời gian vào và thoát vị thế",
-      "Thanh so sánh lợi suất",
+      "Mũi tên minh họa ngưỡng tăng",
+      "Timeline dọc với đồng hồ và mốc giao dịch",
+      "Viên minh họa trừ chi phí",
+      "Biểu đồ cột 2D so sánh lợi suất",
       "Lịch kiểm định ngoài mẫu"
-    ]
+    ],
+    "runtime_seconds": 62.1,
+    "design": "Nền kem xuyên suốt các cảnh đồ họa. B-roll Pexels, ảnh chụp từ cảnh viết sổ và ảnh minh họa phủ toàn khung dọc."
   }
 }

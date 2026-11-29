@@ -15,8 +15,9 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 ## Chuẩn dựng video Quant Edu
 
 - Dùng preset **Phạm Tuyên** (giọng nam miền Bắc) qua `vieneu==3.8.5` và tham số `--voice male`. Xác nhận đúng preset trước khi xuất bản.
-- Dựng theo từng câu thoại. Xen B-roll Pexels phù hợp chủ đề, hình minh họa liên quan và hoạt họa tự vẽ để giải thích ví dụ. Ghi nguồn từng clip Pexels trong kịch bản tập.
-- Canh phụ đề theo lời đọc. Kiểm tra phụ đề, cảnh chuyển động, số liệu và giọng đọc trên video đã xuất trước khi bàn giao.
+- Khi chọn tông kem cho video, dùng nền kem xuyên suốt các cảnh đồ họa, biểu đồ và thẻ cuối. Cắt B-roll, ảnh thật và ảnh minh họa tràn khung dọc 9:16 khi chủ thể đọc rõ. Mở hoạt họa tự vẽ ra toàn bố cục, giữ chữ trong vùng an toàn. Ghi nguồn từng clip Pexels trong kịch bản tập.
+- Chọn biểu đồ 2D, mô hình 3D hoặc code theo nội dung từng tập. Dùng 2D khi cần đọc số hoặc so sánh, dùng 3D khi trục thứ ba giúp hiểu mô hình, hiện code khi người xem cần thấy cách tính. Tập thiên về trực giác có thể kể bằng hoạt họa, hình ảnh và B-roll.
+- Dành thêm thời gian ở các đoạn có phép tính hoặc nhiều bước. Canh phụ đề theo lời đọc, giữ giọng rõ và nổi trên nhạc nền. Kiểm tra độ dễ đọc, cảnh chuyển động, số liệu và âm thanh trên bản xuất trước khi bàn giao.
 
 ## Tập 1–10 · Tư duy quant và cơ chế thị trường
 
