@@ -26,6 +26,9 @@ qa/                      check_numbers · check_banned · check_format · qa_rep
 episodes/                episode JSON đã viết (ghi đè mặc định của mô hình)
 ```
 
+
+> **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` ở gốc repo (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
+
 ## Quy trình
 
 > **Video hướng dẫn dùng sản phẩm** ("hướng dẫn sử dụng QuanTik", "workflow từ tạo tài khoản đến phân tích",

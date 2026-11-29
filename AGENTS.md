@@ -2,6 +2,9 @@
 
 Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việc trong repo này.
 
+
+> **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
+
 ## Repo này làm gì
 
 Sản xuất nội dung mạng xã hội cho QuanTik (quantik.io.vn): video dọc 9:16, carousel, caption, kịch bản về
