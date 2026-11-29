@@ -19,7 +19,7 @@ Cần Python 3.10+ và ffmpeg.
 pip install -r .claude/skills/quantik-video-factory/requirements.txt
 ```
 
-Giọng đọc (edge-tts) cần Internet. Không có mạng thì video chỉ có phụ đề và nhạc nền.
+Giọng mặc định là Hải Đăng, nam miền Bắc, qua VieNeu-TTS v3 Turbo. Lần chạy đầu tải mô hình, các lần sau có thể dùng bộ nhớ đệm cục bộ. Tùy chọn `--voice female` dùng Edge TTS và cần Internet.
 
 ## Chạy
 

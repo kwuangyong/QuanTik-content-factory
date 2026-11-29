@@ -1,6 +1,6 @@
 """Vietnamese voice-over. Tries engines in order and reports which one was used.
 
-  vieneu  — VieNeu-TTS v3 Turbo, Phạm Tuyên (Northern Vietnamese male).
+  vieneu  — VieNeu-TTS v3 Turbo, Hải Đăng (default Northern Vietnamese male voice).
   edge    — Microsoft Edge neural voices. Needs Internet.
   gtts    — Google Translate TTS. Needs Internet.
   espeak  — espeak-ng offline, robotic; last resort before silence.
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from core import BRAND
-from vieneu_voice import LABEL as VIENEU_LABEL, speak as _vieneu
+from vieneu_voice import DEFAULT_VOICE, LABEL as VIENEU_LABEL, speak as _vieneu
 
 VOICES = {"female": "vi-VN-HoaiMyNeural"}
 AUTO_ENGINES = ["edge", "gtts", "espeak", "silent"]
@@ -83,13 +83,15 @@ def _espeak(text, dst, *_):
     subprocess.run([exe, "-v", "vi", "-s", "150", "-w", str(dst), text], check=True, capture_output=True)
 
 
-def synth(text, dst, engine="auto", voice="female", rate="+0%"):
+def synth(text, dst, engine="auto", voice=None, rate="+0%"):
     """Write dst (wav). Returns (engine_used, seconds). engine_used == 'silent' means no file was written."""
+    if voice is None:
+        voice = "female" if engine == "edge" else DEFAULT_VOICE
     say = speakable(text)
-    if engine == "vieneu" or (engine == "auto" and voice == "male"):
+    if engine == "vieneu" or (engine == "auto" and voice == DEFAULT_VOICE):
         _vieneu(say, dst)
         return "vieneu", duration_of(dst), []
-    if engine == "edge" and voice == "male":
+    if engine == "edge" and voice == DEFAULT_VOICE:
         raise ValueError("Giọng male dùng VieNeu-TTS. Chọn engine auto hoặc vieneu.")
 
     order = AUTO_ENGINES if engine == "auto" else [engine]
@@ -105,7 +107,7 @@ def synth(text, dst, engine="auto", voice="female", rate="+0%"):
     return "silent", estimate_seconds(text), errors
 
 
-def probe_engine(engine="auto", voice="female"):
+def probe_engine(engine="auto", voice=None):
     """Pick the first engine that works once, so a whole video uses one consistent voice."""
     import tempfile
 
@@ -120,7 +122,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("text"); ap.add_argument("out")
     ap.add_argument("--engine", default="auto", choices=["auto"] + ENGINES)
-    ap.add_argument("--voice", default="female")
+    ap.add_argument("--voice", help=f"Default: {VIENEU_LABEL}. Use female or an Edge voice ID to override.")
     a = ap.parse_args()
     used, sec, errs = synth(a.text, a.out, a.engine, a.voice)
     print(json.dumps({"engine": used, "seconds": round(sec, 2), "errors": errs}, ensure_ascii=False))

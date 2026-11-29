@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Dựng video hướng dẫn sản phẩm QuanTik từ đầu đến cuối.
 # Dùng: bash run.sh <thư-mục-làm-việc> [đường-dẫn-QuanTik---Design]
-# Cần: Node 20.9+, Python 3.10+ (pillow, edge-tts), ffmpeg, Chromium cho Playwright, Internet tới
-#      quantik.io.vn và speech.platform.bing.com.
+# Cần: Node 20.9+, Python 3.10+ với requirements.txt, ffmpeg và Chromium cho Playwright.
+#      VieNeu-TTS tải mô hình ở lần chạy đầu.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mkdir -p "${1:?thiếu thư mục làm việc}" && cd "$1" && pwd)"

@@ -10,18 +10,18 @@ from pathlib import Path
 import edge_tts, edge_tts.communicate as C
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-from vieneu_voice import speak as speak_vieneu
+from vieneu_voice import DEFAULT_VOICE, speak as speak_vieneu
 from vieneu_voice import LABEL as VIENEU_LABEL
 
 _ca = os.environ.get("TTS_CA_BUNDLE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None)
 if _ca:
     C._SSL_CTX = ssl.create_default_context(cafile=_ca)
-VOICE = os.environ.get("TTS_VOICE", "vi-VN-HoaiMyNeural")
-VOICE_LABEL = VIENEU_LABEL if VOICE == "male" else VOICE
+VOICE = os.environ.get("TTS_VOICE", DEFAULT_VOICE)
+VOICE_LABEL = VIENEU_LABEL if VOICE == DEFAULT_VOICE else VOICE
 
 
 async def go(text, out, voice=VOICE, rate="+8%"):
-    if voice == "male":
+    if voice == DEFAULT_VOICE:
         await asyncio.to_thread(speak_vieneu, text, out)
         return
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
