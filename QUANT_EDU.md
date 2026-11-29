@@ -12,6 +12,12 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 - Dùng quy trình QuanTik Video Factory và tra nhật ký các tập đã dựng để tận dụng nội dung có sẵn. Kịch bản Variance là tư liệu cho tập 23. Số thứ tự 01–100 bên dưới dùng để tra lộ trình. [Quy trình](.claude/skills/quantik-video-factory/SKILL.md) · [Nhật ký](.claude/skills/quantik-video-factory/knowledge/episodes.csv) · [Kịch bản Variance](.claude/skills/quantik-video-factory/episodes/04-variance-quiz.json)
 - Khi bàn giao một tập, đánh dấu `- [x]` và gắn đường dẫn tới nội dung đã lưu. Nếu dừng giữa chừng, ghi số tập, phần đã làm, đường dẫn và bước tiếp theo ở mục Tiến độ.
 
+## Chuẩn dựng video Quant Edu
+
+- Dùng preset **Phạm Tuyên** (giọng nam miền Bắc) qua `vieneu==3.8.5` và tham số `--voice male`. Xác nhận đúng preset trước khi xuất bản.
+- Dựng theo từng câu thoại. Xen B-roll Pexels phù hợp chủ đề, hình minh họa liên quan và hoạt họa tự vẽ để giải thích ví dụ. Ghi nguồn từng clip Pexels trong kịch bản tập.
+- Canh phụ đề theo lời đọc. Kiểm tra phụ đề, cảnh chuyển động, số liệu và giọng đọc trên video đã xuất trước khi bàn giao.
+
 ## Tập 1–10 · Tư duy quant và cơ chế thị trường
 
 Đặt giả thuyết có thể kiểm định, đọc giá và khối lượng, tính lợi suất kép và chọn chỉ số tham chiếu. Hiểu bán khống, đòn bẩy, giá bid/ask và cơ chế khớp lệnh.
