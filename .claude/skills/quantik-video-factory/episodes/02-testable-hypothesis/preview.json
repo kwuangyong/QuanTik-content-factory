@@ -1,0 +1,139 @@
+{
+  "frames": 1589,
+  "motions": {
+    "idle": 951,
+    "point": 222,
+    "walk_left": 66,
+    "walk_right": 66,
+    "blink": 54,
+    "speaking": 858
+  },
+  "cues": [
+    {
+      "scene": "quiz",
+      "say": "Sau cú bật, mốc nào còn dương?",
+      "first_frame": 0,
+      "frame_count": 66,
+      "host_frames": 66,
+      "voice_start_seconds": 0.15,
+      "voice_seconds": 1.84
+    },
+    {
+      "scene": "context",
+      "say": "Nói tăng tiếp, người này nghĩ phiên sau, người kia nghĩ xa hơn.",
+      "first_frame": 66,
+      "frame_count": 104,
+      "host_frames": 104,
+      "voice_start_seconds": 2.35,
+      "voice_seconds": 3.12
+    },
+    {
+      "scene": "lean",
+      "say": "Giá bật mạnh rồi, nghe cũng có lý nếu nghĩ đà sẽ kéo dài.",
+      "first_frame": 170,
+      "frame_count": 114,
+      "host_frames": 114,
+      "voice_start_seconds": 5.817,
+      "voice_seconds": 3.44
+    },
+    {
+      "scene": "snapback",
+      "say": "Nhưng chỉ đổi mốc đo, trung bình trong cùng mẫu đã lệch 1,4 điểm phần trăm.",
+      "first_frame": 284,
+      "frame_count": 123,
+      "host_frames": 123,
+      "voice_start_seconds": 9.617,
+      "voice_seconds": 3.76
+    },
+    {
+      "scene": "history",
+      "say": "Năm 1990, Jegadeesh ghi nhận lợi suất tháng của cổ phiếu có tương quan âm với lợi suất tháng trước.",
+      "first_frame": 407,
+      "frame_count": 190,
+      "host_frames": 0,
+      "voice_start_seconds": 13.717,
+      "voice_seconds": 6.0
+    },
+    {
+      "scene": "signal",
+      "say": "Tập này đo bằng phiên. Chỉ xét phiên tăng từ 3% so với đóng cửa hôm trước.",
+      "first_frame": 597,
+      "frame_count": 138,
+      "host_frames": 138,
+      "voice_start_seconds": 20.05,
+      "voice_seconds": 4.24
+    },
+    {
+      "scene": "base",
+      "say": "Lấy giá đóng cửa hôm đó làm gốc. Bạn chọn mốc nào?",
+      "first_frame": 735,
+      "frame_count": 92,
+      "host_frames": 92,
+      "voice_start_seconds": 24.65,
+      "voice_seconds": 2.72
+    },
+    {
+      "scene": "answer",
+      "say": "Trong mẫu này, đáp án là A.",
+      "first_frame": 827,
+      "frame_count": 56,
+      "host_frames": 56,
+      "voice_start_seconds": 27.717,
+      "voice_seconds": 1.52
+    },
+    {
+      "scene": "a",
+      "say": "Phiên sau tăng trung bình 0,6%.",
+      "first_frame": 883,
+      "frame_count": 80,
+      "host_frames": 80,
+      "voice_start_seconds": 29.583,
+      "voice_seconds": 2.32
+    },
+    {
+      "scene": "b",
+      "say": "Sau năm phiên, trung bình lại giảm 0,8%.",
+      "first_frame": 963,
+      "frame_count": 94,
+      "host_frames": 94,
+      "voice_start_seconds": 32.25,
+      "voice_seconds": 2.8
+    },
+    {
+      "scene": "code",
+      "say": "Code lọc phiên đạt ngưỡng, rồi tính trung bình ở từng mốc.",
+      "first_frame": 1057,
+      "frame_count": 120,
+      "host_frames": 120,
+      "voice_start_seconds": 35.383,
+      "voice_seconds": 2.56
+    },
+    {
+      "scene": "hypothesis",
+      "say": "Vậy sau phiên tăng từ 3%, lợi suất trung bình phiên sau có lớn hơn 0% không?",
+      "first_frame": 1177,
+      "frame_count": 162,
+      "host_frames": 162,
+      "voice_start_seconds": 39.383,
+      "voice_seconds": 5.04
+    },
+    {
+      "scene": "practice",
+      "say": "Giữ nguyên ngưỡng và mốc đo khi thử trên một giai đoạn khác.",
+      "first_frame": 1339,
+      "frame_count": 94,
+      "host_frames": 0,
+      "voice_start_seconds": 44.783,
+      "voice_seconds": 2.8
+    },
+    {
+      "scene": "cta",
+      "say": "Bạn sẽ chốt mốc nào trước khi xem dữ liệu?",
+      "first_frame": 1433,
+      "frame_count": 156,
+      "host_frames": 156,
+      "voice_start_seconds": 47.917,
+      "voice_seconds": 2.16
+    }
+  ]
+}

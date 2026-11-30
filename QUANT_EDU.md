@@ -4,7 +4,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 ## Tiến độ
 
-Đã bàn giao video và thumbnail cho tập **01**. Tập tiếp theo là **02**.
+Đã bàn giao video và thumbnail cho tập **01**. Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
 ## Tiếp tục series
 
@@ -24,7 +24,8 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 Đặt giả thuyết có thể kiểm định, đọc giá và khối lượng, tính lợi suất kép và chọn chỉ số tham chiếu. Hiểu bán khống, đòn bẩy, giá bid/ask và cơ chế khớp lệnh.
 
 - [x] **01** Một quant làm gì khi có ý tưởng giao dịch mới? · [Kịch bản và dữ liệu mô phỏng](.claude/skills/quantik-video-factory/episodes/01-quant-workflow.json)
-- [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định
+- [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định · [Kịch bản, dữ liệu và nguồn hình](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis.json)
+  - Dựng lại bản duyệt bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_02_preview.py` trong môi trường đã cài VieNeu. Video và log đồng bộ xuất vào `social-output/02-testable-hypothesis/duyet-edit/`.
 - [ ] **03** Nến giá và khối lượng cho biết gì về một phiên giao dịch?
 - [ ] **04** Lãi 10% rồi lỗ 10%, vốn còn bao nhiêu?
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?
