@@ -26,6 +26,20 @@ Ví dụ minh họa cơ chế. Xác suất vỡ nợ và ngưỡng chi trả là
   "title": "Đúng hướng mà vốn vẫn âm: bán khống và câu chuyện Michael Burry",
   "hook": "Bạn bán khống đúng hướng. Hai năm sau, vốn còn hơn hay kém ban đầu?",
   "caption": "Đúng hướng mà vẫn âm vốn? Ví dụ giả lập về bán khống bằng bảo hiểm CDS, kể qua câu chuyện Michael Burry.",
-  "hashtags": ["quant", "banKhong", "tuduyquant", "hocquant", "taichinh"]
+  "hashtags": ["quant", "banKhong", "tuduyquant", "hocquant", "taichinh"],
+  "thumb": {
+    "tag": "Bán khống",
+    "headline": [
+      {"t": "BÁN KHỐNG ĐÚNG HƯỚNG", "size": 112},
+      {"t": "VỐN VẪN ÂM", "size": 190},
+      {"t": "[o]{loss_2y}[/o] SAU HAI NĂM", "size": 130}
+    ],
+    "pill": "Phí {cost} mỗi năm · code Python",
+    "labels": [
+      {"label": "Năm 2 · vốn còn", "value": "{capital_2}", "color": "orange"},
+      {"label": "Năm 3 · vốn lên", "value": "{capital_3}", "color": "green"}
+    ],
+    "footer": "Dữ liệu mô phỏng • Không phải khuyến nghị"
+  }
 }
 ```

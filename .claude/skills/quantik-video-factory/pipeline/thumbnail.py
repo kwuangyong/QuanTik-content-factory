@@ -132,7 +132,27 @@ def chart_generic(m, w, h):
     return F.fig_to_img(fig, transparent=True)
 
 
-CHARTS = {"sortino": chart_sortino}  # thêm chart riêng cho topic khác ở đây
+def chart_short_carry(m, w, h):
+    """Đường vốn qua các năm: cam khi dưới vốn đầu, xanh khi trên; vạch đứt tại 100%."""
+    cap = m.series["capital"] * 100
+    fig = F.plt.figure(figsize=(w / 100, h / 100)); fig.patch.set_alpha(0)
+    ax = fig.add_axes([0.08, 0.1, 0.88, 0.86]); ax.set_facecolor((0, 0, 0, 0))
+    x = np.arange(len(cap))
+    ax.axhline(100, color="#0f3b2e", lw=2.2, ls=(0, (5, 4)))
+    ax.plot(x, cap, color="#0f3b2e", lw=4)
+    for xi, v in zip(x, cap):
+        ax.scatter([xi], [v], s=380, color="#e8742a" if v < 100 else "#23a05f", zorder=3, edgecolors="#0f3b2e",
+                   linewidths=3)
+    ax.set_xticks(x); ax.set_xticklabels([f"Năm {i}" for i in x], fontsize=26, color="#4a5a52")
+    ax.set_yticks([]); ax.set_ylim(70, cap.max() + 15); ax.set_xlim(-0.25, len(cap) - 0.75)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color("#0f3b2e"); ax.spines["bottom"].set_linewidth(3)
+    ax.grid(False)
+    return F.fig_to_img(fig, transparent=True)
+
+
+CHARTS = {"sortino": chart_sortino, "short_carry": chart_short_carry}  # thêm chart riêng cho topic khác ở đây
 
 
 def build(topic, no, out):
