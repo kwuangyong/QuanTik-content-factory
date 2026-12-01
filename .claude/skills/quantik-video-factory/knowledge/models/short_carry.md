@@ -30,19 +30,11 @@ Ví dụ minh họa cơ chế. Xác suất vỡ nợ và ngưỡng chi trả là
   "thumb": {
     "tag": "Bán khống",
     "headline": [
-      {"t": "BÁN KHỐNG ĐÚNG HƯỚNG", "size": 112},
-      {"t": "VỐN VẪN ÂM", "size": 190},
-      {"t": "[o]{loss_2y}[/o] SAU HAI NĂM", "size": 130}
+      {"t": "BÁN KHỐNG", "size": 140},
+      {"t": "[o]ĐÚNG HƯỚNG[/o]", "size": 150},
+      {"t": "SAO VẪN ÂM VỐN?", "size": 130}
     ],
-    "pill": "Phí {cost} mỗi năm · code Python",
-    "labels": [
-      {"label": "Năm 2 · vốn còn", "value": "{capital_2}", "color": "orange"},
-      {"label": "Năm 3 · vốn lên", "value": "{capital_3}", "color": "green"}
-    ],
-    "art": [
-      {"sprite": "house", "size": 290, "x": 230, "y": 1385},
-      {"sprite": "coin_stack", "size": 170, "x": 445, "y": 1385}
-    ],
+    "hero": {"scene": "short_carry"},
     "footer": "Dữ liệu mô phỏng • Không phải khuyến nghị"
   }
 }

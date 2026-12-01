@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import art as ART
 import frames as F
+import papercut as PC
 from core import fill, load_model_kb
 from models import Model
 
@@ -173,15 +174,33 @@ def build(topic, no, out):
     for ln in th.get("headline", [vd.get("kicker", topic).upper()]):
         ln = {"t": ln} if isinstance(ln, str) else ln
         y = headline_line(d, y, f(ln["t"]), ln.get("size", 110), ln.get("weight", "black")) + 26
-    if th.get("pill"):
+    hero = th.get("hero")
+    if hero:    # kiểu mẫu #24–#26: ba dòng tiêu đề + ảnh minh họa lớn tràn ngang, không chart
+        if hero.get("image"):
+            src = Image.open(Path(__file__).resolve().parent.parent / hero["image"]).convert("RGB")
+            box = (W, 770)
+            k = max(box[0] / src.width, box[1] / src.height)
+            src = src.resize((round(src.width * k), round(src.height * k)), Image.LANCZOS)
+            l, t = (src.width - box[0]) // 2, (src.height - box[1]) // 2
+            art_img = src.crop((l, t, l + box[0], t + box[1]))
+        else:
+            art_img = PC.scene(hero["scene"])
+        img.paste(art_img, (0, 940))
+        # mép trên ảnh hòa vào nền kem
+        fade = Image.new("L", (W, 70), 0)
+        for i in range(70):
+            ImageDraw.Draw(fade).line([(0, i), (W, i)], fill=int(255 * (1 - i / 70)))
+        img.paste(Image.new("RGB", (W, 70), C["bg"]), (0, 940), fade)
+    if th.get("pill") and not hero:
         _, y = pill(d, W / 2, y + 10, f(th["pill"]), 40, fill_=C["pill"])
     y += 56
 
-    labels = th.get("labels", [])
+    labels = [] if hero else th.get("labels", [])
     cw = W - 128 - (270 if labels else 0)
     ch_h = 1610 - y
-    im = CHARTS.get(topic, chart_generic)(m, cw, ch_h)
-    img.paste(im, (64, y), im)
+    if not hero:
+        im = CHARTS.get(topic, chart_generic)(m, cw, ch_h)
+        img.paste(im, (64, y), im)
     for i, lb in enumerate(labels):
         col = C["green"] if lb.get("color") == "green" else C["orange"]
         step = ch_h / len(labels)
@@ -189,7 +208,7 @@ def build(topic, no, out):
         d.text((W - 64 - 260, ly), f(lb["label"]), font=fnt("bold", 34), fill=col)
         d.text((W - 64 - 260, ly + 40), f(lb["value"]), font=fnt("black", 96), fill=col)
 
-    for item in th.get("art", []):   # hình pixel dễ thương lấp chỗ trống (art.py), không mang nội dung
+    for item in ([] if hero else th.get("art", [])):   # hình pixel dễ thương lấp chỗ trống (art.py), không mang nội dung
         sprite = {"house": lambda s: ART.house((128, 176, 160), s), "coin_stack": lambda s: ART.coin_stack(5, s),
                   "coin": ART.coin, "docs": ART.docs, "book": ART.book, "buyer": ART.buyer, "banker": ART.banker,
                   "reader": ART.reader}[item["sprite"]](item["size"])
@@ -199,13 +218,14 @@ def build(topic, no, out):
     fs = fnt("semi", 40); a, b = a.strip(), b.strip()
     wa, wb = d.textlength(a, font=fs), d.textlength(b, font=fs)
     x = (W - wa - wb - 70) / 2
-    d.text((x, 1680), a, font=fs, fill=C["ink"])
-    d.ellipse([x + wa + 26, 1702, x + wa + 44, 1720], fill=C["orange"])
-    d.text((x + wa + 70, 1680), b, font=fs, fill=C["ink"])
+    dy = 78 if hero else 0     # kiểu có ảnh lớn: chân ảnh thấp hơn để nhường chỗ cho ảnh
+    d.text((x, 1680 + dy - 12), a, font=fs, fill=C["ink"])
+    d.ellipse([x + wa + 26, 1702 + dy - 12, x + wa + 44, 1720 + dy - 12], fill=C["orange"])
+    d.text((x + wa + 70, 1680 + dy - 12), b, font=fs, fill=C["ink"])
     fu = fnt("xbold", 50); url = "quantik.io.vn"; uw = d.textlength(url, font=fu)
-    d.text(((W - uw) / 2, 1770), url, font=fu, fill=C["ink"])
-    d.line([(110, 1806), ((W - uw) / 2 - 30, 1806)], fill=C["ink"], width=3)
-    d.line([((W + uw) / 2 + 30, 1806), (W - 110, 1806)], fill=C["ink"], width=3)
+    d.text(((W - uw) / 2, 1770 + dy - 6), url, font=fu, fill=C["ink"])
+    d.line([(110, 1806 + dy - 6), ((W - uw) / 2 - 30, 1806 + dy - 6)], fill=C["ink"], width=3)
+    d.line([((W + uw) / 2 + 30, 1806 + dy - 6), (W - 110, 1806 + dy - 6)], fill=C["ink"], width=3)
 
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     p = out / f"thumbnail-{no:02d}.jpg"

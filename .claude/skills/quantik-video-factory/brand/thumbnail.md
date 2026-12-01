@@ -84,3 +84,11 @@ Inter Display Black (tiêu đề, số lớn), Inter Display ExtraBold (tag, ser
 ## Kiểm tra trước khi giao
 
 Mở ảnh xem: dấu tiếng Việt không chạm dòng trên/dưới; không chữ nào chạm mép 64px; số trên ảnh khớp `values.json` của video; có "#N" đúng số tập.
+
+## Kiểu có ảnh minh họa lớn (mẫu #1, #2, #24–#26, chủ sản phẩm chốt)
+
+Khối `thumb` có `"hero"` thì bỏ pill, chart và nhãn số: ba dòng tiêu đề to (dòng giữa màu cam) rồi ảnh minh họa tràn ngang ở y 940–1710, chân ảnh hạ xuống y≈1750–1830. Không còn số trên ảnh, chỉ còn `#N`.
+
+- `"hero": {"scene": "<tên>"}`: cảnh giấy cắt vẽ bằng Python (`pipeline/papercut.py`, hiện có `short_carry`). Đơn giản hơn ảnh AI/3D của các mẫu.
+- `"hero": {"image": "brand/thumbnail-refs/<file>.jpg"}`: dùng ảnh minh họa có sẵn (đường dẫn tính từ thư mục skill), tự cắt vừa 1080×770. Cách này cho chất lượng giống mẫu nhất.
+- Không có `hero` thì dùng kiểu chart cũ (Sortino, Sharpe).
