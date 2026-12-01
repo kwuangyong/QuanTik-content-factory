@@ -16,7 +16,7 @@ LOGICAL_H = 96
 
 HD, HM, HH = (26, 22, 24), (47, 43, 51), (72, 67, 82)        # hair: dark, mid, soft highlight (sampled from the art)
 SKIN, SKIN_SH, INK = (245, 188, 154), (214, 150, 118), (30, 23, 24)
-GOLD, GOLD_DK = (222, 178, 98), (168, 128, 66)
+GOLD, GOLD_DK = (176, 130, 84), (132, 94, 60)
 TEE, TEE_SH = (36, 36, 43), (58, 58, 68)
 CHAIN, CHAIN_HI = (196, 202, 214), (236, 240, 248)
 
@@ -78,29 +78,35 @@ def paint_head(a):
     """Repaint the idle head: curtain fringe, volume, glasses, eyes. Returns the head canvas (no mouth variants)."""
     c = _canvas_from(a, 26)
     p = lambda pts, col: _px(c, [_H(*q) for q in pts], col)
-    # --- skin tone cleanup: remove the dark chin/neck shadow smudges that read as stubble
-    # --- volume on top, flyaways at the crown, fluffy sides
-    p([(x, -1) for x in range(9, 19)], HD)
-    p([(x, -2) for x in range(11, 17)], HD)
-    p([(13, -1), (14, -1), (15, -2)], HM)
-    p([(12, -3), (16, -3), (9, -2), (19, -2), (13, -3)], HD)
-    p([(8, -1), (8, 0), (7, 0), (7, 1), (8, 1), (20, -1), (20, 0), (21, 0), (21, 1), (22, 1), (6, 1), (6, 2), (5, 2), (5, 3), (23, 1), (23, 2), (24, 2), (24, 3), (2, 4), (3, 4)], HD)
-    p([(0, 6), (0, 7), (0, 8), (0, 9), (-1, 8), (-1, 9), (-1, 10), (0, 10), (0, 11), (29, 7), (29, 8), (29, 9), (29, 10), (28, 8), (29, 11)], HD)
-    p([(12, 1), (13, 1), (14, 0), (16, 0), (17, 1), (10, 2), (19, 2), (8, 4), (22, 3), (23, 5), (6, 6), (5, 8)], HM)
-    p([(13, 0), (15, 0), (11, 3), (20, 3), (7, 5), (24, 6), (14, 2)], HH)
-    # --- curtain fringe: larger sweep from the upper right of the forehead to the lower left, narrow forehead triangle
-    right = {9: 17, 10: 16, 11: 15, 12: 14, 13: 13, 14: 12}
-    for y, xr in right.items():
+    # --- soft rounded volume: one extra dome row on top, two contiguous crown tufts, no scattered strands
+    p([(x, -1) for x in range(8, 20)], HD)
+    p([(13, -2), (14, -2)], HD)
+    p([(x, -1) for x in range(12, 17)], HM)
+    p([(13, -1)], HH)
+    p([(7, 0), (7, 1), (6, 2), (21, 0), (21, 1), (22, 1), (23, 2)], HD)
+    # sides: a little longer, falling smoothly over the upper half of the ears
+    for y, x0 in {9: 3, 10: 2, 11: 1, 12: 0, 13: 0, 14: 0, 15: 0, 16: 1, 17: 2, 18: 3}.items():
+        p([(x, y) for x in range(x0, 6)], HD)
+    for y, x1 in {9: 26, 10: 27, 11: 28, 12: 29, 13: 29, 14: 29, 15: 29, 16: 28, 17: 27}.items():
+        p([(x, y) for x in range(24, x1 + 1)], HD)
+    p([(1, 13), (2, 13), (1, 14), (2, 12), (27, 13), (28, 13), (27, 12)], HM)
+    p([(x, 17) for x in range(2, 9)] + [(x, 16) for x in range(2, 10)] + [(x, 18) for x in range(3, 8)], HD)
+    p([(x, y) for y in range(15, 19) for x in (25, 26, 27)], HD)
+    p([(1, 17), (1, 18)], HM)
+    p([(2, 15), (3, 15), (2, 14), (27, 14), (26, 14)], HM)
+    # --- curtain fringe: two smooth clumps parting just right of centre; the larger one sweeps down-left to the brow line
+    big = {9: 17, 10: 17, 11: 16, 12: 15, 13: 13}
+    for y, xr in big.items():
         p([(x, y) for x in range(9, xr + 1)], HD)
-    p([(14, 9), (13, 10), (12, 11), (11, 12), (10, 13)], HM)
-    p([(15, 9), (14, 10), (13, 11)], HH)
-    p([(11, 15), (12, 15), (13, 15), (10, 14)], HD)                     # strands touching the top rim of the glasses
-    p([(20, 9), (20, 10), (20, 11), (21, 12), (21, 13), (22, 14)], HD)   # short side of the fringe, right of the part
-    # --- fluffy sides over the top half of the ears, longer at the temples
-    p([(4, 16), (5, 16), (6, 16), (7, 16), (4, 17), (5, 17), (6, 17), (7, 17), (8, 17), (8, 18), (8, 19), (9, 16)], HD)
-    p([(25, 14), (26, 15), (26, 16), (27, 16), (26, 17), (27, 17), (27, 18), (26, 18), (27, 19), (25, 15)], HD)
-    p([(5, 15), (7, 15), (27, 15), (26, 14)], HM)
-    # --- drop the original chunky brown frames (keep brows, hair, eyes), then draw thin round gold glasses
+    p([(x, 13) for x in range(10, 14)], HD)
+    small = {9: 19, 10: 19, 11: 19, 12: 20}
+    for y, xl in small.items():
+        p([(x, y) for x in range(xl, 21)], HD)
+    p([(10, 9), (11, 9), (10, 10), (12, 11), (13, 12), (11, 11)], HM)
+    p([(11, 9), (12, 10), (13, 11)], HH)
+    p([(21, 11), (21, 10), (20, 12)], HM)
+    p([(15, 10), (16, 11), (15, 11), (14, 12)], HM)
+    # --- drop the original chunky brown frames (keep brows, hair, eyes), then thin round muted gold-brown rims
     for y in range(15, 22):
         for x in range(7, 28):
             r, g, b = (int(v) for v in c[y + HEAD_OY, x + HEAD_OX, :3])
@@ -109,7 +115,6 @@ def paint_head(a):
     ring = [(2, 0), (3, 0), (4, 0), (1, 1), (5, 1), (0, 2), (6, 2), (0, 3), (6, 3), (1, 4), (5, 4), (2, 5), (3, 5), (4, 5)]
     for ox in (9, 19):
         p([(ox + x, 15 + y) for x, y in ring], GOLD)
-        p([(ox + 1, 19), (ox + 5, 19)], GOLD_DK)
     p([(16, 17), (17, 17), (18, 17)], GOLD)
     p([(8, 17), (7, 17)], GOLD_DK)
     p([(26, 17), (27, 17)], GOLD_DK)
@@ -197,15 +202,15 @@ def _edge_outline(img, cols=None, ox=0):
 
 
 class Part:
-    def __init__(self, arr, pivot_local, src_pos):
+    def __init__(self, arr, pivot_local, src_pos, arr_o=None):
         self.arr, self.pivot, self.src = arr, pivot_local, src_pos      # src = pivot location in source coords
+        self.arr_o = arr_o            # variant with an ink outline on the cut edge, used once the part rotates away
 
 
 def _part_from(a, mask, pivot_src, cut_cols=None, pad=0):
     img, (ox, oy) = _mask_part(a, mask, pad)
-    if cut_cols:
-        img = _edge_outline(img, cut_cols, ox)
-    return Part(img, (pivot_src[0] - ox, pivot_src[1] - oy), pivot_src)
+    img_o = _edge_outline(img, cut_cols, ox) if cut_cols else None
+    return Part(img, (pivot_src[0] - ox, pivot_src[1] - oy), pivot_src, img_o)
 
 
 def _grid(shape):
@@ -234,8 +239,7 @@ def build_assets():
     torso = (yy >= 26) & (yy <= 59) & ~larm & ~rarm
     legs = (yy >= 60) & ~larm & ~rarm
     rest = {}
-    rest["torso"] = _part_from(idle, torso, (13, 45), cut_cols=(9, 9))
-    rest["torso"].arr = _edge_outline(rest["torso"].arr, (22, 22), _mask_part(idle, torso & (idle[..., 3] > 0))[1][0])
+    rest["torso"] = _part_from(idle, torso, (13, 45))
     rest["legs"] = _part_from(idle, legs, (13, 60))
     # fill under the hem so the torso can rise/shift without showing a hole
     la = _part_from(idle, larm, (5, 34), cut_cols=(7, 8))
