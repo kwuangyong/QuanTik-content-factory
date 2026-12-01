@@ -75,50 +75,8 @@ def _H(x, y):                                  # source head coords -> head canv
 
 
 def paint_head(a):
-    """Repaint the idle head: curtain fringe, volume, glasses, eyes. Returns the head canvas (no mouth variants)."""
-    c = _canvas_from(a, 26)
-    p = lambda pts, col: _px(c, [_H(*q) for q in pts], col)
-    # --- soft rounded volume: one extra dome row on top, two contiguous crown tufts, no scattered strands
-    p([(x, -1) for x in range(8, 20)], HD)
-    p([(13, -2), (14, -2)], HD)
-    p([(x, -1) for x in range(12, 17)], HM)
-    p([(13, -1)], HH)
-    p([(7, 0), (7, 1), (6, 2), (21, 0), (21, 1), (22, 1), (23, 2)], HD)
-    # sides: a little longer, falling smoothly over the upper half of the ears
-    for y, x0 in {9: 3, 10: 2, 11: 1, 12: 0, 13: 0, 14: 0, 15: 0, 16: 1, 17: 2, 18: 3}.items():
-        p([(x, y) for x in range(x0, 6)], HD)
-    for y, x1 in {9: 26, 10: 27, 11: 28, 12: 29, 13: 29, 14: 29, 15: 29, 16: 28, 17: 27}.items():
-        p([(x, y) for x in range(24, x1 + 1)], HD)
-    p([(1, 13), (2, 13), (1, 14), (2, 12), (27, 13), (28, 13), (27, 12)], HM)
-    p([(x, 17) for x in range(2, 9)] + [(x, 16) for x in range(2, 10)] + [(x, 18) for x in range(3, 8)], HD)
-    p([(x, y) for y in range(15, 19) for x in (25, 26, 27)], HD)
-    p([(1, 17), (1, 18)], HM)
-    p([(2, 15), (3, 15), (2, 14), (27, 14), (26, 14)], HM)
-    # --- curtain fringe: two smooth clumps parting just right of centre; the larger one sweeps down-left to the brow line
-    big = {9: 17, 10: 17, 11: 16, 12: 15, 13: 13}
-    for y, xr in big.items():
-        p([(x, y) for x in range(9, xr + 1)], HD)
-    p([(x, 13) for x in range(10, 14)], HD)
-    small = {9: 19, 10: 19, 11: 19, 12: 20}
-    for y, xl in small.items():
-        p([(x, y) for x in range(xl, 21)], HD)
-    p([(10, 9), (11, 9), (10, 10), (12, 11), (13, 12), (11, 11)], HM)
-    p([(11, 9), (12, 10), (13, 11)], HH)
-    p([(21, 11), (21, 10), (20, 12)], HM)
-    p([(15, 10), (16, 11), (15, 11), (14, 12)], HM)
-    # --- drop the original chunky brown frames (keep brows, hair, eyes), then thin round muted gold-brown rims
-    for y in range(15, 22):
-        for x in range(7, 28):
-            r, g, b = (int(v) for v in c[y + HEAD_OY, x + HEAD_OX, :3])
-            if c[y + HEAD_OY, x + HEAD_OX, 3] and 95 < r < 205 and (r - b) > 40 and g < 160:
-                c[y + HEAD_OY, x + HEAD_OX] = (*SKIN, 255)
-    ring = [(2, 0), (3, 0), (4, 0), (1, 1), (5, 1), (0, 2), (6, 2), (0, 3), (6, 3), (1, 4), (5, 4), (2, 5), (3, 5), (4, 5)]
-    for ox in (9, 19):
-        p([(ox + x, 15 + y) for x, y in ring], GOLD)
-    p([(16, 17), (17, 17), (18, 17)], GOLD)
-    p([(8, 17), (7, 17)], GOLD_DK)
-    p([(26, 17), (27, 17)], GOLD_DK)
-    return c
+    """The original episode-02 head, untouched (original hair, thin glasses, face), on a canvas with a little margin."""
+    return _canvas_from(a, 26)
 
 
 EYE_BOX = ((10, 16, 14, 19), (20, 16, 24, 19))      # lens interiors, source coords
@@ -135,7 +93,9 @@ def head_variant(base, blink, mouth, shear):
         for yy in rows:
             for xx in range(x0, x1 + 1):
                 cx, cy = _H(xx, yy)
-                if tuple(c[cy, cx, :3]) not in (GOLD, GOLD_DK):
+                r, g, b = (int(v) for v in c[cy, cx, :3])
+                frame = 95 < r < 205 and (r - b) > 40 and g < 160       # the original thin brown glasses frame
+                if not frame:
                     c[cy, cx] = (*SKIN, 255)
         if blink == 2:
             p([(xx, 17) for xx in range(x0, x1 + 1) if not (xx in (x0,) and ex == 12)], INK)
@@ -153,7 +113,7 @@ def head_variant(base, blink, mouth, shear):
         pass
     if shear:
         out = np.zeros_like(c)
-        top = HEAD_OY + 9
+        top = HEAD_OY + 7
         for y in range(c.shape[0]):
             k = int(round(shear * max(0.0, (top - y)) / top)) if y < top else 0
             out[y] = np.roll(c[y], k, axis=0)
@@ -241,6 +201,23 @@ def build_assets():
     rest = {}
     rest["torso"] = _part_from(idle, torso, (13, 45))
     rest["legs"] = _part_from(idle, legs, (13, 60))
+    lg = rest["legs"]
+    ext = np.zeros((lg.arr.shape[0] + 6, lg.arr.shape[1], 4), np.uint8)       # trousers under the hem, so the torso can move
+    ext[6:] = lg.arr
+    ext[:6] = lg.arr[0]
+    ext[:6][ext[:6, :, :3].sum(-1) > 400] = 0
+    lg.arr, lg.pivot = ext, (lg.pivot[0], lg.pivot[1] + 6)
+    wide = np.zeros((ext.shape[0], ext.shape[1] + 4, 4), np.uint8)      # trousers under the hands too (arms may move)
+    wide[:, 2:-2] = ext
+    for r in range(0, 13):
+        xs = np.where(wide[r, :, 3] > 0)[0]
+        if len(xs):
+            lo, hi = max(0, xs.min() - 1), min(wide.shape[1] - 1, xs.max() + 1)
+            for x in range(lo, hi + 1):
+                if wide[r, x, 3] == 0:
+                    near = xs[np.abs(xs - x).argmin()]
+                    wide[r, x] = wide[r, near]
+    lg.arr, lg.pivot = wide, (lg.pivot[0] + 2, lg.pivot[1])
     # fill under the hem so the torso can rise/shift without showing a hole
     la = _part_from(idle, larm, (5, 34), cut_cols=(7, 8))
     rest["larm"] = la
@@ -284,7 +261,10 @@ def _walk_leg(wr):
         if len(xs) == 0:
             continue
         shift = int(round((y - 60) * slope))
-        rows.append((y, xs.min() - shift, xs.max() - shift, [(x - shift, wr[y, x]) for x in xs]))
+        keep = [x for x in xs if int(wr[y, x, :3].sum()) < 420]           # drop the light anti-alias fringe
+        if len(keep) == 0:
+            continue
+        rows.append((y, min(keep) - shift, max(keep) - shift, [(x - shift, wr[y, x]) for x in keep]))
     x0 = min(r[1] for r in rows)
     x1 = max(r[2] for r in rows)
     w = x1 - x0 + 1
