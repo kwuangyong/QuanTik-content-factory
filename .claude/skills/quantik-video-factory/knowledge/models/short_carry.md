@@ -39,6 +39,10 @@ Ví dụ minh họa cơ chế. Xác suất vỡ nợ và ngưỡng chi trả là
       {"label": "Năm 2 · vốn còn", "value": "{capital_2}", "color": "orange"},
       {"label": "Năm 3 · vốn lên", "value": "{capital_3}", "color": "green"}
     ],
+    "art": [
+      {"sprite": "house", "size": 290, "x": 230, "y": 1385},
+      {"sprite": "coin_stack", "size": 170, "x": 445, "y": 1385}
+    ],
     "footer": "Dữ liệu mô phỏng • Không phải khuyến nghị"
   }
 }

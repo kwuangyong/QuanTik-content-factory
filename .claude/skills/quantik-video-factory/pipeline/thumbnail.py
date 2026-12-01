@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import art as ART
 import frames as F
 from core import fill, load_model_kb
 from models import Model
@@ -187,6 +188,12 @@ def build(topic, no, out):
         ly = y + step * i + step / 2 - 70
         d.text((W - 64 - 260, ly), f(lb["label"]), font=fnt("bold", 34), fill=col)
         d.text((W - 64 - 260, ly + 40), f(lb["value"]), font=fnt("black", 96), fill=col)
+
+    for item in th.get("art", []):   # hình pixel dễ thương lấp chỗ trống (art.py), không mang nội dung
+        sprite = {"house": lambda s: ART.house((128, 176, 160), s), "coin_stack": lambda s: ART.coin_stack(5, s),
+                  "coin": ART.coin, "docs": ART.docs, "book": ART.book, "buyer": ART.buyer, "banker": ART.banker,
+                  "reader": ART.reader}[item["sprite"]](item["size"])
+        ART.place(img, sprite, item["x"], item["y"], item.get("anchor", "bottom"))
 
     a, _, b = th.get("footer", "Dữ liệu mô phỏng • Không phải khuyến nghị").partition("•")
     fs = fnt("semi", 40); a, b = a.strip(), b.strip()
