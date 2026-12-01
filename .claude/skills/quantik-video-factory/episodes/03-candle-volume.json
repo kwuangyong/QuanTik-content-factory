@@ -66,7 +66,8 @@
     "longest_body_session": "argmax(body)+1",
     "top_volume_session": "argmax(volume_m)+1",
     "history_year": "facts.history_year (chuỗi, tránh dấu chấm nghìn)",
-    "shortest_body_session": "argmin(body)+1 (phải bằng top_volume_session, script kiểm tra)"
+    "shortest_body_session": "argmin(body)+1 (phải bằng top_volume_session, script kiểm tra)",
+    "vol_1": "sessions[0].volume_m (nhãn cột khối lượng phiên 1 trên màn hình)"
   },
   "formats": {
     "open": "num1",
@@ -88,7 +89,8 @@
     "longest_body_session": "int",
     "top_volume_session": "int",
     "history_year": "raw",
-    "shortest_body_session": "int"
+    "shortest_body_session": "int",
+    "vol_1": "num1"
   },
   "scenes": [
     {
