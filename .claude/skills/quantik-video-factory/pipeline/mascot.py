@@ -16,7 +16,6 @@ import cream as C
 import frames as F
 from core import BRAND
 
-NAME_TAG = "TƯỞNG · bạn mê quant"
 SPRITE = BRAND / "assets/mascot/pixel-host.png"
 VOICE_DELAY = 0.15          # assemble.py đặt giọng đọc sau đầu cảnh 0,15 s
 MAX_GROUND = 1316           # chân mascot phải nằm trên thanh phụ đề (y 1326..1488)
@@ -109,7 +108,7 @@ class VoiceEnergy:
 
 
 def draw_scene(img, cfg, t, frame_number, energy):
-    """Vẽ mascot theo cấu hình của cảnh: x_from, x_to, ground, height, gesture (bool hoặc [t0, t1]), tag (x, y)."""
+    """Vẽ mascot theo cấu hình của cảnh: x_from, x_to, ground, height, gesture (bool hoặc [t0, t1])."""
     ground = cfg["ground"]
     if ground > MAX_GROUND:
         raise ValueError(f"mascot chạm thanh phụ đề: ground {ground} > {MAX_GROUND}")
@@ -118,9 +117,6 @@ def draw_scene(img, cfg, t, frame_number, energy):
         g = g[0] <= t < g[1]
     host().draw(img, frame_number, t, energy, x_from=cfg["x_from"], x_to=cfg.get("x_to", cfg["x_from"]),
                 ground=ground, height=cfg["height"], gesture=bool(g))
-    if cfg.get("tag"):
-        x, y = cfg["tag"]
-        C.chip(img, (x, y), NAME_TAG, C.ROSE, 22)
 
 
 # ---------------------------------------------------------------- cuốn sổ hai cột

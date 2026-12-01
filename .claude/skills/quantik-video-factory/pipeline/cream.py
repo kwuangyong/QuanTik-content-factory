@@ -87,7 +87,7 @@ def title(img, text, y=300, size=76, lines=2, color=INK, label="title"):
 def end_card(img, p, cta, disclaimer, tag):
     """Thẻ miễn trừ nền kem (mascot đứng phía trên, do render.py vẽ)."""
     a = F.ease_out(F.seg(p, 0.05, 0.3))
-    txt(img, cta, (X0, 810, X1, 960), 50, TEAL, lines=3, label="cta", alpha=a)
-    card(img, (X0, 1000, X1, 1296), radius=26, width=4)
-    txt(img, disclaimer, (X0 + 30, 1024, X1 - 30, 1274), 30, MUTED, kind="sans", lines=7, label="disclaimer",
+    txt(img, cta, (X0, 930, X1, 1050), 44, TEAL, lines=2, label="cta", alpha=a)
+    card(img, (X0, 1066, X1, 1316), radius=26, width=4)
+    txt(img, disclaimer, (X0 + 26, 1084, X1 - 26, 1300), 28, MUTED, kind="sans", lines=7, label="disclaimer",
         min_size=22)

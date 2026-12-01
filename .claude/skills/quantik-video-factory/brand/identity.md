@@ -45,7 +45,7 @@ Ví dụ tránh: “Bí kíp GARCH giúp bạn bắt đáy chuẩn 100%!”
 
 ### Giọng mascot (video style `mascot-notebook`)
 
-Mascot “Tưởng” nói khác giọng chuyên gia ở trên: xưng “tao”, gọi người xem là “bạn”, cà khịa chính mình trước và chịu quê khi dữ liệu bác (xem `brand/mascot.md`). Giọng đọc vẫn là Hải Đăng cho cả hai vai. Phần người dẫn vẫn đi từ trực giác → công thức → số do code tính → giới hạn. Video có mascot dùng **nền kem** (`pipeline/cream.py`: nền `#F7EFDF`, giấy `#FFF9ED`, mực `#242C36`, xanh `#267A69`, đỏ `#AD4E38`); chart, code và thẻ cuối cùng bảng màu. `FOLLOW_CTA` ở thẻ cuối giữ nguyên.
+Mascot “Tưởng” nói khác giọng chuyên gia ở trên: xưng “mình”, gọi người xem là “bạn” (không dùng “mày”, “tao”), cà khịa chính mình trước và chịu quê khi dữ liệu bác (xem `brand/mascot.md`). Giọng đọc vẫn là Hải Đăng cho cả hai vai. Phần người dẫn vẫn đi từ trực giác → công thức → số do code tính → giới hạn. Video có mascot dùng **nền kem** (`pipeline/cream.py`: nền `#F7EFDF`, giấy `#FFF9ED`, mực `#242C36`, xanh `#267A69`, đỏ `#AD4E38`); chart, code và thẻ cuối cùng bảng màu. `FOLLOW_CTA` ở thẻ cuối giữ nguyên.
 
 ## Sản phẩm (dùng cho CTA và video quảng bá)
 

@@ -7,6 +7,7 @@ Hiện grid / brownian / insurance / chart đọc `model.series` của chủ đ�
 """
 import json
 
+import art as A
 import broll as B
 import cream as C
 import frames as F
@@ -21,6 +22,7 @@ ROLES = ("hook", "chat", "end")
 
 def _frame(img, tag, note):
     C.bg(img)
+    A.scenery(img)
     C.head(img, tag, note)
 
 
@@ -31,12 +33,15 @@ def _hook(sc, ep, model, ctx):
     def draw(img, t, p):
         _frame(img, ep["tag"], ctx["note"])
         k = max(1, int(len(words) * F.ease_out(F.seg(p, 0, 0.5)) + 0.999))
-        C.txt(img, " ".join(words[:k]), (C.X0, 300, C.X1, 600), 78, C.INK, lines=3, label="hook-title",
+        C.txt(img, " ".join(words[:k]), (C.X0, 290, C.X1, 640), 84, C.INK, lines=3, label="hook-title",
               kind="sans-black")
+        pop = F.ease_out(F.seg(p, 0.1, 0.4))
+        A.place(img, A.house((128, 176, 160), int(520 * pop) + 1, C.ROSE), 760, 1190)
+        A.place(img, A.coin_stack(5, int(210 * pop) + 1), 960, 1190)
         for i, text in enumerate(options):
             x = C.X0 + i * 450
-            C.card(img, (x, 1100, x + 430, 1210), radius=26)
-            C.txt(img, text, (x + 24, 1118, x + 406, 1192), 40, C.ROSE if i == 0 else C.TEAL, valign="middle",
+            C.card(img, (x, 1196, x + 430, 1306), radius=26)
+            C.txt(img, text, (x + 24, 1210, x + 406, 1292), 42, C.ROSE if i == 0 else C.TEAL, valign="middle",
                   lines=2, label=f"option-{i}")
 
     return Scene("hook", sc["say"], draw, sc.get("min_dur", 3.0), texts=[sc["title"], *options], header=False,
@@ -50,7 +55,10 @@ def _chat(sc, ep, model, ctx):
     def draw(img, t, p):
         _frame(img, ep["tag"], ctx["note"])
         from mascot import notebook
-        notebook(img, (C.X0 + 10, 320, C.X1 - 10, 900), left, right,
+        pop = F.ease_out(F.seg(p, 0.0, 0.2))
+        A.place(img, A.banker(int(520 * pop) + 1), 860, 1318)
+        A.place(img, A.coin_stack(5, int(200 * pop) + 1), 700, 1318)
+        notebook(img, (C.X0, 320, C.X1, 900), left, right,
                  a_left=F.seg(p, *tm["left"]), a_right=F.seg(p, *tm["right"]),
                  strike=F.ease_out(F.seg(p, *tm["strike"])) if sc.get("strike", True) else 0.0, size=sc.get("size", 42))
 
@@ -125,10 +133,10 @@ def _statement(sc, ep, model, ctx):
     def draw(img, t, p):
         _frame(img, ep["tag"], ctx["note"])
         a = F.ease_out(F.seg(p, 0, 0.25))
-        B.flock(img, t)
-        C.chip(img, (C.X0, 470), sc.get("chip", "Giới hạn"), C.ROSE, 28)
-        C.txt(img, sc["text"], (C.X0, 560 + int(30 * (1 - a)), C.X1, 1180), 68, C.INK, kind="sans-black",
-              valign="top", lines=5, label="statement", alpha=a)
+        B.reading_art(img, p)
+        C.chip(img, (C.X0, 330), sc.get("chip", "Giới hạn"), C.ROSE, 30)
+        C.txt(img, sc["text"], (C.X0, 410 + int(30 * (1 - a)), C.X1, 800), 70, C.INK, kind="sans-black",
+              valign="top", lines=4, label="statement", alpha=a)
 
     return Scene(sc["id"], sc["say"], draw, sc.get("min_dur", 3.5), texts=[sc["text"], sc.get("chip", "Giới hạn")],
                  header=False)
@@ -137,7 +145,8 @@ def _statement(sc, ep, model, ctx):
 def _end(sc, ep, model, ctx):
     def draw(img, t, p):
         _frame(img, ep["tag"], ctx["note"])
-        C.txt(img, sc["title"], (C.X0, 300, C.X1, 560), 72, C.INK, kind="sans-black", lines=3, label="end-title")
+        C.txt(img, sc["title"], (C.X0, 290, C.X1, 500), 70, C.INK, kind="sans-black", lines=2, label="end-title")
+        A.place(img, A.house((128, 176, 160), 330, C.ROSE), 810, 940)
         C.end_card(img, p, ep["cta"], ctx["disclaimer"], ctx["tag"])
 
     return Scene("end", sc["say"], draw, sc.get("min_dur", 5.0), texts=[sc["title"], ep["cta"], ctx["disclaimer"]],

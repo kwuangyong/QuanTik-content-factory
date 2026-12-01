@@ -26,17 +26,13 @@
       ],
       "min_dur": 3.2,
       "mascot": {
-        "x_from": 205,
-        "x_to": 480,
-        "ground": 1027,
-        "height": 395,
+        "x_from": 250,
+        "x_to": 400,
+        "ground": 1190,
+        "height": 640,
         "gesture": [
           0.8,
           1.6
-        ],
-        "tag": [
-          60,
-          1040
         ]
       }
     },
@@ -89,7 +85,7 @@
       "id": "chat",
       "type": "chat",
       "role": "chat",
-      "say": "Đáp án B. Phí {cost} mỗi năm, chờ hai năm, vốn còn {capital_2}. Tao tưởng đúng hướng là lãi, nên gạch dòng đó.",
+      "say": "Đáp án B. Phí {cost} mỗi năm, chờ hai năm, vốn còn {capital_2}. Mình tưởng đúng hướng là lãi, nên gạch dòng đó.",
       "left": "Giá nhà giảm thật thì bán khống kiểu gì cũng lãi.",
       "right": "Đúng hướng mà vẫn âm {loss_2y}. Phí {cost} mỗi năm, hai năm còn {capital_2}.",
       "timing": {
@@ -109,17 +105,13 @@
       "size": 46,
       "min_dur": 6.0,
       "mascot": {
-        "x_from": 190,
+        "x_from": 180,
         "x_to": 300,
-        "ground": 1304,
-        "height": 340,
+        "ground": 1316,
+        "height": 470,
         "gesture": [
           0.8,
           1.8
-        ],
-        "tag": [
-          560,
-          1250
         ]
       }
     },
@@ -150,21 +142,17 @@
       "id": "end",
       "type": "end",
       "role": "end",
-      "say": "Bạn đang đúng mà vốn đang âm, chờ được bao lâu? Tao chưa chắc chịu nổi.",
+      "say": "Bạn đang đúng mà vốn đang âm, chờ được bao lâu? Mình chưa chắc chịu nổi.",
       "title": "Đang đúng mà vốn âm,\nbạn chờ được bao lâu?",
       "min_dur": 4.5,
       "mascot": {
-        "x_from": 185,
-        "x_to": 414,
-        "ground": 790,
-        "height": 300,
+        "x_from": 200,
+        "x_to": 400,
+        "ground": 925,
+        "height": 400,
         "gesture": [
           0.8,
           1.5
-        ],
-        "tag": [
-          560,
-          740
         ]
       }
     }

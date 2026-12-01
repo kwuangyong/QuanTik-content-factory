@@ -16,12 +16,12 @@ Burry chỉ xuất hiện trong thẻ tư liệu có nguồn. Ví dụ là mô h
 | 2 | history | không | Năm 2005, Michael Burry bắt đầu dồn sức vào thị trường thế chấp dưới chuẩn | Thẻ tài liệu có nguồn, dòng được tô marker |
 | 3 | redflags | không | Ông đọc hồ sơ khoản vay và đếm cờ đỏ | Lưới 120 ngôi nhà = khoản vay, khoản từ hai cờ đỏ đổi màu |
 | 4 | walks | không | Mỗi khoản vay chạy ngẫu nhiên, năm thứ ba 23% nhóm vỡ nợ | Hạt Brown, hạt chạm vạch ngưỡng đổi màu |
-| 5 | insurance | không | Mua bảo hiểm CDS: mỗi năm trả phí, nhóm vỡ thì nhận tiền | Sơ đồ phí và chi trả, chim đậu dây theo năm |
-| 6 | chat | có | Đáp án B. Phí 3% mỗi năm, chờ hai năm, vốn còn 94%. Tao tưởng đúng hướng là lãi, nên gạch dòng đó | Sổ Tưởng thế / Test rồi, nét gạch tay qua cột trái |
+| 5 | insurance | không | Mua bảo hiểm CDS: mỗi năm trả phí, nhóm vỡ thì nhận tiền | Sơ đồ phí và chi trả, lịch ba năm, người mua và bên bán pixel, đồng xu chạy qua lại |
+| 6 | chat | có | Đáp án B. Phí 3% mỗi năm, chờ hai năm, vốn còn 94%. Mình tưởng đúng hướng là lãi, nên gạch dòng đó | Sổ Tưởng thế / Test rồi, nét gạch tay qua cột trái |
 | 7 | capital | không | Năm thứ ba vốn lên 180%, nhưng trong lúc chờ nhà đầu tư đã đòi rút | Đường vốn qua các năm |
 | 8 | code | không | Code tính vốn từng năm chỉ vài dòng | Code Python gõ từng dòng |
-| 9 | limits | không | Ví dụ giả lập về cơ chế, không phải mô hình của ông | Thẻ chữ, đàn chim bay ngang |
-| 10 | end | có | Đang đúng mà vốn đang âm, bạn chờ được bao lâu? Tao chưa chắc chịu nổi | Mascot hỏi người xem, CTA, thẻ miễn trừ |
+| 9 | limits | không | Ví dụ giả lập về cơ chế, không phải mô hình của ông | Thẻ chữ, người đọc, sách mở và chồng tài liệu pixel |
+| 10 | end | có | Đang đúng mà vốn đang âm, bạn chờ được bao lâu? Mình chưa chắc chịu nổi | Mascot hỏi người xem, CTA, thẻ miễn trừ |
 
 Quiz mở đầu, triple hook: context (bán khống đúng hướng) → lean (A "hơn vốn đầu") → snapback (cảnh 6, số từ code). Đáp án ở giữa video.
 

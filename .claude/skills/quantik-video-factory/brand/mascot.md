@@ -1,7 +1,7 @@
 # Mascot QuanTik — "Tưởng"
 
 > Đọc file này trước khi viết lời cho mascot, dựng cảnh có mascot hoặc đổi tính cách. Mọi lời của mascot vẫn qua `compliance.md` và QA số (`qa/check_numbers.py`).
-> Tên **"Tưởng"** đã được chủ sản phẩm duyệt cùng tập 03. Đổi tên thì sửa file này và `pipeline/mascot.py` (`NAME_TAG`).
+> Tên **"Tưởng"** đã được chủ sản phẩm duyệt cùng tập 03. Đổi tên thì sửa file này.
 
 ## Là ai
 
@@ -22,13 +22,13 @@ Ngoại hình: nhân vật pixel của tập 02 (kính tròn, tóc rẽ ngôi, �
 
 Nhịp chuẩn: hí hửng ghi → lật sổ → (có lúc) gạch → rút ra điều mang về.
 
-Ví dụ (RSI): "RSI dưới 30 là mua? Hồi đầu tao cũng tưởng thế. Xong nó xuống 20." Rồi mới giải thích vì sao quá bán không có nghĩa là giá sắp bật.
+Ví dụ (RSI): "RSI dưới 30 là mua? Hồi đầu mình cũng tưởng thế. Xong nó xuống 20." Rồi mới giải thích vì sao quá bán không có nghĩa là giá sắp bật.
 
 ## Giọng
 
-- Mascot xưng **"tao"**, gọi người xem là **"bạn"**. Câu ngắn, như nói với bạn.
-- Giọng đọc vẫn là **Hải Đăng cho cả hai vai** (người dẫn và mascot). Phân vai bằng ba thứ: cảnh có mascot, thẻ tên "TƯỞNG" trên màn hình, và nhịp câu (mascot nói ngôi thứ nhất, người dẫn nói trung tính).
-- Cà khịa **mình trước**: "tao tưởng", "tao ghi nhầm", "tao quê". Với người xem chỉ trêu nhẹ, kiểu "bạn cũng từng nghĩ vậy mà".
+- Mascot xưng **"mình"**, gọi người xem là **"bạn"**. **Không dùng "mày", "tao"** (chủ sản phẩm đã loại). Câu ngắn, như nói với bạn.
+- Giọng đọc vẫn là **Hải Đăng cho cả hai vai** (người dẫn và mascot). Phân vai bằng hai thứ: cảnh có mascot (mascot chỉ ở hook, chat giữa và kết) và nhịp câu (mascot nói ngôi thứ nhất, người dẫn nói trung tính).
+- Cà khịa **mình trước**: "mình tưởng", "mình ghi nhầm", "mình quê". Với người xem chỉ trêu nhẹ, kiểu "bạn cũng từng nghĩ vậy mà".
 - Chịu quê phải đi với **số do code tính** (`{key}`), không tự nhận sai bằng lời suông.
 - Không giảng "như chúng ta đã biết". Không hô hào. Không gọi mua, bán, vào lệnh, cắt lỗ.
 
@@ -42,18 +42,18 @@ Mascot chỉ ở **ba chỗ**: hook, một đoạn chat giữa video, và cảnh
 
 ## B-roll thay mascot ở phần còn lại
 
-Hình vẽ bằng Python, màu kem, không cần footage ngoài:
+Hình vẽ bằng Python (`pipeline/art.py`, `pipeline/broll.py`), màu kem, không cần footage ngoài. Hình **to và tràn khung**, chỉ chữ mới phải nằm trong vùng an toàn:
 
 - Sách vở, thẻ tài liệu/wiki có đánh dấu dòng, lưới nhà/khoản vay.
 - Hạt chuyển động Brown (econophysics), vạch ngưỡng, hạt chạm vạch đổi màu.
-- Đàn chim nhỏ làm mascot phụ của kênh (kiểu đàn chim Kurzgesagt), đậu trên dây hoặc bay ngang.
+- Người, nhà, đồng xu, tài liệu, sách đều **pixel art cùng phong cách với mascot** (vẽ độ phân giải thấp, phóng NEAREST, không khử răng cưa; không trộn nét vector mịn). Hình to, tràn khung (người mua, người bán, người đọc hồ sơ, nhà, đồng xu, chồng tài liệu, sách). Mỗi hình phải có nghĩa trong cảnh; không thêm hình trang trí vô nghĩa.
 - Chart 2D, 3D và code Python chạy thật.
 
 Tránh hình ảnh dễ bị TikTok gỡ: máu, bạo lực, cờ bạc, cảnh sập đổ gây sốc, tiền mặt tung vào mặt người.
 
 ## Từ cà khịa an toàn và không an toàn
 
-Dùng được: "tao tưởng", "tao quê", "tao ghi nhầm", "sổ gạch rồi", "nó xuống luôn", "tao chưa chắc chịu nổi", "đau thật".
+Dùng được: "mình tưởng", "mình quê", "mình ghi nhầm", "sổ gạch rồi", "nó xuống luôn", "mình chưa chắc chịu nổi", "đau thật".
 
 **Không dùng**, vì QA chặn hoặc vi phạm luật:
 
