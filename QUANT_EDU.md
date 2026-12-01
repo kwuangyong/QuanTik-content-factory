@@ -4,7 +4,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 ## Tiến độ
 
-Đã bàn giao video và thumbnail cho tập **01**. Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
+Đã bàn giao video và thumbnail cho tập **01** và tập **03** (mascot, bán khống/Burry, đã duyệt; video ở `social-output/03-short-selling-burry/final.mp4`, cần đối chiếu nguồn chính về Burry trước khi đăng). Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
 ## Tiếp tục series
 
@@ -27,7 +27,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 - [x] **01** Một quant làm gì khi có ý tưởng giao dịch mới? · [Kịch bản và dữ liệu mô phỏng](.claude/skills/quantik-video-factory/episodes/01-quant-workflow.json)
 - [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định · [Kịch bản, dữ liệu và nguồn hình](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis.json)
   - Dựng lại bản duyệt bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_02_preview.py` trong môi trường đã cài VieNeu. Video và log đồng bộ xuất vào `social-output/02-testable-hypothesis/duyet-edit/`.
-- [ ] **03** Đúng hướng mà vẫn âm vốn: bán khống và câu chuyện Michael Burry · [Kịch bản](.claude/skills/quantik-video-factory/episodes/03-short-selling-burry.json) · [Storyboard](.claude/skills/quantik-video-factory/episodes/03-short-selling-burry/storyboard.md)
+- [x] **03** Đúng hướng mà vẫn âm vốn: bán khống và câu chuyện Michael Burry · [Kịch bản](.claude/skills/quantik-video-factory/episodes/03-short-selling-burry.json) · [Storyboard](.claude/skills/quantik-video-factory/episodes/03-short-selling-burry/storyboard.md)
   - Dựng bằng `cd .claude/skills/quantik-video-factory/pipeline && python batch.py --episode ../episodes/03-short-selling-burry.json`. Style `mascot-notebook`: mascot chỉ ở hook, chat giữa và kết. Nội dung "nến giá và khối lượng" cũ chuyển sang tập khác khi tới lượt.
 - [ ] **04** Lãi 10% rồi lỗ 10%, vốn còn bao nhiêu?
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?

@@ -1,7 +1,7 @@
 # Mascot QuanTik — "Tưởng"
 
 > Đọc file này trước khi viết lời cho mascot, dựng cảnh có mascot hoặc đổi tính cách. Mọi lời của mascot vẫn qua `compliance.md` và QA số (`qa/check_numbers.py`).
-> Tên **"Tưởng"** là đề xuất, chờ chủ sản phẩm duyệt. Đổi tên thì sửa file này và `pipeline/mascot.py` (`NAME_TAG`).
+> Tên **"Tưởng"** đã được chủ sản phẩm duyệt cùng tập 03. Đổi tên thì sửa file này và `pipeline/mascot.py` (`NAME_TAG`).
 
 ## Là ai
 
