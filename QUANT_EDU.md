@@ -26,7 +26,8 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 - [x] **01** Một quant làm gì khi có ý tưởng giao dịch mới? · [Kịch bản và dữ liệu mô phỏng](.claude/skills/quantik-video-factory/episodes/01-quant-workflow.json)
 - [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định · [Kịch bản, dữ liệu và nguồn hình](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis.json)
   - Dựng lại bản duyệt bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_02_preview.py` trong môi trường đã cài VieNeu. Video và log đồng bộ xuất vào `social-output/02-testable-hypothesis/duyet-edit/`.
-- [ ] **03** Nến giá và khối lượng cho biết gì về một phiên giao dịch?
+- [ ] **03** Nến giá và khối lượng cho biết gì về một phiên giao dịch? · [Kịch bản và dữ liệu](.claude/skills/quantik-video-factory/episodes/03-candle-volume.json) · [Bản duyệt](.claude/skills/quantik-video-factory/episodes/03-candle-volume/preview.mp4)
+  - Bản duyệt 68,5 s đã qua 3 cổng (mascot, kịch bản, QA cuối). Mascot rig mới `pipeline/flow_host.py` dựng từ sprite tập 02. Dựng lại: `cd .claude/skills/quantik-video-factory/pipeline && python render_quant_edu_03_preview.py`. Còn chờ chủ kênh nghe thử và duyệt.
 - [ ] **04** Lãi 10% rồi lỗ 10%, vốn còn bao nhiêu?
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?
 - [ ] **06** Một chiến lược lãi 12% có thực sự thắng thị trường?
