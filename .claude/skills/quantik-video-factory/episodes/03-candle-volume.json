@@ -1,0 +1,418 @@
+{
+  "id": "03-candle-volume",
+  "episode": 3,
+  "series": "Quant Edu",
+  "title": "Nến giá và khối lượng cho biết gì về một phiên giao dịch?",
+  "example": {
+    "ticker": "QTA",
+    "ticker_note": "Mã bịa, dữ liệu giả lập",
+    "unit_price": "nghìn đồng",
+    "unit_volume": "triệu cổ phiếu",
+    "sessions": [
+      {
+        "n": 1,
+        "prev_close": 50.0,
+        "open": 47.5,
+        "high": 49.6,
+        "low": 47.0,
+        "close": 49.2,
+        "volume_m": 2.1
+      },
+      {
+        "n": 2,
+        "prev_close": 49.2,
+        "open": 50.5,
+        "high": 51.2,
+        "low": 48.9,
+        "close": 49.4,
+        "volume_m": 3.4
+      },
+      {
+        "n": 3,
+        "prev_close": 49.4,
+        "open": 49.4,
+        "high": 52.8,
+        "low": 49.0,
+        "close": 52.1,
+        "volume_m": 1.2
+      }
+    ],
+    "method": "Ba phiên giả lập của mã bịa QTA, giá tính bằng nghìn đồng, khối lượng tính bằng triệu cổ phiếu. Màu nến chỉ so giá đóng với giá mở của cùng một phiên: đóng lớn hơn mở là xanh, nhỏ hơn là đỏ. Mức thay đổi so với hôm qua so giá đóng với giá đóng phiên trước. Độ dài thân là |đóng − mở|. Mọi giá của mỗi phiên nằm trong biên ±7% quanh giá đóng hôm trước, kiểm tra bằng code, không nêu trong lời đọc."
+  },
+  "execution": {
+    "code": "for s in sessions:\n    s[\"color\"] = \"xanh\" if s[\"close\"] > s[\"open\"] else \"đỏ\"\n    s[\"vs_open\"] = (s[\"close\"] / s[\"open\"] - 1) * 100\n    s[\"vs_prev\"] = (s[\"close\"] / s[\"prev_close\"] - 1) * 100\n    s[\"body\"] = abs(s[\"close\"] - s[\"open\"])",
+    "note": "Đoạn code này là đoạn hiện trên màn hình ở cảnh code và là nguồn của mọi số trong video. Chạy bằng exec trên example.sessions, như tập 02."
+  },
+  "placeholders": {
+    "open": "sessions[0].open",
+    "close": "sessions[0].close",
+    "prev_close": "sessions[0].prev_close",
+    "high": "sessions[0].high",
+    "low": "sessions[0].low",
+    "close_vs_open_pct": "sessions[0].vs_open",
+    "close_vs_prev_pct": "abs(sessions[0].vs_prev)",
+    "open_2": "sessions[1].open",
+    "close_2": "sessions[1].close",
+    "prev_close_2": "sessions[1].prev_close",
+    "color_1": "sessions[0].color",
+    "color_2": "sessions[1].color",
+    "color_3": "sessions[2].color",
+    "idx_2": "2",
+    "idx_3": "3",
+    "body_2": "sessions[1].body",
+    "body_3": "sessions[2].body",
+    "vol_2": "sessions[1].volume_m",
+    "vol_3": "sessions[2].volume_m",
+    "longest_body_session": "argmax(body)+1",
+    "top_volume_session": "argmax(volume_m)+1",
+    "history_year": "facts.history_year (chuỗi, tránh dấu chấm nghìn)",
+    "shortest_body_session": "argmin(body)+1 (phải bằng top_volume_session, script kiểm tra)"
+  },
+  "formats": {
+    "open": "num1",
+    "close": "num1",
+    "prev_close": "num1",
+    "high": "num1",
+    "low": "num1",
+    "close_vs_open_pct": "num1",
+    "close_vs_prev_pct": "num1",
+    "open_2": "num1",
+    "close_2": "num1",
+    "prev_close_2": "num1",
+    "body_2": "num1",
+    "body_3": "num1",
+    "vol_2": "num1",
+    "vol_3": "num1",
+    "idx_2": "int",
+    "idx_3": "int",
+    "longest_body_session": "int",
+    "top_volume_session": "int",
+    "history_year": "raw",
+    "shortest_body_session": "int"
+  },
+  "scenes": [
+    {
+      "id": "quiz",
+      "host": {
+        "action": "walk then present",
+        "stand": "vào từ trái, dừng ở x 25%",
+        "target": "hai nút A và B"
+      },
+      "lines": [
+        "QTA mở {open}, đóng {close}, hôm qua đóng {prev_close}.",
+        "Nến hôm nay màu gì? A xanh, B đỏ?"
+      ]
+    },
+    {
+      "id": "context",
+      "host": {
+        "action": "explain",
+        "stand": "trái, x 25%",
+        "target": "cây nến mẫu: nhãn O, H, L, C lấy từ code"
+      },
+      "lines": [
+        "Mỗi nến kể một phiên: mở, cao nhất, thấp nhất, đóng. Đây là dữ liệu giả lập."
+      ]
+    },
+    {
+      "id": "lean",
+      "host": {
+        "action": "point rồi hair",
+        "stand": "trái, x 25%",
+        "target": "số {prev_close} và {close}; hair ở câu cuối"
+      },
+      "lines": [
+        "Đóng thấp hơn hôm qua, nghe hợp lý là nến đỏ."
+      ]
+    },
+    {
+      "id": "snapback",
+      "host": {
+        "action": "point",
+        "stand": "phải, x 75%",
+        "target": "hai mũi tên: từ mở lên đóng, từ hôm qua xuống đóng"
+      },
+      "lines": [
+        "Nhưng nến không so với hôm qua.",
+        "Đóng cao hơn mở {close_vs_open_pct} phần trăm, thấp hơn hôm qua {close_vs_prev_pct}.",
+        "Vậy nến màu gì? Giữ đáp án nhé."
+      ]
+    },
+    {
+      "id": "history",
+      "show_host": false,
+      "host": {
+        "action": "ra khỏi khung",
+        "stand": "không có mặt",
+        "target": "thẻ sách toàn khung"
+      },
+      "lines": [
+        "Năm {history_year}, Steve Nison viết sách về biểu đồ nến Nhật bằng tiếng Anh."
+      ]
+    },
+    {
+      "id": "rule",
+      "host": {
+        "action": "walk vào rồi point lần lượt",
+        "stand": "phải, x 78%",
+        "target": "thân (giữa mở và đóng), râu trên ({high}), râu dưới ({low})"
+      },
+      "lines": [
+        "Thân nến nằm giữa giá mở và giá đóng. Râu là nơi giá từng chạm tới.",
+        "Vì vậy, màu nến chỉ so đóng với mở của chính phiên đó."
+      ]
+    },
+    {
+      "id": "answer",
+      "host": {
+        "action": "present",
+        "stand": "phải, x 78%",
+        "target": "nến phiên 1 sáng lên xanh"
+      },
+      "lines": [
+        "Đáp án là A, nến xanh: đóng {close} cao hơn mở {open}."
+      ]
+    },
+    {
+      "id": "sessions",
+      "host": {
+        "action": "walk sang trái rồi point",
+        "stand": "trái, x 22%",
+        "target": "nến phiên 2, rồi vạch mở 50,5"
+      },
+      "lines": [
+        "Ba phiên liền nhau: {color_1}, {color_2}, {color_3}.",
+        "Phiên {idx_2} đóng cao hơn hôm qua, nhưng vẫn {color_2}, vì đóng dưới mở."
+      ]
+    },
+    {
+      "id": "rehook",
+      "host": {
+        "action": "point xuống",
+        "stand": "trái, x 22%",
+        "target": "khung cột khối lượng, còn trống, dấu hỏi nhấp nháy"
+      },
+      "lines": [
+        "Phiên nào có nhiều cổ phiếu đổi tay nhất? Một, hai hay ba?"
+      ]
+    },
+    {
+      "id": "volume",
+      "host": {
+        "action": "explain rồi point theo từng cột",
+        "stand": "trái, x 22%",
+        "target": "cột phiên 3 (thấp nhất), cột phiên 2 (cao nhất)"
+      },
+      "lines": [
+        "Phiên {longest_body_session} thân dài nhất, nhưng khối lượng thấp nhất: {vol_3} triệu.",
+        "Phiên {top_volume_session} thân ngắn nhất, khối lượng cao nhất: {vol_2} triệu.",
+        "Thân cho biết giá đi xa tới đâu, khối lượng cho biết bao nhiêu cổ phiếu đổi tay."
+      ]
+    },
+    {
+      "id": "code",
+      "host": {
+        "action": "walk sang trái rồi point",
+        "stand": "trái, x 20%",
+        "target": "từng dòng code, rồi bảng kết quả"
+      },
+      "lines": [
+        "Code chọn màu nến rồi so đóng với hôm qua, chỉ ba dòng."
+      ]
+    },
+    {
+      "id": "takeaway",
+      "host": {
+        "action": "explain rồi hair",
+        "stand": "giữa, x 50%",
+        "target": "hai thẻ ghi nhớ; hair ở câu cuối"
+      },
+      "lines": [
+        "Nhớ: màu nến so đóng với mở. Khối lượng là chuyện riêng."
+      ]
+    },
+    {
+      "id": "practice",
+      "show_host": false,
+      "host": {
+        "action": "ra khỏi khung",
+        "stand": "không có mặt",
+        "target": "thẻ hướng dẫn toàn khung với hai câu hỏi tự kiểm"
+      },
+      "lines": [
+        "Lần sau: nến so với giá mở hay hôm qua? Khối lượng ở đâu?"
+      ]
+    },
+    {
+      "id": "cta",
+      "host": {
+        "action": "idle rồi present",
+        "stand": "giữa, x 50%",
+        "target": "câu hỏi CTA và thẻ miễn trừ"
+      },
+      "lines": [
+        "Khi xem một phiên, bạn nhìn thân nến hay khối lượng trước?"
+      ]
+    }
+  ],
+  "thumbnail": {
+    "tag": "TƯ DUY QUANT",
+    "headline": [
+      "NẾN XANH",
+      "NHƯNG GIÁ",
+      "VẪN GIẢM?"
+    ]
+  },
+  "assets": {
+    "art_directory": "03-candle-volume",
+    "host": "FlowHost (pipeline/flow_host.py)",
+    "background": "nền tối thương hiệu có lưới mờ, không dùng ảnh ngoài"
+  },
+  "preview": {
+    "title": "Nến giá, khối lượng, FlowHost và code",
+    "voice_engine": "vieneu",
+    "voice": "Hải Đăng",
+    "scenes": [
+      {
+        "id": "quiz",
+        "say": "QTA mở {open}, đóng {close}, hôm qua đóng {prev_close}. Nến hôm nay màu gì? A xanh, B đỏ?"
+      },
+      {
+        "id": "context",
+        "say": "Mỗi nến kể một phiên: mở, cao nhất, thấp nhất, đóng. Đây là dữ liệu giả lập."
+      },
+      {
+        "id": "lean",
+        "say": "Đóng thấp hơn hôm qua, nghe hợp lý là nến đỏ."
+      },
+      {
+        "id": "snapback",
+        "say": "Nhưng nến không so với hôm qua. Đóng cao hơn mở {close_vs_open_pct} phần trăm, thấp hơn hôm qua {close_vs_prev_pct}. Vậy nến màu gì? Giữ đáp án nhé."
+      },
+      {
+        "id": "history",
+        "show_host": false,
+        "say": "Năm {history_year}, Steve Nison viết sách về biểu đồ nến Nhật bằng tiếng Anh."
+      },
+      {
+        "id": "rule",
+        "say": "Thân nến nằm giữa giá mở và giá đóng. Râu là nơi giá từng chạm tới. Vì vậy, màu nến chỉ so đóng với mở của chính phiên đó."
+      },
+      {
+        "id": "answer",
+        "say": "Đáp án là A, nến xanh: đóng {close} cao hơn mở {open}."
+      },
+      {
+        "id": "sessions",
+        "say": "Ba phiên liền nhau: {color_1}, {color_2}, {color_3}. Phiên {idx_2} đóng cao hơn hôm qua, nhưng vẫn {color_2}, vì đóng dưới mở."
+      },
+      {
+        "id": "rehook",
+        "say": "Phiên nào có nhiều cổ phiếu đổi tay nhất? Một, hai hay ba?"
+      },
+      {
+        "id": "volume",
+        "say": "Phiên {longest_body_session} thân dài nhất, nhưng khối lượng thấp nhất: {vol_3} triệu. Phiên {top_volume_session} thân ngắn nhất, khối lượng cao nhất: {vol_2} triệu. Thân cho biết giá đi xa tới đâu, khối lượng cho biết bao nhiêu cổ phiếu đổi tay."
+      },
+      {
+        "id": "code",
+        "min_seconds": 4.0,
+        "say": "Code chọn màu nến rồi so đóng với hôm qua, chỉ ba dòng."
+      },
+      {
+        "id": "takeaway",
+        "say": "Nhớ: màu nến so đóng với mở. Khối lượng là chuyện riêng."
+      },
+      {
+        "id": "practice",
+        "show_host": false,
+        "say": "Lần sau: nến so với giá mở hay hôm qua? Khối lượng ở đâu?"
+      },
+      {
+        "id": "cta",
+        "min_seconds": 5.2,
+        "say": "Khi xem một phiên, bạn nhìn thân nến hay khối lượng trước?"
+      }
+    ],
+    "file": "preview.mp4"
+  },
+  "history": {
+    "year": 1991,
+    "author": "Steve Nison",
+    "title": "Japanese Candlestick Charting Techniques: A Contemporary Guide to the Ancient Investment Techniques of the Far East",
+    "publisher": "New York Institute of Finance",
+    "source": "https://openlibrary.org/books/OL1864784M/Japanese_candlestick_charting_techniques",
+    "finding": "Sách tiếng Anh về kỹ thuật biểu đồ nến Nhật."
+  },
+  "facts": {
+    "history_year": {
+      "value": "1991",
+      "source": "https://openlibrary.org/books/OL1864784M/Japanese_candlestick_charting_techniques"
+    },
+    "history_book": {
+      "value": "Japanese Candlestick Charting Techniques (Steve Nison)",
+      "source": "https://books.google.com/books/about/Japanese_Candlestick_Charting_Techniques.html?id=nz57QgAACAAJ"
+    }
+  },
+  "captions": {
+    "TikTok": {
+      "text": "Nến xanh nhưng giá đóng vẫn thấp hơn hôm qua? Có đấy. Màu nến chỉ so giá đóng với giá mở của cùng một phiên. Còn khối lượng là câu chuyện khác. Bạn nhìn thân nến hay khối lượng trước? Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai. Dữ liệu giả lập, mã QTA là mã bịa.",
+      "hashtags": [
+        "#quantik",
+        "#quantedu",
+        "#bieudonen",
+        "#phantichkythuat",
+        "#chungkhoan",
+        "#hocchungkhoan"
+      ]
+    },
+    "Reels": {
+      "text": "Nến xanh mà đóng cửa vẫn thấp hơn hôm qua. Vì sao? Vì màu nến so đóng với mở của cùng phiên, không so với hôm qua. Thân nến dài cũng chưa nói gì về khối lượng. Bạn nhìn thân nến hay khối lượng trước? Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai. Dữ liệu giả lập, mã QTA là mã bịa.",
+      "hashtags": [
+        "#quantik",
+        "#quantedu",
+        "#nennhat",
+        "#chungkhoan",
+        "#kienthuctaichinh"
+      ]
+    },
+    "YouTube Shorts": {
+      "title": "Nến xanh nhưng giá vẫn thấp hơn hôm qua? | Quant Edu 03",
+      "text": "Cách đọc một cây nến: giá mở, cao nhất, thấp nhất, đóng, và vì sao thân nến không cho biết khối lượng. Ví dụ dùng dữ liệu giả lập của mã bịa QTA, tính bằng code Python. Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.",
+      "hashtags": [
+        "#shorts",
+        "#quantik",
+        "#quantedu",
+        "#bieudonen",
+        "#chungkhoan"
+      ]
+    },
+    "Facebook": {
+      "text": "Quiz nhanh: QTA mở {open}, đóng {close}, hôm qua đóng {prev_close}. Nến hôm nay màu gì, xanh hay đỏ? Đáp án nằm trong video: màu nến chỉ so giá đóng với giá mở của cùng phiên, không so với hôm qua. Video cũng giải thích vì sao thân nến dài chưa nói gì về khối lượng khớp. Bạn nhìn thân nến hay khối lượng trước? Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai. Dữ liệu giả lập, mã QTA là mã bịa.",
+      "hashtags": [
+        "#QuanTik",
+        "#QuantEdu",
+        "#BieuDoNen",
+        "#ChungKhoan"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "claim": "Sách Steve Nison, 1991, về kỹ thuật biểu đồ nến Nhật (năm, tác giả, tên sách, nhà xuất bản)",
+      "url": "https://openlibrary.org/books/OL1864784M/Japanese_candlestick_charting_techniques"
+    },
+    {
+      "claim": "Bản ghi thư mục thứ hai của cùng cuốn sách",
+      "url": "https://books.google.com/books/about/Japanese_Candlestick_Charting_Techniques.html?id=nz57QgAACAAJ"
+    },
+    {
+      "claim": "Định nghĩa nến xanh/đỏ (đóng so với mở của cùng phiên), thân, bóng nến",
+      "url": "https://casin.vn/hoc/chung-khoan-co-ban/cay-nen-trong-chung-khoan-thong-tin/"
+    },
+    {
+      "claim": "Định nghĩa nến xanh/đỏ, giá mở/đóng",
+      "url": "https://giacatloi.vn/nen-trong-chung-khoan/"
+    }
+  ]
+}
