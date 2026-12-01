@@ -194,26 +194,12 @@ def book(size=360):
 # ---------------------------------------------------------------- phông cảnh
 @lru_cache(maxsize=1)
 def _scenery():
-    """Mây ở đầu khung và dải phố ở cuối khung (vùng giao diện TikTok che, chỉ để lấp chỗ trống)."""
+    """Chỉ còn mây ở đầu khung. Dải phố và ba người ở cuối khung đã bỏ theo yêu cầu của chủ sản phẩm."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for cx, cy, s in ((190, 70, 1.0), (820, 120, 0.8), (520, 40, 0.6)):
         for dx, dy, r in ((0, 0, 40), (45, 12, 34), (-45, 14, 30), (15, -22, 30)):
             d.ellipse((cx + (dx - r) * s, cy + (dy - r) * s, cx + (dx + r) * s, cy + (dy + r) * s), fill=(255, 251, 241))
-    base = 1580
-    d.rectangle((0, base, W, H), fill=(226, 213, 186))
-    d.line((0, base, W, base), fill=INK, width=4)
-    x, i = -20, 0
-    cols = [(128, 176, 160), (222, 186, 150), (150, 170, 196), (214, 160, 140)]
-    while x < W:
-        hs = (120, 160, 200)[(i * 7) % 3]
-        hs_img = house(cols[i % 4], hs, ROSE if i % 2 else TEAL)
-        im.paste(hs_img, (x, base - hs_img.height + 6), hs_img)
-        x += hs - 10
-        i += 1
-    for px, kind in ((140, "buyer"), (540, "banker"), (900, "reader")):
-        s = {"buyer": buyer, "banker": banker, "reader": reader}[kind](208)
-        im.paste(s, (px - s.width // 2, base + 70), s)
     return im
 
 

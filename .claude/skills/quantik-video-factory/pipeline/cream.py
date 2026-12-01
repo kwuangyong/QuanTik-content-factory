@@ -56,7 +56,8 @@ def head(img, tag, note="Dữ liệu giả lập · giáo dục, không phải k
     x0 = x1 - tw - 32
     d.rounded_rectangle((x0, y + 8, x1, y + 52), 22, fill=PAPER, outline=INK, width=3)
     d.text((x0 + 16, y + 17), tag, font=f, fill=ROSE)
-    d.text((x, y + 68), note, font=F.font("sans", 20), fill=MUTED)
+    if note:
+        d.text((x, y + 68), note, font=F.font("sans", 20), fill=MUTED)
 
 
 def card(img, box, fill=PAPER, radius=28, width=5, outline=INK):

@@ -23,7 +23,7 @@ ROLES = ("hook", "chat", "end")
 def _frame(img, tag, note):
     C.bg(img)
     A.scenery(img)
-    C.head(img, tag, note)
+    C.head(img, tag, "")   # không vẽ dòng nhãn dữ liệu dưới đầu trang; nhãn "giả lập" nằm trong từng cảnh có dữ liệu
 
 
 def _hook(sc, ep, model, ctx):
