@@ -244,7 +244,7 @@
   "assets": {
     "art_directory": "03-candle-volume",
     "host": "FlowHost (pipeline/flow_host.py)",
-    "background": "nền tối thương hiệu có lưới mờ, không dùng ảnh ngoài"
+    "background": "phòng học study-room.jpg (cùng phòng với tập 02, file trong episodes/03-candle-volume/)"
   },
   "preview": {
     "title": "Nến giá, khối lượng, FlowHost và code",
