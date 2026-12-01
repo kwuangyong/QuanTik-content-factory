@@ -1,0 +1,172 @@
+{
+  "topic": "short_carry",
+  "style": "mascot-notebook",
+  "id": "03-short-selling-burry",
+  "allowed_literals": [],
+  "facts": {
+    "start_year": {
+      "value": "2005",
+      "source": "https://en.wikipedia.org/wiki/Michael_Burry"
+    },
+    "letter_year": {
+      "value": "2006",
+      "source": "https://www.gurufocus.com/news/380537/scion-capitals-2006-letter-to-shareholders"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "role": "hook",
+      "say": "Bạn bán khống đúng hướng. Hai năm sau, vốn còn hơn hay kém ban đầu?",
+      "title": "Bán khống đúng hướng.\nHai năm sau, vốn còn hơn hay kém?",
+      "options": [
+        "A · Hơn vốn đầu",
+        "B · Kém vốn đầu"
+      ],
+      "min_dur": 3.2,
+      "mascot": {
+        "x_from": 205,
+        "x_to": 480,
+        "ground": 1027,
+        "height": 395,
+        "gesture": [
+          0.8,
+          1.6
+        ],
+        "tag": [
+          60,
+          1040
+        ]
+      }
+    },
+    {
+      "id": "history",
+      "type": "doc",
+      "say": "Năm 2005, Michael Burry bắt đầu dồn sức vào thị trường cho vay thế chấp dưới chuẩn.",
+      "kicker": "Tư liệu công khai",
+      "title": "Michael Burry và thị trường thế chấp dưới chuẩn",
+      "source": "Nguồn: Wikipedia, Michael Burry · thư cổ đông Scion Capital 2006",
+      "highlight": [
+        3,
+        5
+      ],
+      "min_dur": 4.0
+    },
+    {
+      "id": "redflags",
+      "type": "grid",
+      "say": "Theo nguồn công khai, ông đọc hồ sơ khoản vay và đếm cờ đỏ: điểm tín dụng thấp, vay gần hết giá nhà, vay thế chấp lần hai.",
+      "caption": "Nhóm giả lập: {risky_share} khoản có từ hai cờ đỏ",
+      "min_dur": 5.5
+    },
+    {
+      "id": "walks",
+      "type": "brownian",
+      "say": "Cho mỗi khoản vay chạy ngẫu nhiên: nhiều cờ đỏ thì trôi xuống nhanh hơn. Năm thứ ba, {default_share} nhóm vỡ nợ.",
+      "barrier": "Ngưỡng vỡ nợ",
+      "caption": "Năm thứ ba: {default_share} khoản vỡ nợ (giả lập)",
+      "min_dur": 5.5
+    },
+    {
+      "id": "insurance",
+      "type": "insurance",
+      "say": "Trái phiếu thế chấp khó bán khống trực tiếp, nên ông mua bảo hiểm CDS: mỗi năm trả phí, nhóm vay vỡ thì nhận tiền.",
+      "labels": {
+        "you": "Người mua bảo hiểm",
+        "seller": "Bên bán bảo hiểm",
+        "premium": "Phí mỗi năm: {cost}",
+        "payout": "Nhóm vỡ nợ: nhận tiền",
+        "years": [
+          "Năm 1",
+          "Năm 2",
+          "Năm 3"
+        ]
+      },
+      "min_dur": 6.0
+    },
+    {
+      "id": "chat",
+      "type": "chat",
+      "role": "chat",
+      "say": "Đáp án B. Phí {cost} mỗi năm, chờ hai năm, vốn còn {capital_2}. Tao tưởng đúng hướng là lãi, nên gạch dòng đó.",
+      "left": "Giá nhà giảm thật thì bán khống kiểu gì cũng lãi.",
+      "right": "Đúng hướng mà vẫn âm {loss_2y}. Phí {cost} mỗi năm, hai năm còn {capital_2}.",
+      "timing": {
+        "left": [
+          0.03,
+          0.25
+        ],
+        "right": [
+          0.3,
+          0.62
+        ],
+        "strike": [
+          0.68,
+          0.88
+        ]
+      },
+      "size": 46,
+      "min_dur": 6.0,
+      "mascot": {
+        "x_from": 190,
+        "x_to": 300,
+        "ground": 1304,
+        "height": 340,
+        "gesture": [
+          0.8,
+          1.8
+        ],
+        "tag": [
+          560,
+          1250
+        ]
+      }
+    },
+    {
+      "id": "capital",
+      "type": "chart",
+      "say": "Năm thứ ba nhóm vay mới vỡ, vốn lên {capital_3}. Nhưng trong lúc chờ, nhà đầu tư của ông đã đòi rút vốn.",
+      "title": "Vốn qua các năm (giả lập)",
+      "note": "Phí chạy mỗi năm, tiền chỉ về ở năm thứ ba",
+      "min_dur": 6.0
+    },
+    {
+      "id": "code",
+      "type": "code",
+      "say": "Code tính vốn từng năm chỉ vài dòng.",
+      "result": "Vốn năm hai {capital_2} · năm ba {capital_3}",
+      "min_dur": 4.5
+    },
+    {
+      "id": "limits",
+      "type": "statement",
+      "chip": "Giới hạn",
+      "say": "Đây là ví dụ giả lập về cơ chế, không phải mô hình của ông.",
+      "text": "Ví dụ giả lập về cơ chế,\nkhông phải mô hình của Burry.",
+      "min_dur": 3.5
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "role": "end",
+      "say": "Bạn đang đúng mà vốn đang âm, chờ được bao lâu? Tao chưa chắc chịu nổi.",
+      "title": "Đang đúng mà vốn âm,\nbạn chờ được bao lâu?",
+      "min_dur": 4.5,
+      "mascot": {
+        "x_from": 185,
+        "x_to": 414,
+        "ground": 790,
+        "height": 300,
+        "gesture": [
+          0.8,
+          1.5
+        ],
+        "tag": [
+          560,
+          740
+        ]
+      }
+    }
+  ]
+}

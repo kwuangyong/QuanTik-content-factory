@@ -439,8 +439,54 @@ def surface_kelly(s, v):
     return {"X": F * 100, "Y": Wm * 100, "Z": G * 100, "xl": "tỷ lệ cược f %", "yl": "tỷ lệ thắng W %", "zl": "tăng trưởng log %"}
 
 
+# =============================================================== Đúng hướng nhưng sớm (bán khống / mua bảo hiểm CDS)
+def short_carry_demo(seed=5, n=120):
+    rng = np.random.default_rng(seed)
+    flags = (rng.random((3, n)) < .33).sum(0)
+    risky = flags >= 2             # nhiều cờ đỏ
+    p = np.where(risky, .70, .04)  # vỡ nợ năm 3
+    default = rng.random(n) < p
+    share = default.mean()         # tỷ lệ vỡ nợ
+    payout = np.clip((share - .10) / .15, 0, 1)
+    cost = 0.03                    # phí mỗi năm
+    capital = 1 - cost * np.arange(4)
+    capital[3] += payout           # chỉ trả ở năm 3
+    return (flags, risky, default, capital,
+            share, payout, cost)
+
+
+def compute_short_carry(seed=5, returns=None):
+    flags, risky, default, capital, share, payout, cost = short_carry_demo(seed)
+    values = {
+        "n_loans": len(flags), "capital_0": float(capital[0]), "risky_count": int(risky.sum()), "risky_share": float(risky.mean()),
+        "default_share": float(share), "cost": float(cost), "premium_2y": float(cost * 2),
+        "capital_1": float(capital[1]), "capital_2": float(capital[2]), "capital_3": float(capital[3]),
+        "loss_2y": float(1 - capital[2]), "gain_3y": float(capital[3] - 1),
+        "payout": float(payout),
+    }
+    formats = {"n_loans": "int", "capital_0": "pct0", "risky_count": "int", "risky_share": "pct0", "default_share": "pct0",
+               "cost": "pct0", "premium_2y": "pct0", "capital_1": "pct0", "capital_2": "pct0",
+               "capital_3": "pct0", "loss_2y": "pct0", "gain_3y": "pct0", "payout": "pct0"}
+    return values, formats, {"flags": flags, "risky": risky, "default": default, "capital": capital}
+
+
+def plot2d_short_carry(ax, s, upto=1.0):
+    cap = s["capital"]; k = max(2, int(round(len(cap) * upto)))
+    ax.plot(range(k), cap[:k] * 100, color=POS, lw=3, marker="o")
+    ax.axhline(100, color=MUT, lw=1, ls="--")
+    ax.set_xlim(0, len(cap) - 1); ax.set_xlabel("năm"); ax.set_ylabel("vốn % so với ban đầu")
+
+
+def surface_short_carry(s, v):
+    cost = np.linspace(0.0, 0.06, 40); share = np.linspace(0.0, 0.40, 40)
+    Cm, Sh = np.meshgrid(cost, share)
+    Z = 1 - 3 * Cm + np.clip((Sh - .10) / .15, 0, 1)
+    return {"X": Cm * 100, "Y": Sh * 100, "Z": Z * 100, "xl": "phí mỗi năm %", "yl": "tỷ lệ vỡ nợ %",
+            "zl": "vốn năm 3 %"}
+
+
 # =============================================================== registry
-TOPICS = ["garch", "hurst", "ou", "hmm", "monte_carlo", "sharpe", "sortino", "var_cvar", "kelly"]
+TOPICS = ["garch", "hurst", "ou", "hmm", "monte_carlo", "sharpe", "sortino", "var_cvar", "kelly", "short_carry"]
 
 
 def _style(ax):

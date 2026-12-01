@@ -1,6 +1,6 @@
 ---
 name: quantik-video-factory
-description: Dựng video ngắn và carousel cho mạng xã hội của QuanTik (TikTok, Reels, YouTube Shorts, Facebook) giải thích công thức, mô hình và thuật ngữ quant finance — code Python chạy thật, chart, 3D xoay, phụ đề, giọng đọc tiếng Việt, kèm caption từng nền tảng và phiếu QA. Có 8 style (code-reel, kinetic-text, chart-story, myth-buster, whiteboard-math, talking-head-script, carousel, meme-quant), 8 mô hình chạy code thật (GARCH, Hurst, OU, HMM, Monte Carlo, Sharpe, VaR/CVaR, Kelly) và catalog gần 200 chủ đề lấy từ chính QuanTik: mọi thuật ngữ glossary, chỉ số 16 module báo cáo Quant, trường hành động, cột sheet quét sàn và 27 engine trong quant.py (ARIMA, EGARCH, LightGBM, meta-label, agreement, residual reversion…). Dùng skill này bất cứ khi nào người dùng muốn làm nội dung social media, video, reel, short, TikTok, carousel, kịch bản quay, caption, hook, lịch đăng hoặc nội dung quảng bá cho QuanTik — kể cả khi chỉ nói "làm video về GARCH", "giải thích Sharpe cho TikTok", "viết kịch bản về VaR", "làm loạt bài về Kelly" hay "quảng bá gói Pro" mà không nhắc tới skill.
+description: Dựng video ngắn và carousel cho mạng xã hội của QuanTik (TikTok, Reels, YouTube Shorts, Facebook) giải thích công thức, mô hình và thuật ngữ quant finance — code Python chạy thật, chart, 3D xoay, phụ đề, giọng đọc tiếng Việt, kèm caption từng nền tảng và phiếu QA. Có 9 style (code-reel, kinetic-text, chart-story, myth-buster, whiteboard-math, talking-head-script, carousel, meme-quant, mascot-notebook), 8 mô hình chạy code thật (GARCH, Hurst, OU, HMM, Monte Carlo, Sharpe, VaR/CVaR, Kelly) và catalog gần 200 chủ đề lấy từ chính QuanTik: mọi thuật ngữ glossary, chỉ số 16 module báo cáo Quant, trường hành động, cột sheet quét sàn và 27 engine trong quant.py (ARIMA, EGARCH, LightGBM, meta-label, agreement, residual reversion…). Dùng skill này bất cứ khi nào người dùng muốn làm nội dung social media, video, reel, short, TikTok, carousel, kịch bản quay, caption, hook, lịch đăng hoặc nội dung quảng bá cho QuanTik — kể cả khi chỉ nói "làm video về GARCH", "giải thích Sharpe cho TikTok", "viết kịch bản về VaR", "làm loạt bài về Kelly" hay "quảng bá gói Pro" mà không nhắc tới skill.
 ---
 
 # QuanTik Video Factory
@@ -12,13 +12,14 @@ Biến một chủ đề quant thành video dọc 9:16 (hoặc carousel) đúng 
 ```
 SKILL.md                 ← bạn đang đọc: điều phối
 brand/                   identity.md (màu, chữ, giọng văn, thông tin sản phẩm) · compliance.md (cụm cấm, miễn trừ)
+                         mascot.md (mascot "Tưởng": tính cách, sổ Tưởng thế / Test rồi, quy tắc xuất hiện)
                          pronunciation.json (cách TTS đọc thuật ngữ) · assets/ (logo, font, nhạc có giấy phép)
 knowledge/models/*.md    8 mô hình viết tay: công thức, tham số đẹp, ngưỡng, ví dụ HOSE, sai lầm hay gặp, video_defaults
 knowledge/catalog.json   ~200 chủ đề sinh tự động từ QuanTik (định nghĩa, công thức, ngưỡng đọc, code engine trích)
 knowledge/CATALOG.md     bảng tra id → tên, nhóm, engine, mô hình demo
 knowledge/episodes.csv   tập đã dựng/đăng → tránh trùng, nối mạch, ghi view
 knowledge/hooks.md       kho hook (đã kiểm chứng bằng view thật / ứng viên)
-knowledge/stories/       chuyện lịch sử có nguồn (LTCM, Medallion)
+knowledge/stories/       chuyện lịch sử có nguồn (LTCM, Medallion, Burry)
 tutorial/                video HƯỚNG DẪN SẢN PHẨM (quay giao diện web thật): README.md · run.sh · beats.py · render.py
 styles/<style>/          spec.md (cấu trúc cảnh) + template.py (dựng cảnh) + mẫu
 pipeline/                models.py (code mô hình) · batch.py (lệnh chính) · render/voiceover/assemble
@@ -55,6 +56,7 @@ Xác định từ lời người dùng (hỏi lại chỉ khi thật sự mơ h�
 | `talking-head-script` | bạn tự quay: kịch bản + teleprompter + B-roll | 45–90s |
 | `carousel` | feed Facebook/TikTok photo, đọc chậm, 7 slide | — |
 | `meme-quant` | giải trí, kéo người mới, 12–20s | 12–20s |
+| `mascot-notebook` | kể chuyện có mascot "Tưởng" và sổ Tưởng thế / Test rồi; nền kem, cảnh toàn khung vẽ bằng Python (xem `styles/mascot-notebook/spec.md`) | 45–60s |
 
 - **Số lượng.** "Làm loạt", "cả tuần" → nhiều cặp topic × style, chạy một lệnh batch.
 
@@ -64,6 +66,7 @@ Xác định từ lời người dùng (hỏi lại chỉ khi thật sự mơ h�
 
 - `knowledge/models/<topic>.md` — nội dung chuyên môn và `video_defaults` (hook, beats, outputs, myth/fact, meme, story, công thức, symbols, caption, hashtags).
 - `brand/identity.md` phần **Giọng văn** và **Sản phẩm**; `brand/compliance.md` toàn bộ. Không đọc được hai file này thì không viết lời.
+- Video có mascot (style `mascot-notebook`): đọc thêm `brand/mascot.md`. Mascot chỉ ở hook, một đoạn chat giữa và cảnh kết (tối đa 40% thời lượng); phần còn lại là cảnh toàn khung vẽ bằng Python.
 - `styles/<style>/spec.md` — style dùng trường nào, cảnh nào.
 
 ### 3. Viết episode (khi cần khác mặc định)

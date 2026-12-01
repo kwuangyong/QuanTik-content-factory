@@ -11,6 +11,7 @@ from typing import Callable
 
 from core import FPS, H, W, save_json
 import frames as F
+import mascot as M
 
 
 @dataclass
@@ -24,6 +25,8 @@ class Scene:
     subtitles: bool = True
     duration: float = 0.0
     audio: str | None = None
+    # Mascot chỉ ở hook / chat giữa / kết (brand/mascot.md): dict cấu hình của mascot.draw_scene, hoặc None.
+    mascot: dict | None = None
 
 
 def chunk_text(text, max_chars=66):
@@ -70,7 +73,7 @@ def render(scenes, out_path, tag, note, fps=FPS, layout_path=None, srt_path=None
             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out_path)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     total = sum(s.duration for s in scenes)
-    srt, t0, idx = [], 0.0, 1
+    srt, t0, idx, frame_no = [], 0.0, 1, 0
     F.LAYOUT.__init__()
     for s in scenes:
         F.LAYOUT.scene = s.name
@@ -78,13 +81,17 @@ def render(scenes, out_path, tag, note, fps=FPS, layout_path=None, srt_path=None
         for c0, c1, c in chunks:
             srt.append(f"{idx}\n{srt_time(c0)} --> {srt_time(c1)}\n{c}\n"); idx += 1
         n = max(1, int(round(s.duration * fps)))
-        log(f"  render {s.name:<14} {s.duration:5.1f}s {n} frames")
+        log(f"  render {s.name:<14} {s.duration:5.1f}s {n} frames" + ("  + mascot" if s.mascot else ""))
+        voice = M.VoiceEnergy(s.audio, fps) if s.mascot else None
         for i in range(n):
             t = i / fps
             img = F.base()
             if s.header:
                 F.header(img, tag, note)
             s.draw(img, t, t / s.duration)
+            if s.mascot:
+                M.draw_scene(img, s.mascot, t, frame_no, voice.at(t))
+            frame_no += 1
             gt = t0 + t
             cur = next((c for c0, c1, c in chunks if c0 <= gt < c1), "")
             if s.subtitles:
@@ -109,6 +116,8 @@ def still(scene, t, tag, note, path, size=None):
     if scene.header:
         F.header(img, tag, note)
     scene.draw(img, t, min(1.0, t / max(scene.duration, 1e-6)))
+    if getattr(scene, "mascot", None):
+        M.draw_scene(img, scene.mascot, t, int(t * FPS), 8)
     if size:
         img = img.resize(size, F.Image.LANCZOS)
     img.save(path)

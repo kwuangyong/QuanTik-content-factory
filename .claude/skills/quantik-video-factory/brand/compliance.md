@@ -54,6 +54,8 @@ khuyến nghị mua
 khuyến nghị bán
 nên mua
 nên bán
+mua đáy
+cắt lỗ ở
 all in
 tất tay
 làm giàu nhanh

@@ -57,3 +57,12 @@ Ngày: 2026-12-01. Nguồn: web search tóm tắt (chưa xem trực tiếp video
 - Xem trực tiếp video để mô tả chuyển động/nhịp cắt/độ dài cảnh.
 - Số liệu thật (view, tỉ lệ tương tác) — cần nạp credit vidIQ hoặc đo tay.
 - Tìm mascot kênh tiếng Việt/châu Á cùng mảng (Instagram chưa tra được).
+
+## Quyết định đã chốt (2026-12-01)
+
+Từ benchmark trên, chủ sản phẩm chọn hướng sau. Chi tiết ở `.claude/skills/quantik-video-factory/brand/mascot.md`.
+
+- Mascot **"Tưởng"** (tên đề xuất): thằng bạn mê quant, hơi ngông với giả thuyết của mình, chịu quê khi dữ liệu bác, cà khịa chính mình trước. Không phải giáo sư, không phải sói Phố Wall. Có sổ hai cột **Tưởng thế / Test rồi**.
+- Mascot chỉ ở **hook, một đoạn chat giữa và cảnh kết** (tối đa 40% thời lượng). Phần còn lại là cảnh toàn khung: tài liệu/wiki, b-roll, đồ họa vẽ bằng Python (sách vở, hạt chuyển động, đồ vật, đàn chim), chart 2D/3D, code. Tránh hình ảnh dễ bị TikTok chặn.
+- Ngoại hình dùng lại sprite pixel tập 02; Hải Đăng đọc cả hai vai; nền kem.
+- Tập mẫu: Quant Edu tập 03 (bán khống, Michael Burry), style `mascot-notebook`.

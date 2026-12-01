@@ -4,6 +4,7 @@ Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việ
 
 
 > **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
+> **Có mascot trong video:** đọc thêm `.claude/skills/quantik-video-factory/brand/mascot.md` (mascot "Tưởng", sổ hai cột Tưởng thế / Test rồi, quy tắc xuất hiện).
 
 ## Repo này làm gì
 
@@ -19,6 +20,7 @@ Chọn nhánh theo yêu cầu:
 | --- | --- | --- |
 | Làm tiếp Quant Edu hoặc làm một tập trong lộ trình 100 tập | [`QUANT_EDU.md`](QUANT_EDU.md) | Tra tập theo yêu cầu hoặc tiếp tục theo mục Tiến độ |
 | Video/carousel giải thích một mô hình, chỉ số, thuật ngữ quant | `SKILL.md` → `knowledge/`, `styles/` | `cd pipeline && python batch.py --topics <id> --styles <style>` |
+| Video kể chuyện có mascot (hook + chat giữa + kết, còn lại toàn khung) | `brand/mascot.md`, `styles/mascot-notebook/spec.md` | `cd pipeline && python batch.py --episode ../episodes/03-short-selling-burry.json` |
 | Video **hướng dẫn dùng sản phẩm** (đăng ký, quét toàn sàn, phân tích Quant…) | `tutorial/README.md` | `bash tutorial/run.sh <workdir>` |
 
 (đường dẫn tính từ `.claude/skills/quantik-video-factory/`)
