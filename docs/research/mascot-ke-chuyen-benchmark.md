@@ -22,6 +22,24 @@ Ngày: 2026-12-01. Nguồn: web search tóm tắt (chưa xem trực tiếp video
 - Kurzgesagt: vector phẳng + pixel + infographic; storyboard → voice-over → hình; **đàn chim nhỏ làm mascot kênh** xuất hiện hầu hết video. Nhân vật là "phụ họa", không phải người dẫn truyện.
 - TED-Ed: thuê nhiều studio, không có phong cách duy nhất (3D, vẽ tay + keyframe).
 
+### 4b. Kurzgesagt — chi tiết quy trình (từ bài tóm tắt, chưa xem video)
+- ~1.200 giờ/video (chính kênh nói, video quy trình 2020); từ ý tưởng đến đăng mất nhiều tháng, làm song song nhiều video. Đội 25–70 người tùy nguồn/năm.
+- Nghiên cứu trước: đọc sách/paper, hỏi ~2 chuyên gia/video, có người kiểm chứng riêng. Viết kịch bản chậm nhất (vài tuần đến nhiều năm).
+- Phác hình → 2–3 họa sĩ vẽ ~8–12 tuần → 2–3 animator làm chuyển động trong After Effects ~8–10 tuần; nhân vật rig sẵn để cử động tự nhiên.
+- Phong cách: vector phẳng + pixel + infographic, màu rực trên nền tối. Đàn chim nhỏ là mascot kênh, chỉ phụ họa; người dẫn là giọng đọc trung tính.
+- Tương tác khán giả: chưa tìm được nguồn rõ. Chiến lược là ít video, làm rất kỹ (24M sub theo BecomeViral).
+- Bài học QuanTik: mascot phụ nhỏ + giọng dẫn trung tính + kiểm chứng số liệu; bản rút gọn bằng nhân vật rig sẵn + cảnh dựng bằng code.
+
+## 4c. Các kênh hoạt hình/giải thích khác
+- **TED-Ed**: bài ngắn, một câu hỏi/khái niệm mỗi tập; thuê nhiều studio nên phong cách đổi theo tập (3D, vẽ tay + keyframe).
+- **Primer (Justin Helps)**: mô phỏng "blob" (chọn lọc tự nhiên, lây bệnh, hợp tác, kinh tế). Nhân vật là sinh vật mô phỏng bằng code, không phải mascot kể chuyện. Một người làm Primer-style kinh tế nói code mô phỏng chiếm <10% công, phần viết và lồng tiếng chiếm đa số. **Gần nhất với pipeline Python của QuanTik** (nhân vật chạy theo mô hình thật).
+- **Vox (Earworm của Estelle Caswell, Explained)**: bài luận hình ảnh, ẩn dụ thị giác mạnh, thiết kế/biên tập chặt; có tham chiếu phong cách (vd áp phích biểu tình).
+- **CrashCourse**: dạng bài học có cấu trúc theo môn, giọng dẫn + đồ họa động; không phải mascot.
+- **3Blue1Brown, Veritasium, Vsauce**: xuất hiện nhiều trong danh sách, nhưng chưa tra phong cách trong lần này.
+- **Peekaboo Kidz — Dr. Binocs**: nhân vật dẫn dắt cố định giải thích khoa học cho trẻ 5–10 tuổi; 6–8 triệu sub (nguồn lệch nhau: Social Blade 7,68M, Qoruz 7,9M). Ví dụ rõ nhất về mascot-host lặp lại.
+- **Tài chính**: Bob Invest dùng nhân vật kiểu Family Guy từ thumbnail đến hình; có kênh dùng nhân vật chuối hoạt hình (chưa rõ tên); White Board Finance dùng whiteboard; Five Minute Finance không phải hoạt hình nhân vật. Bài cho thấy xu hướng kênh tài chính "faceless" dùng nhân vật AI. Chưa xác minh view/sub.
+- Không tra được: Alling, Sam O'Nella, Economics Explained, Plain Bagel, Two Cents (kết quả không có).
+
 ## 5. Kids edutainment (Pinkfong, Cocomelon, Gracie's Corner, Pencilmation)
 - Nhân vật lặp lại, bài hát/hook lặp, nhịp nhanh (Pinkfong "Baby Shark" >12 tỷ view). Bài học: **lặp lại có chủ ý** (câu cửa miệng, giai điệu, hành động đặc trưng) tạo nhận diện.
 
