@@ -43,8 +43,9 @@ def bg(img=None):
     return img
 
 
-def head(img, tag, note="Dữ liệu giả lập · giáo dục, không phải khuyến nghị"):
-    """Đầu trang: logo, tên kênh, thẻ chủ đề, dòng nhãn dữ liệu. Nằm trong vùng an toàn (y ≥ 170)."""
+def head(img, tag, note="", label="Dữ liệu giả lập"):
+    """Đầu trang: logo, tên kênh, thẻ chủ đề và nhãn nhỏ "Dữ liệu giả lập" ngay dưới thẻ (luật compliance).
+    `note` (dòng chữ dưới logo) mặc định tắt. Nằm trong vùng an toàn (y ≥ 170)."""
     d = ImageDraw.Draw(img)
     x, y = X0, SAFE["top"] + 4
     lg = F.logo(56)
@@ -56,6 +57,11 @@ def head(img, tag, note="Dữ liệu giả lập · giáo dục, không phải k
     x0 = x1 - tw - 32
     d.rounded_rectangle((x0, y + 8, x1, y + 52), 22, fill=PAPER, outline=INK, width=3)
     d.text((x0 + 16, y + 17), tag, font=f, fill=ROSE)
+    if label:
+        lf = F.font("sans-bold", 20)
+        lw = d.textlength(label, font=lf)
+        d.rounded_rectangle((X1 - lw - 28, y + 62, X1, y + 94), 16, fill=PAPER, outline=MUTED, width=2)
+        d.text((X1 - lw - 14, y + 67), label, font=lf, fill=MUTED)
     if note:
         d.text((x, y + 68), note, font=F.font("sans", 20), fill=MUTED)
 
