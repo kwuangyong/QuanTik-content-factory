@@ -1,4 +1,4 @@
-"""Render the 30 fps Quant Edu 03 review cut: study-room look of episode 02, large FlowHost, 2D candle charts.
+"""Render the 30 fps Quant Edu 03 review cut: study-room look of episode 02, large CleanHost, 2D candle charts.
 
     cd pipeline && python render_quant_edu_03_preview.py [--out PATH] [--stills DIR]
 
@@ -23,8 +23,8 @@ from PIL import Image, ImageDraw, ImageOps
 
 from assemble import assemble
 from core import DEFAULT_OUT, FPS, H, SKILL, W, disclaimer, fill, fmt_vi, font
-from flow_host import FlowHost, Timeline
-from frames import LAYOUT, text_box
+from clean_host import CleanHost, Timeline
+from frames import LAYOUT, logo, text_box
 from voiceover import synth
 
 CREAM, PAPER, INK, MUTED = "#F7EFDF", "#FFF9ED", "#242C36", "#50606B"
@@ -39,8 +39,8 @@ VOICE_DELAY = .15           # assemble() starts every scene clip 0.15 s after th
 GAP = .22                   # pause between sentences inside a scene
 TAIL = .45                  # hold after the last word of a scene
 
-K = 5
-HOST_H = 96 * K             # 480 px
+HOST_SHEET = SKILL / "episodes/02-testable-hypothesis/host-pixel-sprites.png"
+HOST_H = 480                # px, one resize of the full-resolution drawing
 GROUND = 1330
 L_X, R_X, C_X = 270, 810, 540
 CARD_L = (440, 530, 940, 1300)    # card when the host stands left
@@ -220,7 +220,7 @@ TRI_BW = 64
 VOL_BASE, VOL_PX = 1262, 52
 VOL_FRAME = (455, 1032, 925, 1288)
 CODE_CARD = (70, 440, 940, 800)
-CODE_X, CODE_Y0, CODE_DY = 94, 575, 41
+CODE_X, CODE_Y0, CODE_DY = 94, 568, 44
 TABLE_BOX = (380, 850, 940, 1215)
 
 
@@ -442,10 +442,10 @@ def art_code(im, c):
     d.rounded_rectangle((88, 458, 922, 522), 18, fill="#EADFF1")
     for i, col in enumerate((ROSE, ORANGE, TEAL)):
         d.ellipse((108 + i * 32, 481, 124 + i * 32, 497), fill=col)
-    txt(im, "PYTHON", 250, 477, 400, 30, MUTED)
+    txt(im, "PYTHON", 250, 475, 400, 34, MUTED)
     step = ease((t - .1) / 1.1)
-    face = font("mono", 23)
-    lines = SOURCE.splitlines()
+    face = font("mono", 24)
+    lines = [re.sub(r"^( +)", lambda m: " " * (len(m.group(1)) // 2), ln) for ln in SOURCE.splitlines()]
     if t >= cues["hl1"]:
         y = CODE_Y0 + CODE_DY * (1 if t < cues["hl2"] else 3)
         d.rounded_rectangle((84, y - 6, 926, y + 34), 8, fill=SOFT)
@@ -457,16 +457,16 @@ def art_code(im, c):
 
     def table(L):
         card(L, TABLE_BOX, PAPER, 26)
-        txt(L, "Kết quả của chính đoạn code này", 400, 862, 520, 26, MUTED)
+        txt(L, "Kết quả của chính đoạn code này", 400, 862, 525, 30, MUTED)
         cols = ((400, 80), (495, 70), (575, 90), (680, 135), (835, 85))
         for (x, w), lab in zip(cols, ("Phiên", "Màu", "So mở", "So hôm qua", "Thân")):
-            txt(L, lab, x, 906, w, 24, MUTED)
+            txt(L, lab, x, 908, w, 26, MUTED)
         for i, s in enumerate(S3):
             yy = 954 + 70 * i
             ImageDraw.Draw(L).line((398, yy - 8, 922, yy - 8), fill="#E2D6BC", width=3)
             vals = (str(i + 1), s["color"], num(s["vs_open"], True) + "%", num(s["vs_prev"], True) + "%", num(s["body"]))
             for (x, w), v in zip(cols, vals):
-                txt(L, v, x, yy + 6, w, 30, (UP if s["color"] == "xanh" else DOWN) if v == s["color"] else INK)
+                txt(L, v, x, yy + 6, w, 34, (UP if s["color"] == "xanh" else DOWN) if v == s["color"] else INK)
     layered(im, table, ease((t - cues["table"]) / .5))
 
 
@@ -491,11 +491,13 @@ def art_takeaway(im, c):
 
 def art_cta(im, c):
     txt(im, "Bạn nhìn gì trước?", 76, 300, 860, 76, INK)
-    card(im, (85, 425, 921, 625), PAPER, 30)
-    txt(im, "Thân nến hay khối lượng?", 120, 452, 766, 52, TEAL, align="center")
-    txt(im, "Theo dõi QuanTik để học thêm về quant.", 120, 540, 766, 32, MUTED, align="center")
-    card(im, (85, 650, 921, 835), PAPER, 22)
-    txt(im, disclaimer(), 116, 668, 774, 28, MUTED, lines=5, qa=False)
+    lg = logo(250)
+    im.paste(lg, (W // 2 - 125, 405), lg)
+    card(im, (85, 680, 921, 880), PAPER, 30)
+    txt(im, "Thân nến hay khối lượng?", 110, 700, 786, 56, TEAL, align="center")
+    txt(im, "Theo dõi QuanTik để học thêm về quant.", 110, 800, 786, 36, INK, align="center")
+    card(im, (85, 905, 921, 1215), PAPER, 22)
+    txt(im, disclaimer(), 116, 935, 774, 42, INK, lines=5, qa=False, kind="sans")
 
 
 ART = {"quiz": art_quiz, "context": art_context, "lean": art_lean, "snapback": art_snapback, "history": art_history,
@@ -510,26 +512,26 @@ TITLES = {"quiz": "Nến QTA hôm nay\nmàu gì?", "context": "Một cây nến\
 def plan(beat, c, x0, face0):
     """Return (Timeline, target keyframes [(t, (x, y), ring_radius)])."""
     S, W_ = c.S, c.words
-    tl = Timeline(x=x0, scale=K, facing=face0)
+    tl = Timeline(x=x0, facing=face0)
     keys, END = [], 999.0
     c.cues = {}
     if beat == "quiz":
         tl.walk(0, 1.75, to=L_X)
-        tl.do(1.75, END, "present", target=(700, 1040))
+        tl.do(1.75, END, "idle")
     elif beat == "context":
-        tl.do(0, END, "explain")
+        tl.do(0, END, "idle")
         wt = W_[0]
         c.cues["labels"] = [wt[5] - .05, wt[6] - .05, wt[8] - .05, wt[10] - .05]
     elif beat == "lean":
         tl.do(0, 1.5, "point", target=(690, 980))
-        tl.do(1.5, END, "hair")
+        tl.do(1.5, END, "idle")
         keys = [(0, (690, 980), 0)]
     elif beat == "snapback":
         walk_end = max(1.9, S[0][1] - .4)
         tl.walk(0, walk_end, to=R_X)
         tl.turn(walk_end, facing=-1, t1=walk_end + .25)
         tl.do(walk_end + .25, S[3][0] - .1, "point", target=(300, 975))
-        tl.do(S[3][0] - .1, END, "present", target=(300, 1255))
+        tl.do(S[3][0] - .1, END, "idle")
         keys = [(0, (300, 975), 0), (max(S[2][0] - .1, walk_end + .3), (455, 770), 0)]
     elif beat == "history":
         tl.do(0, END, "idle")
@@ -544,7 +546,7 @@ def plan(beat, c, x0, face0):
     elif beat == "answer":
         m0 = S[0][1] - .3
         c.cues["m0"] = m0
-        tl.do(0, m0, "present", target=(300, 700))
+        tl.do(0, m0, "idle", target=(300, 700))
         tl.walk(m0, m0 + 1.3, to=L_X)
         tl.turn(m0 + 1.3, facing=1, t1=m0 + 1.55)
         wt = W_[1]
@@ -558,7 +560,7 @@ def plan(beat, c, x0, face0):
     elif beat == "volume":
         wt0, wt1 = W_[0], W_[1]
         c.cues.update(col3=wt0[6] - .1, col2=wt1[5] - .1, br3=wt0[0], br2=wt1[0])
-        tl.do(0, c.cues["col3"], "explain")
+        tl.do(0, c.cues["col3"], "idle")
         tl.do(c.cues["col3"], END, "point", target=(TRI_CX[2], VOL_BASE - 60))
         keys = [(0, (TRI_CX[2], VOL_BASE - S3[2]["volume_m"] * VOL_PX), 0),
                 (wt1[5] - .15, (TRI_CX[1], VOL_BASE - S3[1]["volume_m"] * VOL_PX), 0)]
@@ -572,11 +574,11 @@ def plan(beat, c, x0, face0):
                 (wt[11] + .9, (TABLE_BOX[0] + 200, 1000), 0)]
     elif beat == "takeaway":
         tl.walk(0, 1.1, to=C_X)
-        tl.do(1.1, S[1][0] - .05, "explain")
-        tl.do(S[1][0] - .05, END, "hair")
+        tl.do(1.1, S[1][0] - .05, "idle")
+        tl.do(S[1][0] - .05, END, "idle")
     elif beat == "cta":
         tl.do(0, .7, "idle")
-        tl.do(.7, END, "present")
+        tl.do(.7, END, "idle")
     return tl, keys
 
 
@@ -631,6 +633,9 @@ def build_voice(sentences, work, cache):
 
 
 # ------------------------------------------------------------------ frames
+NO_HOST = ("history", "cta")      # history: study-room cut away; cta: QuanTik logo end card, no mascot
+
+
 def subtitle(im, text):
     card(im, SUB_BOX, "#FFF9EF", 19)
     text_box(im, text, (101, 1352, 900, 1462), size=42, color=INK, align="center", valign="middle",
@@ -650,14 +655,14 @@ def make_frame(floor, host, beat, c, f_global, t, tl, keys, energy, sentence_idx
     ART[beat](im, c)
     hs = tl.at(t)
     cur_target, ring_target, ring_r = target_at(keys, t)
-    if beat != "history":
+    if beat not in NO_HOST:
         if hs["state"] == "point" and cur_target is not None:
             hs["target"] = cur_target
         if hs["state"] == "point" and ring_r:
             ring(im, ring_target, ring_r, t)
-        ImageDraw.Draw(im, "RGBA").ellipse((hs["x"] - 110, GROUND - 12, hs["x"] + 110, GROUND + 12), fill=(36, 44, 54, 38))
+        host.shadow(im, hs["x"], GROUND)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        host.draw(layer, f_global / FPS, ground=GROUND, height=HOST_H, energy=energy, **hs)
+        host.draw(layer, f_global / FPS, ground=GROUND, energy=energy, shadow=False, **hs)
         bb = layer.getchannel("A").getbbox()
         if bb:
             piece = layer.crop(bb)
@@ -669,9 +674,6 @@ def make_frame(floor, host, beat, c, f_global, t, tl, keys, energy, sentence_idx
             im.paste(piece, (bb[0], bb[1]), piece)
             audit["host_states"][hs["state"]] = audit["host_states"].get(hs["state"], 0) + 1
             audit["host_bbox_max_h"] = max(audit["host_bbox_max_h"], bb[3] - bb[1])
-    else:   # keep the rig's clock running off-screen so the re-entry in the next scene is continuous
-        host.draw(Image.new("RGBA", (8, 8)), f_global / FPS, ground=GROUND, height=HOST_H, energy=0,
-                  x=1300, state="idle", facing=-1)
     subtitle(im, c.sentences[sentence_idx])
     return im
 
@@ -688,7 +690,7 @@ def main():
     cache.mkdir(exist_ok=True)
     with Image.open(BACKGROUND) as bg:
         floor = ImageOps.fit(bg.convert("RGB"), (W, H), method=Image.Resampling.LANCZOS)
-    host = FlowHost(seed=3)
+    host = CleanHost(HOST_SHEET, HOST_H)
     audit = {"host_overlaps": [], "host_states": {}, "host_bbox_max_h": 0}
     still_at = {}
     with tempfile.TemporaryDirectory(dir=destination.parent) as directory:
@@ -724,10 +726,10 @@ def main():
                         still_at[beat] = im.copy()
                     enc.stdin.write(im.tobytes())
                 last = tl._last()
-                x_cur, face_cur = (1190.0, -1) if beat == "history" else (last["x1"], last["facing"])
+                x_cur, face_cur = (1190.0, -1) if beat in NO_HOST else (last["x1"], last["facing"])
                 timing.append({"scene": beat, "say": line, "first_frame": index, "frame_count": frames,
                                "start_seconds": round(index / FPS, 3), "seconds": round(frames / FPS, 3),
-                               "voice_seconds": round(sec, 3), "host_visible": beat != "history",
+                               "voice_seconds": round(sec, 3), "host_visible": beat not in NO_HOST,
                                "sentences": [{"text": s, "start": round(index / FPS + a, 3), "end": round(index / FPS + b, 3)}
                                              for s, (a, b) in zip(sentences, spans)]})
                 index += frames
