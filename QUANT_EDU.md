@@ -6,7 +6,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 Đã bàn giao video và thumbnail cho tập **01**. Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
-Tập **04** có bản dành cho TikTok với mascot pixel art của chủ kênh, quiz A/B, chart 2D và giọng Hải Đăng. Ví dụ dùng vốn 100, tăng 20% lên 120, rồi giảm 20% còn 96. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok/storyboard.md)
+Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100 tăng 20% rồi giảm 20% thì còn 96, và vì sao cùng tỷ lệ $r$ cho hai lượt thì phần hụt là $r^2$. Video dùng mascot pixel art của chủ kênh và giọng Hải Đăng. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2/storyboard.md)
 
 ## Tiếp tục series
 
@@ -31,8 +31,8 @@ Tập **04** có bản dành cho TikTok với mascot pixel art của chủ kênh
 - [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định · [Kịch bản, dữ liệu và nguồn hình](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis.json)
   - Dựng lại bản duyệt bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_02_preview.py` trong môi trường đã cài VieNeu. Video và log đồng bộ xuất vào `social-output/02-testable-hypothesis/duyet-edit/`.
 - [ ] **03** Nến giá và khối lượng cho biết gì về một phiên giao dịch?
-- [x] **04** Lãi 20% rồi lỗ 20%, vốn còn bao nhiêu? · [Kịch bản TikTok](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok.json) · [Tham số và caption](.claude/skills/quantik-video-factory/episodes/04-compound-returns.json)
-  - Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_04_tiktok.py` trong môi trường đã cài VieNeu. Video, thumbnail, phụ đề, caption TikTok và phiếu QA xuất vào `social-output/04-compound-returns-tiktok/`.
+- [x] **04** Lãi 20% rồi lỗ 20%, vốn còn bao nhiêu? · [Kịch bản TikTok](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2.json) · [Tham số và caption](.claude/skills/quantik-video-factory/episodes/04-compound-returns.json)
+  - Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_04_tiktok_v2.py` trong môi trường đã cài VieNeu. Video, thumbnail, phụ đề, caption TikTok và phiếu QA xuất vào `social-output/04-compound-returns-tiktok-v2/`. [Storyboard bản cột](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok/storyboard.md)
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?
 - [ ] **06** Một chiến lược lãi 12% có thực sự thắng thị trường?
 - [ ] **07** Bán khống tạo ra lãi và lỗ như thế nào?

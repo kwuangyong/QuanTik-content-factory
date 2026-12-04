@@ -14,6 +14,12 @@ Dùng [sprite sheet pixel art gốc](../.claude/skills/quantik-video-factory/epi
 
 Đặt mascot ở những lúc có ích cho lời kể, như chỉ lựa chọn, đánh dấu mốc trên chart hoặc phản ứng khi đáp án hiện. Chừa khoảng trống cho phụ đề, công thức và số liệu. Thu nhỏ hoặc cho mascot ra khỏi khung ở cảnh cần đọc kỹ. Căn khẩu hình với âm thanh giọng đọc khi mascot xuất hiện như người dẫn.
 
+## Giải thích toán và dựng lời đọc
+
+Mỗi tập toán đặt một câu hỏi về cơ chế hoặc nguyên nhân. Ví dụ cụ thể dẫn người xem đến chứng minh hoặc quy luật họ có thể áp dụng cho trường hợp khác. Mỗi chuyển động biểu diễn một bước lập luận. Dành thời gian để người xem theo dõi hình khi phép tính cần nhiều bước.
+
+Viết lời đọc thành câu ngắn theo từng chuyển động, đánh dấu chỗ nhấn và nghỉ ngay trong storyboard. Nghe thử giọng ở câu hỏi, bước tính và đoạn lật đáp án. Đo mức âm lượng và đỉnh của bản MP4 đã mã hóa, rồi kiểm tra lại phụ đề ở những chỗ có khoảng nghỉ.
+
 ## Ba mốc duyệt
 
 1. **Kịch bản và storyboard.** Terra bàn giao các cảnh, lời đọc, phác thảo, nguồn và cách dùng mascot. Astra kiểm tra mạch quiz, giả định, phép tính và cách bố trí trước khi Sol dựng.

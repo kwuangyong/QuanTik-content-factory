@@ -1,0 +1,27 @@
+{
+  "id": "04-compound-returns-tiktok-v2",
+  "voice": "Hải Đăng",
+  "host_sprite_sheet": "episodes/02-testable-hypothesis/host-pixel-sprites.png",
+  "title": "Tăng {rate} rồi giảm {rate}, vốn còn bao nhiêu?",
+  "question": "Vốn {start} còn bao nhiêu?",
+  "choices": ["A · {start}", "B · {end}"],
+  "rates": ["Tăng +{rate}", "Giảm {drop_rate}"],
+  "beats": [
+    {"id": "quiz", "say": "Vốn {start}. Tăng {rate}, rồi giảm {rate}.", "pause": 0.30},
+    {"id": "guess", "say": "Bạn chọn A hay B?", "pause": 1.05},
+    {"id": "setup", "say": "Xếp vốn ban đầu thành hình vuông.", "title": "Vốn ban đầu", "detail": "{side} × {side} = {start}", "pause": 0.30, "minimum": 2.8},
+    {"id": "rise", "say": "Tăng {rate} là thêm {delta} cột.", "title": "Thêm {delta} cột", "detail": "{side} + {delta} = {wide} cột", "pause": 0.30, "minimum": 3.2},
+    {"id": "peak", "say": "Ta có {peak} ô.", "title": "Vốn đã nới rộng", "detail": "{wide} × {side} = {peak}", "pause": 0.35, "minimum": 2.6},
+    {"id": "base", "say": "Lượt giảm tính trên cả hình vừa nới.", "title": "Tính trên toàn chiều rộng", "detail": "{wide} cột", "pause": 0.30, "minimum": 3.0},
+    {"id": "cut", "say": "Bỏ {delta} hàng đủ chiều rộng.", "title": "Bỏ {delta} hàng", "detail": "{wide} × {delta} = {loss} ô", "pause": 0.35, "minimum": 3.1},
+    {"id": "kept", "say": "Bỏ {loss} ô, vốn còn {end}.", "title": "Phần vốn còn lại", "detail": "{wide} × {kept} = {end}", "pause": 0.30, "minimum": 3.0},
+    {"id": "answer", "say": "Đáp án là B.", "title": "B · Còn {end}", "detail": "{peak} − {loss} = {end}", "pause": 0.45, "minimum": 2.1},
+    {"id": "compare", "say": "Nhưng phần hụt nằm ở đâu?", "title": "So với hình ban đầu", "detail": "Viền nét đứt là vốn đầu", "pause": 0.32, "minimum": 2.65},
+    {"id": "fragment", "say": "Nhìn mảnh {delta} cột bên phải.", "title": "Tách mảnh bên phải", "detail": "{delta} × {kept} ô", "pause": 0.30, "minimum": 2.55},
+    {"id": "rotate", "say": "Xoay nó rồi lấp vào dải trống.", "title": "Xoay và lấp vào dải trống", "detail": "{delta} × {kept} → {kept} × {delta}", "pause": 0.98, "minimum": 3.4},
+    {"id": "gap", "say": "Góc khuyết có {delta} ô mỗi cạnh.", "title": "Còn khuyết một góc", "detail": "{delta} × {delta} = {missing} ô", "pause": 0.35, "minimum": 3.15},
+    {"id": "square", "say": "Cạnh góc khuyết bằng {rate} cạnh ban đầu. Vậy hụt {net_loss} diện tích.", "title": "Tính trên diện tích vốn đầu", "detail": "{rate} × {rate} = {net_loss}", "pause": 0.45, "minimum": 4.1},
+    {"id": "general", "say": "Cùng một tỷ lệ, phần hụt bằng tỷ lệ đó bình phương.", "title": "Quy tắc khi tăng rồi giảm", "detail": "(1 + r)(1 − r) = 1 − r²", "note": "r là tỷ lệ mỗi lượt", "pause": 0.75, "minimum": 4.0},
+    {"id": "end", "say": "Thả tim và theo dõi QuanTik để học một kiến thức quant mỗi ngày", "pause": 0.35, "minimum": 6.8}
+  ]
+}
