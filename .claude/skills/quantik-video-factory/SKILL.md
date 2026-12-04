@@ -29,6 +29,8 @@ episodes/                episode JSON đã viết (ghi đè mặc định của 
 
 > **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` ở gốc repo (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
 
+> Khi dựng một tập Quant Edu, đọc [quy trình nhóm sản xuất](../../../docs/quy-trinh-san-xuat-quant-edu.md) để phân vai Terra, Sol và Astra, tra sprite mascot của chủ kênh và bàn giao qua từng mốc duyệt.
+
 ## Quy trình
 
 > **Video hướng dẫn dùng sản phẩm** ("hướng dẫn sử dụng QuanTik", "workflow từ tạo tài khoản đến phân tích",
@@ -120,7 +122,7 @@ Tùy chọn `--voice female` dùng edge-tts (`vi-VN-HoaiMyNeural`) và cần Int
 Người dùng muốn **văn bản trong chat để copy đăng ngay**. Với mỗi video:
 
 - Tiêu đề, đường dẫn file (`social-output/<id>/final.mp4`), thời lượng, kết luận QA, engine giọng.
-- Caption từng nền tảng lấy từ `captions.md` (TikTok · Facebook/Reels · YouTube Shorts), trong khối copy được, có hashtag và câu miễn trừ.
+- Caption của nền tảng được yêu cầu lấy từ `captions.md`, trong khối copy được, có hashtag và câu miễn trừ.
 - Lưu ý còn lại cho người duyệt (giọng thiếu, giá gói cần đối chiếu, nhạc chưa có giấy phép…).
 
 Sau khi đăng, nhắc người dùng ghi view vào `knowledge/episodes.csv` sau 7 ngày (hoặc lấy qua công cụ vidIQ nếu có kết nối) để `hooks.md` dần có hook đã kiểm chứng.

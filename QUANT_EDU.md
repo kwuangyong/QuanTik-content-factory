@@ -16,6 +16,7 @@ Tập **04** đã dựng bản dọc có quiz A/B, chart 2D, giọng Hải Đăn
 
 ## Chuẩn dựng video Quant Edu
 
+- Theo [quy trình nhóm sản xuất và các mốc duyệt](docs/quy-trinh-san-xuat-quant-edu.md). Dùng [sprite mascot pixel art của chủ kênh](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) cho cảnh người dẫn.
 - Đọc [quy trình và luật nội dung](docs/luat-noi-dung.md) cùng [quy định nội dung và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md) trước khi viết kịch bản.
 - Dùng preset mặc định **Hải Đăng** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
 - Khi chọn tông kem cho video, dùng nền kem xuyên suốt các cảnh đồ họa, biểu đồ và thẻ cuối. Cắt B-roll, ảnh thật và ảnh minh họa tràn khung dọc 9:16 khi chủ thể đọc rõ. Mở hoạt họa tự vẽ ra toàn bố cục, giữ chữ trong vùng an toàn. Ghi nguồn từng clip Pexels trong kịch bản tập.

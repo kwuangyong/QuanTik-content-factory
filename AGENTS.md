@@ -17,7 +17,7 @@ Chọn nhánh theo yêu cầu:
 
 | Người dùng muốn | Đọc | Lệnh chính |
 | --- | --- | --- |
-| Làm tiếp Quant Edu hoặc làm một tập trong lộ trình 100 tập | [`QUANT_EDU.md`](QUANT_EDU.md) | Tra tập theo yêu cầu hoặc tiếp tục theo mục Tiến độ |
+| Làm tiếp Quant Edu hoặc làm một tập trong lộ trình 100 tập | [`QUANT_EDU.md`](QUANT_EDU.md) và [quy trình nhóm sản xuất](docs/quy-trinh-san-xuat-quant-edu.md) | Tra tập, tìm sprite mascot của chủ kênh và giao việc theo các mốc duyệt |
 | Video/carousel giải thích một mô hình, chỉ số, thuật ngữ quant | `SKILL.md` → `knowledge/`, `styles/` | `cd pipeline && python batch.py --topics <id> --styles <style>` |
 | Video **hướng dẫn dùng sản phẩm** (đăng ký, quét toàn sàn, phân tích Quant…) | `tutorial/README.md` | `bash tutorial/run.sh <workdir>` |
 
@@ -32,8 +32,8 @@ Chọn nhánh theo yêu cầu:
 4. Giọng văn, màu, font, vùng an toàn khung hình: `brand/identity.md`.
 5. Không dùng tài khoản/thông tin cá nhân của người dùng để đăng nhập site thật; màn cần đăng nhập thì chạy
    giao diện production local với API giả (xem `tutorial/README.md`).
-6. Output vào `social-output/<id>/` (đã gitignore). Trả về trong chat: đường dẫn file, thời lượng, kết luận QA,
-   engine giọng, caption từng nền tảng trong khối copy được, và lưu ý còn lại cho người duyệt.
+6. Output vào `social-output/<id>/` (đã gitignore). Trả trong chat đường dẫn file, thời lượng, kết luận QA,
+   engine giọng, caption của các nền tảng được yêu cầu trong khối copy được, và lưu ý còn lại cho người duyệt.
 
 ## Môi trường
 
