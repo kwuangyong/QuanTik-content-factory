@@ -211,7 +211,7 @@ def build(out, engine, voice):
         raw = work / "silent.mp4"
         duration = R.render(scenes, raw, "", "", layout_path=out / "layout.json",
                             srt_path=out / "subtitles.srt", background=lambda: backdrop(ep["episode"]).copy())
-        assemble(raw, scenes, out / "final.mp4", work, music="none")
+        assemble(raw, scenes, out / "final.mp4", work, music="none", peak_limit=0.79)
 
     fmt = check_format.check_video(out / "final.mp4", out / "layout.json")
     status = "KHÔNG ĐẠT" if fmt["fail"] else "ĐẠT"

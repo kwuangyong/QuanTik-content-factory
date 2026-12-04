@@ -51,7 +51,7 @@ def pick_music(work: Path, seconds: float, music: str | None):
     return synth_pad(work / "pad.wav", seconds + 1)
 
 
-def assemble(video, scenes, out, work: Path, music=None, music_db=-20):
+def assemble(video, scenes, out, work: Path, music=None, music_db=-20, peak_limit=None):
     """scenes: list with .duration and optional .audio (wav path)."""
     total = sum(s.duration for s in scenes)
     inputs = ["-i", str(video)]
@@ -82,8 +82,12 @@ def assemble(video, scenes, out, work: Path, music=None, music_db=-20):
         filters.append("[voice]anull[aout]")
     else:
         filters.append(f"anullsrc=r={SR}:cl=mono,atrim=0:{total:.3f}[aout]")
+    audio_out = "[aout]"
+    if peak_limit is not None:
+        filters.append(f"[aout]alimiter=limit={peak_limit}:level=0:latency=1[limited]")
+        audio_out = "[limited]"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters),
-           "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", str(SR),
+           "-map", "0:v", "-map", audio_out, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", str(SR),
            "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
     return out
