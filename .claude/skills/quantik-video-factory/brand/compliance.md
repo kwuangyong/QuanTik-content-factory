@@ -72,3 +72,16 @@ Nội dung giáo dục về phương pháp định lượng, không phải khuy�
 ## Khi số liệu là sự kiện lịch sử
 
 Số không do code tính (ví dụ LTCM lỗ bao nhiêu) phải nằm trong `facts` của episode, mỗi số kèm `source`. Ưu tiên nguồn gốc: báo cáo chính thức, sách đã xuất bản, báo tài chính lớn. Nếu không chắc, bỏ số đó.
+
+## Kiểm duyệt trước khi đăng
+
+- Kiểm tra toàn bộ video, thumbnail, tiêu đề, caption, hashtag, liên kết và CTA. Tên và ảnh bìa phải phản ánh nội dung thực tế. Gắn nhãn ví dụ giả lập ngay ở cảnh có số. Tỷ lệ trong quiz phải có bối cảnh phép tính, tránh cách trình bày khiến người xem hiểu là mức lợi nhuận hứa hẹn.
+- Giữ nội dung ở phạm vi giáo dục. Không dùng lời thúc ép giao dịch, lời mời chuyển tiền hoặc nhóm nhận tín hiệu. Câu miễn trừ không thay cho việc sửa nội dung gây hiểu lầm. QA cụm từ hỗ trợ người duyệt, cần xem cả ngữ cảnh, hình ảnh và lời đọc.
+- Dùng hình, nhạc, footage và giọng có quyền sử dụng. Ghi nguồn và điều kiện giấy phép. Với hình hoặc âm thanh tổng hợp giống thật, kiểm tra yêu cầu khai báo của nền tảng và dùng tùy chọn khai báo gốc khi thuộc diện áp dụng. Ghi rõ “Giọng đọc tổng hợp” trong caption khi dùng TTS của QuanTik.
+- Nếu có tài trợ, affiliate, quảng bá sản phẩm hoặc chạy quảng cáo, kiểm tra mục khai báo thương mại và chính sách quảng cáo tài chính áp dụng cho đúng thị trường trước khi đăng.
+
+### Nguồn chính thức để đối chiếu
+
+- TikTok áp dụng quy định về lừa đảo, hành vi gây hiểu lầm và ghi nhãn nội dung AI có hình ảnh hoặc âm thanh giống thật. [Lừa đảo và gian lận](https://newsroom.tiktok.com/how-tiktok-protects-our-community-from-frauds-and-scams?lang=en) · [Khai báo nội dung AI](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content) · [Khai báo nội dung thương mại](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service)
+- YouTube áp dụng chính sách về hành vi lừa đảo, tiêu đề và ảnh bìa gây hiểu lầm. Kiểm tra mục **AI use** trong Studio cho nội dung tổng hợp có tính chân thực thuộc diện khai báo. [Spam và lừa đảo](https://support.google.com/youtube/answer/2801973) · [Khai báo AI](https://support.google.com/youtube/answer/14328491)
+- Facebook và Instagram áp dụng Tiêu chuẩn cộng đồng của Meta. Dùng công cụ khai báo khi đăng video chân thực hoặc âm thanh nghe như thật được tạo hay chỉnh sửa bằng công cụ số theo hướng dẫn của Meta. [Tiêu chuẩn cộng đồng](https://transparency.meta.com/policies/community-standards/) · [Chính sách ghi nhãn AI](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/)

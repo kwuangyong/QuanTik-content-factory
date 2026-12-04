@@ -3,7 +3,7 @@
 Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việc trong repo này.
 
 
-> **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
+> **Trước khi viết kịch bản, caption hoặc hook:** đọc [luật nội dung và quy trình duyệt](docs/luat-noi-dung.md) cùng [quy định nội dung QuanTik và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md). Nghiên cứu gốc nằm trong `docs/research/`.
 
 ## Repo này làm gì
 

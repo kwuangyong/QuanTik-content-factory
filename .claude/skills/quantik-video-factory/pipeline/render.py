@@ -60,7 +60,8 @@ def srt_time(s):
     return f"{h:02d}:{m:02d}:{sec:02d},{ms:03d}"
 
 
-def render(scenes, out_path, tag, note, fps=FPS, layout_path=None, srt_path=None, scale=1.0, log=print):
+def render(scenes, out_path, tag, note, fps=FPS, layout_path=None, srt_path=None, scale=1.0, log=print,
+           background=F.base):
     ow, oh = int(W * scale) // 2 * 2, int(H * scale) // 2 * 2
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(fps), "-i", "-"]
@@ -81,7 +82,7 @@ def render(scenes, out_path, tag, note, fps=FPS, layout_path=None, srt_path=None
         log(f"  render {s.name:<14} {s.duration:5.1f}s {n} frames")
         for i in range(n):
             t = i / fps
-            img = F.base()
+            img = background()
             if s.header:
                 F.header(img, tag, note)
             s.draw(img, t, t / s.duration)

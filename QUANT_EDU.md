@@ -6,6 +6,8 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 Đã bàn giao video và thumbnail cho tập **01**. Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
+Tập **04** đã dựng bản dọc có quiz A/B, chart 2D, giọng Hải Đăng, thumbnail và caption. Ví dụ dùng vốn 100, tăng 20% lên 120, rồi giảm 20% còn 96. [Kịch bản và tham số](.claude/skills/quantik-video-factory/episodes/04-compound-returns.json)
+
 ## Tiếp tục series
 
 - Với yêu cầu **“Làm tiếp Quant Edu”**, tiếp tục tập đang dở được ghi ở mục Tiến độ. Khi không có tập đang dở, lấy tập có số nhỏ nhất chưa được đánh dấu. Nếu yêu cầu nêu số tập, dùng tập đó.
@@ -14,6 +16,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 ## Chuẩn dựng video Quant Edu
 
+- Đọc [quy trình và luật nội dung](docs/luat-noi-dung.md) cùng [quy định nội dung và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md) trước khi viết kịch bản.
 - Dùng preset mặc định **Hải Đăng** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
 - Khi chọn tông kem cho video, dùng nền kem xuyên suốt các cảnh đồ họa, biểu đồ và thẻ cuối. Cắt B-roll, ảnh thật và ảnh minh họa tràn khung dọc 9:16 khi chủ thể đọc rõ. Mở hoạt họa tự vẽ ra toàn bố cục, giữ chữ trong vùng an toàn. Ghi nguồn từng clip Pexels trong kịch bản tập.
 - Chọn biểu đồ 2D, mô hình 3D hoặc code theo nội dung từng tập. Dùng 2D khi cần đọc số hoặc so sánh, dùng 3D khi trục thứ ba giúp hiểu mô hình, hiện code khi người xem cần thấy cách tính. Tập thiên về trực giác có thể kể bằng hoạt họa, hình ảnh và B-roll.
@@ -27,7 +30,8 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 - [ ] **02** Biến câu “cổ phiếu tăng mạnh sẽ còn tăng” thành giả thuyết có thể kiểm định · [Kịch bản, dữ liệu và nguồn hình](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis.json)
   - Dựng lại bản duyệt bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_02_preview.py` trong môi trường đã cài VieNeu. Video và log đồng bộ xuất vào `social-output/02-testable-hypothesis/duyet-edit/`.
 - [ ] **03** Nến giá và khối lượng cho biết gì về một phiên giao dịch?
-- [ ] **04** Lãi 10% rồi lỗ 10%, vốn còn bao nhiêu?
+- [x] **04** Lãi 20% rồi lỗ 20%, vốn còn bao nhiêu? · [Kịch bản, tham số và caption](.claude/skills/quantik-video-factory/episodes/04-compound-returns.json)
+  - Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_04.py` trong môi trường đã cài VieNeu. Video, thumbnail, phụ đề, caption và phiếu QA xuất vào `social-output/04-compound-returns/`.
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?
 - [ ] **06** Một chiến lược lãi 12% có thực sự thắng thị trường?
 - [ ] **07** Bán khống tạo ra lãi và lỗ như thế nào?

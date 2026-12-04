@@ -1,0 +1,69 @@
+{
+  "id": "04-compound-returns",
+  "episode": 4,
+  "topic": "compound-returns",
+  "style": "chart-story",
+  "title": "Lãi {rate} rồi lỗ {rate}, vốn còn bao nhiêu?",
+  "example": {
+    "start": 100,
+    "rate": "0.20"
+  },
+  "quiz": {
+    "up": "Lãi {rate}",
+    "down": "Rồi lỗ {rate}",
+    "prompt": "Vốn {start} còn bao nhiêu?",
+    "choices": ["A · {start}", "B · {end}"],
+    "say": "Lãi {rate} rồi lỗ {rate}. Vốn {start} còn lại bao nhiêu?"
+  },
+  "chart": {
+    "columns": ["Vốn đầu", "Sau khi lãi", "Sau khi lỗ"],
+    "values": ["{start}", "{peak}", "{end}"],
+    "beats": [
+      {
+        "id": "context",
+        "title": "Bắt đầu với {start}",
+        "note": "Lãi {rate}. Sau đó lỗ {rate}.",
+        "say": "Giả sử bạn bắt đầu với {start} đơn vị vốn. Hai lần thay đổi diễn ra liên tiếp."
+      },
+      {
+        "id": "lean",
+        "title": "Nghe như hòa vốn?",
+        "note": "Cùng một tỷ lệ",
+        "say": "Cùng một tỷ lệ, chọn A nghe có lý. Lãi và lỗ có vẻ triệt tiêu nhau."
+      },
+      {
+        "id": "snapback",
+        "title": "Vốn gốc đã đổi",
+        "note": "Mỗi lần tính trên số vốn ngay trước đó",
+        "say": "Nhưng sau lần lãi, mình tính phần trăm trên số vốn mới."
+      },
+      {
+        "id": "rise",
+        "title": "Từ {start} lên {peak}",
+        "note": "{start} + {gain} = {peak}",
+        "say": "Lãi {rate} trên {start}, bạn có {peak}. Vậy lần lỗ sẽ tính trên số nào?"
+      },
+      {
+        "id": "fall",
+        "title": "B · Còn {end}",
+        "note": "{peak} − {loss} = {end}",
+        "say": "Tính trên {peak}. Lỗ {rate} của {peak} là {loss}. Trừ đi, vốn còn {end}. Đáp án là B."
+      }
+    ]
+  },
+  "takeaway": {
+    "title": "Lợi suất kép",
+    "equation": "{up_factor} × {down_factor} = {factor}",
+    "result": "{net} so với vốn đầu",
+    "say": "Qua nhiều kỳ, mình nhân các hệ số tăng giảm. Vốn còn {remaining} so với lúc đầu, tức là lỗ {net_loss}."
+  },
+  "thumbnail": {
+    "headline": ["LÃI [g]{rate}[/g]", "RỒI LỖ [o]{rate}[/o]", "CÒN BAO NHIÊU?"],
+    "pill": "Lợi suất kép"
+  },
+  "captions": {
+    "TikTok": "Lãi {rate} rồi lỗ {rate}. Bạn chọn A hay B trước khi thấy phép tính?\n\n#QuanTik #QuantEdu #LoiSuatKep",
+    "Facebook / Reels": "Vốn {start} tăng lên {peak}, rồi giảm {rate} từ mức {peak}. Kết quả là {end}. Lưu lại ví dụ này để nhớ cách tính lợi suất qua nhiều kỳ.\n\n#QuanTik #QuantEdu #LoiSuatKep",
+    "YouTube Shorts": "Tiêu đề: Lãi {rate} rồi lỗ {rate}, vốn còn bao nhiêu? #Shorts\n\nMô tả: Từ {start} lên {peak}, rồi xuống {end}. Tập {episode} giải thích lợi suất kép bằng một ví dụ giả lập.\n\n#QuanTik #QuantEdu #LoiSuatKep"
+  }
+}
