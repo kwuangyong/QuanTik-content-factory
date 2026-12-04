@@ -1,0 +1,67 @@
+{
+  "id": "04-compound-returns-tiktok",
+  "host_sprite_sheet": "episodes/02-testable-hypothesis/host-pixel-sprites.png",
+  "quiz": {
+    "up": "+{rate}",
+    "down": "{drop_rate}",
+    "say": "Lãi {rate} rồi lỗ {rate}. Vốn {start} còn bao nhiêu?",
+    "seconds": 5
+  },
+  "chart": [
+    {
+      "id": "context",
+      "title": "Bắt đầu với {start}",
+      "note": "Vốn đầu",
+      "say": "Vốn ban đầu là {start}.",
+      "seconds": 2.6
+    },
+    {
+      "id": "lean",
+      "title": "Nghe như hòa vốn?",
+      "note": "Hai lượt cùng tỷ lệ",
+      "say": "Cùng tỷ lệ, nghe như hòa vốn nhỉ?",
+      "seconds": 3.4
+    },
+    {
+      "id": "snapback",
+      "title": "Vốn gốc đã đổi",
+      "note": "Dùng số vốn ngay trước mỗi lượt",
+      "say": "Nhưng lần giảm tính trên số vốn sau khi tăng. Xem vốn đổi thế nào nhé.",
+      "seconds": 6
+    },
+    {
+      "id": "rise",
+      "title": "Từ {start} lên {peak}",
+      "note": "{start} + {gain} = {peak}",
+      "say": "Tăng {rate} tính theo vốn ban đầu. Lúc này vốn lên {peak}.",
+      "seconds": 5.3
+    },
+    {
+      "id": "rehook",
+      "title": "Lỗ tính trên số nào?",
+      "note": "Vốn đầu hay vốn mới?",
+      "say": "Lỗ lần này tính trên số nào?",
+      "seconds": 2.7
+    },
+    {
+      "id": "deduction",
+      "title": "Tính trên {peak}",
+      "note": "{rate} × {peak} = {loss}",
+      "say": "Tính trên {peak}. {rate} của {peak} là {loss}.",
+      "seconds": 4.4
+    },
+    {
+      "id": "answer",
+      "title": "Trừ phần lỗ",
+      "answer": "Đáp án B",
+      "note": "{peak} − {loss} = {end}",
+      "say": "Trừ {loss}, còn {end}. Đáp án là B.",
+      "seconds": 5
+    }
+  ],
+  "takeaway": {
+    "say": "Nhân các hệ số tăng giảm để tính lợi suất kép. Kết quả là lỗ {net_loss} so với vốn ban đầu.",
+    "seconds": 7
+  },
+  "cta_seconds": 7
+}

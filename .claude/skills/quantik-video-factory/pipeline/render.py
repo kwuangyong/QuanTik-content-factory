@@ -24,6 +24,7 @@ class Scene:
     subtitles: bool = True
     duration: float = 0.0
     audio: str | None = None
+    narration_duration: float | None = None
 
 
 def chunk_text(text, max_chars=66):
@@ -75,7 +76,10 @@ def render(scenes, out_path, tag, note, fps=FPS, layout_path=None, srt_path=None
     F.LAYOUT.__init__()
     for s in scenes:
         F.LAYOUT.scene = s.name
-        chunks = timed_chunks(s.say, t0, s.duration) if (s.say and s.subtitles) else []
+        subtitle_duration = s.duration
+        if s.narration_duration is not None:
+            subtitle_duration = min(s.duration, s.narration_duration + .35)
+        chunks = timed_chunks(s.say, t0, subtitle_duration) if (s.say and s.subtitles) else []
         for c0, c1, c in chunks:
             srt.append(f"{idx}\n{srt_time(c0)} --> {srt_time(c1)}\n{c}\n"); idx += 1
         n = max(1, int(round(s.duration * fps)))
