@@ -1,6 +1,22 @@
 # Kho hook
 
-Hook = 1–2 giây đầu quyết định người xem có ở lại. Kho này chia hai phần: **đã kiểm chứng** (có số view thật) và **ứng viên** (chưa đăng hoặc chưa đủ dữ liệu). Không được chuyển hook lên “đã kiểm chứng” khi chưa có số liệu thật.
+Hook là phần mở đầu giúp người xem nhận ra giá trị của video và có lý do xem tiếp. Kho này chia hai phần: **đã kiểm chứng** (có số view thật) và **ứng viên** (chưa đăng hoặc chưa đủ dữ liệu). Không được chuyển hook lên “đã kiểm chứng” khi chưa có số liệu thật.
+
+## 7 cách mở video
+
+| Cách mở | Khi phù hợp | Chữ hoặc hình ở khung đầu |
+| --- | --- | --- |
+| **1. Dẫn thẳng vào chủ đề** | Người xem cần học một kỹ năng cụ thể. | Nêu tên thao tác và việc người xem sẽ làm được, ví dụ “Lấy dữ liệu giá bằng Python”. |
+| **2. Làm ngay trên màn hình** | Thao tác đầu tiên nhìn rõ và dễ bắt chước. | Chạy `pd.read_csv(...)` và cho thấy bảng hiện lên. Lời đọc gọi tên thao tác. |
+| **3. Cho xem kết quả trước** | Có một tệp, bảng hoặc biểu đồ làm đích cho bài học. | Mở `prices.csv` với hai cột Date và Price. Sau đó quay lại cách đọc dữ liệu và lưu tệp. |
+| **4. Mở bằng lỗi quen thuộc** | Lỗi có thể tái hiện và sửa ngay trong bài. | Cho xem biểu đồ dùng thứ tự dòng làm trục ngang. Chỉ rõ vì sao các mốc ngày bị đặt cách đều. |
+| **5. Đưa ra phát hiện bất ngờ** | Dữ liệu có một kết quả trái kỳ vọng và bài có thể giải thích được. | Đặt hai dòng liền nhau cạnh khoảng cách thật `{gap_days}` ngày trên trục lịch. |
+| **6. Đặt câu hỏi cụ thể** | Bài có một câu hỏi có thể trả lời bằng số, hình hoặc thao tác. | “Vì sao biểu đồ không có chấm giá cuối tuần?” |
+| **7. Cho người xem đoán** | Có đủ dữ kiện và lựa chọn hợp lý ngay từ đầu. | Hiện hai ngày cùng hai lựa chọn, dành một nhịp để đoán, rồi đối chiếu bằng hình. |
+
+Với video hướng dẫn thực hành như content #06, kết hợp cách **3** và **1** trong ba giây đầu. Cho thấy kết quả thật ngay từ khung đầu và gọi tên chủ đề bằng lời hoặc chữ. Ở đoạn giữa, chỉ ra lỗi quen thuộc rồi dùng chính dữ liệu đó để giải thích phát hiện bất ngờ. Mọi nhãn số lấy từ lần chạy code. [Luật nội dung QuanTik](../../../../docs/luat-noi-dung.md#a-hook)
+
+TikTok gợi ý mở bằng thao tác, câu hỏi hoặc hình bất ngờ trong hướng dẫn video quảng cáo. Bài mạng nơ-ron của 3Blue1Brown cho người xem thử chương trình nhận dạng chữ viết tay ngay đầu bài. Đây là nguồn tham khảo khi chọn cách mở. Các mẫu trên vẫn cần dữ liệu giữ chân của kênh để đánh giá. [TikTok for Business](https://ads.tiktok.com/business/en/guides/video-advertising-guide) · [3Blue1Brown](https://www.3blue1brown.com/lessons/neural-networks/) · [Jenny Hoyos trên YouTube Blog](https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/)
 
 ## Cách cập nhật
 

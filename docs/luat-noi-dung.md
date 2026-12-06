@@ -6,16 +6,17 @@ Rút từ `docs/research/playbook-quantik-vn.md`, `playbook-1`, `playbook-3` (20
 
 Phân công theo [quy trình nhóm sản xuất](quy-trinh-san-xuat-quant-edu.md). Dùng sprite mascot của chủ kênh được ghi trong tài liệu đó khi storyboard có người dẫn.
 
-1. Tra số tập trong [lộ trình](../QUANT_EDU.md). Viết một câu hỏi A/B, hai lựa chọn và đủ dữ kiện từ khung đầu. Cho người xem một nhịp để đoán. Dùng context → lean → snapback, rồi dùng phép tính hoặc chart để giải trước khi hiện đáp án.
+1. Tra số tập trong [lộ trình](../QUANT_EDU.md). Chọn cách mở phù hợp với nội dung và mô tả chữ, hình cùng lời đọc ở khung đầu. Đọc [7 cách mở video](../.claude/skills/quantik-video-factory/knowledge/hooks.md#7-cách-mở-video).
 2. Lưu tham số ví dụ và kịch bản vào `episodes/`. Tính các giá trị từ cùng một bộ đầu vào, điền bằng placeholder và dùng kết quả đó cho lời đọc, phụ đề, chart, thumbnail và caption. Nếu dùng tư liệu ngoài, ghi nguồn và quyền sử dụng trong kịch bản.
 3. Dựng dọc 1080×1920, 30 fps. Chọn chart 2D cho phép so sánh theo một thang đo. Dùng 3D hoặc code trên màn hình khi chúng giúp giải thích bài. Giữ phụ đề trong vùng an toàn, ưu tiên giọng Hải Đăng và đặt giọng rõ hơn nhạc. Làm thumbnail theo mẫu series, đúng số tập và không bật mí đáp án.
 4. Trước khi bàn giao, chạy QA số liệu và cụm cấm, rồi kiểm tra bản xuất có tiếng. Xem khung đầu, các mốc lật đáp án, thẻ cuối và thumbnail ở cỡ màn hình điện thoại. Soát cả tiêu đề, caption, hình ảnh, âm thanh và liên kết theo [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md). Kiểm tra công cụ khai báo AI hoặc nội dung thương mại trên nền tảng nếu bản đăng thuộc diện khai báo.
 5. Bàn giao MP4, thumbnail, caption cho nền tảng được yêu cầu, phụ đề và phiếu QA. Ghi lệnh dựng lại và tình trạng vào [lộ trình](../QUANT_EDU.md) để người làm tập sau mở lại được.
 
-## A. Hook (format đã chốt)
-1. **Quiz hook** 0–2 s: câu hỏi A/B người xem tự đoán (vd. "Đặt cược bao nhiêu % vốn là tối ưu: 10% hay 50%?").
-2. **Triple hook** ngay sau: (1) context → (2) lean (nghiêng về đáp án sai mà nhiều người tin) → (3) snapback (lật ngược bằng số do code tính).
-3. Đáp án quiz trả ở giữa video, không trong hook. Mẫu tham khảo: mục 4 của playbook-quantik-vn (mẫu tự soạn, số minh họa phải để code tính).
+## A. Hook
+
+1. Trong ba giây đầu, cho người xem nhận ra chủ đề và lý do xem tiếp. Với bài thực hành như content #06, hiện kết quả thật từ khung đầu và nói thẳng thao tác sẽ dạy.
+2. Dùng lỗi quen thuộc hoặc phát hiện bất ngờ để giữ mạch ở đoạn giữa. Đối chiếu bằng dữ liệu, phép tính hoặc hình của chính ví dụ đang làm.
+3. Khi chọn quiz A/B, hiện đủ dữ kiện và hai lựa chọn ngay đầu, dành một nhịp để đoán, rồi dùng hình hoặc phép tính trước khi lật đáp án. Có thể dùng khung context → lean → snapback cho cách mở này.
 
 ## B. Giữ chân
 4. Re-hook mỗi 15–20 s (một câu hỏi mới hoặc một con số bất ngờ).
