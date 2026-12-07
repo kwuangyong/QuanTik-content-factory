@@ -54,12 +54,17 @@ def compute(ep):
         "quiz_in_index": quiz_day in idx.index,
         "holiday": f"{int(p['holiday_start'][8:])}/{int(p['holiday_start'][5:7])}",
     }
+    gaps = idx.index.to_series().diff().dt.days
+    gi = int(np.argmax(gaps.to_numpy()[1:])) + 1            # row right after the longest break
+    before, after = idx.index[gi - 1], idx.index[gi]
+    v.update(gap_row=gi, gap_days=int(gaps.iloc[gi]),
+             gap_before=f"{before.day}/{before.month}", gap_after=f"{after.day}/{after.month}")
     assert not v["quiz_in_index"], "Câu đố cuối cần một ngày không có trong chỉ mục."
     return v
 
 
 # ------------------------------------------------------------------ drawing pieces
-def chart(img, v, p, *, dated, box=(70, 520, 1010, 1220), highlight=0.0, axis_focus=0.0):
+def chart(img, v, p, *, dated, box=(70, 520, 1010, 1220), highlight=0.0, axis_focus=0.0, gap=0.0):
     x0, y0, x1, y1 = box
     S = 2
     lay = ss_layer(); d = ImageDraw.Draw(lay)
@@ -100,6 +105,15 @@ def chart(img, v, p, *, dated, box=(70, 520, 1010, 1220), highlight=0.0, axis_fo
             x = px0 + (px1 - px0) * i / (len(c) - 1)
             dd.line((x, py1, x, py1 + 14), fill=INK, width=4)
             dd.text((x - 10 * len(str(i)), py1 + 24), str(i), font=f, fill=RUST if axis_focus else INK)
+    if gap > 0:                                  # the two rows around the longest break
+        g = v["gap_row"]
+        a, b = (xs[g - 1], ys[g - 1]), (xs[g], ys[g])
+        k = F.ease_out(gap)
+        for q in (a, b):
+            r = 12 + 8 * k
+            dd.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), outline=GOLD, width=6)
+        lab = f"{v['gap_before']} → {v['gap_after']}: " + (f"{v['gap_days']} ngày" if dated else "1 dòng")
+        M.brace(img, int(a[0]) - 10, int(b[0]) + 10, int(min(a[1], b[1]) - 50), k, lab, hexrgb(GOLD), below=False, size=44)
     if axis_focus:
         M.spotlight(img, (px0 - 30, py1 - 10, px1 + 30, py1 + 80), axis_focus, dim=.45, shade=hexrgb(CREAM))
 
@@ -146,78 +160,91 @@ def code_card(img, code, xy, w, p, title_="read_csv.py", hl=None):
     return panel.height
 
 
-# ------------------------------------------------------------------ beats
+# ------------------------------------------------------------------ beats (story: 7 cách mở, knowledge/hooks.md)
 def beats(ep, v):
     A = default_actor()
     S = {k: s.format(**v) for k, s in ep["say"].items()}
-    code_a, code_b = 'df["Close"].plot()', 'df.set_index("Date")["Close"].plot()'
-    read1 = 'import pandas as pd\ndf = pd.read_csv("qta.csv")\ndf.head()'
+    T = {k: s.format(**v) for k, s in ep["screen"].items()}
+    read1 = 'import pandas as pd\ndf = pd.read_csv("qta.csv")\ndf["Close"].plot()'
     read2 = 'df = pd.read_csv(\n    "qta.csv",\n    parse_dates=["Date"],\n    index_col="Date",\n)'
 
-    def hook(img, t, d, e):
-        at_desk(img, A, t, pose="wave", face="laugh" if t < .8 else "smile", mouth=e if t >= .8 else 0,
-                push=F.seg(t, 0, d), poster=POSTER)
-        title(img, ep["screen"]["hook"], 290, 64, card=True)
+    def result(img, t, d, e):        # cách 3 + 1: kết quả trước, gọi tên kỹ năng
+        chart(img, v, F.seg(t, 0, d * .8), dated=True, gap=F.seg(t, d * .6, d))
+        title(img, T["result"], 290, 60, card=True)
 
-    def quiz(img, t, d, e):
-        title(img, ep["screen"]["quiz"], 250, 62)
-        for i, (lab, code, col) in enumerate((("A", code_a, BLUE), ("B", code_b, GOLD))):
-            k = F.ease_out(F.seg(t, .1 + .2 * i, .55 + .2 * i))
-            y = 430 + 200 * i + 50 * (1 - k)
-            ImageDraw.Draw(img).rounded_rectangle((70, y, 1010, y + 170), 30, fill=PAPER, outline=col, width=6)
-            ImageDraw.Draw(img).text((100, y + 45), lab, font=font("sans-black", 72), fill=col)
-            F.text_box(img, code, (190, int(y) + 20, 990, int(y) + 150), "mono-bold", 38, hexrgb(INK), "left",
-                       "middle", label=f"opt{i}")
-        A.draw(img, t, x=540, ground=1420, height=520, pose="idle", face="think" if t < 1.2 else "shock",
-               motion="jump" if t < 1.2 else "bounce", mouth=e)
-        countdown(img, F.seg(t, d - 3.0, d), cy=1470)
+    def story(img, t, d, e):          # câu chuyện: lần đầu mình làm
+        at_desk(img, A, t, pose="idle", face="smile" if t < d / 2 else "think", mouth=e, push=F.seg(t, 0, d),
+                poster=POSTER)
+        title(img, T["story"], 290, 58, card=True)
 
-    def lean(img, t, d, e):
-        k = F.ease_in_out(F.seg(t, 0, .6))
-        chart(img, v, F.seg(t, .25, d * .9), dated=False)
-        title(img, ep["screen"]["lean"], 290, 58)
-        pill(img, "A", (540, 450), BLUE)
-        if k < 1:
-            A.draw(img, t, x=540 - 900 * k, ground=1450, height=500, pose="run", face="smile", motion="bounce",
-                   flip=True, mouth=e)
-
-    def snap(img, t, d, e):
-        chart(img, v, 1, dated=False, axis_focus=F.seg(t, .2, .7))
-        title(img, ep["screen"]["snap"], 290, 58, RUST)
-
-    def read_raw(img, t, d, e):
+    def first_try(img, t, d, e):      # cách 2: làm ngay trên màn hình
         k = F.seg(t, 0, d)
-        h = code_card(img, read1, (70, 460), 940, F.seg(k, 0, .4), hl=1)
-        if k > .4:
-            table(img, v, (190, 520 + h), 1, dtype_flash=F.seg(k, .75, 1))
-        title(img, ep["screen"]["raw"], 290, 58)
+        h = code_card(img, read1, (70, 440), 940, F.seg(k, 0, .45), hl=min(2, int(k * 5)))
+        if k > .45:
+            chart(img, v, F.seg(k, .45, 1), dated=False, box=(70, 480 + h, 1010, 1180 + h // 3))
+        title(img, T["first_try"], 290, 58)
 
-    def read_parsed(img, t, d, e):
+    def boss(img, t, d, e):           # cách 4 + 6: lỗi quen thuộc, câu hỏi cụ thể (re-hook)
+        at_desk(img, A, t, pose="idle", face="shock" if t > .6 else "neutral", mouth=e,
+                push=.3 + .7 * F.ease_out(F.seg(t, .5, 1.1)), shake=6 if .6 < t < 1.1 else 0, poster=POSTER)
+        title(img, T["boss"], 280, 60, RUST, card=True)
+
+    def snap(img, t, d, e):           # cách 5: phát hiện bất ngờ
+        chart(img, v, 1, dated=False, axis_focus=F.seg(t, .1, .5), gap=F.seg(t, .5, 1.3))
+        title(img, T["snap"], 290, 58, RUST)
+
+    def culprit(img, t, d, e):
         k = F.seg(t, 0, d)
-        h = code_card(img, read2, (70, 440), 940, F.seg(k, 0, .35), title_="read_csv.py", hl=2 if k < .5 else 3)
+        table(img, v, (190, 520), 1, dtype_flash=F.seg(k, .4, .9))
+        title(img, T["culprit"], 290, 60)
+
+    def fix(img, t, d, e):
+        k = F.seg(t, 0, d)
+        h = code_card(img, read2, (70, 440), 940, F.seg(k, 0, .35), hl=2 if k < .5 else 3)
         table(img, v, (230, 500 + h), F.seg(k, .45, .8), indexed=True, dtype_flash=F.seg(k, .8, 1))
-        title(img, ep["screen"]["parsed"], 290, 58, GREEN)
+        title(img, T["fix"], 290, 58, GREEN)
 
     def reward(img, t, d, e):
+        chart(img, v, F.seg(t, 0, d * .5), dated=True, gap=F.seg(t, d * .5, d * .8))
+        title(img, T["reward"], 290, 58, GREEN)
+
+    def slice_(img, t, d, e):
         k = F.seg(t, 0, d)
-        chart(img, v, F.seg(k, 0, .55), dated=True, highlight=F.seg(k, .55, .8))
-        title(img, ep["screen"]["reward"], 290, 58)
-        if k > .7:
+        chart(img, v, 1, dated=True, highlight=F.seg(k, .1, .5))
+        title(img, T["slice"], 290, 58)
+        if k > .4:
             pill(img, f'df.loc["{v["month_key"]}"] → {v["month_rows"]} phiên', (540, 1260), GOLD, size=38)
 
     def react(img, t, d, e):
-        at_desk(img, A, t, pose="idle", face="shock", mouth=e, push=.5 + .5 * F.ease_out(F.seg(t, 0, .4)),
-                shake=6 if t < .5 else 0, poster=POSTER)
-        title(img, ep["screen"]["react"].format(**v), 280, 64, RUST, card=True)
+        at_desk(img, A, t, pose="idle", face="laugh" if t > 1.2 else "shock", mouth=e,
+                push=.5 + .5 * F.ease_out(F.seg(t, 0, .4)), poster=POSTER)
+        title(img, T["react"], 280, 64, RUST, card=True)
 
-    def final_quiz(img, t, d, e):
+    def recap(img, t, d, e):
+        title(img, T["recap"], 290, 64)
+        steps = [("1", 'parse_dates=["Date"]', "Date thành kiểu ngày"),
+                 ("2", 'index_col="Date"', "ngày làm chỉ mục"),
+                 ("3", 'df.loc["2026-03"]', "cắt theo thời gian")]
+        for i, (n, code, note) in enumerate(steps):
+            k = F.ease_out(F.seg(t, .2 + .5 * i, .7 + .5 * i))
+            if k <= 0:
+                continue
+            y = 480 + 240 * i + int(40 * (1 - k))
+            ImageDraw.Draw(img).rounded_rectangle((70, y, 1010, y + 200), 30, fill=PAPER, outline=GREEN, width=5)
+            ImageDraw.Draw(img).text((105, y + 50), n, font=font("sans-black", 90), fill=GREEN)
+            F.text_box(img, code, (200, y + 25, 990, y + 105), "mono-bold", 40, hexrgb(INK), "left", "middle",
+                       label=f"step{i}")
+            F.text_box(img, note, (200, y + 105, 990, y + 175), "sans-bold", 36, hexrgb(MUTED), "left", "middle",
+                       label=f"note{i}")
+
+    def final_quiz(img, t, d, e):     # cách 7: cho người xem đoán
         late = t > 1.4
-        A.draw(img, t, x=540, ground=1420, height=600, pose="wave" if late else "idle",
+        A.draw(img, t, x=540, ground=1490, height=500, pose="wave" if late else "idle",
                face="wink" if late else "think", motion="jump" if late else "sway", mouth=e if late else 0)
         title(img, "Đến lượt bạn", 250, 76)
         F.text_box(img, f'df.loc["{v["quiz_day"]}"]', (80, 420, 1000, 520), "mono-bold", 52, hexrgb(INK),
                    "center", "middle", label="qcode")
-        F.text_box(img, ep["screen"]["final"], (80, 520, 1000, 640), "sans-bold", 44, hexrgb(MUTED), "center",
+        F.text_box(img, T["final"], (80, 520, 1000, 640), "sans-bold", 44, hexrgb(MUTED), "center",
                    "middle", label="q")
         pill(img, "Bình luận đáp án", (540, 660), GOLD)
 
@@ -227,15 +254,16 @@ def beats(ep, v):
         F.text_box(img, ep["disclaimer"], (90, 1260, 990, 1440), "sans", 32, hexrgb(MUTED), "center", "middle",
                    label="disc")
 
-    plan = [("hook", hook, 2.4, False), ("quiz", quiz, 5.0, False), ("lean", lean, 2.6, True),
-            ("snap", snap, 3.0, True), ("read_raw", read_raw, 4.2, True), ("read_parsed", read_parsed, 4.6, True),
-            ("reward", reward, 4.2, True), ("react", react, 2.8, False), ("final_quiz", final_quiz, 4.4, False),
+    plan = [("result", result, 3.2, True), ("story", story, 3.4, False), ("first_try", first_try, 4.4, True),
+            ("boss", boss, 3.0, False), ("snap", snap, 4.4, True), ("culprit", culprit, 3.4, True),
+            ("fix", fix, 4.6, True), ("reward", reward, 3.6, True), ("slice", slice_, 3.8, True),
+            ("react", react, 3.0, False), ("recap", recap, 4.4, True), ("final_quiz", final_quiz, 4.6, False),
             ("end", end, 2.8, False)]
     return [(n, S[n], mn, fn, focus) for n, fn, mn, focus in plan]
 
 
 def stills(bs):
-    sheet = Image.new("RGB", (5 * 360, 2 * 640), "white")
+    sheet = Image.new("RGB", (5 * 360, 3 * 640), "white")
     for i, (n, say, mn, draw, focus) in enumerate(bs):
         img = paper().copy(); t = mn * .75
         draw(img, t, mn, 1)
@@ -263,7 +291,8 @@ def main():
         return stills(bs)
     final, total, plan = produce(bs, OUT, "07-pandas-csv-date-index", a.silent, a.scale)
     save_json(OUT / "numbers.json", {k: v[k] for k in ("rows", "month_rows", "cal_days", "hidden", "span_days",
-                                                         "raw_dtype", "new_dtype", "quiz_day", "quiz_weekday")})
+                                                         "raw_dtype", "new_dtype", "quiz_day", "quiz_weekday", "gap_days",
+                                                         "gap_before", "gap_after")})
     (OUT / "caption.txt").write_text(ep["caption"].format(**v) + "\n\n" + ep["disclaimer_caption"], encoding="utf-8")
 
 
