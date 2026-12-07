@@ -366,8 +366,14 @@ def main():
     for i, (name, say, mn, draw, focus) in enumerate(bs):
         audio, dur, energy = None, mn, []
         if not args.silent:
-            audio = tmp / f"{i:02d}.wav"
-            eng, sec, _ = V.synth(say, audio, engine="vieneu")
+            cache = OUT / "audio"; cache.mkdir(exist_ok=True)
+            import hashlib
+            audio = cache / (hashlib.sha1(say.encode()).hexdigest()[:12] + ".wav")
+            if audio.exists():
+                eng, sec = "vieneu", V.duration_of(audio)
+            else:
+                eng, sec, _ = V.synth(say, audio, engine="vieneu")
+            print(f"  voice {name}: {sec:.2f}s", flush=True)
             if eng == "silent":
                 audio = None
             else:
@@ -408,7 +414,7 @@ def main():
         prev = last
         for a, z, c in chunks:
             srt.append((t0 + a, t0 + z, c))
-        print(f"  {b['name']:<8} {b['dur']:.2f}s")
+        print(f"  {b['name']:<8} {b['dur']:.2f}s", flush=True)
         t0 += b["dur"]
     proc.stdin.close(); proc.wait()
 
