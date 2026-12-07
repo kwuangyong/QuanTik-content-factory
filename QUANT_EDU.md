@@ -8,6 +8,8 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100 tăng 20% rồi giảm 20% thì còn 96, và vì sao cùng tỷ lệ $r$ cho hai lượt thì phần hụt là $r^2$. Video dùng mascot pixel art của chủ kênh và giọng Hải Đăng. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2/storyboard.md)
 
+Tập **07** (đọc CSV với pandas, đặt ngày làm chỉ mục) có bản kể chuyện theo quy chuẩn v3, dài 60,8 giây, 60 fps, chờ duyệt. Chưa có thumbnail. [Kịch bản và tham số](.claude/skills/quantik-video-factory/episodes/07-pandas-csv-date-index.json)
+
 ## Tiếp tục series
 
 - Với yêu cầu **“Làm tiếp Quant Edu”**, tiếp tục tập đang dở được ghi ở mục Tiến độ. Khi không có tập đang dở, lấy tập có số nhỏ nhất chưa được đánh dấu. Nếu yêu cầu nêu số tập, dùng tập đó.
@@ -16,6 +18,7 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
 
 ## Chuẩn dựng video Quant Edu
 
+- Từ tập 07, dựng theo **[quy chuẩn Quant Edu v3](docs/research/playbook-5-dinh-dang-v3.md)**: kịch bản là một câu chuyện ghép từ [7 cách mở video](.claude/skills/quantik-video-factory/knowledge/hooks.md#7-cách-mở-video). Mascot ngồi bàn học dẫn chuyện và có biểu cảm. Cảnh chart, công thức, 3D và code không có mascot và chiếm toàn khung. Khung hình 1080×1920, 60 fps. Tập mẫu là tập 07.
 - Theo [quy trình nhóm sản xuất và các mốc duyệt](docs/quy-trinh-san-xuat-quant-edu.md). Dùng [sprite mascot pixel art của chủ kênh](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) cho cảnh người dẫn.
 - Đọc [quy trình và luật nội dung](docs/luat-noi-dung.md) cùng [quy định nội dung và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md) trước khi viết kịch bản.
 - Dùng preset mặc định **Hải Đăng** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.

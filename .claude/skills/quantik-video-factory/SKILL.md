@@ -29,6 +29,8 @@ episodes/                episode JSON đã viết (ghi đè mặc định của 
 
 > **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` ở gốc repo (cách mở video, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
 
+> Tập Quant Edu từ tập 07 dựng theo [quy chuẩn v3](../../../docs/research/playbook-5-dinh-dang-v3.md) (kể chuyện, mascot biểu cảm, 60 fps), mẫu là `pipeline/render_quant_edu_07.py`.
+
 > Khi dựng một tập Quant Edu, đọc [quy trình nhóm sản xuất](../../../docs/quy-trinh-san-xuat-quant-edu.md) để phân vai Terra, Sol và Astra, tra sprite mascot của chủ kênh và bàn giao qua từng mốc duyệt.
 
 ## Quy trình
