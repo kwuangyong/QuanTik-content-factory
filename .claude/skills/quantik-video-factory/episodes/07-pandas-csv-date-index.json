@@ -1,0 +1,44 @@
+{
+  "episode": 7,
+  "title": "Đọc CSV với pandas và đặt ngày giao dịch làm chỉ mục",
+  "format": "quant-edu-v3",
+  "note": "Lộ trình đã tráo: chủ đề này trước đây là tập 12 và nay là tập 07.",
+  "params": {
+    "seed": 7,
+    "start": "2026-01-05",
+    "end": "2026-04-30",
+    "holiday_start": "2026-02-16",
+    "holiday_end": "2026-02-20",
+    "price0": 50.0,
+    "drift": 0.0008,
+    "vol": 0.015,
+    "month": "2026-03",
+    "quiz_day": "2026-03-07"
+  },
+  "say": {
+    "hook": "Chào bạn! Cùng một file giá, chỉ một dòng code là biểu đồ của bạn sai trục.",
+    "quiz": "Cách nào cho trục ngang là ngày giao dịch? A hay B? Đoán nhanh trong ba giây!",
+    "lean": "Nhiều người chọn A, vì biểu đồ vẫn hiện ra rất đẹp.",
+    "snap": "Nhưng trục ngang là số thứ tự dòng, từ không đến {last_row}. Tuần nghỉ lễ biến mất luôn.",
+    "read_raw": "Đọc CSV xong, cột Date vẫn chỉ là chuỗi chữ, chưa phải ngày.",
+    "read_parsed": "Thêm parse dates và index col: pandas hiểu đó là ngày và đặt làm chỉ mục.",
+    "reward": "Giờ trục ngang là lịch thật. Lấy riêng {month_label} chỉ cần một dòng loc.",
+    "react": "{Month_label} có {cal_days} ngày, nhưng chỉ {month_rows} phiên giao dịch!",
+    "final_quiz": "Đến lượt bạn: ngày {quiz_day} là {quiz_weekday}. Gọi loc ngày đó thì pandas trả về gì? Bình luận nhé!",
+    "end": "Theo dõi QuanTik để học quant mỗi ngày."
+  },
+  "screen": {
+    "hook": "1 dòng code, sai cả trục",
+    "quiz": "Trục ngang nào là ngày?",
+    "lean": "Chart vẫn đẹp…",
+    "snap": "…nhưng trục là số dòng",
+    "raw": "Date vẫn là chữ",
+    "parsed": "Date thành chỉ mục ngày",
+    "reward": "Trục ngày thật, thấy cả kỳ nghỉ",
+    "react": "{cal_days} ngày, chỉ {month_rows} phiên",
+    "final": "Ngày đó là thứ Bảy. Kết quả là gì?"
+  },
+  "caption": "Đọc CSV giá cổ phiếu bằng pandas: vì sao phải đặt ngày giao dịch làm chỉ mục? 📅\n\nKhông đặt chỉ mục thì trục ngang chỉ là số dòng (0 đến {last_row}), các ngày nghỉ biến mất khỏi biểu đồ. Thêm parse_dates và index_col, bạn có trục lịch thật và cắt dữ liệu theo tháng bằng df.loc. {Month_label} có {cal_days} ngày nhưng chỉ có {month_rows} phiên.\n\nĐến lượt bạn: df.loc[\"{quiz_day}\"] ({quiz_weekday}) trả về gì? Bình luận đáp án 👇\n\nMã QTA là mã giả lập, dữ liệu mô phỏng. Giọng đọc tổng hợp.\n#QuanTik #QuantEdu #pandas #Python #DataScience",
+  "disclaimer": "Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Mã QTA và dữ liệu là mô phỏng.",
+  "disclaimer_caption": "Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai."
+}

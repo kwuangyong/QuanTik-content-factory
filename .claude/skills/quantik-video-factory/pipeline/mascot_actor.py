@@ -97,8 +97,8 @@ class Actor:
             d.rectangle((mx - 24, my - 9, mx + 24, my + 12), fill=SKIN)
 
         def blush():
-            for x in (lx - 26, rx + 6):
-                d.rectangle((_snap(x - 9), _snap(my - 18), _snap(x + 9), _snap(my - 12)), fill=BLUSH)
+            for x in (lx - 22, rx + 4):          # small, soft: reads as a cheek, not a sticker
+                d.rectangle((_snap(x - 6), _snap(my - 18), _snap(x + 6), _snap(my - 14)), fill="#F2A08F")
 
         if face == "_blush":
             blush()

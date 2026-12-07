@@ -247,15 +247,80 @@ def caption(img, text):
         y += 80
 
 
+# ------------------------------------------------------------------ study desk set (pixel art, cream palette)
+DESK, DESK_D, OUTL = "#C98E5B", "#A06B40", "#3B2A22"
+
+
+def _px(d, box, fill, outline=OUTL, w=6):
+    d.rectangle(box, fill=fill, outline=outline, width=w)
+
+
+@lru_cache(maxsize=4)
+def study_wall(poster="σ = √Var"):
+    img = Image.new("RGB", (W, H), "#F6E9D2")
+    d = ImageDraw.Draw(img)
+    for y in range(0, H, 48):
+        d.line((0, y, W, y), fill="#F1E2C7", width=6)
+    _px(d, (90, 420, 470, 860), "#CFE6E0")                       # window + skyline
+    for i, hgt in enumerate((120, 190, 150, 230, 170)):
+        x = 108 + i * 72
+        d.rectangle((x, 852 - hgt, x + 60, 852), fill="#A9C7BF")
+    d.line((280, 426, 280, 856), fill=OUTL, width=6)
+    d.line((96, 640, 466, 640), fill=OUTL, width=6)
+    _px(d, (70, 860, 490, 890), "#EADBC0")
+    _px(d, (640, 760, 1000, 786), "#B98CC0")                     # shelf with books
+    for i, (c, hgt) in enumerate((("#4F8F7A", 120), ("#D3684B", 140), ("#E8C25A", 110), ("#4D6FA8", 130))):
+        x = 670 + i * 52
+        _px(d, (x, 760 - hgt, x + 44, 760), c)
+    _px(d, (900, 700, 970, 760), "#5E9C8C")
+    for k in range(3):
+        d.line((915 + k * 20, 700, 910 + k * 24, 660), fill=("#E8C25A", "#D3684B", "#4F8F7A")[k], width=8)
+    _px(d, (700, 470, 980, 640), "#FFFCF5")                      # small chart poster (kept below the title zone)
+    pts = [(720 + i * 26, 600 - 70 * abs(math.sin(i * .9)) - i * 4) for i in range(10)]
+    d.line(pts, fill=GREEN, width=8)
+    return img
+
+
+def desk(img, t):
+    d = ImageDraw.Draw(img)
+    _px(d, (-10, 1400, W + 10, 1470), DESK)                     # desktop
+    _px(d, (-10, 1464, W + 10, H + 10), DESK_D)                 # front panel hides the legs
+    for x in (140, 540, 940):
+        d.rectangle((x - 70, 1540, x + 70, 1560), fill="#8A5A34")
+    _px(d, (600, 1230, 930, 1404), "#D9DEE0")                   # laptop back + blinking logo
+    d.rectangle((735, 1290, 795, 1340), fill="#F5A35A" if int(t * 2) % 2 else "#F7B877")
+    _px(d, (560, 1394, 970, 1414), "#B9C0C3")
+    d.line((210, 1400, 250, 1230, 190, 1170), fill=OUTL, width=12)   # lamp
+    d.polygon(((120, 1150), (230, 1140), (250, 1200), (110, 1210)), fill="#5E9C8C", outline=OUTL)
+    _px(d, (380, 1320, 450, 1402), "#FFFCF5")                   # mug with steam
+    d.arc((430, 1340, 480, 1385), -90, 90, fill=OUTL, width=8)
+    for k in range(2):
+        ph = (t * .8 + k * .5) % 1
+        y = 1300 - 90 * ph
+        d.line((400 + 25 * k + 8 * math.sin(ph * 6), y, 404 + 25 * k + 8 * math.sin(ph * 6 + 1), y - 30),
+               fill="#D8CBB3", width=6)
+
+
+def at_desk(img, actor, t, *, pose, face, mouth, motion=None, push=0.0, shake=0.0, poster="σ = √Var"):
+    """Host sits at the study desk (desk hides the legs); camera pushes gently, never into big pixels."""
+    scene = study_wall(poster).copy()
+    actor.draw(scene, t, x=540 + shake * math.sin(t * 50), ground=1990, height=1180, pose=pose, face=face,
+               mouth=mouth, motion=motion)
+    desk(scene, t)
+    k = 1 + .18 * F.ease_in_out(push)
+    w, h = W / k, H / k
+    cx, cy = 540, 900 + 120 * F.ease_in_out(push)
+    img.paste(scene.crop((int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2))).resize((W, H), Image.BICUBIC))
+
+
 # ------------------------------------------------------------------ beats
 def beats(v):
     A = default_actor()
     say = lambda s: s.format(**v)
 
     def intro(img, t, d, e):
-        z = F.ease_out(F.seg(t, .15, .9))                  # waves at mid shot, then dives at the lens
-        A.close_up(img, t, face="smile" if t > .9 else "laugh", pose="wave", zoom=.15 + .5 * z, mouth=e,
-                   cy=1000)
+        at_desk(img, A, t, pose="wave", face="laugh" if t < .8 else "smile", mouth=e if t >= .8 else 0,
+                push=F.seg(t, 0, d))
         title(img, "Cùng lãi {mu}%/ngày".format(**v), 300, 70, card=True)
 
     def quiz(img, t, d, e):
@@ -306,8 +371,7 @@ def beats(v):
         title(img, "Tự tính trong 5 dòng", 300, 64)
 
     def panic(img, t, d, e):
-        A.close_up(img, t, face="panic", pose="idle", zoom=.85 + .15 * F.ease_out(F.seg(t, 0, .3)),
-                   motion="shake", mouth=0)
+        at_desk(img, A, t, pose="idle", face="panic", mouth=0, push=.4 + .6 * F.ease_out(F.seg(t, 0, .35)), shake=10)
         title(img, "Ngày tệ nhất: {worst2}%".format(**v), 280, 74, RUST, card=True)
 
     def payoff(img, t, d, e):
@@ -353,14 +417,12 @@ def wav_energy(path, fps):
     return [sum(r / peak > lv for lv in (.12, .35, .6)) for r in rms]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--silent", action="store_true")
-    ap.add_argument("--scale", type=float, default=1.0)
-    args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    v = compute()
-    bs = beats(v)
+def produce(bs, out, stem, silent=False, scale=1.0):
+    """Voice each beat (cached), render at 60 fps with zoom-through transitions, mux, write srt + plan."""
+    from types import SimpleNamespace
+    args = SimpleNamespace(silent=silent, scale=scale)
+    out.mkdir(parents=True, exist_ok=True)
+    OUT = out
     tmp = Path(tempfile.mkdtemp())
     plan = []
     for i, (name, say, mn, draw, focus) in enumerate(bs):
@@ -418,7 +480,7 @@ def main():
         t0 += b["dur"]
     proc.stdin.close(); proc.wait()
 
-    final = OUT / "quant-edu-v3-demo.mp4"
+    final = OUT / f"{stem}.mp4"
     if args.silent or not any(b["audio"] for b in plan):
         video.replace(final)
     else:
@@ -440,6 +502,17 @@ def main():
                                                  for i, (a, z, c) in enumerate(srt, 1)), encoding="utf-8")
     save_json(OUT / "plan.json", [{k: b[k] for k in ("name", "say", "dur", "focus")} for b in plan])
     print(f"{final}  {total:.1f}s")
+
+
+    return final, total, plan
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--silent", action="store_true")
+    ap.add_argument("--scale", type=float, default=1.0)
+    args = ap.parse_args()
+    produce(beats(compute()), OUT, "quant-edu-v3-demo", args.silent, args.scale)
 
 
 if __name__ == "__main__":

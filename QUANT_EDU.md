@@ -35,7 +35,8 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
   - Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_04_tiktok_v2.py` trong môi trường đã cài VieNeu. Video, thumbnail, phụ đề, caption TikTok và phiếu QA xuất vào `social-output/04-compound-returns-tiktok-v2/`. [Storyboard bản cột](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok/storyboard.md)
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?
 - [ ] **06** Một chiến lược lãi 12% có thực sự thắng thị trường?
-- [ ] **07** Bán khống tạo ra lãi và lỗ như thế nào?
+- [ ] **07** Đọc CSV với pandas và đặt ngày giao dịch làm chỉ mục · [Kịch bản và tham số](.claude/skills/quantik-video-factory/episodes/07-pandas-csv-date-index.json)
+  - Dựng bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_07.py` (định dạng v3, 60 fps). Video, phụ đề, caption và số liệu xuất vào `social-output/07-pandas-csv-date-index/`.
 - [ ] **08** Đọc giá bid, giá ask và tính chi phí từ chênh lệch mua bán
 - [ ] **09** Bấm mua ngay thì lệnh thực sự khớp ở giá nào?
 - [ ] **10** Dùng đòn bẩy 2x, một phiên giảm 5% ảnh hưởng đến vốn ra sao?
@@ -45,7 +46,7 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
 Dùng Python và pandas để lấy, làm sạch, ghép và tái tạo dữ liệu. Xử lý cổ tức, chia tách, thời điểm công bố thông tin và thiên lệch sống sót.
 
 - [ ] **11** Lấy bộ dữ liệu giá đầu tiên bằng Python
-- [ ] **12** Đọc CSV với pandas và đặt ngày giao dịch làm chỉ mục
+- [ ] **12** Bán khống tạo ra lãi và lỗ như thế nào?
 - [ ] **13** Xử lý dòng trùng, dữ liệu thiếu và mức giá bất thường
 - [ ] **14** Ghép dữ liệu của nhiều tài sản có lịch giao dịch khác nhau
 - [ ] **15** Giá điều chỉnh xử lý cổ tức và chia tách cổ phiếu ra sao?
