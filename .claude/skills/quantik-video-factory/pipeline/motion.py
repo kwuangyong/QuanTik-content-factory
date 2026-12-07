@@ -16,8 +16,9 @@ Principles behind them: docs/research/playbook-4-truc-quan-toan-hoc.md
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 import frames as F
 from core import H, THEME as T, W, font
@@ -37,6 +38,8 @@ def _lerp(a, b, k):
 
 
 def _rgba(c, a=255):
+    if isinstance(c, str):
+        c = ImageColor.getrgb(c)
     return (*c[:3], int(a))
 
 
@@ -59,10 +62,13 @@ def write_on(img, pts, p, color=None, width=6, tip=True):
     d.line(out, fill=color, width=width, joint="curve")
     end = out[-1]
     if tip and p < 1:
-        glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((end[0] - 18, end[1] - 18, end[0] + 18, end[1] + 18), fill=_rgba(color, 150))
-        img.paste(glow.filter(ImageFilter.GaussianBlur(8)), (0, 0), glow.filter(ImageFilter.GaussianBlur(8)))
-        d.ellipse((end[0] - 6, end[1] - 6, end[0] + 6, end[1] + 6), fill=(255, 255, 255))
+        r = width * 3
+        glow = Image.new("RGBA", (r * 4, r * 4), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((r, r, 3 * r, 3 * r), fill=_rgba(color, 150))
+        glow = glow.filter(ImageFilter.GaussianBlur(r / 2))
+        img.alpha_composite(glow, (int(end[0] - 2 * r), int(end[1] - 2 * r))) if img.mode == "RGBA" else \
+            img.paste(glow, (int(end[0] - 2 * r), int(end[1] - 2 * r)), glow)
+        d.ellipse((end[0] - width, end[1] - width, end[0] + width, end[1] + width), fill=(255, 255, 255))
     return end
 
 
@@ -130,14 +136,14 @@ def brace(img, x0, x1, y, p, label="", color=None, below=True, size=34):
 
 
 # ---------------------------------------------------------------- attention
-def spotlight(img, box, p, dim=0.62, radius=26):
+def spotlight(img, box, p, dim=0.62, radius=26, shade=None):
     """Dim everything outside box (focus on what the voice is talking about)."""
     a = int(255 * dim * F.ease_in_out(p))
     if a <= 0:
         return
     mask = Image.new("L", img.size, a)
     ImageDraw.Draw(mask).rounded_rectangle(box, radius, fill=0)
-    img.paste(Image.new("RGB", img.size, T["bg"]), (0, 0), mask.filter(ImageFilter.GaussianBlur(10)))
+    img.paste(Image.new("RGB", img.size, shade or T["bg"]), (0, 0), mask.filter(ImageFilter.GaussianBlur(10)))
     ImageDraw.Draw(img).rounded_rectangle(box, radius, outline=_rgba(ROLE["signal"]), width=3)
 
 
@@ -167,6 +173,11 @@ def fade_in_up(img, im, xy, p, rise=40):
 
 
 # ---------------------------------------------------------------- colour-coded formulas
+@lru_cache(maxsize=256)
+def _math(tex, size, color):
+    return F.math_img(tex, size, color)
+
+
 def color_terms(img, terms, xy, p, size=70, active=None):
     """terms: list of (latex, role). Terms appear left to right; `active` index gets full colour,
     returns per-term boxes; others drop to muted once something is active -> the eye follows the narration."""
@@ -176,7 +187,7 @@ def color_terms(img, terms, xy, p, size=70, active=None):
     for i, (tex, role) in enumerate(terms):
         lit = active is None or i == active
         col = ROLE[role] if lit else ROLE["context"]
-        imgs.append(F.math_img(tex, size, "#%02x%02x%02x" % col[:3]))
+        imgs.append(_math(tex, size, "#%02x%02x%02x" % col[:3]))
     total = sum(im.width for im in imgs)
     x = x - total / 2
     hmax = max(im.height for im in imgs)
