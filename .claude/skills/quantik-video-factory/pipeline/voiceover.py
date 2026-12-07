@@ -1,7 +1,7 @@
 """Vietnamese voice-over. Tries engines in order and reports which one was used.
 
   vieneu  — VieNeu-TTS v3 Turbo, Hải Đăng (nam miền Bắc). Default for Vietnamese episodes (voice "haidang").
-  edge    — Microsoft Edge neural voices (vi-VN-HoaiMyNeural / vi-VN-NamMinhNeural). Best quality, needs Internet.
+  edge    — Microsoft Edge neural voices: Vietnamese female (HoaiMy) and English. Needs Internet.
   gtts    — Google Translate TTS. Needs Internet.
   espeak  — espeak-ng offline, robotic; last resort before silence.
   silent  — no voice; scene length estimated from text so subtitles carry the message.
@@ -23,13 +23,13 @@ from pathlib import Path
 from core import BRAND, LANG
 from vieneu_voice import LABEL as VIENEU_LABEL, speak as _vieneu
 
-VOICES = {"female": "vi-VN-HoaiMyNeural", "male": "vi-VN-NamMinhNeural", "male-deep": "vi-VN-NamMinhNeural"}
-# voice profile → (edge voice, rate, pitch). Default for every video: deep male narrator (owner's choice, 11/2026).
-# QT_RATE / QT_PITCH env vars still override.
-PROFILES = {"male-deep": ("vi-VN-NamMinhNeural", "-5%", "-12Hz"), "male": ("vi-VN-NamMinhNeural", "+0%", "+0Hz"),
-            "female": ("vi-VN-HoaiMyNeural", "+0%", "+0Hz")}
-DEFAULT_VOICE = "haidang"      # Vietnamese default: Hải Đăng via VieNeu (owner's choice, 12/2026)
-EDGE_DEFAULT = "male-deep"     # used for English episodes and when an Edge engine is forced
+# Vietnamese male voice = Hải Đăng (VieNeu) only; the old Edge "nam trầm" (NamMinh) profile was removed (owner, 12/2026).
+# Edge stays for the optional female voice and for English episodes. QT_RATE / QT_PITCH env vars still override.
+VOICES = {"female": "vi-VN-HoaiMyNeural"}
+PROFILES = {"female": ("vi-VN-HoaiMyNeural", "+0%", "+0Hz")}
+DEFAULT_VOICE = "haidang"
+VIENEU_VOICES = {None, "haidang", "male", "male-deep"}   # male names in Vietnamese all map to Hải Đăng
+EDGE_DEFAULT = "female"        # Vietnamese voice when an Edge-family engine is forced
 
 
 # English episodes ("lang": "en"): same profile names, US voices.
@@ -38,10 +38,11 @@ PROFILES_EN = {"male-deep": ("en-US-ChristopherNeural", "+0%", "-5Hz"), "male": 
 
 
 def profile(voice):
-    if voice in (None, DEFAULT_VOICE):
-        voice = EDGE_DEFAULT
     if LANG["code"] == "en":
+        voice = "male-deep" if voice in (None, DEFAULT_VOICE) else voice
         return PROFILES_EN.get(voice, (voice, "+0%", "+0Hz"))
+    if voice in VIENEU_VOICES:
+        voice = EDGE_DEFAULT
     return PROFILES.get(voice, (VOICES.get(voice, voice), "+0%", "+0Hz"))
 AUTO_ENGINES = ["edge", "gtts", "espeak", "silent"]
 ENGINES = ["vieneu", *AUTO_ENGINES]
@@ -155,7 +156,7 @@ def synth(text, dst, engine="auto", voice=DEFAULT_VOICE, rate=None):
     """Write dst (wav). Returns (engine_used, seconds, errors). engine_used == 'silent' means no file was written."""
     errors = []
     say = speakable(text)
-    if engine == "vieneu" or (engine == "auto" and voice in (None, DEFAULT_VOICE) and LANG["code"] != "en"):
+    if engine == "vieneu" or (engine == "auto" and voice in VIENEU_VOICES and LANG["code"] != "en"):
         _vieneu(say, dst)
         return "vieneu", duration_of(dst), errors
     order = AUTO_ENGINES if engine == "auto" else [engine]
@@ -200,7 +201,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("text"); ap.add_argument("out")
     ap.add_argument("--engine", default="auto", choices=["auto"] + ENGINES)
-    ap.add_argument("--voice", default=DEFAULT_VOICE, help="haidang (mặc định, VieNeu) | male-deep | male | female | edge voice id")
+    ap.add_argument("--voice", default=DEFAULT_VOICE, help="haidang (mặc định, VieNeu Hải Đăng) | female | edge voice id; tiếng Anh: male-deep | male | female")
     a = ap.parse_args()
     used, sec, errs = synth(a.text, a.out, a.engine, a.voice)
     print(json.dumps({"engine": used, "seconds": round(sec, 2), "errors": errs}, ensure_ascii=False))

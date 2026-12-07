@@ -62,7 +62,7 @@ Kiến trúc các trụ cột (1–4b + 5 dark-truth): `pillars/README.md`. Vai 
 
 - Python 3.10+, `pip install -r .claude/skills/quantik-video-factory/requirements.txt`, ffmpeg.
 - Video hướng dẫn cần thêm Node 20.9+ và Chromium cho Playwright.
-- Giọng mặc định tiếng Việt: Hải Đăng (nam miền Bắc), VieNeu-TTS v3 Turbo; lần chạy đầu tải mô hình từ Hugging Face. Tiếng Anh và tùy chọn `--voice male-deep|male|female` dùng Edge TTS.
+- Giọng mặc định tiếng Việt: Hải Đăng (nam miền Bắc), VieNeu-TTS v3 Turbo; lần chạy đầu tải mô hình từ Hugging Face. Giọng nữ tùy chọn (`--voice female`) và tập tiếng Anh dùng Edge TTS.
 - Mạng: `speech.platform.bing.com` (giọng đọc edge-tts), `quantik.io.vn`, `github.com` (clone `QuanTik---Design`),
   `trading.agr.vn` (dữ liệu thị trường cho trụ cột 3), `commons.wikimedia.org` + `upload.wikimedia.org` (ảnh có giấy phép mở;
   `thumb.wikimedia.org` nếu muốn tải trực tiếp, không bắt buộc).

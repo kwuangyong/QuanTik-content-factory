@@ -102,8 +102,8 @@ python images.py search "<tên>"; python images.py fetch "File:…" --id <id> --
 
 ## Giọng và hình (bổ sung)
 
-- Giọng mặc định đổi từ nữ (HoaiMy) sang **nam trầm** (`male-deep`) cho mọi lệnh. Giữ giọng nữ: `--voice female`.
-  Giọng trầm đọc chậm hơn 5% → video dài thêm vài giây; kiểm `max_seconds`.
+- Giọng mặc định tiếng Việt là **Hải Đăng** (nam miền Bắc, VieNeu-TTS v3 Turbo) cho mọi lệnh. Giọng Edge nam trầm
+  (NamMinh) đã bỏ; `--voice male` hoặc `male-deep` ở tập tiếng Việt cũng ra Hải Đăng. Giọng nữ: `--voice female`.
 - Mọi video (cả style cũ): phụ đề karaoke, chuyển cảnh mờ dần. Style trụ cột mới: biểu tượng cho cảnh chữ, chữ hiện từng
   từ, chấm tiến trình chương (`pipeline/pictos.py`, `pillar_scenes.py`).
 

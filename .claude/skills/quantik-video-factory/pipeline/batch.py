@@ -398,7 +398,7 @@ def main():
     ap.add_argument("--episode", action="append", default=[], help="episode JSON (needs topic + style)")
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--voice-engine", default="auto", choices=["auto"] + V.ENGINES)
-    ap.add_argument("--voice", default=V.DEFAULT_VOICE, help="haidang (mặc định, VieNeu Hải Đăng) | male-deep | male | female | edge voice id; "
+    ap.add_argument("--voice", default=V.DEFAULT_VOICE, help="haidang (mặc định, VieNeu Hải Đăng) | female | edge voice id; tiếng Anh: male-deep | male | female; "
                                                        "episode \"lang\": \"en\" dùng giọng en-US cùng tên")
     ap.add_argument("--music", default=None, help="path to a licensed track, 'drone' (synth dark bed), or 'none'")
     ap.add_argument("--scale", type=float, default=1.0, help="0.5 = fast 540x960 preview")

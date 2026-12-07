@@ -77,7 +77,7 @@ Lấy từ `video_defaults.hook` của từng mô hình; số trong hook là pla
 
 ## Quiz TikTok tiếng Việt
 
-Tập Variance đưa hai độ lệch khỏi mức trung bình lên màn hình từ khung đầu. Người xem chọn hai hoặc bốn. Cảnh lật đáp án ghép các viên gạch thành hai ô vuông, diện tích 4 và 16, để minh họa phần đóng góp của mỗi độ lệch khi tính phương sai. Lời đọc nam trầm đồng bộ với cảnh hỏi và đáp án.
+Tập Variance đưa hai độ lệch khỏi mức trung bình lên màn hình từ khung đầu. Người xem chọn hai hoặc bốn. Cảnh lật đáp án ghép các viên gạch thành hai ô vuông, diện tích 4 và 16, để minh họa phần đóng góp của mỗi độ lệch khi tính phương sai. Lời đọc giọng Hải Đăng đồng bộ với cảnh hỏi và đáp án.
 
 `episodes/04-variance-quiz.json` lưu lời thoại và dữ kiện. Từ thư mục skill, chạy lệnh sau với file video gốc để thay đoạn mở và xuất bản MP4 mới vào `social-output/04-variance/`.
 
