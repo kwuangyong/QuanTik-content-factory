@@ -27,7 +27,7 @@ episodes/                episode JSON đã viết (ghi đè mặc định của 
 ```
 
 
-> **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` ở gốc repo (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
+> **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` ở gốc repo (cách mở video, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
 
 > Khi dựng một tập Quant Edu, đọc [quy trình nhóm sản xuất](../../../docs/quy-trinh-san-xuat-quant-edu.md) để phân vai Terra, Sol và Astra, tra sprite mascot của chủ kênh và bàn giao qua từng mốc duyệt.
 
@@ -86,7 +86,7 @@ Quy tắc viết lời — mỗi quy tắc đều có lý do:
 - Hook gây tò mò bằng nghịch lý hoặc quan sát có thật, không bằng lời hứa lãi. Tham khảo `knowledge/hooks.md`; ưu tiên hook đã kiểm chứng.
 - Kết bằng giới hạn của mô hình hoặc một câu mang về được. Không bao giờ chuyển thành lời khuyên mua/bán.
 - Thẻ cuối luôn là CTA theo dõi kênh (like, follow QuanTik để học quant mỗi ngày), pipeline tự gắn; trường `cta` trong kiến thức chỉ còn là câu dẫn link trong caption.
-- Hook cho TikTok giáo dục quant tiếng Việt mặc định là quiz ngắn. Đặt một tình huống cụ thể, hiện đủ dữ kiện và hai lựa chọn hợp lý từ khung đầu. Dùng từ quen thuộc. Cho một nhịp để đoán, lật đáp án bằng phép tính hoặc chart tự vẽ, rồi mới gọi tên khái niệm. Xem tập Variance trong [kho hook](knowledge/hooks.md).
+- Chọn một trong [7 cách mở video](knowledge/hooks.md#7-cách-mở-video). Với bài hướng dẫn thực hành, có thể cho xem kết quả và nêu chủ đề trong ba giây đầu. Dùng lỗi quen thuộc hoặc phát hiện bất ngờ ở đoạn giữa. Nếu chọn quiz, hiện đủ dữ kiện và hai lựa chọn từ khung đầu, chừa một nhịp để người xem đoán và giải bằng phép tính hoặc hình.
 - CTA quảng bá: chỉ nói tính năng đúng như `identity.md`. Nhắc giá gói thì đối chiếu https://quantik.io.vn/plans trước, vì ưu đãi có thể đã đổi.
 
 ### 4. Dựng
