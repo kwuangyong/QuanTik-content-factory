@@ -39,13 +39,17 @@ chk("Phụ đề ≤ 62 ký tự mỗi dòng, 1 dòng", mx <= 66, f"dài nhất 
 chk("Khoảng dừng ở câu đố", True, "3 giây sau 'Bạn ký hay trả về?' và sau câu hỏi về cột ngày; nhạc tắt trong khoảng dừng")
 chk("Thumbnail 16:9 'SAO NÓ BIẾT?' có file", (OUT / "thumbnail.png").exists(), "thumbnail.png 1920x1080, bản 168x94 để kiểm tra đọc nhỏ")
 not_checked = ["Chưa nghe bằng tai: nhịp giọng, phát âm số tiếng Việt (ví dụ 'một trăm linh hai'), tiếng thẻ/SFX, độ to nhạc so với giọng",
-               "Chưa xem toàn bộ video bằng mắt, chỉ xem khung chọn lọc",
+               "Chưa xem toàn bộ video bằng mắt: mới xem 24 khung rải đều trong bản MP4 thật",
                "Chưa kiểm khả năng đọc trên điện thoại thật (mới kiểm cỡ chữ: phụ đề 50px, số bảng ≥ 40px trên 1080p)",
                "Chưa xác minh công cụ khai báo AI/nội dung tổng hợp của YouTube",
                "Giấy phép mô hình VieNeu-TTS v3 Turbo và pháp lý theo docs/research/youtube-long-quant-edu/ke-hoach-cuoi.md chưa được chủ kênh chốt"]
-todo = ["Phòng, máy, thẻ, khay, đồng hồ, hồ sơ là khối TẠM, chờ ảnh Codex (PIXEL-REQUESTS.md, CODEX-PROMPT-PIXEL.md)",
-        "Mascot chỉ có 4 tư thế gốc: chưa biểu cảm, chưa khẩu hình, chưa ngồi bàn, chưa bấm Gửi",
-        "Thiếu hình đồng nghiệp (avatar) trong cảnh tin nhắn",
+todo = ["Đã tích hợp ảnh Codex A01–A09 (phòng, máy, đầu đọc thẻ, thẻ, khay, mascot 13 tư thế, mascot ngồi, đồng nghiệp, phong bì, hồ sơ, đèn kiểm tra, dấu duyệt, tờ che)",
+        "Chưa dùng: monitor-frame, board-frame, icons-16, fx-sheet (có trong assets/pixel nhưng chưa có chỗ đặt trong storyboard hiện tại)",
+        "Khẩu hình đồng bộ giọng chỉ chạy ở tư thế đứng gốc (idle); các tư thế khác là ảnh tĩnh, chưa có khẩu hình riêng",
+        "Chưa có chuyển động nhân vật giữa các tư thế (đổi tư thế là cắt thẳng, chưa có khung chuyển)",
+        "Cảnh 3, 5, 7 là cảnh học thuật toàn khung bằng code (không phòng, không mascot) theo chuẩn repo; nếu muốn mascot ở các cảnh này cần quyết định bố cục",
+        "Cảnh 1: đồng hồ chạy bằng code (vạch và kim); mặt đồng hồ là ảnh Codex",
+        "Phông phòng có toà nhà cao tầng trông giống một địa danh thật ngoài cửa sổ: cần chủ kênh xem có chấp nhận (không có tên, không logo)",
         "Ba điểm kịch bản cần Codex xem: 'bốn ngày giảm cạnh nhau'; chuyển trước/sau phí ở 03:40; số 14.832 và 36,8% chưa có trong lời đọc",
         "Hai biểu đồ cảnh 6 dùng hai thang dọc khác nhau (bản cũ theo 40.320, bản sửa theo cột cao nhất), cần nhãn thang rõ hơn"]
 (OUT / "qa.json").write_text(json.dumps({"duration_s": dur, "lufs": I, "true_peak": TP, "checks": checks, "not_checked": not_checked, "todo": todo}, ensure_ascii=False, indent=1), encoding="utf-8")
