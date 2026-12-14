@@ -2,6 +2,24 @@
 
 *QuanTik · Quant Edu Long · Bản thu âm. Mốc dựng dự kiến. Chữ nghiêng dành cho ê-kíp. Nhãn “Dữ liệu mô phỏng” luôn hiện. Hình bìa chia đôi cùng một buổi sáng, cùng giá 100. Máy chọn “THAM GIA” bên trái, “ĐỨNG NGOÀI” bên phải. Chữ lớn “SAO NÓ BIẾT?”.*
 
+## Mở bài · Câu chuyện bơ Bangladesh (≈50 giây, thêm ở đầu video)
+
+*Chèn trước cảnh “00:00”. Lời đọc nằm trong loi-hook.txt, nguồn trong hook-nguon.md. Mọi mốc thời gian phía dưới dịch lùi đúng bằng độ dài phần mở bài. Đồ thị là minh họa, luôn có nhãn “ĐỒ THỊ MINH HỌA”.*
+
+Có một công thức giải thích được chín mươi chín phần trăm biến động của chỉ số chứng khoán S&P 500. Đoán thử xem nguyên liệu của nó là gì?
+
+*Dừng hai giây, không nhạc.*
+
+Không phải lãi suất. Không phải lợi nhuận doanh nghiệp. Mà là bơ. Sản lượng bơ ở Bangladesh.
+
+Riêng bơ đã giải thích khoảng bảy mươi lăm phần trăm. Thêm sản lượng phô mai ở Mỹ, lên chín mươi lăm. Thêm số lượng cừu ở Mỹ và Bangladesh, lên chín mươi chín.
+
+Người tìm ra nó là David Leinweber, một nhà nghiên cứu định lượng. Và ông làm vậy như một trò đùa. Ông muốn chứng minh rằng, cho máy tính đủ dữ liệu để lục, nó gần như luôn tìm ra một quy luật hoàn hảo cho quá khứ. Kể cả khi quy luật đó là bơ và cừu.
+
+Đó là cách thứ nhất để một backtest nói dối: lục tìm quá nhiều. Hôm nay mình sẽ cho bạn thấy cách thứ hai, khó thấy hơn nhiều: nhìn trộm tương lai.
+
+Mình vừa tạo ra một thuật toán không cần bơ, cũng không cần cừu. Nó biết trước tương lai.
+
 ## 00:00 · Đổi buổi chiều, viết lại buổi sáng
 
 *Chia đôi khung hình. Đồng hồ cùng chạy tới lúc mở cửa. Bảng bên trái đóng ở 102. Gõ 99 vào đúng một ô ở bảng bên phải. Cho khán giả thấy quyết định đầu ngày đổi ngay lập tức.*

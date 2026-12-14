@@ -128,3 +128,29 @@
 3. A10–A12 (P2).
 
 Khối tạm (Claude Code dựng bằng hình chữ nhật pixel, gắn nhãn `TẠM`) dùng cho tới khi ảnh về: nền phòng, máy, thẻ, khay, đạo cụ. Mascot **không** được thay bằng khối tạm: dùng sprite gốc.
+
+
+---
+
+## Bổ sung A13–A15 · Cảnh mở bài (câu chuyện bơ Bangladesh)
+
+Cảnh mở mới (xem `loi-hook.txt`, `hook-nguon.md`) đang dùng icon pixel TẠM vẽ bằng code (khối vàng, tam giác, vòng tròn). Nhờ Codex vẽ bản đẹp, cùng phong cách hi-bit và quy ước chung ở đầu file (không chữ, nền trong suốt, alpha nhị phân).
+
+### A13 · Ba nguyên liệu của "công thức"
+- **Tên file:** `hook-butter.png`, `hook-cheese.png`, `hook-sheep.png`
+- **Nội dung:** một thỏi bơ (có dao cắt bơ), một miếng phô mai có lỗ, một con cừu đứng nhìn nghiêng. Vật thể đơn, dễ nhận ra khi thu nhỏ.
+- **Kích thước:** mỗi file 48×36 (logic), nền trong suốt. Điểm neo: đáy giữa.
+- **Khung:** 1 ảnh tĩnh mỗi file. Nếu làm được, thêm `hook-sheep-sheet.png` 4 khung 48×36 (đứng, nhai, quay đầu, chớp mắt).
+- **Màu:** bơ vàng nhạt, phô mai cam vàng, cừu trắng kem. Không dùng cam #ff914d, xanh #67d6a5, hồng #f08088 (màu nghĩa của video).
+
+### A14 · Màn hình đồ thị cũ (CRT thập niên chín mươi)
+- **Tên file:** `hook-crt-frame.png`
+- **Nội dung:** màn hình CRT hoài cổ, **vùng hiển thị trong suốt** để chèn đồ thị minh họa, đế và dây cáp. Cảm giác máy tính của quỹ đầu tư thập niên 90.
+- **Kích thước:** 320×240, vùng hiển thị trong suốt 256×176 từ (32,24). Nền trong suốt.
+
+### A15 · Bìa báo cáo nghiên cứu
+- **Tên file:** `hook-paper.png`
+- **Nội dung:** một xấp giấy ghim góc, trang trên để trống (chồng tên bài báo bằng chữ). Không vẽ chữ.
+- **Kích thước:** 200×150, nền trong suốt.
+
+Lưu ý: không vẽ khuôn mặt hay chân dung người thật (David Leinweber). Cảnh mở chỉ dùng thẻ tên bằng chữ.

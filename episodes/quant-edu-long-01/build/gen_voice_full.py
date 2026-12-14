@@ -16,16 +16,25 @@ def sentences(p):
 def dur(f):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout)
 
-paras = [p.strip() for p in (HERE / "loi-doc.txt").read_text(encoding="utf-8").split("\n\n") if p.strip()]
-index = []
-for i, p in enumerate(paras):
-    ss = sentences(p)
-    for j, s in enumerate(ss):
-        f = OUT / f"p{i:02d}_s{j}.wav"
-        if not f.exists():
-            spoken = s.replace("“", "").replace("”", "").replace("…", "...")
-            v.speak(spoken, f)
-        index.append({"p": i, "s": j, "text": s, "file": f.name, "dur": dur(f)})
-        print(i, j, round(index[-1]["dur"], 2), s[:50], flush=True)
-(OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
-print("tổng", round(sum(x["dur"] for x in index), 1), "s;", v.LABEL)
+# cách đọc ngữ âm cho tên riêng / ký hiệu tiếng Anh (chỉ dùng cho TTS, phụ đề vẫn giữ nguyên chữ)
+PHONETIC = {"S&P 500": "ét-en-pi năm trăm", "David Leinweber": "Đây-vít Lai-oai-bơ"}
+def tts_text(s):
+    s = s.replace("“", "").replace("”", "").replace("…", "...")
+    for a, b in PHONETIC.items(): s = s.replace(a, b)
+    return s
+
+def run(src, prefix, outname):
+    paras = [p.strip() for p in (HERE / src).read_text(encoding="utf-8").split("\n\n") if p.strip()]
+    index = []
+    for i, p in enumerate(paras):
+        for j, s in enumerate(sentences(p)):
+            f = OUT / f"{prefix}{i:02d}_s{j}.wav"
+            if not f.exists(): v.speak(tts_text(s), f)
+            index.append({"p": i, "s": j, "text": s, "file": f.name, "dur": dur(f)})
+            print(prefix, i, j, round(index[-1]["dur"], 2), s[:50], flush=True)
+    (OUT / outname).write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    return index
+
+hook = run("loi-hook.txt", "h", "index_hook.json")
+main = run("loi-doc.txt", "p", "index.json")
+print("tổng", round(sum(x["dur"] for x in hook + main), 1), "s;", v.LABEL)

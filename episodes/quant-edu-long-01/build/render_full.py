@@ -57,7 +57,19 @@ LEAD0, LEAD, GAP_S, GAP_P, ENDCARD = 0.6, 0.8, 0.22, 0.45, 5.0
 SENT = {}      # (p, s) -> (start, end, text)
 PST, PEN = {}, {}
 SPEECH = []    # (start, file)
+# --- phần mở bài (loi-hook.txt, giọng h*.wav): câu chuyện bơ Bangladesh ---
+HIDX = json.loads((VOICE / "index_hook.json").read_text(encoding="utf-8")) if (VOICE / "index_hook.json").exists() else []
+HSENT, HPST, HPEN = {}, {}, {}
+EXTRA_H = {0: 2.0}; EXTRA_HS = {(1, 1): 0.7}      # khoảng dừng cho người xem đoán; nhịp trước "Mà là bơ"
 t = LEAD0
+for hp in sorted({x["p"] for x in HIDX}):
+    HPST[hp] = t
+    for x in [y for y in HIDX if y["p"] == hp]:
+        HSENT[(hp, x["s"])] = (t, t + x["dur"], x["text"]); SPEECH.append((t, x["file"])); t += x["dur"] + GAP_S + EXTRA_HS.get((hp, x["s"]), 0)
+    t += -GAP_S + GAP_P; HPEN[hp] = t - GAP_P
+    t += EXTRA_H.get(hp, 0)
+HOOK_END = HPEN[max(HPEN)] if HIDX else 0.0
+t = (HOOK_END + 1.0 if HIDX else 0.0) + LEAD0      # p0 bắt đầu; cảnh 1 mở sớm LEAD0 giây
 for p in range(44):
     if p in [a for a, b in SCENE_PARAS[1:]]: t += LEAD
     items = [x for x in IDX if x["p"] == p]
@@ -69,13 +81,16 @@ for p in range(44):
 VOICE_END = PEN[43] if IDX else 0
 DUR = VOICE_END + ENDCARD
 SCENE_T = []
+if HIDX: SCENE_T.append((0, PST[0] - LEAD0))
 for si, (a, b) in enumerate(SCENE_PARAS):
-    st = 0 if si == 0 else PST[a] - LEAD
+    st = (PST[0] - LEAD0) if si == 0 else PST[a] - LEAD
     en = DUR if si == len(SCENE_PARAS) - 1 else PST[SCENE_PARAS[si + 1][0]] - LEAD
     SCENE_T.append((st, en))
 def _k(p, s):
     while (p, s) not in SENT and s > 0: s -= 1       # đoạn ít câu hơn cue: lùi về câu cuối có thật
     return (p, s)
+def HS(p, s=0): return HSENT[(p, min(s, max(k[1] for k in HSENT if k[0] == p)))][0]
+def HSE(p, s=0): return HSENT[(p, min(s, max(k[1] for k in HSENT if k[0] == p)))][1]
 def S(p, s=0): return SENT[_k(p, s)][0]
 def SE(p, s=0): return SENT[_k(p, s)][1]
 def seg(t, a, b): x = max(0.0, min(1.0, (t - a) / (b - a) if b > a else 1.0)); return x * x * (3 - 2 * x)
@@ -271,6 +286,108 @@ def label_sim(d): txt(d, (40, 30), "DỮ LIỆU MÔ PHỎNG", F_(26, True), DIM,
 
 # ================= CÁC CẢNH =================
 # mỗi cảnh: f(t, F) với t = giây tuyệt đối. Dùng S(p,s)/SE(p,s)/PST[p]/PEN[p] làm cue.
+# ================= CẢNH MỞ: câu chuyện bơ Bangladesh =================
+def _icon(kind):
+    im = Image.new("RGBA", (24, 18), (0, 0, 0, 0)); d = ImageDraw.Draw(im); O = (70, 46, 20, 255)
+    if kind == "butter":
+        d.rectangle([2, 5, 21, 14], fill=(255, 214, 102, 255), outline=O); d.rectangle([3, 6, 20, 7], fill=(255, 238, 160, 255)); d.rectangle([19, 8, 20, 13], fill=(222, 172, 60, 255))
+        d.rectangle([4, 2, 9, 4], fill=(200, 200, 205, 255), outline=(90, 90, 100, 255))
+    elif kind == "cheese":
+        d.polygon([(1, 14), (22, 14), (22, 4)], fill=(255, 200, 70, 255), outline=O); d.rectangle([2, 12, 21, 13], fill=(240, 170, 40, 255))
+        for x, y in ((10, 11), (15, 9), (18, 12)): d.ellipse([x, y, x + 2, y + 2], fill=(214, 150, 30, 255))
+    elif kind == "sheep":
+        for cx, cy in ((7, 8), (11, 6), (15, 8), (11, 10), (8, 11), (14, 11)): d.ellipse([cx - 4, cy - 3, cx + 4, cy + 3], fill=(245, 244, 238, 255), outline=(150, 148, 140, 255))
+        d.rectangle([16, 7, 21, 12], fill=(70, 58, 56, 255)); d.rectangle([18, 8, 19, 9], fill=(240, 240, 240, 255))
+        d.rectangle([7, 13, 8, 17], fill=(70, 58, 56, 255)); d.rectangle([14, 13, 15, 17], fill=(70, 58, 56, 255))
+    return im
+def _glyph(col, row, scale=5):
+    return A("icons-16.png").crop((col * 16, row * 16, col * 16 + 16, row * 16 + 16)).resize((16 * scale, 16 * scale), Image.Resampling.NEAREST)
+
+_hr = np.random.default_rng(11); _N = 64
+_SP = np.cumsum(_hr.normal(0.25, 1.0, _N)); _SP = (_SP - _SP.min()) / (_SP.max() - _SP.min())
+_BT = np.cumsum(_hr.normal(0.0, 1.0, _N)); _BT = (_BT - _BT.min()) / (_BT.max() - _BT.min())
+def _line(d, ser, x0, y0, w, h, upto, col, width):
+    n = max(2, int(len(ser) * upto)); pts = [(x0 + w * i / (len(ser) - 1), y0 + h * (1 - ser[i])) for i in range(n)]
+    if len(pts) >= 2: d.line(pts, fill=col, width=width, joint="curve")
+    return pts[-1]
+def _kf(t, ks): return float(np.interp(t, [k[0] for k in ks], [k[1] for k in ks]))
+
+def scene_hook(t, F):
+    bg_room(F, False, None, 0, dim=.62); d = F.d; label_sim(d)
+    # mascot dẫn chuyện
+    pose = "chin" if t < HS(1, 2) else "surprise" if t < HPST[2] else "point" if t < HPST[3] else "finger" if t < HPST[4] else "offer" if t < HPST[5] else "surprise"
+    F.mascot(pose, 110, 500, 190)
+    # ---------- giai đoạn 0-2: đồ thị minh họa ----------
+    if t < HPST[3]:
+        px0, py0, pw, ph = 520, 250, 1240, 470
+        panel(d, 420, 110, 1860, 830)
+        txt(d, (460, 150), "CHỈ SỐ S&P 500 và “CÔNG THỨC”", F_(32, True), INK, "lm")
+        d.line([px0, py0 + ph, px0 + pw, py0 + ph], fill=(150, 158, 154), width=3)
+        up = seg(t, HS(0, 0), HS(0, 0) + 3.0)
+        a = _kf(t, [(0, .03), (HS(2, 0) - .4, .03), (HS(2, 0) + .2, .75), (HS(2, 1), .75), (HS(2, 1) + .5, .15), (HS(2, 2), .15), (HS(2, 2) + .5, .03)])
+        fit = _SP + a * (_BT - _SP)
+        if up > 0:
+            _line(d, fit, px0, py0, pw, ph, up, ORANGE, 13); end = _line(d, _SP, px0, py0, pw, ph, up, INK, 4)
+        d.rectangle([460, 755, 500, 765], fill=INK); txt(d, (512, 760), "S&P 500 (minh họa)", F_(26), DIM, "lm")
+        d.rectangle([860, 755, 900, 765], fill=ORANGE); txt(d, (912, 760), "công thức (minh họa)", F_(26), DIM, "lm")
+        r2 = 1 - a / 3
+        if t >= HS(0, 0) + .6: 
+            txt(d, (1800, 160), f"ĐỘ KHỚP  {round(r2 * 100)}%", F_(46, True), ORANGE if r2 > .9 else INK, "rm")
+        # câu hỏi + nguyên liệu bị loại
+        if HS(0, 1) <= t < HPST[1]:
+            for i, c in enumerate((-1, 0, 1)): chip(d, (1020 + c * 330, 590), "?", F_(80, True), ORANGE, pad=40)
+        if HPST[1] <= t < HS(1, 2):
+            for i, (lab, tt) in enumerate((("LÃI SUẤT", HS(1, 0)), ("LỢI NHUẬN DOANH NGHIỆP", HS(1, 1)))):
+                if t >= tt:
+                    x = 1000 + (i - .5) * 760; chip(d, (x, 590), lab, F_(40, True), (160, 168, 164), pad=28)
+                    w = F_(40, True).getlength(lab); d.line([x - w / 2 - 28, 590, x + w / 2 + 28, 590], fill=ROSE, width=8)
+        # BƠ
+        if t >= HS(1, 2):
+            k = seg(t, HS(1, 2), HS(1, 2) + .35); sc = 5 + int(k * 3)
+            if t < HPST[2]: F.paste_ui(_icon("butter"), 1020 - 12 * sc, 470 - 9 * sc, sc); chip(d, (1020, 650), "SẢN LƯỢNG BƠ · BANGLADESH", F_(46, True), (255, 214, 102))
+        # xếp tầng nguyên liệu
+        if t >= HPST[2]:
+            items = [("butter", "bơ Bangladesh", "75%", HS(2, 0)), ("cheese", "phô mai Mỹ", "95%", HS(2, 1)), ("sheep", "cừu Mỹ + Bangladesh", "99%", HS(2, 2))]
+            for i, (kind, lab, pct, tt) in enumerate(items):
+                if t >= tt:
+                    x = 470 + i * 400
+                    F.paste_ui(_icon(kind), x, 840, 4); txt(d, (x + 110, 870), lab, F_(28, True), INK, "lm"); txt(d, (x + 110, 906), "→ " + pct, F_(30, True), ORANGE, "lm")
+    # ---------- giai đoạn 3: người và bài báo ----------
+    elif t < HPST[4]:
+        panel(d, 420, 110, 1860, 830)
+        k = seg(t, HPST[3], HPST[3] + .5)
+        txt(d, (1140, 220), "DAVID LEINWEBER", F_(76, True), INK, "mm")
+        txt(d, (1140, 296), "nhà nghiên cứu định lượng", F_(36), DIM, "mm")
+        d.rounded_rectangle([560, 360, 1720, 560], 16, fill=(24, 32, 29), outline=LINE, width=3)
+        txt(d, (1140, 420), "“Stupid Data Miner Tricks: Overfitting the S&P 500”", F_(38, True), INK, "mm")
+        txt(d, (1140, 484), "viết năm 1995 · đăng ở The Journal of Investing, 2007", F_(30), DIM, "mm")
+        if t >= HS(3, 1): chip(d, (1140, 630), "MỘT TRÒ ĐÙA", F_(50, True), ORANGE, pad=34)
+        if t >= HS(3, 2): txt(d, (1140, 730), "đủ dữ liệu để lục ⇒ luôn có “quy luật” cho quá khứ", F_(34, True), INK, "mm")
+        if t >= HS(3, 3):
+            for i, kind in enumerate(("butter", "sheep")): F.paste_ui(_icon(kind), 1070 + i * 110 - 10, 770, 3)
+        txt(d, (1140, 800), "Nguồn: nhiều nguồn thứ cấp; chưa đối chiếu bài gốc", F_(22), (120, 128, 124), "mm") if False else None
+    # ---------- giai đoạn 4: hai cách backtest nói dối ----------
+    elif t < HPST[5]:
+        txt(d, (1150, 150), "HAI CÁCH ĐỂ MỘT BACKTEST NÓI DỐI", F_(46, True), INK, "mm")
+        for i, (head, sub, col, tt, (gc, gr)) in enumerate((("CÁCH 1", "LỤC TÌM QUÁ NHIỀU", GREEN, HPST[4], (5, 0)), ("CÁCH 2", "NHÌN TRỘM TƯƠNG LAI", ORANGE, HS(4, 1), (0, 2)))):
+            if t < tt: continue
+            k = seg(t, tt, tt + .4); x0 = 440 + i * 740
+            panel(d, x0, 250, x0 + 700, 760, fill=(14, 20, 18), o=col)
+            F.paste_ui(_glyph(gc, gr, 9), x0 + 350 - 72, 300, 1)
+            txt(d, (x0 + 350, 500), head, F_(44, True), col, "mm"); txt(d, (x0 + 350, 580), sub, F_(38, True), INK, "mm")
+            txt(d, (x0 + 350, 660), "bơ và cừu" if i == 0 else "hôm nay", F_(32), DIM, "mm")
+    # ---------- giai đoạn 5: bản lề sang cảnh chính ----------
+    else:
+        dark(F, (8, 13, 11)); d = F.d; label_sim(d)
+        k = seg(t, HPST[5], HPST[5] + .5)
+        txt(d, (960, 360), "KHÔNG CẦN BƠ.  KHÔNG CẦN CỪU.", F_(70, True), INK, "mm")
+        if t >= HS(5, 1):
+            g = int(t * 14) % 3
+            txt(d, (960 + (g - 1) * 4, 560), "NÓ BIẾT TRƯỚC TƯƠNG LAI", F_(96, True), ORANGE, "mm")
+    # nhãn minh họa cố định
+    if t < HPST[3]: chip(d, (1140, 806), "ĐỒ THỊ MINH HỌA · KHÔNG PHẢI DỮ LIỆU THẬT", F_(22, True), (190, 198, 194), pad=14)
+
+
 def scene1(t, F):
     tA = SE(0, 0); tT = S(0, 1); tRW = tT + 1.1; tL = tT + 1.7; p2 = PST[2] - 0.2
     d = F.d
@@ -285,7 +402,7 @@ def scene1(t, F):
             else: fr = 1 if int(t * 4) % 2 else 0
             machine_sheet(F, mx, 372, fr)
             F.paste(A("clock-face.png"), mx - 48, 52)
-        if t < tA: hh = 8 + seg(t, 0, LEAD0 + 1.0)
+        if t < tA: hh = 8 + seg(t, PST[0] - LEAD0, PST[0] + 1.0)
         elif t < tT: hh = 9 + 6 * seg(t, tA, tT)
         elif t < tRW: hh = 15 - 6 * seg(t, tT + .6, tRW)
         else: hh = 9
@@ -307,8 +424,8 @@ def scene1(t, F):
             chip(d, (660, 880), "THAM GIA", F_(54, True), GREEN); chip(d, (1624, 880), "ĐỨNG NGOÀI", F_(54, True), ROSE)
         if S(1, 2) <= t: chip(d, (1624, 770), "Vì sao?", F_(40, True), ORANGE)
         if tT + .3 <= t < tT + .42: d.rectangle([0, 0, W, H], fill=(255, 145, 77, 60))
-        wk = t < LEAD0 + 1.0
-        if wk: F.mascot("walk%d" % (int(t * 7) % 2), -60 + 540 * seg(t, 0, LEAD0 + 1.0), 492, 200)
+        wk = t < PST[0] + 1.0
+        if wk: F.mascot("walk%d" % (int(t * 7) % 2), -60 + 540 * seg(t, PST[0] - LEAD0, PST[0] + 1.0), 492, 200)
         else:
             if t >= S(1, 2): pose, fl = "surprise", False
             elif t >= S(1, 0): pose, fl = "point", t < S(1, 1)
@@ -734,7 +851,7 @@ def audio(path):
         for k in (0, 2): add(music, t0 + k * beat, tri(root, int(.5 * sr)) * env(int(.5 * sr), .01, 4), .24); add(music, t0 + k * beat, thump(70), .08)
         for k in range(1, 8, 2): add(music, t0 + k * beat / 2, click(), .04)
     gain = np.ones(n) * 0.304                      # NHẠC NHỎ: 0,38 giảm thêm 20% theo yêu cầu
-    quiet = [(PEN[7], PEN[7] + 3.0), (PEN[41], PEN[41] + 3.0), (PEN[43] - 0.6, DUR)]
+    quiet = ([(HPEN[0], HPEN[0] + 2.0)] if HIDX else []) + [(PEN[7], PEN[7] + 3.0), (PEN[41], PEN[41] + 3.0), (PEN[43] - 0.6, DUR)]
     for a, b in quiet:
         ia, ib = int(a * sr), min(n, int(b * sr)); gain[ia:ib] *= 0.0
         f0 = max(0, ia - int(.5 * sr)); gain[f0:ia] *= np.linspace(1, 0, ia - f0)
@@ -748,7 +865,15 @@ def audio(path):
         for k, f in enumerate((1175, 1568, 2093)): add(sfx, tt + k * .06, bell(f, .5, 7), v)
     def flips(tt, k=8): [add(sfx, tt + .4 + i * .07, mix(click() * .9, blip(650, 420, .04, 40) * .35), .26) for i in range(k)]
     def whoo(tt, v=.14): add(sfx, tt, whoosh(.6), v)
-    ts0 = LEAD0
+    if HIDX:
+        pop(HS(0, 0) + .3, .14); [pop(HS(0, 1) + .3 + k * .35, .12) for k in range(3)]
+        pop(HS(1, 0), .14); pop(HS(1, 1), .14); add(sfx, HS(1, 1) + .1, blip(250, 150, .25, 9), .12)
+        add(sfx, HS(1, 2), thump(70), .3); chime(HS(1, 2), 523, .18); chime(HS(1, 2) + .08, 784, .16); spark(HS(1, 3), .1)
+        for k in range(3): chime(HS(2, k) + .1, (784, 988, 1319)[k], .15); pop(HS(2, k), .12)
+        pop(HPST[3], .16); chime(HS(3, 1), 988, .15); whoo(HS(3, 1), .1); pop(HS(3, 2), .15); spark(HS(3, 3) + .5, .08)
+        pop(HPST[4], .15); pop(HS(4, 1), .2); add(sfx, HS(4, 1) + .3, blip(1300, 150, .4, 4), .1)
+        whoo(HPST[5], .14); add(sfx, HS(5, 1), thump(60), .3); add(sfx, HS(5, 1) + .05, blip(1300, 200, .5, 3), .12); chime(HS(5, 1) + .1, 392, .12)
+    ts0 = PST[0] - LEAD0
     for k in range(8): add(sfx, ts0 + .08 + k * .14, mix(thump(110) * .6, click() * .5), .22)       # bước chân
     for k in range(9): add(sfx, ts0 + 1.0 + k * .12, blip(1000, 900, .05, 60), .05)
     whoo(S(0, 0) + 1.5); chime(S(0, 0) + 1.6, 784, .12)
@@ -791,10 +916,10 @@ def audio(path):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((a * 30000).astype("<i2").tobytes())
 
 # ================= PHỤ ĐỀ + KHUNG =================
-SCENES = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8]
+SCENES = ([scene_hook] if HIDX else []) + [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8]
 def caption_chunks():
     out = []
-    for (p, s_), (a, b, text) in sorted(SENT.items()):
+    for (p, s_), (a, b, text) in sorted(HSENT.items()) + sorted(SENT.items()):
         words = text.split(); chunks, cur = [], ""
         for w in words:
             tr = (cur + " " + w).strip()

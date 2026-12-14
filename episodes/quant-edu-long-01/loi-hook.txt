@@ -1,0 +1,11 @@
+Có một công thức giải thích được chín mươi chín phần trăm biến động của chỉ số chứng khoán S&P 500. Đoán thử xem nguyên liệu của nó là gì?
+
+Không phải lãi suất. Không phải lợi nhuận doanh nghiệp. Mà là bơ. Sản lượng bơ ở Bangladesh.
+
+Riêng bơ đã giải thích khoảng bảy mươi lăm phần trăm. Thêm sản lượng phô mai ở Mỹ, lên chín mươi lăm. Thêm số lượng cừu ở Mỹ và Bangladesh, lên chín mươi chín.
+
+Người tìm ra nó là David Leinweber, một nhà nghiên cứu định lượng. Và ông làm vậy như một trò đùa. Ông muốn chứng minh rằng, cho máy tính đủ dữ liệu để lục, nó gần như luôn tìm ra một quy luật hoàn hảo cho quá khứ. Kể cả khi quy luật đó là bơ và cừu.
+
+Đó là cách thứ nhất để một backtest nói dối: lục tìm quá nhiều. Hôm nay mình sẽ cho bạn thấy cách thứ hai, khó thấy hơn nhiều: nhìn trộm tương lai.
+
+Mình vừa tạo ra một thuật toán không cần bơ, cũng không cần cừu. Nó biết trước tương lai.

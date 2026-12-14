@@ -43,6 +43,7 @@ not_checked = ["Chưa nghe bằng tai: nhịp giọng, phát âm số tiếng Vi
                "Chưa kiểm khả năng đọc trên điện thoại thật (mới kiểm cỡ chữ: phụ đề 50px, số bảng ≥ 40px trên 1080p)",
                "Giấy phép VieNeu-TTS, pháp lý và khai báo nội dung AI trên YouTube: chủ kênh tự chốt thủ công (không thuộc phạm vi QA này)"]
 todo = ["Đã tích hợp ảnh Codex A01–A09 (phòng, máy, đầu đọc thẻ, thẻ, khay, mascot 13 tư thế, mascot ngồi, đồng nghiệp, phong bì, hồ sơ, đèn kiểm tra, dấu duyệt, tờ che)",
+        "Cảnh mở (câu chuyện bơ Bangladesh): icon bơ/phô mai/cừu là khối TẠM vẽ bằng code; đã thêm A13–A15 vào PIXEL-REQUESTS để Codex vẽ. Nguồn câu chuyện: hook-nguon.md (các số 75/95/99 và mốc 1995/2007 từ nguồn thứ cấp; CHƯA đọc bài gốc vì mạng chặn host của bản PDF). Cách đọc tên 'David Leinweber' của giọng chưa được nghe thử",
         "Chưa dùng: monitor-frame, board-frame, icons-16, fx-sheet (có trong assets/pixel nhưng chưa có chỗ đặt trong storyboard hiện tại)",
         "Khẩu hình đồng bộ giọng chỉ chạy ở tư thế đứng gốc (idle); các tư thế khác là ảnh tĩnh, chưa có khẩu hình riêng",
         "Chưa có chuyển động nhân vật giữa các tư thế (đổi tư thế là cắt thẳng, chưa có khung chuyển)",
