@@ -21,3 +21,5 @@ PNG, tọa độ tính từ góc trên trái mỗi ô, thứ tự trái sang ph�
 |card-reader-b.png|192×128|1|96,120|Máy xanh lam. Đèn và khe như A.|đã tự kiểm|
 |card-reader-a-sheet.png|768×128|4 ngang|96,120|Ô 192×128. Nghỉ, đọc, nhận, từ chối.|đã tự kiểm|
 |card-reader-b-sheet.png|768×128|4 ngang|96,120|Ô 192×128. Nghỉ, đọc, nhận, từ chối.|đã tự kiểm|
+|clock-face.png|96×96|1|48,48|Kim, số và vạch thêm khi dựng.|đã tự kiểm|
+|monitor-frame.png|220×150|1|20,16|Cửa sổ alpha 180×110 từ (20,16) đến (199,125).|đã tự kiểm|
