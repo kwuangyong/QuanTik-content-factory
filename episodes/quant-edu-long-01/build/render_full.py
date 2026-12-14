@@ -491,14 +491,14 @@ def scene6(t, F):
         shown = [x for x, tt in zip(digs, ts) if t >= tt]
         s_ = " × ".join(map(str, shown))
         if len(shown) == 8 and t >= ts[-1] + .5: s_ += " = " + vn(NPERM)
-        txt(d, (960, 520), s_, F_(64, True), ORANGE if len(shown) < 8 else GREEN, "mm")
+        txt(d, (960, 450), s_, F_(64, True), ORANGE if len(shown) < 8 else GREEN, "mm")
     # máy A/B
     if PST[28] <= t < PST[30]:
         for k, (cx, name, v, col) in enumerate(((560, "BẢN CŨ", 8, ORANGE), (1360, "BẢN SỬA", -5 if t < tr + .9 else 1, INK))):
-            panel(d, cx - 220, 480, cx + 220, 700, r=16, o=col)
-            txt(d, (cx, 520), name, F_(30, True), col, "mm")
-            txt(d, (cx, 610), sgn(v), F_(100, True), GREEN if v > 0 else ROSE, "mm")
-            if k == 1 and t >= tr + .9: txt(d, (cx, 675), "từ −5 thành +1", F_(26, True), ORANGE, "mm")
+            panel(d, cx - 220, 540, cx + 220, 760, r=16, o=col)
+            txt(d, (cx, 580), name, F_(30, True), col, "mm")
+            txt(d, (cx, 670), sgn(v), F_(100, True), GREEN if v > 0 else ROSE, "mm")
+            if k == 1 and t >= tr + .9: txt(d, (cx, 735), "từ −5 thành +1", F_(26, True), ORANGE, "mm")
     # chart
     if t >= PST[30]:
         k1 = seg(t, PST[30], PST[30] + 1.0); k2 = seg(t, S(30, 1), S(30, 1) + 1.6)
