@@ -32,3 +32,6 @@ PNG, tọa độ tính từ góc trên trái mỗi ô, thứ tự trái sang ph�
 |inspection-lamp-sheet.png|192×72|24 · 8×3|12,12|Mỗi cột một phiên. Hàng tắt, kiểm tra, đạt.|đã tự kiểm|
 |stamp-ok.png|96×96|1|26,55|Con dấu vùng (0,0) 50×56. Dấu mực ✓ tâm 72,72, cắt (50,50) 46×46.|đã tự kiểm|
 |board-frame.png|400×260|1|20,16|Mặt bảng xuyên alpha 360×200, hai chân, phấn và giẻ lau.|đã tự kiểm|
+|icons-16.png|128×48|24 · 8×3|8,8|✓, ✗, khóa, mở, cát, kính lúp, bút, lịch, thư, cờ, cảnh báo, phải, trái, vòng, xu, bánh răng, mắt, thoại. 6 ô cuối rỗng.|đã tự kiểm|
+|fx-sheet.png|384×184|26|tâm mỗi ô|Mỗi hàng từ x0. y0 bụi 4×8², y8 lóe 6×32², y40 sóng tăng 6×64², y104 sóng giảm 6×64², y168 xu 4×16².|đã tự kiểm|
+|thumb-bg.png|1920×1080|1|0,0|Hai nửa cùng phông sáng và bàn, vạch chia x960. Chưa ghép mascot, máy, giá, chữ.|đã tự kiểm|
