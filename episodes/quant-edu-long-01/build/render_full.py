@@ -47,6 +47,7 @@ assert sum(MOVES[::-1][i] for i in range(8) if i > 0 and MOVES[::-1][i - 1] > 0)
 MEAN_NEW = sum(p * c for p, c in zip(PTS, NEWC)) / NPERM
 def vn(n): return f"{n:,}".replace(",", ".")
 def sgn(n): return f"{n:+d}".replace("-", "−")
+def fmt1(x): return f"{x:.1f}".replace("-", "−").replace(".", ",")
 
 # ================= TIMELINE THEO GIỌNG THẬT =================
 IDX = json.loads((VOICE / "index.json").read_text(encoding="utf-8")) if (VOICE / "index.json").exists() else []
@@ -466,7 +467,7 @@ def scene5(t, F):
         txt(d, (ox + 1100, yy), "SỬA " + sgn(sum(NEWPTS)), F_(60, True), ROSE, "mm")
         txt(d, (960, 880), "TRƯỚC CHI PHÍ", F_(30, True), DIM, "mm") if t < S(25, 1) else None
         if t >= S(25, 1):
-            txt(d, (960, 890), f"SAU PHÍ GIẢ ĐỊNH 0,1 ĐIỂM/LƯỢT · CŨ {str(round(8 - 4 * FEE, 1)).replace('.', ',')} · SỬA {sgn(round(-5 - 4 * FEE, 1)).replace('.', ',')}", F_(34, True), INK, "mm")
+            txt(d, (960, 890), f"SAU PHÍ GIẢ ĐỊNH 0,1 ĐIỂM/LƯỢT · CŨ {fmt1(8 - 4 * FEE)} · SỬA {fmt1(-5 - 4 * FEE)}", F_(34, True), INK, "mm")
 
 def scene6(t, F):
     tabletop(F, (74, 52, 42), 150); d = F.d; label_sim(d)
