@@ -276,38 +276,83 @@ def draw_caps(im, t, tn):
             d.text((960, y), s, font=f, fill=PAPER, anchor="mm")
     return im
 
-# ---------- âm thanh: hiệu ứng + nhạc nền tối giản (không có giọng) ----------
+# ---------- âm thanh: nhạc hộp dễ thương tự viết (không bản quyền) + SFX, nhạc tự nhường giọng ----------
 def audio(path):
-    sr = 44100; n = int(sr * DUR); a = np.zeros(n)
-    def tone(t0, dur, f, vol, kind="sin", dec=8):
-        i0 = int(to_new(t0) * sr); m = int(dur * sr); x = np.arange(m) / sr
-        s = np.sin(2 * np.pi * f * x) if kind == "sin" else np.sign(np.sin(2 * np.pi * f * x))
-        s = s * np.exp(-dec * x) * vol
-        a[i0:i0 + m] += s[: n - i0]
-    # nhạc nền: pad Am nhẹ
-    for k, f in enumerate((110, 164.8, 220)):
-        x = np.arange(n) / sr; a += 0.035 * np.sin(2 * np.pi * f * x) * (0.5 + 0.5 * np.sin(2 * np.pi * (.25 + k * .05) * x))
-    for k in range(int(DUR * 2)):
-        tone(to_orig(k * .5), .25, 55 if k % 2 == 0 else 82.4, .08, dec=10)
-    for k in range(10): tone(0.2 + k * .1, .05, 1800, .03, "sq", 60)        # tick đồng hồ
-    tone(1.55, .25, 520, .18, "sq", 18)                                       # gõ 99
-    r = np.random.default_rng(3)
-    i0 = int(to_new(1.9) * sr); m = int(.5 * sr); x = np.arange(m) / sr
-    a[i0:i0 + m] += 0.12 * np.sin(2 * np.pi * (900 - 800 * x / .5) * x) * (1 - x / .5)  # tua ngược
-    tone(2.05, .5, 880, .2, "sin", 6); tone(2.05, .5, 1320, .1, "sin", 6)   # chuông đèn
-    tone(2.2, .3, 160, .15, "sq", 12)                                         # đèn tắt
-    tone(3.4, .1, 700, .08, "sin", 30); tone(4.0, .1, 760, .08, "sin", 30); tone(4.6, .1, 820, .08, "sin", 30); tone(4.8, .3, 988, .12, "sin", 7)
-    for i in range(8): tone(5.55 + i * .06, .08, 300 + 40 * i, .1, "sq", 40)  # thẻ lật
-    for k, tt in enumerate((7.0, 7.12, 7.24, 7.36)): tone(tt, .3, 660 + 110 * k, .14, "sin", 9)
-    tone(7.4, .8, 1046, .16, "sin", 4)
-    tone(7.8, .3, 196, .12, "sin", 6)
-    for k in range(15): tone(7.9 + k * .045, .1, 300 + 40 * k, .05, "sin", 20)
-    tone(9.2, .6, 392, .12, "sin", 4)
-    a *= 0.55
+    sr = 44100; n = int(sr * DUR); rng = np.random.default_rng(7)
+    music, sfx, vox = (np.zeros(n) for _ in range(3))
+    def add(buf, t_new, x, vol=1.0):
+        i0 = int(t_new * sr)
+        if 0 <= i0 < n:
+            sg = x[: n - i0]; buf[i0:i0 + len(sg)] += sg * vol
+    def at(buf, t_orig, x, vol=1.0): add(buf, to_new(t_orig), x, vol)
+    def env(m, a=.004, dec=8): x = np.arange(m) / sr; return np.minimum(1, x / a) * np.exp(-dec * x)
+    def tri(f, m): x = np.arange(m) / sr; return 2 / np.pi * np.arcsin(np.sin(2 * np.pi * f * x))
+    def bell(f, dur, dec=6):
+        m = int(dur * sr); x = np.arange(m) / sr
+        sg = np.sin(2 * np.pi * f * x) + .4 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-9 * x) + .2 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-14 * x)
+        return sg * env(m, .002, dec)
+    def lp(x, k): return np.convolve(x, np.ones(k) / k, "same")
+    def noise(dur): return rng.standard_normal(int(dur * sr))
+    def whoosh(dur): m = int(dur * sr); return lp(noise(dur), 14) * np.sin(np.pi * np.linspace(0, 1, m)) ** 2 * 2.2
+    def blip(f0, f1, dur, dec=10):
+        m = int(dur * sr); x = np.arange(m) / sr; ph = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * x / dur) / sr
+        return np.sin(ph) * env(m, .003, dec)
+    def click(): m = int(.03 * sr); return lp(noise(.03), 3) * np.exp(-np.arange(m) / sr * 120)
+    def thump(f=90): m = int(.12 * sr); x = np.arange(m) / sr; return np.sin(2 * np.pi * (f - 40 * x / .12) * x) * np.exp(-30 * x)
+    def mix(*xs):
+        o = np.zeros(max(len(x) for x in xs))
+        for x in xs: o[: len(x)] += x
+        return o
+    def tock(): m = int(.05 * sr); x = np.arange(m) / sr; return np.sin(2 * np.pi * 1000 * x) * np.exp(-60 * x)
+
+    # --- nhạc nền: C - Am - F - G, 100 bpm, nhạc hộp + bass tam giác + kick/hat nhẹ ---
+    beat = .6; bar = 4 * beat
+    chords = [(65.4, (261.6, 329.6, 392.0, 523.3)), (55.0, (220.0, 261.6, 329.6, 440.0)),
+              (87.3, (174.6, 220.0, 261.6, 349.2)), (98.0, (196.0, 246.9, 293.7, 392.0))]
+    motif = [0, 1, 2, 3, 2, 1, 2, 1]
+    for b in range(int(DUR / bar) + 1):
+        root, notes = chords[b % 4]; t0 = b * bar
+        for k in range(8):
+            f = notes[motif[k]] * 2
+            add(music, t0 + k * beat / 2, bell(f, .5, 5), .10 if k % 2 == 0 else .065)
+        for k in (0, 2):
+            add(music, t0 + k * beat, tri(root, int(.5 * sr)) * env(int(.5 * sr), .01, 4), .26)
+            add(music, t0 + k * beat, thump(70), .10)
+        for k in range(8):
+            if k % 2 == 1: add(music, t0 + k * beat / 2, click(), .05)
+        if b % 2 == 1:
+            add(music, t0 + 3 * beat, bell(notes[3] * 4, .7, 4), .07)       # nốt "lấp lánh" cuối câu
+    music *= np.clip(np.arange(n) / (.6 * sr), 0, 1) * np.clip((n - np.arange(n)) / (1.2 * sr), 0, 1)
+
+    # --- giọng ---
     for k, off in VOICE:
         with wave.open(str(OUT / "voice10" / f"{k}.wav")) as w:
             v = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768
-        i0 = int(off * sr); a[i0:i0 + len(v)] += v[: n - i0] * 1.0
+        add(vox, off, v)
+    e = lp(np.abs(vox), int(.08 * sr)); duck = np.clip(e * 7, 0, 1); duck = lp(duck, int(.12 * sr))
+    music *= 1 - .6 * duck; 
+
+    # --- SFX ---
+    for k in range(10): at(sfx, .2 + k * .1, tock(), .07)                              # đồng hồ chạy
+    for k in range(8): at(sfx, .08 + k * .14, mix(thump(110) * .6, click() * .5), .25)       # bước chân
+    at(sfx, 1.1, whoosh(.7), .16); at(sfx, 1.12, bell(784, .6, 5), .12)                    # chuyển sang buổi chiều
+    for k in range(3): at(sfx, 1.38 + k * .06, click(), .45)                              # gõ phím
+    at(sfx, 1.55, bell(988, .5, 6), .18); at(sfx, 1.55, blip(500, 300, .12, 25), .12)     # "99"
+    at(sfx, 1.9, blip(1300, 150, .5, 3), .12); at(sfx, 1.9, whoosh(.5), .10)              # tua ngược
+    at(sfx, 2.0, bell(784, .6, 5), .17); at(sfx, 2.08, bell(1047, .6, 5), .15)            # THAM GIA
+    at(sfx, 2.2, blip(250, 150, .28, 9), .20)                                              # ĐỨNG NGOÀI
+    at(sfx, 2.02, blip(300, 760, .16, 14), .10)                                            # mascot chỉ tay "boing"
+    for ts in (3.5, 4.1, 4.6): at(sfx, ts, blip(500, 950, .09, 30), .20)                  # từng dòng code
+    for k, f in enumerate((1175, 1568, 2093)): at(sfx, 4.8 + k * .06, bell(f, .5, 7), .10) # kết quả
+    for i in range(8): at(sfx, 5.55 + i * .06, mix(click() * .9, blip(650, 420, .04, 40) * .35), .30)  # thẻ lật
+    for k, tt in enumerate((7.0, 7.12, 7.24, 7.36)):
+        at(sfx, tt, bell(1319 + 110 * k, .4, 8), .15); at(sfx, tt, blip(320, 160, .1, 30), .12)      # thẻ rơi vào khay
+    for k, f in enumerate((1047, 1319, 1568, 2093)): at(sfx, 7.45 + k * .07, bell(f, .6, 5), .14)     # +8
+    at(sfx, 7.75, whoosh(.55), .12)                                                         # biểu đồ hiện
+    for k in range(15): at(sfx, 7.95 + k * .045, blip(400 + 30 * k, 700 + 30 * k, .06, 40), .05)
+    at(sfx, 8.5, bell(1568, .8, 4), .14); at(sfx, 9.25, bell(784, .9, 3), .10); at(sfx, 9.25, bell(1047, .9, 3), .08)
+
+    a = music * .95 + sfx * 1.0 + vox * 1.0
     a = np.clip(a, -1, 1); a *= np.minimum(1, np.minimum(np.arange(n) / (.05 * sr), (n - np.arange(n)) / (.5 * sr)))
     with wave.open(str(path), "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
