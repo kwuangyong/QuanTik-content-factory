@@ -23,3 +23,12 @@ PNG, tọa độ tính từ góc trên trái mỗi ô, thứ tự trái sang ph�
 |card-reader-b-sheet.png|768×128|4 ngang|96,120|Ô 192×128. Nghỉ, đọc, nhận, từ chối.|đã tự kiểm|
 |clock-face.png|96×96|1|48,48|Kim, số và vạch thêm khi dựng.|đã tự kiểm|
 |monitor-frame.png|220×150|1|20,16|Cửa sổ alpha 180×110 từ (20,16) đến (199,125).|đã tự kiểm|
+|host-seated.png|1200×400|3 ngang|200,360|Ô 400. Ngồi nghỉ, tay xa gõ, tay gần gõ. Nhìn sang phải.|đã tự kiểm|
+|chair-front.png|1200×400|3 ngang|200,360|Cùng chỉ số ô với host-seated, đặt lên trước.|đã tự kiểm|
+|envelope-sheet.png|256×64|4 ngang|32,62|Ô 64. Đóng, hé, mở, thư bay ra.|đã tự kiểm|
+|paper-mask.png|120×200|1|60,13|Băng dính trên, kéo ngang che cột.|đã tự kiểm|
+|colleague-avatar.png|128×64|2 ngang|32,63|Đồng nghiệp tóc búi áo xanh xám, nói rồi nghe.|đã tự kiểm|
+|report-folder.png|200×150|1|100,148|Trang trống x26–185 y46–124.|đã tự kiểm|
+|inspection-lamp-sheet.png|192×72|24 · 8×3|12,12|Mỗi cột một phiên. Hàng tắt, kiểm tra, đạt.|đã tự kiểm|
+|stamp-ok.png|96×96|1|26,55|Con dấu vùng (0,0) 50×56. Dấu mực ✓ tâm 72,72, cắt (50,50) 46×46.|đã tự kiểm|
+|board-frame.png|400×260|1|20,16|Mặt bảng xuyên alpha 360×200, hai chân, phấn và giẻ lau.|đã tự kiểm|
