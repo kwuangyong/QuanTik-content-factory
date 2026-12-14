@@ -182,7 +182,7 @@ def bubble(d, x, y, w, s, who="đồng nghiệp", k=1.0, fs=34, mine=False):
 
 def chart(d, ox, oy, w, h, counts, col, k, title, ymax=None, labels=True, colorfn=None, sub=None):
     panel(d, ox, oy, ox + w, oy + h, r=14); txt(d, (ox + w / 2, oy + 36), title, F_(32, True), col if col != "mix" else INK, "mm")
-    px0, px1, py0, py1 = ox + 50, ox + w - 40, oy + 80, oy + h - 70
+    px0, px1, py0, py1 = ox + 50, ox + w - 40, oy + 80, oy + h - 95
     d.line([px0, py1, px1, py1], fill=(150, 158, 154), width=3)
     n = len(PTS); bw = (px1 - px0) / n; ymax = ymax or max(counts)
     for j, (p, c) in enumerate(zip(PTS, counts)):
@@ -471,13 +471,14 @@ def scene5(t, F):
 
 def scene6(t, F):
     tabletop(F, (74, 52, 42), 150); d = F.d; label_sim(d)
-    F.mascot(1, 110, 490, 190)
+    if t < PST[30]: F.mascot(1, 110, 490, 190)
     tag = "TRƯỚC CHI PHÍ"
     txt(d, (1860, 38), tag, F_(26, True), ORANGE, "rm")
     orig = MOVES; rev = orig[::-1]
     # 8 thẻ có tên phiên
     cw, ch, gap = 130, 170, 22; x0 = 960 - (8 * cw + 7 * gap) // 2
-    tr = S(28, 0) + 1.5          # đảo ngược trước khi nói "Chỉ đổi lịch"
+    tr = S(28, 0) + 1.0          # thẻ đảo ngược khi nói "thử đảo ngược"
+    reveal = PST[29] - 0.2        # đáp án chỉ lộ sau câu hỏi và khoảng dừng
     sw = seg(t, tr, tr + 1.4)
     for i in range(8):
         flip = seg(t, PST[26] + .3 + i * .06, PST[26] + .7 + i * .06) if t < PST[27] else 1
@@ -494,11 +495,11 @@ def scene6(t, F):
         txt(d, (960, 450), s_, F_(64, True), ORANGE if len(shown) < 8 else GREEN, "mm")
     # máy A/B
     if PST[28] <= t < PST[30]:
-        for k, (cx, name, v, col) in enumerate(((560, "BẢN CŨ", 8, ORANGE), (1360, "BẢN SỬA", -5 if t < tr + .9 else 1, INK))):
+        for k, (cx, name, v, col) in enumerate(((560, "BẢN CŨ", 8, ORANGE), (1360, "BẢN SỬA", -5 if t < reveal else 1, INK))):
             panel(d, cx - 220, 540, cx + 220, 760, r=16, o=col)
             txt(d, (cx, 580), name, F_(30, True), col, "mm")
             txt(d, (cx, 670), sgn(v), F_(100, True), GREEN if v > 0 else ROSE, "mm")
-            if k == 1 and t >= tr + .9: txt(d, (cx, 735), "từ −5 thành +1", F_(26, True), ORANGE, "mm")
+            if k == 1 and t >= reveal: txt(d, (cx, 735), "từ −5 thành +1", F_(26, True), ORANGE, "mm")
     # chart
     if t >= PST[30]:
         k1 = seg(t, PST[30], PST[30] + 1.0); k2 = seg(t, S(30, 1), S(30, 1) + 1.6)
