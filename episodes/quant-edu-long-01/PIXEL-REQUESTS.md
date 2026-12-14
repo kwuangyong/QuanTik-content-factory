@@ -13,7 +13,7 @@
 - **Viền sprite gốc có vệt đỏ lẫn ở rìa alpha.** Ảnh mới xin sạch viền, alpha nhị phân (0 hoặc 255).
 - **Phối cảnh chung của tập:** nhìn ngang, hơi chếch xuống ~15° (3/4 trên), ánh sáng từ cửa sổ bên trái.
 
-Ưu tiên: **P0** cần cho bản thử 30–45 giây đầu (Mốc 2). **P1** cần cho bản đầy đủ. **P2** có thì tốt, Claude Code tự vẽ bằng code nếu không kịp.
+**Chủ kênh chọn: Codex làm toàn bộ A01–A12 (cả P2), không để Claude Code tự vẽ bằng code, để hình đồng nhất và đẹp.** Thứ tự giao vẫn theo ưu tiên: **P0** cho bản thử (Mốc 2), **P1** cho bản đầy đủ, **P2** hoàn thiện (icon, hạt hiệu ứng, nền thumbnail). Claude Code vẫn tự làm phần chữ, số, code, biểu đồ, công thức, đồng hồ, chuyển động, giọng và âm thanh. Khi mỗi nhóm về `assets/pixel/`, Claude Code thay khối tạm trong bản dựng.
 
 ---
 
@@ -113,7 +113,7 @@
 
 ---
 
-## P2 (nếu kịp, nếu không Claude Code tự vẽ bằng code)
+## P2 (Codex làm; giao sau P0 và P1)
 
 - **A10 · Bộ icon 16×16** `icons-16.png`, lưới 8×3 = 128×48: ✓, ✗, khóa, mở khóa, đồng hồ cát, kính lúp, bút chì, lịch, thư, cờ, cảnh báo, mũi tên phải, mũi tên trái, vòng, đồng xu, bánh răng, mắt, hộp thoại. Nền trong suốt, một màu + một tông sáng.
 - **A11 · Hạt hiệu ứng** `fx-sheet.png`: bụi sáng (4 khung 8×8), tia lóe (6 khung 32×32), vòng sóng xanh/hồng (6 khung 64×64), đồng xu bay (4 khung 16×16). Nền trong suốt.
