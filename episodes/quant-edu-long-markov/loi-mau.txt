@@ -1,0 +1,83 @@
+Mình vừa sửa đúng {changed_cells} ô trong bảng lợi suất. Ô ngày mai.
+
+Để ý mặt trời của hôm nay nhé. Vừa rồi máy A còn nói khả năng thị trường đang yên là {smooth_pct} phần trăm. Giờ nó bảo chỉ còn {changed_pct} phần trăm.
+
+Máy B thì chẳng nhúc nhích.
+
+Nếu phải ký tên vào bản tin phát tối nay, bạn chọn máy nào?
+
+Khoan vứt bản còn lại đi. Đến cuối video, mình sẽ cần cả hai.
+
+Tưởng tượng bạn trực đêm trong một trạm thời tiết. Rèm kẹt cứng. Ngoài trời thế nào, bạn chỉ đoán được qua tiếng mưa gõ lên mái.
+
+Tiếng mưa vừa dứt. Theo bạn, cơn bão đã đi qua chưa?
+
+Có thể. Cũng có thể gió vừa đổi hướng. Nếu lúc nãy mưa to đến mức bạn phải hét lên mới nghe được nhau, chắc bạn vẫn chưa cất áo mưa.
+
+Đó là cách mình muốn bạn hình dung về thị trường. Thứ ta quan sát được là giá đã đi bao xa từ lúc mở đến lúc đóng phiên. Còn thị trường đang yên hay đang căng thẳng thì chẳng có cột nào ghi sẵn cho mình cả.
+
+Trong phòng thí nghiệm này, mình tự tạo ra {states} kiểu thời tiết ấy. Ngày yên, giá thường dao động nhẹ. Ngày căng, giá có thể lao xuống hoặc bật lên rất mạnh. Thành ra có hôm bảng giá xanh rực mà mình vẫn nghe thấy tiếng bão.
+
+Cái máy này dùng mô hình Markov ẩn, gọi tắt là HMM. Phần ẩn là thời tiết sau tấm rèm. Còn Markov là luật mình dùng để chuyển ngày.
+
+Nếu đã biết chính xác trạng thái hôm nay, trong mô hình này bạn chỉ cần trạng thái ấy để bốc thăm thời tiết ngày mai. Nhưng mình đâu có biết chắc. Vậy nên mỗi tối, máy giữ lại cả khả năng trời yên lẫn khả năng có bão.
+
+Đầu tiên, nó mang dự đoán từ hôm qua sang. Sau đó nó hỏi, mức biến động vừa thấy hợp với kiểu thời tiết nào hơn? Bên nào giải thích được con số ấy tốt hơn thì được tăng trọng lượng tương đối.
+
+Thử xem phiên thứ {day}. Hôm nay giá chỉ nhích nhẹ. Nhưng hôm qua vừa có một cú rơi rất sâu. Một ngày im ắng đã đủ để máy tin trời yên chưa?
+
+Máy B ước tính khả năng trời yên chỉ có {filter_pct} phần trăm. Đây là phép lọc. Chốt sổ đến đâu, đọc đến đó.
+
+Còn máy A được giao việc viết lại nhật ký sau khi cả mùa mưa kết thúc. Nó đọc tiếp những hôm sau. Thấy cả một quãng lặng, nó nghĩ, có lẽ trời đã yên từ hôm ấy rồi.
+
+Để làm việc đó, máy mang thêm một luồng thông tin chạy ngược từ cuối cuốn sổ về. Tới mỗi ngày, nó ghép bằng chứng từ tương lai với kết quả lọc đã có. Đó là làm mượt.
+
+Giờ mình giữ nguyên những gì máy đã học từ {warm} phiên đầu. Chỉ đổi lợi suất phiên thứ {tomorrow}, từ tăng {original_pct} phần trăm thành {edit_pct} phần trăm.
+
+Bạn thử che nửa phải màn hình đi. Phần bên trái có gì thay đổi đâu. Thế mà khi bỏ tay ra, bản đồ của A đã đổi màu ngay từ hôm trước.
+
+Có cách khác tên là Viterbi. Nó chọn cả hành trình thời tiết hợp lý nhất xuyên suốt cuốn sổ. Phiên hôm sau đổi, đoạn đường nó chọn cho hôm trước cũng có thể đổi. Trong ví dụ này, đúng là nó đã đổi.
+
+Vậy cứ bỏ đoạn chạy ngược là xong nhỉ?
+
+Mình thử rồi. Chạy lại từ đầu, vẫn thấy xác suất hôm trước nhúc nhích. Lần này chỉ lệch một chút. Nhưng sao lại lệch được?
+
+Hóa ra mình đã cho máy đọc hết {days} phiên để học xem bình thường một cơn bão kéo dài bao lâu, giá thường xê dịch mạnh đến đâu. Xong mới bảo nó quay về quá khứ và giả vờ như đang sống ở đó.
+
+Bạn có thể đóng cửa sổ mà vẫn mang theo tờ đáp án trong túi.
+
+Lần này mình chỉ cho máy học trên {warm} phiên đầu. Cứ thêm {step} phiên đã qua thì mình học lại, giữ toàn bộ lịch sử tới mốc đó. Giữa các lần học, bản tin vẫn được cập nhật mỗi tối.
+
+Đồng nghiệp gửi cho bạn kết quả mới. Máy chia được thị trường thành các nhóm, nhưng tên của chúng chỉ là mã do phần mềm đặt. Bạn gọi nhóm nào là nhóm tốt?
+
+Nếu đợi chạy hết rồi nhìn xem bên nào kiếm được nhiều điểm hơn để đặt tên, bạn vừa cho tương lai bỏ phiếu thêm lần nữa.
+
+Mình thử trò đó trên chính bản đã sửa. Cho phép người chấm nhìn kết quả rồi đảo ngược lựa chọn. Họ đổi phe ở {switched} trong {seeds} lần thử.
+
+Ở đây, mình chốt nghĩa của chữ yên từ trước. Nhóm nào có độ lệch chuẩn nhỏ hơn trên dữ liệu đã học thì gọi là yên. Nói nôm na, các con số của nhóm này ít tản ra hơn. Yên vẫn có thể lỗ.
+
+Bây giờ đặt hai máy lên cùng đường chạy. Cuối ngày, nếu xác suất yên vượt {threshold_pct} phần trăm thì mô phỏng giữ tài sản từ mở đến đóng phiên kế tiếp. Còn lại thì đứng ngoài.
+
+Cả hai cùng trễ {lag} phiên. Theo bạn, thế đã công bằng chưa?
+
+Lúc đổi một ô, mình khóa chung bộ tham số để thử cách đọc. Giờ mình mở khóa. A dùng cả làm mượt lẫn tham số toàn mẫu. B dùng lọc và học dần. Sau {test} phiên kiểm tra, máy A được cộng {A_pp} điểm phần trăm. Máy B là {B_pp} điểm phần trăm. Mình cộng mức thay đổi trên cùng một số vốn gốc, chưa trừ phí.
+
+Thử sửa riêng cách đọc của A, chỉ cho chạy xuôi, nhưng vẫn giữ bộ tham số học trên toàn bộ lịch sử. Kết quả ở giữa là {C_pp} điểm phần trăm.
+
+Hóa ra, dời giao dịch sang hôm sau chẳng cứu được gì nếu chính bản tin tối nay đã chứa chuyện của ngày mai.
+
+Cảnh đổi màu lúc đầu thì mình cố tình tìm lúc nó đổi thật rõ. Còn chênh lệch điểm vừa rồi liệu có tình cờ không? Vậy mình thay cả mùa mưa. Mỗi lần sinh một lịch sử mới, rồi cho hai máy chạy trên cùng lịch sử đó.
+
+Trong {seeds} lần thử, A cao điểm hơn {A_higher} lần. Nhưng nhìn sang bên trái vạch này đi. Có tới {B_higher} lần bản dùng thông tin tương lai lại kém hơn.
+
+Xếp các chênh lệch từ thấp đến cao, mức trung vị là {gap_pp} điểm phần trăm, nghiêng về A.
+
+Vậy nếu bạn mở báo cáo ra và thấy nó đang lỗ, bạn có dám khẳng định chương trình không nhìn trước tương lai không?
+
+Bây giờ mình mới ký. Bản B cho ca trực tối nay. Còn bản A, mình dùng để kể lại mùa mưa sau khi đã có đủ dữ liệu.
+
+Có {leaks} chỗ mình sẽ kiểm tra trước khi ký. Máy học tới ngày nào? Khi tô màu hôm nay, nó đã đọc đến đâu? Và ai quyết định màu ấy có nghĩa là gì?
+
+Nếu muốn thử với chính chương trình của bạn, hãy lưu bản tin tối nay, đổi dữ liệu ngày mai rồi chạy lại cả quy trình. Cứ để bản hồi cứu thay đổi. Riêng bản đã phát tối nay thì phải giữ nguyên.
+
+Nếu hai lần chạy giống nhau, bạn đã chứng minh chương trình sạch lỗi chưa? Thử kể một chỗ mà phép thử vừa rồi có thể bỏ sót.

@@ -1,0 +1,196 @@
+{
+  "seeds": 128,
+  "days": 200,
+  "warm": 80,
+  "step": 20,
+  "test": 120,
+  "threshold": 0.5,
+  "iterations": 6,
+  "states": 2,
+  "A_higher": 89,
+  "ties": 0,
+  "B_higher": 39,
+  "median_gap": 2.628794130078706,
+  "median_AC": 3.1279035369876764,
+  "median_CB": 0.014426802031783925,
+  "seed0": {
+    "A": 5.642129696128618,
+    "B": -8.702315281919052,
+    "C": -4.441049024631736,
+    "V": 0.7265910088573357,
+    "opposite": -32.276911777406106,
+    "D": -8.702315281919052
+  },
+  "switched": 34,
+  "seed": 0,
+  "P": [
+    [
+      0.94,
+      0.06
+    ],
+    [
+      0.1,
+      0.9
+    ]
+  ],
+  "mu": [
+    0.12,
+    -0.2
+  ],
+  "sd": [
+    0.55,
+    2.2
+  ],
+  "mutation": {
+    "day": 108,
+    "tomorrow": 109,
+    "original": 0.10600507581910106,
+    "edit": -5.0,
+    "filtered": 0.22564280553407876,
+    "smooth": 0.7603038702322004,
+    "changed": 0.014966058335475601,
+    "path": 0,
+    "path_edit": 1,
+    "refit_delta": 0.0011960757435106606,
+    "transition": [
+      [
+        0.9513663920172379,
+        0.0486336079827621
+      ],
+      [
+        0.06726042293578288,
+        0.9327395770642172
+      ]
+    ],
+    "mu": [
+      0.10163124679552249,
+      -0.6424822529245615
+    ],
+    "sd": [
+      0.6393604035976707,
+      2.6236187488357303
+    ]
+  },
+  "spoken": {
+    "days": {
+      "value": 200,
+      "display": "200",
+      "words": "hai trăm"
+    },
+    "seeds": {
+      "value": 128,
+      "display": "128",
+      "words": "một trăm hai mươi tám"
+    },
+    "warm": {
+      "value": 80,
+      "display": "80",
+      "words": "tám mươi"
+    },
+    "step": {
+      "value": 20,
+      "display": "20",
+      "words": "hai mươi"
+    },
+    "test": {
+      "value": 120,
+      "display": "120",
+      "words": "một trăm hai mươi"
+    },
+    "states": {
+      "value": 2,
+      "display": "2",
+      "words": "hai"
+    },
+    "A_higher": {
+      "value": 89,
+      "display": "89",
+      "words": "tám mươi chín"
+    },
+    "B_higher": {
+      "value": 39,
+      "display": "39",
+      "words": "ba mươi chín"
+    },
+    "switched": {
+      "value": 34,
+      "display": "34",
+      "words": "ba mươi bốn"
+    },
+    "day": {
+      "value": 108,
+      "display": "108",
+      "words": "một trăm lẻ tám"
+    },
+    "tomorrow": {
+      "value": 109,
+      "display": "109",
+      "words": "một trăm lẻ chín"
+    },
+    "threshold_pct": {
+      "value": 50.0,
+      "display": "50",
+      "words": "năm mươi"
+    },
+    "original_pct": {
+      "value": 0.10600507581910106,
+      "display": "0,11",
+      "words": "không phẩy một một"
+    },
+    "edit_pct": {
+      "value": -5.0,
+      "display": "-5",
+      "words": "âm năm"
+    },
+    "smooth_pct": {
+      "value": 76.03038702322003,
+      "display": "76",
+      "words": "bảy mươi sáu"
+    },
+    "changed_pct": {
+      "value": 1.49660583354756,
+      "display": "1,5",
+      "words": "một phẩy năm"
+    },
+    "filter_pct": {
+      "value": 22.564280553407876,
+      "display": "22,6",
+      "words": "hai mươi hai phẩy sáu"
+    },
+    "gap_pp": {
+      "value": 2.628794130078706,
+      "display": "2,63",
+      "words": "hai phẩy sáu ba"
+    },
+    "A_pp": {
+      "value": 5.642129696128618,
+      "display": "5,64",
+      "words": "năm phẩy sáu bốn"
+    },
+    "B_pp": {
+      "value": -8.702315281919052,
+      "display": "-8,70",
+      "words": "âm tám phẩy bảy không"
+    },
+    "C_pp": {
+      "value": -4.441049024631736,
+      "display": "-4,44",
+      "words": "âm bốn phẩy bốn bốn"
+    },
+    "lag": {
+      "value": 1,
+      "display": "1",
+      "words": "một"
+    },
+    "leaks": {
+      "value": 3,
+      "display": "3",
+      "words": "ba"
+    },
+    "changed_cells": {
+      "value": 1,
+      "display": "1",
+      "words": "một"
+    }
+  }
+}

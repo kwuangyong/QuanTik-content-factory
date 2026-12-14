@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuanTik · Nếu sửa ngày mai?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d0b;color:#f8eed7;font:18px/1.5 system-ui}main{max-width:980px;margin:4vh auto;padding:18px}header,.row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}header{font-size:14px;color:#ffba7d}h1{font-size:clamp(26px,4vw,46px);line-height:1.12}article{background:#12231f;border:1px solid #3b5549;border-radius:14px;padding:18px;flex:1;min-width:235px}output{display:block;font-size:44px;font-weight:750}button{font:inherit;background:#1c3935;color:#fff4da;border:1px solid #45695c;padding:12px 16px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#ffb174;color:#161510}nav{display:flex;flex-wrap:wrap;gap:10px}small,details{color:#c2d1ca}summary{cursor:pointer}#bar{display:flex;gap:4px;align-items:flex-end;height:124px;border-bottom:1px solid #628379;margin-top:12px}#bar span{flex:1;background:#96bac5}#bar span.now{background:#fff0c4}#bar span.future{background:#ff914d}.note{font-size:14px}footer{border-top:1px solid #36544b;margin-top:18px;padding-top:10px}
+</style>
+<main><header><b>QUANTIK / HMM</b><span>Dữ liệu mô phỏng</span></header>
+<h1>Đổi ngày mai, máy nào đổi ý về hôm nay?</h1>
+<p id="question"></p>
+<nav><button id="base">Giữ dữ liệu gốc</button><button id="alt">Thử cú sốc</button></nav>
+<p id="quote"></p>
+<div class="row" aria-live="polite"><article>A · Làm mượt<output id="a"></output><span id="sa"></span></article><article>B · Lọc<output id="b"></output><span id="sb"></span></article></div>
+<div id="bar" aria-hidden="true"></div><small id="legend"></small>
+<p id="path"></p>
+<details><summary>Vì sao bản tin đổi màu?</summary><p>Cả hai máy giữ nguyên tham số học từ đoạn đầu. Bộ lọc chỉ đọc tới tối nay. Bộ làm mượt dùng cả những ngày sau để diễn giải lại tối nay. Viterbi chọn một đường trạng thái chung cho cả chuỗi. Màu nắng chỉ chế độ biến động thấp, không cam kết kết quả tài chính.</p><p>Đây là phát lại hai kết quả Python đã tính sẵn. Mỗi cột là xác suất yên sau làm mượt, thang từ 0 đến 100%. Dùng phần này cho thí nghiệm khóa tham số, không lấy làm tín hiệu của phần so sánh điểm.</p></details>
+<footer class="note">Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.</footer></main>
+<script>
+const data=/*DATA*/{"mutation": {"day": 108, "tomorrow": 109, "original": 0.10600507581910106, "edit": -5.0, "filtered": 0.22564280553407876, "smooth": 0.7603038702322004, "changed": 0.014966058335475601, "path": 0, "path_edit": 1, "refit_delta": 0.0011960757435106606, "transition": [[0.9513663920172379, 0.0486336079827621], [0.06726042293578288, 0.9327395770642172]], "mu": [0.10163124679552249, -0.6424822529245615], "sd": [0.6393604035976707, 2.6236187488357303]}, "start": 98, "window": [[0.0004902393, 0.0004902393], [0.0476612736, 0.0476612736], [0.0649581305, 0.0649581305], [0.0649505073, 0.0649505073], [5.4516e-06, 5.4516e-06], [0.0013339432, 0.0013339432], [0.0002150002, 0.0002150002], [0.0124878267, 0.0124878267], [0.0145014178, 0.0145014178], [0.0, 0.0], [0.7603038702, 0.0149660583], [0.9437243673, 0.0], [0.9854997409, 0.7616571429], [0.9949711142, 0.9372293399], [0.997731189, 0.9844229353], [0.9982839667, 0.9950879621], [0.9983622751, 0.9975735383], [0.9980914517, 0.9978698681], [0.9972122302, 0.9971322053], [0.9970372354, 0.9970093051], [0.997253429, 0.997244358]]}/*END*/
+const el=id=>document.getElementById(id), m=data.mutation
+const pct=(p,d=1)=>p.toFixed(d).replace('.',',')+'%'
+el('question').textContent='Bạn đang viết bản tin tối phiên '+m.day+'. Chỉ thay lợi suất phiên '+m.tomorrow+'. Hai máy cùng dùng bộ tham số cố định.'
+el('alt').textContent='Đổi sang '+pct(m.edit,0)
+el('legend').textContent='Xác suất yên của A · Phiên '+data.start+' đến '+(data.start+data.window.length-1)+'. Kem là hôm nay, cam là ô bị sửa.'
+function show(edit){
+ el('base').setAttribute('aria-pressed',!edit)
+ el('alt').setAttribute('aria-pressed',edit)
+ el('quote').textContent='Phiên '+m.tomorrow+'   '+(edit?pct(m.edit,0):'+'+pct(m.original,2))+'  ·  Xác suất yên ở phiên '+m.day
+ for(let [key,value] of [['a',edit?m.changed:m.smooth],['b',m.filtered]]){
+ el(key).textContent=pct(100*value)
+ el('s'+key).textContent=value>0.5?'Yên':'Căng thẳng'
+ }
+ el('path').textContent='Viterbi · Trạng thái tại phiên '+m.day+' là '+((edit?m.path_edit:m.path)?'căng thẳng':'yên')+'.'
+ el('bar').replaceChildren()
+ data.window.forEach((r,i)=>{let t=data.start+i,v=r[+edit],b=document.createElement('span');b.style.height=(100*v)+'%';b.title=t+' · '+pct(100*v);b.className=t===m.day?'now':t===m.tomorrow?'future':'';el('bar').append(b)})
+}
+el('base').onclick=()=>show(false);el('alt').onclick=()=>show(true);show(false)
+</script></html>
