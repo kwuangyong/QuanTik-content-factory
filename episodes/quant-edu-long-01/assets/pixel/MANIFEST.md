@@ -10,3 +10,14 @@ PNG, tọa độ tính từ góc trên trái mỗi ô, thứ tự trái sang ph�
 |room-bg-morning.png|960×540|1|0,0|Lớp xa sáng, nắng từ trái. Tường trống cho đồng hồ.|đã tự kiểm|
 |room-bg-afternoon.png|960×540|1|0,0|Cùng hình học, ánh chiều ấm và bóng dài.|đã tự kiểm|
 |room-desk-fg.png|960×540|1|0,0|Lớp gần. Mặt bàn y302–401, đặt chân máy ở y370 sau khi ghép bàn.|đã tự kiểm|
+|machine-sheet.png|768×128|6 ngang|64,120|Nghỉ, tính, tham gia, đứng ngoài, giật ±2 px, nghỉ. Ô 128².|đã tự kiểm|
+|machine-lamps.png|256×128|2 ngang|64,120|Ô 128² tắt / sáng. Cắt riêng tâm (55,54) hoặc (93,54), bán kính 11. Dùng ô tắt cho tư thế đứng ngoài.|đã tự kiểm|
+|card-blank-neutral.png|64×88|1|32,44|Thẻ xám, chồng nội dung x8–54 y23–68.|đã tự kiểm|
+|card-blank-green.png|64×88|1|32,44|Phiên tăng.|đã tự kiểm|
+|card-blank-red.png|64×88|1|32,44|Phiên giảm.|đã tự kiểm|
+|card-back.png|64×88|1|32,44|Lật quanh giữa thẻ.|đã tự kiểm|
+|card-tray.png|160×110|1|80,104|Thả thẻ vào giữa khay, mép trước y66.|đã tự kiểm|
+|card-reader-a.png|192×128|1|96,120|Máy cam. Đèn x145 y97, 8×8. Khe y68.|đã tự kiểm|
+|card-reader-b.png|192×128|1|96,120|Máy xanh lam. Đèn và khe như A.|đã tự kiểm|
+|card-reader-a-sheet.png|768×128|4 ngang|96,120|Ô 192×128. Nghỉ, đọc, nhận, từ chối.|đã tự kiểm|
+|card-reader-b-sheet.png|768×128|4 ngang|96,120|Ô 192×128. Nghỉ, đọc, nhận, từ chối.|đã tự kiểm|
