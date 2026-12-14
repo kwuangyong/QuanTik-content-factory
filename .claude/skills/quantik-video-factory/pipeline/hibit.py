@@ -323,8 +323,8 @@ def hook():
     sc.out.save(OUT + "hibit1-hook.png")
 
 
-def codechart():
-    sc = Scene()
+def room_bg(sc):
+    """Phòng học hi-bit: tường kem, ốp gỗ xanh, sàn gỗ, tia nắng từ cửa sổ."""
     # tường kem có sọc giấy + ốp gỗ xanh phía dưới
     wall = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
     sc.sky([(0, (248, 236, 212)), (1, (240, 222, 190))], 430)
@@ -355,6 +355,12 @@ def codechart():
     bd.polygon([(0, 40), (60, 40), (520, 540), (330, 540)], fill=(255, 238, 180, 40))
     bd.polygon([(70, 40), (130, 40), (640, 540), (470, 540)], fill=(255, 238, 180, 28))
     sc.mid.alpha_composite(beams.filter(ImageFilter.GaussianBlur(6)))
+
+
+def codechart():
+    sc = Scene()
+    room_bg(sc)
+    d = sc.dmid
     # khung màn hình code
     def monitor(box, screen):
         x0, y0, x1, y1 = box
