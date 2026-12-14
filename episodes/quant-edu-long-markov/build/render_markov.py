@@ -35,6 +35,17 @@ RET = [float(r["return_pct"]) for r in QROWS]             # phiên 1..200, đơn
 assert abs(RET[MUT["tomorrow"] - 1] - MUT["original"]) < 1e-6 and abs(float(QROWS[MUT["tomorrow"] - 1]["edited_pct"]) - MUT["edit"]) < 1e-6
 P_A_BEFORE, P_A_AFTER, P_B = 100 * MUT["smooth"], 100 * MUT["changed"], 100 * MUT["filtered"]   # xác suất "yên" (%) ngày 108
 assert SP["smooth_pct"]["display"] == "76" and SP["changed_pct"]["display"] == "1,5" and SP["filter_pct"]["display"] == "22,6"
+TS = list(csv.DictReader(open(HERE / "trang-thai.csv", encoding="utf-8")))
+def tsv(day, key): return float(TS[day - 1][key])
+DD = list(csv.DictReader(open(HERE / "duong-diem.csv", encoding="utf-8")))
+SEEDS = list(csv.DictReader(open(HERE / "theo-seed.csv", encoding="utf-8")))
+PH = list(csv.DictReader(open(HERE / "phan-bo.csv", encoding="utf-8")))
+N_POS = sum(1 for r in SEEDS if float(r["A_minus_B"]) > 0); N_NEG = sum(1 for r in SEEDS if float(r["A_minus_B"]) < 0)
+N_SWITCH = sum(1 for r in SEEDS if float(r["opposite_B"]) > float(r["B_walk"]))
+assert sum(int(r["count"]) for r in PH) == SL["seeds"] == len(SEEDS) and (N_POS, N_NEG) == (SL["A_higher"], SL["B_higher"])
+assert N_SWITCH == SL["switched"], (N_SWITCH, SL["switched"])
+assert abs(float(DD[-1]["A_total"]) - SL["seed0"]["A"]) < 1e-5 and abs(float(DD[-1]["B_total"]) - SL["seed0"]["B"]) < 1e-5 and abs(float(DD[-1]["C_total"]) - SL["seed0"]["C"]) < 1e-5
+CA, CB, CC, CV = ORANGE, INK, (150, 190, 235), (140, 148, 144)       # A nhìn trước (cam = thông tin tương lai), B đúng thời điểm, C chỉ sửa cách đọc, V Viterbi
 def fmt_ret(x): return ("+" if x >= 0 else "−") + f"{abs(x):.2f}".replace(".", ",")
 def fmt_pct(x): return ("%.0f" % x) if x >= 10 else ("%.1f" % x).replace(".", ",")
 def seg(t, a, b): x = max(0.0, min(1.0, (t - a) / (b - a) if b > a else 1.0)); return x * x * (3 - 2 * x)
@@ -43,7 +54,7 @@ def seg(t, a, b): x = max(0.0, min(1.0, (t - a) / (b - a) if b > a else 1.0)); r
 IDX = json.loads((VOICE / "index.json").read_text(encoding="utf-8")) if (VOICE / "index.json").exists() else []
 SCENE_PARAS = [(0, 4), (5, 9), (10, 14), (15, 19), (20, 24), (25, 28), (29, 33), (34, 37), (38, 41)]   # theo kich-ban.md (đã kiểm: 42 đoạn)
 NPARA = 42
-EXTRA_AFTER = {3: 3.0}                    # "Dừng ba giây" sau câu đố ký tên (các khoảng dừng khác thêm khi dựng cả tập)
+EXTRA_AFTER = {3: 3.0, 6: 1.2, 13: 1.2, 20: 1.0, 21: 0.8, 25: 1.2, 30: 2.0, 37: 1.5, 41: 3.0}   # nhịp cho câu đố / câu hỏi (kich-ban.md: "Dừng ba giây", "Dừng hai giây")
 LEAD0, LEAD, GAP_S, GAP_P, ENDCARD = 0.5, 0.8, 0.22, 0.45, 5.0
 SENT, PST, PEN, SPEECH = {}, {}, {}, []
 t = LEAD0
@@ -377,11 +388,318 @@ def scene2(t, F):
         chip(d, (1260, 560), "?", F_(100, True), ORANGE, pad=40)
     F.mascot("chin" if t >= PST[6] else "tilt", 110, 505, 170)
 
-def scene_todo(t, F):
-    dark(F); txt(F.d, (960, 540), "CHƯA DỰNG (chờ duyệt Mốc 2)", F_(48, True), DIM, "mm")
 
-SCENES = [scene1, scene2] + [scene_todo] * 7
+# ---------- tiện ích cho các cảnh còn lại ----------
+def station_bg(F, line=True):
+    rect(F.pd, 0, 0, LW, LH, (9, 15, 21)); rect(F.pd, 0, 410, LW, LH, (20, 26, 32)); rect(F.pd, 0, 404, LW, 410, (36, 44, 52))
+    for x in range(0, LW, 120): F.pd.line([x, 0, x, 404], fill=(12, 19, 26))
+    label_sim(F.d)
 
+def gauss(x, mu, sd): return math.exp(-.5 * ((x - mu) / sd) ** 2) / (sd * math.sqrt(2 * math.pi))
+def poly(d, pts, col, width=5): 
+    if len(pts) >= 2: d.line(pts, fill=col, width=width, joint="curve")
+def pbar(d, x, y, w, h, p_calm, labels=True, edge=INK):
+    """Thanh hai phần: xác suất YÊN (kem) | CĂNG (xám bão)."""
+    d.rounded_rectangle([x, y, x + w, y + h], 10, outline=edge, width=3)
+    wc = int(w * p_calm); d.rectangle([x + 3, y + 3, x + max(3, wc), y + h - 3], fill=SKY)
+    d.rectangle([x + wc, y + 3, x + w - 3, y + h - 3], fill=(96, 112, 140))
+    if labels and w > 300:
+        if p_calm > .12: txt(d, (x + 14, y + h // 2), f"YÊN {fmt_pct(p_calm * 100)}%", F_(26, True), (40, 36, 30), "lm")
+        if p_calm < .88: txt(d, (x + w - 14, y + h // 2), f"CĂNG {fmt_pct(100 - p_calm * 100)}%", F_(26, True), (230, 235, 245), "rm")
+def lock3(F, d, t, tt, states):
+    """Ba then: GIẢI MÃ / HỌC / ĐẶT TÊN. states: 0 mờ, 1 sáng, 2 xong."""
+    for i, (lab, st) in enumerate(zip(("GIẢI MÃ", "HỌC", "ĐẶT TÊN"), states)):
+        x = 520 + i * 360; col = (GREEN if st == 2 else ORANGE if st == 1 else (90, 98, 96))
+        d.rounded_rectangle([x, 70, x + 320, 150], 16, fill=(18, 24, 24), outline=col, width=5 if st == 1 else 3)
+        F.paste_ui(A("icons-16.png").crop(((3 if st == 2 else 2) * 16, 0, (3 if st == 2 else 2) * 16 + 16, 16)), x + 14, 92, 2)
+        txt(d, (x + 190, 110), lab, F_(32, True), col if st else (110, 118, 116), "mm")
+
+# ---------- 01:25 · Máy nhớ gì qua đêm? ----------
+def scene3(t, F):
+    station_bg(F); d = F.d
+    ts0 = SCENE_T[2][0]
+    # sơ đồ hai trạng thái (Markov)
+    NA, NB = (560, 560), (1360, 560); Rn = 150
+    T = MUT["transition"]
+    hid = t < S(10, 2)                       # "Phần ẩn" còn sau rèm; "Còn Markov" thì lộ luật chuyển
+    for (cx, cy), kind, lab in ((NA, "sun", "YÊN"), (NB, "storm", "CĂNG")):
+        d.ellipse([cx - Rn, cy - Rn, cx + Rn, cy + Rn], fill=(18, 26, 34), outline=(110, 124, 140), width=5)
+        weather(F, kind, cx // 2 - 48, cy // 2 - 60, 1); txt(d, (cx, cy + 105), lab, F_(34, True), SKY if kind == "sun" else STORM, "mm")
+    if not hid:
+        def w_(pv): return int(3 + pv * 16)
+        # vòng tự chuyển (giữ trạng thái) và mũi tên chuyển qua lại, độ dày theo ma trận chuyển đã học
+        d.arc([NA[0] - 90, NA[1] - Rn - 150, NA[0] + 90, NA[1] - Rn + 50], 200, 340, fill=SKY, width=w_(T[0][0])); txt(d, (NA[0], NA[1] - Rn - 150), fmt_pct(T[0][0] * 100) + "%", F_(30, True), SKY, "mm")
+        d.arc([NB[0] - 90, NB[1] - Rn - 150, NB[0] + 90, NB[1] - Rn + 50], 200, 340, fill=STORM, width=w_(T[1][1])); txt(d, (NB[0], NB[1] - Rn - 150), fmt_pct(T[1][1] * 100) + "%", F_(30, True), STORM, "mm")
+        d.line([NA[0] + Rn, NA[1] - 40, NB[0] - Rn, NB[1] - 40], fill=ORANGE, width=w_(T[0][1])); txt(d, (960, NA[1] - 80), fmt_pct(T[0][1] * 100) + "%", F_(30, True), ORANGE, "mm")
+        d.line([NB[0] - Rn, NB[1] + 40, NA[0] + Rn, NA[1] + 40], fill=ORANGE, width=w_(T[1][0])); txt(d, (960, NA[1] + 82), fmt_pct(T[1][0] * 100) + "%", F_(30, True), ORANGE, "mm")
+    else:
+        d.rectangle([NA[0] - Rn - 20, NA[1] - Rn - 20, NB[0] + Rn + 20, NB[1] + Rn + 40], fill=(9, 15, 21, 215))
+        txt(d, (960, 560), "PHẦN ẨN · SAU TẤM RÈM", F_(46, True), DIM, "mm"); txt(d, (960, 620), "(chỉ dùng cho mô phỏng, máy không được đọc)", F_(26), (110, 118, 116), "mm")
+    chip(d, (960, 150), "MÔ HÌNH MARKOV ẨN (HMM)" if t >= S(10, 0) else "", F_(40, True), INK, pad=28) if t >= S(10, 0) else None
+    # p11: biết chắc → bốc thăm; không biết chắc → giữ hai khả năng
+    if PST[11] <= t < PST[12]:
+        known = t < S(11, 1)
+        if known:
+            d.ellipse([NA[0] - 40, NA[1] - 40, NA[0] + 40, NA[1] + 40], fill=(255, 224, 150, 230)); chip(d, (960, 300), "biết chắc hôm nay ⇒ bốc thăm ngày mai", F_(34, True), INK, pad=22)
+        else:
+            for (cx, cy), a in ((NA, 150), (NB, 150)): d.ellipse([cx - 40, cy - 40, cx + 40, cy + 40], fill=(255, 224, 150, a)); txt(d, (cx, cy), "?", F_(50, True), BG, "mm")
+            chip(d, (960, 300), "không biết chắc ⇒ giữ cả hai khả năng", F_(34, True), ORANGE, pad=22)
+        if t >= S(11, 2): pbar(d, 560, 800, 800, 70, .62, labels=False); txt(d, (960, 905), "mỗi tối: một thanh hai phần (minh họa cơ chế)", F_(26), DIM, "mm")
+    # p12: dự đoán → quan sát → cập nhật
+    if PST[12] <= t < PST[13]:
+        k0, k1, k2 = seg(t, S(12, 0), S(12, 0) + .6), seg(t, S(12, 1), S(12, 1) + .6), seg(t, S(12, 2), S(12, 2) + .8)
+        pbar(d, 360, 820, 520, 56, .38, labels=False); txt(d, (620, 800), "dự đoán từ hôm qua", F_(26, True), DIM, "mm") if k0 > 0 else None
+        if k1 > 0:
+            gx0, gy0 = 1040, 700
+            for mu, sd, col in ((MUT["mu"][0], MUT["sd"][0], SKY), (MUT["mu"][1], MUT["sd"][1], STORM)):
+                pts = [(gx0 + (x + 8) / 16 * 520, gy0 - gauss(x, mu, sd) / .65 * 160) for x in np.linspace(-8, 8, 80)]; poly(d, pts, col, 4)
+            ox = gx0 + (.37 + 8) / 16 * 520; d.line([ox, gy0 - 180, ox, gy0 + 8], fill=ORANGE, width=6); txt(d, (ox, gy0 - 200), "quan sát hôm nay", F_(24, True), ORANGE, "mm")
+            txt(d, (gx0 + 260, gy0 + 40), "mức biến động này hợp kiểu thời tiết nào hơn?", F_(26), DIM, "mm")
+        if k2 > 0: pbar(d, 1040, 820, 520, 56, .62 * (1 - k2) + .23 * k2, labels=False); txt(d, (1300, 800), "cập nhật", F_(26, True), GREEN, "mm")
+    # p13–14: ví dụ phiên 108, số thật
+    if t >= PST[13]:
+        f107 = tsv(MUT["day"] - 1, "filter"); P = MUT["transition"]; pred = f107 * P[0][0] + (1 - f107) * P[1][0]
+        d.rectangle([0, 130, W, 980], fill=(9, 15, 21))
+        for dd, x in ((MUT["day"] - 1, 640), (MUT["day"], 1060)):
+            panel(d, x, 190, x + 360, 330, r=16, o=ORANGE if dd == MUT["day"] else LINE)
+            txt(d, (x + 180, 225), f"phiên {dd}", F_(28, True), DIM, "mm"); txt(d, (x + 180, 285), fmt_ret(RET[dd - 1]), F_(60, True), GREEN if RET[dd - 1] > 0 else ROSE, "mm")
+        if t >= S(13, 2): chip(d, (830, 370), "cú rơi rất sâu", F_(28, True), ROSE, pad=18)
+        if t >= S(13, 1): chip(d, (1240, 370), "chỉ nhích nhẹ", F_(28, True), GREEN, pad=18)
+        pb = tsv(MUT["day"], "filter") if False else None
+        pbar(d, 460, 520, 1000, 80, pred, labels=True); txt(d, (460, 480), "trọng số mang từ hôm qua (dự đoán)", F_(28, True), DIM, "lm")
+        if t >= S(13, 3):
+            kk = seg(t, S(13, 3), S(13, 3) + 1.2); pf = MUT["filtered"]
+            pbar(d, 460, 700, 1000, 80, pred * (1 - kk) + pf * kk, labels=True, edge=GREEN); txt(d, (460, 660), "sau khi nhìn quan sát hôm nay (lọc)", F_(28, True), GREEN, "lm")
+        if t >= PST[14]:
+            code = ["pred = .5 if t == 0 else np.einsum('bi,bij->bj', f[:, t-1], A)", "w = pred * L[:, t]", "f[:, t] = w / w.sum(1, keepdims=True)"]
+            panel(d, 140, 820, 1780, 960, r=14)
+            for ci, ln in enumerate(code): txt(d, (180, 850 + ci * 42), ln, F_(28, False, True), INK if ci else ORANGE, "lm")
+        if t >= S(14, 1): chip(d, (1560, 530), "LỌC · chốt sổ đến đâu, đọc đến đó", F_(30, True), GREEN, pad=22)
+        assert abs(MUT["filtered"] - (pred * gauss(RET[MUT["day"] - 1], MUT["mu"][0], MUT["sd"][0]) / (pred * gauss(RET[MUT["day"] - 1], MUT["mu"][0], MUT["sd"][0]) + (1 - pred) * gauss(RET[MUT["day"] - 1], MUT["mu"][1], MUT["sd"][1])))) < 2e-3
+    pose = "point" if t < PST[11] else "chin" if t < PST[13] else "tilt"
+    F.mascot(pose, 110, 505, 170)
+
+# ---------- 02:20 · Mở cửa sổ nhìn sang ngày mai ----------
+def grid_rows(F, d, t, mode, edit_t, hide_right=False):
+    days = list(range(MUT["day"] - 5, MUT["day"] + 5)); cw = 150; x0 = 300
+    rows = [("LỌC (máy B)", "filter", 340, CB), ("LÀM MƯỢT (máy A)", "smooth", 530, CA)]
+    edited = t >= edit_t
+    txt(d, (x0 - 20, 210), "phiên", F_(26, True), DIM, "rm")
+    for i, dd in enumerate(days):
+        cx = x0 + i * cw + cw // 2
+        txt(d, (cx, 210), str(dd), F_(28, True), INK if dd != MUT["tomorrow"] else ORANGE, "mm")
+        v = MUT["edit"] if (edited and dd == MUT["tomorrow"]) else RET[dd - 1]
+        txt(d, (cx, 250), fmt_ret(v), F_(30, True), ORANGE if (dd == MUT["tomorrow"] and edited) else (GREEN if v > 0 else ROSE), "mm")
+    for name, key, y, col in rows:
+        txt(d, (x0 - 20, y + 70), name, F_(24, True), col, "rm")
+        for i, dd in enumerate(days):
+            cx = x0 + i * cw + cw // 2; base = y + 130
+            p0 = tsv(dd, key); p1 = tsv(dd, key + "_edit"); pv = p1 if edited else p0
+            d.rectangle([cx - 36, y, cx + 36, base], outline=(60, 70, 68), width=2)
+            if edited and abs(p1 - p0) > 1e-6: d.rectangle([cx - 36, base - int(130 * p0), cx + 36, base], fill=(70, 74, 72))        # bóng bản gốc
+            d.rectangle([cx - 36, base - int(130 * pv), cx + 36, base], fill=col if not (edited and abs(p1 - p0) > 1e-6) else ORANGE)
+            if hide_right and dd >= MUT["tomorrow"]: d.rectangle([cx - cw // 2 + 4, y - 6, cx + cw // 2 - 4, base + 8], fill=(9, 15, 21))
+    # Viterbi: ô 0/1
+    y = 720; txt(d, (x0 - 20, y + 35), "VITERBI", F_(24, True), CV, "rm")
+    for i, dd in enumerate(days):
+        cx = x0 + i * cw + cw // 2; p0 = int(tsv(dd, "viterbi")); p1 = int(tsv(dd, "viterbi_edit")); pv = p1 if edited else p0
+        ch = edited and p0 != p1
+        d.rounded_rectangle([cx - 36, y, cx + 36, y + 70], 10, fill=(60, 66, 74) if pv else (110, 96, 60), outline=ORANGE if ch else LINE, width=6 if ch else 3)
+        txt(d, (cx, y + 35), "CĂNG" if pv else "YÊN", F_(22, True), INK, "mm")
+        if hide_right and dd >= MUT["tomorrow"]: d.rectangle([cx - cw // 2 + 4, y - 6, cx + cw // 2 - 4, y + 78], fill=(9, 15, 21))
+    return days
+
+def scene4(t, F):
+    station_bg(F); d = F.d
+    edit_t = S(17, 1) + .6
+    d.rectangle([0, 130, W, 990], fill=(9, 15, 21))
+    hide = S(18, 0) <= t < S(18, 2)
+    days = grid_rows(F, d, t, 0, edit_t, hide_right=hide)
+    cxm = 300 + days.index(MUT["tomorrow"]) * 150
+    # then cửa sổ: rèm đóng ở sau ngày 108 (chỉ đọc tới hôm nay) và mở khi làm mượt
+    if t < PST[15] + 1.0 or PST[17] <= t < S(18, 0):
+        pass
+    sh = A("shutter.png").crop((160 if t >= S(15, 1) else 0, 0, 320 if t >= S(15, 1) else 160, 180)); F.paste(sh.resize((120, 135), Image.Resampling.NEAREST), (cxm - 210) // 2, 20)
+    chip(d, (1200, 150), "NGÀY MAI ĐÃ MỞ CỬA CHO MÁY A" if t >= S(15, 1) else "MÁY B CHỈ ĐỌC ĐẾN HÔM NAY", F_(28, True), ORANGE if t >= S(15, 1) else INK, pad=20)
+    if S(15, 1) <= t < PST[17] or t >= PST[17]:
+        for k in range(1, 4):
+            xa = cxm + 80 - k * 150 + 40; d.line([xa + 140, 600, xa + 20, 600], fill=ORANGE, width=6); d.polygon([(xa + 24, 600), (xa + 46, 586), (xa + 46, 614)], fill=ORANGE)
+    if PST[16] <= t < PST[17]:
+        panel(d, 330, 880, 1590, 975, r=12); txt(d, (370, 912), "f, b = forward(L, theta[0]), backward(L, theta[0])", F_(28, False, True), INK, "lm"); txt(d, (370, 950), "g = f*b      # nhân hai luồng, rồi chuẩn hóa theo hai trạng thái", F_(28, False, True), ORANGE, "lm")
+    if S(17, 0) <= t < S(18, 0):
+        F.paste_ui(A("icons-16.png").crop((32, 0, 48, 16)), 1620, 170, 3); chip(d, (1760, 240), "tham số khóa: 80 phiên đầu", F_(24, True), GREEN, pad=14)
+    if hide: chip(d, (1430, 560), "che nửa phải", F_(40, True), DIM, pad=30)
+    if S(18, 2) <= t < PST[19]: chip(d, (960, 940), "bản đồ của A đã đổi ngay từ hôm trước", F_(36, True), ORANGE, pad=26)
+    if t >= PST[19]: chip(d, (960, 940), "VITERBI: cả đường hợp lý nhất đổi theo, đúng là nó đã đổi", F_(32, True), ORANGE, pad=24)
+    if edit_t <= t < edit_t + .12: d.rectangle([0, 0, W, H], fill=(255, 145, 77, 55))
+    F.mascot("surprise" if S(17, 1) <= t < PST[19] else "finger" if t >= PST[19] else "tilt", 110, 505, 170)
+
+# ---------- 03:25 · Đóng rèm rồi vẫn lọt ----------
+def scene5(t, F):
+    station_bg(F); d = F.d; d.rectangle([0, 130, W, 990], fill=(9, 15, 21))
+    lock3(F, d, t, 0, (2, 1 if t >= S(21, 0) else 0, 0))
+    days = list(range(MUT["day"] - 4, MUT["day"] + 5)); x0, w, y0, h = 360, 1100, 320, 360
+    if PST[20] <= t < PST[22]:
+        chip(d, (960, 250), "bỏ đoạn chạy ngược · chỉ giữ bộ lọc" if t < S(21, 0) else "học lại từ đầu trên cả 200 phiên (full_filter)", F_(32, True), INK, pad=24)
+        d.line([x0, y0 + h, x0 + w, y0 + h], fill=(150, 158, 154), width=3); d.line([x0, y0, x0, y0 + h], fill=(150, 158, 154), width=3)
+        a = [tsv(dd, "full_filter") for dd in days]; b = [tsv(dd, "full_filter_edit") for dd in days]; up = seg(t, S(21, 0), S(21, 0) + 2.0)
+        n_ = max(2, int(len(days) * up)); mx = max(max(a), max(b), .01)
+        pa = [(x0 + w * i / (len(days) - 1), y0 + h * (1 - a[i] / mx)) for i in range(n_)]; pb = [(x0 + w * i / (len(days) - 1), y0 + h * (1 - b[i] / mx)) for i in range(n_)]
+        poly(d, pa, INK, 8); poly(d, pb, ORANGE, 4)
+        txt(d, (x0 + w + 20, y0 + 40), "bản gốc", F_(26, True), INK, "lm"); txt(d, (x0 + w + 20, y0 + 80), "sau khi sửa ngày mai", F_(26, True), ORANGE, "lm")
+        i108 = days.index(MUT["day"]); xx = x0 + w * i108 / (len(days) - 1)
+        if t >= S(21, 1):
+            d.line([xx, y0 - 10, xx, y0 + h + 10], fill=(110, 118, 116), width=2)
+            va, vb = tsv(MUT["day"], "full_filter") * 100, tsv(MUT["day"], "full_filter_edit") * 100
+            panel(d, 1300, 560, 1830, 720, r=14, o=ORANGE)
+            txt(d, (1565, 595), f"phiên {MUT['day']}: {va:.2f}% → {vb:.2f}%".replace(".", ","), F_(34, True), INK, "mm")
+            txt(d, (1565, 650), f"lệch {MUT['refit_delta'] * 100:.2f} điểm %".replace(".", ","), F_(34, True), ORANGE, "mm"); txt(d, (1565, 695), "thang đã phóng, không làm tròn", F_(22), DIM, "mm")
+    if PST[22] <= t < PST[24]:
+        chip(d, (960, 250), "học hết 200 phiên rồi 'quay về quá khứ'" if t < PST[23] else "đóng cửa sổ vẫn mang theo tờ đáp án trong túi", F_(32, True), INK, pad=24)
+        bw = 1300; bx = 330; k = seg(t, PST[22], S(22, 1))
+        d.rectangle([bx, 420, bx + bw, 500], outline=INK, width=4); d.rectangle([bx + 4, 424, bx + 4 + int((bw - 8) * k), 496], fill=(110, 96, 60))
+        txt(d, (bx, 395), "phiên 1", F_(24, True), DIM, "lm"); txt(d, (bx + bw, 395), "phiên 200", F_(24, True), DIM, "rm")
+        if t >= S(22, 1): d.line([bx + bw - 20, 560, bx + 140, 560], fill=ORANGE, width=8); d.polygon([(bx + 130, 560), (bx + 170, 536), (bx + 170, 584)], fill=ORANGE); txt(d, (bx + bw // 2, 610), "giả vờ đang sống ở phiên 108", F_(30, True), ORANGE, "mm")
+        if t >= PST[23]:
+            F.paste_ui(A("hook-paper.png"), 1500, 700, 1); chip(d, (1600, 920), "THAM SỐ HỌC TOÀN MẪU", F_(24, True), ORANGE, pad=14)
+            sh = A("shutter.png").crop((0, 0, 160, 180)); F.paste(sh.resize((200, 225), Image.Resampling.NEAREST), 500, 170)
+    if t >= PST[24]:
+        bw = 1300; bx = 330
+        chip(d, (960, 250), "lần này: học tới mốc nào, chỉ dùng tới mốc ấy", F_(32, True), INK, pad=24)
+        for k, stop in enumerate((80, 100, 120, 140, 160, 180)):
+            tt = S(24, 0) + k * .45; 
+            if t < tt: continue
+            w_ = int(bw * stop / 200); y = 340 + k * 62
+            d.rectangle([bx, y, bx + w_, y + 44], fill=(50, 90, 76), outline=GREEN, width=3); txt(d, (bx + w_ + 14, y + 22), f"học trên {stop} phiên đầu", F_(24, True), GREEN, "lm")
+        if t >= S(24, 2): chip(d, (960, 800), "giữa các lần học, bản tin vẫn cập nhật mỗi tối", F_(30, True), INK, pad=22)
+        panel(d, 480, 880, 1440, 960, r=12); txt(d, (520, 920), "th = fit(x[:, :stop])", F_(34, False, True), ORANGE, "lm")
+    F.mascot("shrug" if t < PST[23] else "arms" if t < PST[24] else "offer", 110, 505, 170)
+
+# ---------- 04:15 · Ai dán nhãn lên lọ? ----------
+def scene6(t, F):
+    station_bg(F); d = F.d; d.rectangle([0, 130, W, 990], fill=(9, 15, 21))
+    lock3(F, d, t, 0, (2, 2, 1))
+    jar = A("jar.png"); swap = seg(t, S(25, 2), S(25, 2) + 1.2)
+    for i, (cx0, lab) in enumerate(((620, "NHÓM 1"), (1180, "NHÓM 2"))):
+        cx = cx0 + (560 if i == 0 else -560) * swap * (1 if t >= S(25, 2) else 0)
+        F.paste_ui(jar, cx - 192, 230, 4)
+        txt(d, (cx, 230 + 54 * 4 + 13 * 4), lab, F_(24, True), (60, 50, 40), "mm")
+        kind = "storm" if (i == 1) != (swap > .5) else "sun"
+        if t >= S(25, 2) + 1.4: weather(F, kind, (cx - 96) // 2 + 20, 130, 1)
+    if PST[25] <= t < S(25, 2): chip(d, (960, 620), "tên chỉ là mã do phần mềm đặt", F_(34, True), INK, pad=24)
+    if t >= S(25, 2): chip(d, (960, 620), "bạn gọi nhóm nào là nhóm tốt?", F_(38, True), ORANGE, pad=26)
+    if PST[26] <= t:
+        sc0 = SEEDS[SL["seed"]]; d.rectangle([0, 700, W, 990], fill=(9, 15, 21))
+        panel(d, 330, 720, 1090, 960, r=16, o=ORANGE); panel(d, 1130, 720, 1590, 960, r=16)
+        txt(d, (370, 755), "ĐẶT TÊN SAU KHI BIẾT ĐIỂM", F_(28, True), ORANGE, "lm"); txt(d, (370, 805), "gọi nhóm này là yên →", F_(28), INK, "lm"); txt(d, (1040, 805), fmt_ret(float(sc0["B_walk"])).replace("+", "") + " điểm %", F_(34, True), INK, "rm")
+        txt(d, (370, 860), "đảo nhãn →", F_(28), INK, "lm"); txt(d, (1040, 860), fmt_ret(float(sc0["opposite_B"])) + " điểm %", F_(34, True), INK, "rm")
+        txt(d, (370, 920), "chọn bên điểm cao hơn: tương lai bỏ phiếu thêm lần nữa", F_(26, True), ORANGE, "lm")
+    if t >= PST[27]:
+        d.rectangle([0, 130, W, 990], fill=(9, 15, 21)); lock3(F, d, t, 0, (2, 2, 1))
+        cols = 16; sz = 58; gx0, gy0 = 360, 260; k = seg(t, S(27, 1), S(27, 1) + 2.0); nflag = int(N_SWITCH * k) if t >= S(27, 1) else 0; fl = 0
+        for i, r_ in enumerate(SEEDS):
+            x, y = gx0 + (i % cols) * (sz + 8), gy0 + (i // cols) * (sz + 8); sw = float(r_["opposite_B"]) > float(r_["B_walk"])
+            if sw: fl += 1
+            on = sw and fl <= nflag
+            d.rounded_rectangle([x, y, x + sz, y + sz], 8, fill=ORANGE if on else (40, 50, 48), outline=LINE, width=2)
+        txt(d, (960, 215), "128 lịch sử mô phỏng · mỗi ô một seed", F_(30, True), DIM, "mm")
+        chip(d, (960, 800), f"đổi phe ở {nflag}/{SL['seeds']} lần" if t >= S(27, 1) else "người chấm được nhìn kết quả rồi đảo lựa chọn", F_(44, True), ORANGE, pad=30)
+        if t >= S(27, 2): txt(d, (960, 880), "phản ví dụ hậu kiến, không phải cách làm đúng", F_(28), DIM, "mm")
+    if t >= PST[28]:
+        d.rectangle([0, 130, W, 990], fill=(9, 15, 21)); lock3(F, d, t, 0, (2, 2, 2))
+        for kind, mu, sd, col, x in (("sun", MUT["mu"][0], MUT["sd"][0], SKY, 700), ("storm", MUT["mu"][1], MUT["sd"][1], STORM, 1220)):
+            pts = [(x - 250 + (xv + 8) / 16 * 500, 640 - gauss(xv, mu, sd) / .65 * 220) for xv in np.linspace(-8, 8, 100)]; poly(d, pts, col, 5)
+        chip(d, (700, 700), "SD nhỏ → YÊN", F_(34, True), SKY, pad=22) if t >= S(28, 1) else None
+        chip(d, (1220, 700), "SD lớn → CĂNG", F_(34, True), STORM, pad=22) if t >= S(28, 1) else None
+        txt(d, (960, 300), "chốt nghĩa của chữ 'yên' từ trước khi xem điểm", F_(38, True), INK, "mm")
+        if t >= S(28, 3): chip(d, (960, 830), "yên vẫn có thể lỗ", F_(44, True), ROSE, pad=30)
+    F.mascot("shrug" if t < PST[27] else "finger" if t < PST[28] else "offer", 110, 505, 170)
+
+# ---------- 05:00 · Hai bản báo cáo ----------
+def scene7(t, F):
+    station_bg(F); d = F.d; d.rectangle([0, 130, W, 990], fill=(9, 15, 21))
+    x0, y0, w, h = 330, 240, 1300, 520; days = [int(r["day"]) for r in DD]
+    vals = {k: [float(r[k + "_total"]) for r in DD] for k in "ABCV"}
+    lo, hi = -12.0, 8.0
+    def px(i, v): return (x0 + w * i / (len(days) - 1), y0 + h * (1 - (v - lo) / (hi - lo)))
+    if t >= PST[29]:
+        for tt in (-10, -5, 0, 5): yy = px(0, tt)[1]; d.line([x0, yy, x0 + w, yy], fill=(34, 42, 40) if tt else (110, 118, 116), width=2 if tt else 3); txt(d, (x0 - 14, yy), sgn(tt) if tt else "0", F_(24), DIM, "rm")
+        for r in DD:                                                       # mốc học lại của B
+            if int(r["day"]) == int(r["last_fit"]) + 1 and (int(r["last_fit"]) - 80) % 20 == 0:
+                xx = px(days.index(int(r["day"])), 0)[0]; d.line([xx, y0, xx, y0 + h], fill=(44, 60, 54), width=2)
+        txt(d, (x0 + w // 2, y0 + h + 40), "120 phiên kiểm tra (phiên 81 → 200) · điểm % trên vốn cố định, trước phí", F_(26, True), DIM, "mm")
+    # quy tắc
+    if PST[29] <= t < PST[30]:
+        chip(d, (960, 150), "cuối ngày: xác suất yên > 50% ⇒ giữ mở → đóng phiên kế · còn lại ⇒ đứng ngoài", F_(30, True), INK, pad=24)
+    if t >= S(30, 0) and t < S(31, 0):
+        panel(d, 330, 800, 1630, 950, r=14); txt(d, (370, 850), "signal = prob[:, WARM-1:-1] > CUT", F_(36, False, True), ORANGE, "lm"); txt(d, (370, 910), "daily  = signal*x[:, WARM:]    # cả hai cùng trễ một phiên", F_(30, False, True), INK, "lm")
+    # đường điểm
+    kAB = seg(t, S(31, 2), S(31, 4)) if t >= S(31, 2) else 0; kC = seg(t, PST[32], PST[32] + 2.5)
+    if t >= S(31, 1): chip(d, (960, 150), "MỞ KHÓA: A làm mượt + tham số toàn mẫu · B lọc + học dần", F_(30, True), INK, pad=24)
+    for key, col, k, wd in (("A", CA, kAB, 7), ("B", CB, kAB, 7), ("C", CC, kC, 6), ("V", CV, kC, 3)):
+        if k <= 0: continue
+        n_ = max(2, int(len(days) * k)); poly(d, [px(i, vals[key][i]) for i in range(n_)], col, wd)
+    leg = [("A", CA, "nhìn cả ngày sau", 1), ("B", CB, "đúng thời điểm", 1), ("C", CC, "chỉ sửa cách đọc", PST[32]), ("V", CV, "Viterbi toàn mẫu", PST[32])]
+    for i, (k_, col, lab, tt) in enumerate(leg):
+        if (tt == 1 and t >= S(31, 2)) or (tt != 1 and t >= tt): chip(d, (1700, 300 + i * 70), f"{k_}  {lab}", F_(26, True), col, pad=14, anchor="mm")
+    if t >= S(31, 4): chip(d, (x0 + w - 150, px(len(days) - 1, vals["A"][-1])[1] - 40), "A " + sgn(0) if False else "A  +" + SP["A_pp"]["display"], F_(36, True), CA, pad=16)
+    if t >= S(31, 5): chip(d, (x0 + w - 150, px(len(days) - 1, vals["B"][-1])[1] + 50), "B  −" + SP["B_pp"]["display"].replace("-", ""), F_(36, True), CB, pad=16)
+    if t >= PST[32] + 2.6: chip(d, (x0 + w - 150, px(len(days) - 1, vals["C"][-1])[1] - 10), "C  −" + SP["C_pp"]["display"].replace("-", ""), F_(36, True), CC, pad=16)
+    if t >= PST[33]: chip(d, (960, 150), "dời giao dịch sang hôm sau chẳng cứu được gì nếu bản tin tối nay đã chứa chuyện của ngày mai", F_(28, True), ORANGE, pad=24)
+    F.mascot("offer" if t < S(31, 0) else "point" if t < PST[33] else "arms", 110, 505, 170)
+
+# ---------- 05:55 · Đổi cả mùa mưa ----------
+def scene8(t, F):
+    station_bg(F); d = F.d; d.rectangle([0, 130, W, 990], fill=(9, 15, 21))
+    x0, y0, w, h = 360, 250, 1300, 480
+    bins = [(float(r["from_pp"]), float(r["to_pp"]), int(r["count"])) for r in PH]; lo, hi = bins[0][0], bins[-1][1]; mx = max(c for _, _, c in bins)
+    def bx(v): return x0 + w * (v - lo) / (hi - lo)
+    kk = seg(t, PST[34], S(34, 3) + 2.0) if t >= PST[34] else 0
+    d.line([x0, y0 + h, x0 + w, y0 + h], fill=(150, 158, 154), width=3)
+    for v in range(-20, 21, 5): txt(d, (bx(v), y0 + h + 28), sgn(v) if v else "0", F_(24), DIM, "mm")
+    txt(d, (x0 + w // 2, y0 + h + 72), "A − B  (điểm %, mỗi mảnh = 5 điểm; trái đóng, phải mở)", F_(26, True), DIM, "mm")
+    for (a, b, c), in zip(bins, [(b,) for b in bins]):
+        pass
+    for fa, fb, c in bins:
+        hh = (h - 40) * c / mx * kk; col = CA if fa >= 0 else CB
+        d.rectangle([bx(fa) + 4, y0 + h - hh, bx(fb) - 4, y0 + h], fill=col); txt(d, ((bx(fa) + bx(fb)) / 2, y0 + h - hh - 20), str(c), F_(28, True), INK, "mm") if kk > .95 else None
+    d.line([bx(0), y0 - 20, bx(0), y0 + h + 10], fill=INK, width=4)
+    if t >= S(35, 0): chip(d, (bx(8), y0 + 30), f"A cao điểm hơn {N_POS} lần", F_(36, True), CA, pad=22)
+    if t >= S(35, 1): chip(d, (bx(-9), y0 + 30), f"B cao điểm hơn {N_NEG} lần", F_(36, True), CB, pad=22)
+    if t >= PST[36]:
+        med = SL["median_gap"]; d.line([bx(med), y0 - 20, bx(med), y0 + h], fill=ORANGE, width=5); txt(d, (bx(med) + 14, y0 + 100), "trung vị " + SP["gap_pp"]["display"], F_(30, True), ORANGE, "lm")
+    if t >= S(34, 3): chip(d, (960, 170), "mỗi lần: một lịch sử mới, hai máy chạy trên cùng lịch sử đó", F_(30, True), INK, pad=22)
+    if t >= PST[37]:
+        r1 = SEEDS[1]; chip(d, (bx(float(r1["A_minus_B"])), y0 + h - 60), "seed 1", F_(26, True), ROSE, pad=14)
+        chip(d, (960, 820), "bản dùng tương lai vẫn có lúc kém: không đổi thang, không giấu", F_(30, True), ORANGE, pad=24)
+    F.mascot("finger" if t < PST[36] else "tilt" if t < PST[37] else "chin", 110, 505, 170)
+
+# ---------- 06:45 · Ký tên ----------
+def scene9(t, F):
+    if t >= VOICE_END:
+        k = seg(t, VOICE_END, VOICE_END + .8); dark(F, (8, 13, 11)); d = F.d; label_sim(d)
+        txt(d, (960, 260), "QuanTik · Quant Edu Long", F_(46, True), ORANGE, "mm")
+        for i, ln in enumerate(wrap("Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.", F_(40), 1500)): txt(d, (960, 440 + i * 60), ln, F_(40), INK, "mm")
+        txt(d, (960, 700), "Dữ liệu mô phỏng", F_(30, True), DIM, "mm"); return
+    bg_room(F, False, None, 0, dim=.5); d = F.d; label_sim(d)
+    for who, cr, lab, sub, col, tt in (("MÁY A", CRT_A, "HỒI CỨU", "nhìn cả ngày sau · dùng để kể lại mùa mưa", ORANGE, S(38, 2)), ("MÁY B", CRT_B, "TẠI THỜI ĐIỂM ĐÓ", "ca trực tối nay · phải giữ nguyên", GREEN, S(38, 1))):
+        crt(F, *cr, "storm" if who == "MÁY A" else "sun"); chip(d, (cr[0] * 2 + 320, 100), who, F_(38, True), INK, pad=26)
+        if t >= tt:
+            ks = seg(t, tt, tt + .3); d.rounded_rectangle([cr[0] * 2 + 20, 330, cr[0] * 2 + 620, 430], 14, outline=col, width=8, fill=(14, 20, 18, 230)); txt(d, (cr[0] * 2 + 320, 372), lab, F_(36, True), col, "mm"); txt(d, (cr[0] * 2 + 320, 410), sub, F_(20), DIM, "mm")
+            F.paste_ui(A("stamp-ok.png").crop((50, 50, 96, 96)), cr[0] * 2 + 560, 300, 2) if t < tt + .6 else None
+    if t >= PST[39]:
+        d.rectangle([60, 640, 1500, 990], fill=(9, 15, 21, 235))
+        for i, (q, tt) in enumerate((("Máy học tới ngày nào?", S(39, 1)), ("Khi tô màu hôm nay, nó đã đọc đến đâu?", S(39, 2)), ("Ai quyết định màu ấy có nghĩa là gì?", S(39, 3)))):
+            if t >= tt: F.paste_ui(A("icons-16.png").crop((32, 0, 48, 16)), 100, 670 + i * 100, 3); txt(d, (180, 695 + i * 100), q, F_(38, True), INK, "lm")
+    if t >= PST[40]:
+        d.rectangle([60, 640, 1500, 990], fill=(9, 15, 21, 245))
+        steps = [("1  lưu bản tin tối nay", S(40, 0)), ("2  đổi dữ liệu ngày mai", S(40, 0) + 1.5), ("3  chạy lại cả quy trình", S(40, 0) + 3.0), ("bản hồi cứu đổi · bản đã phát giữ nguyên", S(40, 1))]
+        for i, (q, tt) in enumerate(steps):
+            if t >= tt: txt(d, (100, 690 + i * 70), q, F_(36, True), ORANGE if i == 3 else INK, "lm")
+    if t >= PST[41]: chip(d, (960, 940), "hai lần chạy giống nhau chưa chứng minh được là sạch lỗi", F_(32, True), INK, pad=24)
+    F.mascot("arms" if t < PST[39] else "tilt" if t < PST[41] else "chin", 870, 505, 170)
+
+SCENES = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9]
 
 # ================= NHẠC + SFX =================
 def audio(path):
@@ -418,7 +736,7 @@ def audio(path):
         for k in (0, 2): add(music, t0 + k * beat, tri(root, int(.5 * sr)) * env(int(.5 * sr), .01, 4), .24); add(music, t0 + k * beat, thump(70), .08)
         for k in range(1, 8, 2): add(music, t0 + k * beat / 2, click(), .04)
     gain = np.ones(n) * 0.30
-    quiet = [(PEN[3], PEN[3] + 3.0)] if 3 in PEN else []
+    quiet = ([(PEN[3], PEN[3] + 3.0)] if 3 in PEN else []) + ([(PEN[30], PEN[30] + 2.0), (PEN[41], DUR), (PST[38] - .3, DUR)] if FULL else [])   # Bỏ nhạc ở cảnh ký tên (kich-ban.md)
     for a, b in quiet:
         ia, ib = int(a * sr), min(n, int(b * sr)); gain[ia:ib] *= 0.0
         f0 = max(0, ia - int(.5 * sr)); gain[f0:ia] *= np.linspace(1, 0, ia - f0)
@@ -446,6 +764,20 @@ def audio(path):
         m = int((b - a) * sr); rain = lp(noise(b - a), 5) * (0.6 + 0.4 * np.sin(np.linspace(0, 40, m)) ** 2)
         rain *= np.clip(np.linspace(0, 1, m) * 6, 0, 1) * np.clip((m - np.arange(m)) / (1.0 * sr), 0, 1); add(sfx, a, rain, .10)
         if 6 in PST: pop(PST[6] + .2, .14)
+    if FULL:
+        for pp in range(10, 42):
+            if pp in PST: pop(PST[pp] + .05, .07)
+        tE = S(17, 1) + .6; add(sfx, tE, mix(click() * 1.2, blip(380, 180, .12, 25) * .5), .35); whoo(tE + .1, .1)
+        chime(S(14, 0) + .6, 988, .12); chime(S(19, 0) + 1.4, 523, .12); add(sfx, S(19, 3), thump(60), .25)
+        add(sfx, PST[23] + .3, blip(1000, 200, .5, 3), .1); whoo(PST[22], .1)
+        for ss in range(6): add(sfx, S(24, 0) + ss * .45, bell(660 + 60 * ss, .3, 8), .1)
+        add(sfx, S(27, 1), whoosh(.8), .1)
+        for ss in range(8): add(sfx, S(27, 1) + ss * .25, blip(500 + 30 * ss, 900, .05, 40), .06)
+        chime(S(31, 4), 1047, .14); chime(S(31, 5), 392, .14); chime(PST[32] + 2.6, 784, .12); add(sfx, PST[33], thump(60), .22)
+        chime(S(35, 0), 1175, .13); chime(S(35, 2), 440, .13); spark(PST[36], .08)
+        add(sfx, S(38, 1), thump(80), .3); chime(S(38, 1), 988, .12); add(sfx, S(38, 2), thump(80), .3); chime(S(38, 2), 659, .12)
+        for ss in (1, 2, 3): add(sfx, S(39, ss), mix(click(), blip(400, 300, .08, 25) * .4), .3)
+        chime(VOICE_END + .1, 523, .12); chime(VOICE_END + .2, 784, .1)
     a_ = music * .95 + sfx * 1.0 + vox * 1.0
     a_ = np.clip(a_, -1, 1); a_ *= np.minimum(1, np.minimum(np.arange(n) / (.05 * sr), (n - np.arange(n)) / (.8 * sr)))
     with wave.open(str(path), "w") as w:
