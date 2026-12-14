@@ -35,9 +35,17 @@ PNG, tọa độ tính từ góc trên trái mỗi ô, thứ tự trái sang ph�
 |icons-16.png|128×48|24 · 8×3|8,8|✓, ✗, khóa, mở, cát, kính lúp, bút, lịch, thư, cờ, cảnh báo, phải, trái, vòng, xu, bánh răng, mắt, thoại. 6 ô cuối rỗng.|đã tự kiểm|
 |fx-sheet.png|384×184|26|tâm mỗi ô|Mỗi hàng từ x0. y0 bụi 4×8², y8 lóe 6×32², y40 sóng tăng 6×64², y104 sóng giảm 6×64², y168 xu 4×16².|đã tự kiểm|
 |thumb-bg.png|1920×1080|1|0,0|Hai nửa cùng phông sáng và bàn, vạch chia x960. Chưa ghép mascot, máy, giá, chữ.|đã tự kiểm|
-|preview-sheet.png|1200×1180|1|0,0|Bản xem tổng hợp, có ghép bàn và ghế. Dùng PNG riêng khi dựng.|đã tự kiểm|
+|hook-butter.png|48×36|1|24,36|A13 · Bơ vàng nhạt và dao cắt bơ. Neo đáy giữa.|đã tự kiểm|
+|hook-cheese.png|48×36|1|24,36|A13 · Phô mai vàng cam có lỗ. Neo đáy giữa.|đã tự kiểm|
+|hook-sheep.png|48×36|1|24,36|A13 · Cừu đứng nhìn sang phải, trùng khung đầu của sheet.|đã tự kiểm|
+|hook-sheep-sheet.png|192×36|4 ngang|24,36|A13 · Cắt ô 48×36 từ trái sang phải. Đứng, nhai, quay đầu, chớp mắt. Chân cố định.|đã tự kiểm|
+|hook-crt-frame.png|320×240|1|32,24|A14 · Neo tại góc trên trái cửa sổ alpha 256×176, x32–287, y24–199. Đặt đồ thị ở lớp sau.|đã tự kiểm|
+|hook-paper.png|200×150|1|100,150|A15 · Neo đáy giữa. Vùng phẳng để đặt tiêu đề từ (16,28), rộng 170 cao 80. Ghim trên trái.|đã tự kiểm|
+|preview-sheet.png|1200×1450|1|0,0|Bản xem tổng hợp, có ghép bàn và ghế. Dùng PNG riêng khi dựng.|đã tự kiểm|
 
 ## Câu hỏi
+
+- A14 và A15 chưa chỉ định neo riêng. Quy ước đề xuất cho Claude là góc cửa sổ đồ thị (32,24) và đáy giữa tờ giấy (100,150). Neo đáy dùng tọa độ mép dưới, ví dụ y36 nằm sau hàng pixel 35.
 
 - A02 ghi căn giữa nhưng chỉ định (20,16), khác tâm dọc hình học 4 px. Đã ưu tiên tọa độ cụ thể. A09 chưa có neo nên dùng (20,16) cho góc cửa sổ.
 - A03 không quy định chiều dài sheet đèn. Đã dùng hai ô 128×128 để ghép thẳng. Tắt là xám cho cả hai bóng. Chỉ dùng bóng hồng khi cần nhấn nghĩa đứng ngoài.
