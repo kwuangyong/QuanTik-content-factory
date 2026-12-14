@@ -53,6 +53,7 @@ def seg(t, a, b): return ease((t - a) / (b - a))
 # ---------- sprite ----------
 MASC_IDLE = hibit.clean_sprite(0, 250)
 MASC_POINT = hibit.clean_sprite(1, 250)
+MASC_WALK = [hibit.clean_sprite(2, 250), hibit.clean_sprite(3, 250)]   # 2 khung đi của sprite gốc
 
 def text(d, xy, s, f, fill, anchor="la"): d.text(xy, s, font=f, fill=fill, anchor=anchor)
 
@@ -95,16 +96,18 @@ def pixel_layer(t):
         lampL = lampR = None
         if t >= 2.0: lampL, lampR = "in", "out"
         machine(d, 120, 380, lampL, t); machine(d, 600, 380, lampR, t)
-        # mascot (sprite gốc) ở giữa phía trước, nhún nhẹ
-        bob = int(2 * math.sin(t * 5))
-        sp = MASC_POINT if t >= 2.0 else MASC_IDLE
-        if t >= 2.0: sp = sp.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        im.paste(sp, (480 - sp.width // 2, LH - sp.height - 6 + bob), sp)
+        # mascot (sprite gốc): đi vào từ trái -> đứng giữa -> chỉ tay sang bảng phải (lật gương)
+        walking = t < 1.1
+        if walking:
+            cx = -60 + 540 * seg(t, 0.0, 1.1); sp = MASC_WALK[int(t * 7) % 2]; bob = 0
+        else:
+            cx = 480; bob = int(2 * math.sin(t * 5)); sp = MASC_POINT if t >= 2.0 else MASC_IDLE
+        im.paste(sp, (int(cx - sp.width // 2), LH - sp.height - 48 + bob), sp)
     elif 5.4 <= t < 7.7:
         rect(d, 0, 0, LW, LH, (36, 30, 28)); rect(d, 0, 0, LW, 210, (46, 36, 34))
         rect(d, 0, 210, LW, LH, (84, 58, 44)); rect(d, 0, 210, LW, 216, (118, 84, 62))
         # khay TẠM
-        rect(d, 690, 330, 910, 470, (58, 44, 38), (20, 14, 14), 2); rect(d, 700, 340, 900, 360, (12, 10, 10))
+        rect(d, 690, 330, 910, 470, (58, 44, 38), (20, 14, 14), 2); rect(d, 690, 330, 910, 338, (92, 70, 58)); rect(d, 700, 346, 900, 352, (22, 16, 14))
         im.paste(MASC_POINT.resize((int(MASC_POINT.width * .84), 210), Image.Resampling.NEAREST), (40, LH - 215), MASC_POINT.resize((int(MASC_POINT.width * .84), 210), Image.Resampling.NEAREST))
     elif t >= 7.7:
         rect(d, 0, 0, LW, LH, (14, 20, 18))
@@ -213,19 +216,20 @@ def draw_ui(t):
         text(d, (960, 70), "8 PHIÊN GIẢ LẬP · THAY ĐỔI TRONG PHIÊN (ĐIỂM)", font(34, True), INK, "mm")
         cw, ch, gap = 150, 200, 28
         x0 = 960 - (8 * cw + 7 * gap) // 2
-        fly = seg(t, 6.5, 7.2)
+        pos_idx = [i for i, m in enumerate(moves) if m > 0]
         for i, m in enumerate(moves):
             flip = seg(t, 5.55 + i * .06, 5.9 + i * .06)
             x, y = x0 + i * (cw + gap), 300
-            if m > 0 and fly > 0:
-                tx, ty = 1520, 640
-                x = x + (tx - x) * fly; y = y + (ty - y) * fly
-                if fly > .95: continue
+            if m > 0:
+                k = pos_idx.index(i); fi = seg(t, 6.5 + k * .12, 7.0 + k * .12)
+                if fi >= 1: continue
+                tx, ty = 1520 + k * 30, 690
+                x = x + (tx - x) * fi; y = y + (ty - y) * fi - 120 * math.sin(math.pi * fi)
             card(d, int(x), int(y), cw, ch, m, flip, None)
-        tot = sum(m for m in moves[:] if m > 0) if fly > .8 else 0
+        done = t >= 7.4
         text(d, (1600, 640), "KHAY", font(28, True), (200, 190, 180), "mm")
         text(d, (800, 760), "bản cũ chỉ nhặt thẻ dương", font(44, True), INK, "mm")
-        text(d, (800, 880), (f"+{total_old}" if fly > .9 else "…"), font(110, True), GREEN if fly > .9 else GREY, "mm")
+        text(d, (800, 880), (f"+{total_old}" if done else "…"), font(110, True), GREEN if done else GREY, "mm")
     else:
         # Cảnh D: 8! và biểu đồ phân phối
         k = seg(t, 7.8, 8.4)
@@ -294,8 +298,8 @@ def audio(path):
     tone(2.2, .3, 160, .15, "sq", 12)                                         # đèn tắt
     tone(3.4, .1, 700, .08, "sin", 30); tone(4.0, .1, 760, .08, "sin", 30); tone(4.6, .1, 820, .08, "sin", 30); tone(4.8, .3, 988, .12, "sin", 7)
     for i in range(8): tone(5.55 + i * .06, .08, 300 + 40 * i, .1, "sq", 40)  # thẻ lật
-    for k, tt in enumerate((6.55, 6.7, 6.85, 7.0)): tone(tt + .15, .3, 660 + 110 * k, .14, "sin", 9)
-    tone(7.15, .8, 1046, .16, "sin", 4)
+    for k, tt in enumerate((7.0, 7.12, 7.24, 7.36)): tone(tt, .3, 660 + 110 * k, .14, "sin", 9)
+    tone(7.4, .8, 1046, .16, "sin", 4)
     tone(7.8, .3, 196, .12, "sin", 6)
     for k in range(15): tone(7.9 + k * .045, .1, 300 + 40 * k, .05, "sin", 20)
     tone(9.2, .6, 392, .12, "sin", 4)
