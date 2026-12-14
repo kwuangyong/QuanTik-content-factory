@@ -35,3 +35,16 @@ PNG, tọa độ tính từ góc trên trái mỗi ô, thứ tự trái sang ph�
 |icons-16.png|128×48|24 · 8×3|8,8|✓, ✗, khóa, mở, cát, kính lúp, bút, lịch, thư, cờ, cảnh báo, phải, trái, vòng, xu, bánh răng, mắt, thoại. 6 ô cuối rỗng.|đã tự kiểm|
 |fx-sheet.png|384×184|26|tâm mỗi ô|Mỗi hàng từ x0. y0 bụi 4×8², y8 lóe 6×32², y40 sóng tăng 6×64², y104 sóng giảm 6×64², y168 xu 4×16².|đã tự kiểm|
 |thumb-bg.png|1920×1080|1|0,0|Hai nửa cùng phông sáng và bàn, vạch chia x960. Chưa ghép mascot, máy, giá, chữ.|đã tự kiểm|
+|preview-sheet.png|1200×1180|1|0,0|Bản xem tổng hợp, có ghép bàn và ghế. Dùng PNG riêng khi dựng.|đã tự kiểm|
+
+## Câu hỏi
+
+- A02 ghi căn giữa nhưng chỉ định (20,16), khác tâm dọc hình học 4 px. Đã ưu tiên tọa độ cụ thể. A09 chưa có neo nên dùng (20,16) cho góc cửa sổ.
+- A03 không quy định chiều dài sheet đèn. Đã dùng hai ô 128×128 để ghép thẳng. Tắt là xám cho cả hai bóng. Chỉ dùng bóng hồng khi cần nhấn nghĩa đứng ngoài.
+- A05 chưa đặt tên ảnh nháy, dùng host-blink.png. Khung đầu 160×160 không phủ đủ tóc nếu đặt 1:1 trên ô 627, dùng vùng quy đổi 200×200 ghi ở bảng. Khi ghép lên từng tư thế khác góc cần căn lại theo kính, không dùng cùng offset cho cả 9 tư thế. Mốc 596 là mép dưới sau hàng pixel 595.
+- A10 danh sách 18 icon trên lưới 24 ô. Giữ 6 ô trống cuối. A11 chưa nêu khổ, chọn 384×184 và tách hai màu vòng sóng thành hai hàng, mỗi màu đủ 6 khung.
+- A12 ưu tiên yêu cầu chỉ nền. Dựng máy trái/phải, giá và chữ trong lớp của Claude Code. Với các điểm trên, nếu pipeline cần quy ước khác, báo lại mã asset và vùng cắt cụ thể.
+
+## Kiểm tra
+
+Đã kiểm tra kích thước, alpha, cửa sổ xuyên bảng và màn hình, ghép thử các lớp trên nền tối và xem thu nhỏ. Nguồn hình nhân vật và phòng được tạo theo brief với tham chiếu mascot QuanTik. Đạo cụ và hiệu ứng vẽ riêng trên lưới pixel. Chưa kiểm thử khẩu hình theo audio và timeline trong renderer của Claude.
