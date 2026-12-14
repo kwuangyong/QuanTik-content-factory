@@ -834,6 +834,18 @@ def render_range(args):
     for fr in range(a, b): p.stdin.write(render_frame(fr / FPS).tobytes())
     p.stdin.close(); p.wait(); return outp
 
+def mux():
+    """Ghép các đoạn hình + âm thanh. Loudnorm HAI lượt (đo rồi áp dụng tuyến tính) + giới hạn đỉnh, chừa chỗ cho AAC."""
+    seg_dir = OUT / "seg"; wav = OUT / "full.wav"
+    outs = sorted(seg_dir.glob("s*.mp4"), key=lambda p: int(p.stem[1:]))
+    (seg_dir / "list.txt").write_text("".join(f"file '{o}'\n" for o in outs))
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-2:LRA=7:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
+    af = ("loudnorm=I=-16:TP=-2:LRA=7:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true,alimiter=limit=0.8:level=disabled"
+          % (m["input_i"], m["input_tp"], m["input_lra"], m["input_thresh"], m["target_offset"]))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(seg_dir / "list.txt"), "-i", str(wav), "-c:v", "copy",
+                    "-af", af, "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT / "quant-edu-long-01.mp4")], check=True)
+
 if __name__ == "__main__":
     import multiprocessing as mp
     if "--frames" in sys.argv:
@@ -841,13 +853,13 @@ if __name__ == "__main__":
         d_ = OUT / "frames"; d_.mkdir(exist_ok=True)
         for tt in ts: render_frame(tt).save(d_ / f"t{tt:07.2f}.png")
         print("scenes", [(round(a, 1), round(b, 1)) for a, b in SCENE_T], "dur", round(DUR, 1)); sys.exit()
+    if "--mux-only" in sys.argv: mux(); sys.exit()
     wav = OUT / "full.wav"; audio(wav); srt(OUT / "quant-edu-long-01.srt")
     if "--only-audio" in sys.argv: sys.exit()
     nf = int(DUR * FPS); nproc = max(1, min(mp.cpu_count(), 8)); step = -(-nf // nproc)
     seg_dir = OUT / "seg"; seg_dir.mkdir(exist_ok=True)
     jobs = [(i * step, min(nf, (i + 1) * step), seg_dir / f"s{i}.mp4") for i in range(nproc) if i * step < nf]
     with mp.Pool(nproc) as pool: outs = pool.map(render_range, jobs)
-    lst = seg_dir / "list.txt"; lst.write_text("".join(f"file '{o}'\n" for o in outs))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav), "-c:v", "copy",
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", "44100", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(OUT / "quant-edu-long-01.mp4")], check=True)
+    mux()
     print(OUT / "quant-edu-long-01.mp4", round(DUR, 1), "s")
+
