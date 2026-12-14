@@ -43,6 +43,8 @@ assert NPERM == math.factorial(8) == 40320 and (sum(OLDPTS), sum(NEWPTS)) == (8,
 assert round(8 - 4 * FEE, 2) == 7.6 and round(-5 - 4 * FEE, 2) == -5.4
 assert sum(MOVES[::-1][i] for i in range(8) if i > 0 and MOVES[::-1][i - 1] > 0) == 1   # đảo ngược bản sửa = +1
 MEAN_NEW = sum(p * c for p, c in zip(PTS, NEWC)) / NPERM
+N_PROFIT = sum(c for p, c in zip(PTS, NEWC) if p > 0)
+assert N_PROFIT == 14832 and round(100 * N_PROFIT / NPERM) == 37 and MEAN_NEW == -0.5   # khớp lời đọc: "mười bốn nghìn tám trăm ba mươi hai", "ba mươi bảy phần trăm", "âm nửa điểm"
 def vn(n): return f"{n:,}".replace(",", ".")
 def sgn(n): return "0" if n == 0 else f"{n:+d}".replace("-", "−")
 def fmt1(x): return f"{x:.1f}".replace("-", "−").replace(".", ",")
@@ -575,7 +577,8 @@ def scene6(t, F):
         chart(d, 60, 130, 870, 790, OLDC, ORANGE, k1, "BẢN CŨ", ymax=NPERM, colorfn=lambda p: ORANGE, sub="luôn +8")
         chart(d, 990, 130, 870, 790, NEWC, INK, k2, "BẢN SỬA", sub=f"−7 … +7 · trung bình {fmt1(MEAN_NEW)}")
         txt(d, (60 + 435, 215), vn(NPERM), F_(34, True), ORANGE, "mm") if k1 > .9 else None
-        txt(d, (960, 940), "Xáo thẻ không tạo thêm dữ liệu mới", F_(30), DIM, "mm") if t >= PST[31] else None
+        if S(30, 5) <= t < PST[31]: txt(d, (960, 940), f"{vn(N_PROFIT)} / {vn(NPERM)} cách có lãi ({fmt1(100 * N_PROFIT / NPERM)}%) · trung bình {fmt1(MEAN_NEW)} điểm", F_(32, True), INK, "mm")
+        if t >= PST[31]: txt(d, (960, 940), "Xáo thẻ không tạo thêm dữ liệu mới", F_(30), DIM, "mm")
 
 def scene7(t, F):
     dark(F); d = F.d; label_sim(d)
@@ -730,7 +733,7 @@ def audio(path):
         for k in range(8): add(music, t0 + k * beat / 2, bell(notes[motif[k]] * 2, .5, 5), .10 if k % 2 == 0 else .06)
         for k in (0, 2): add(music, t0 + k * beat, tri(root, int(.5 * sr)) * env(int(.5 * sr), .01, 4), .24); add(music, t0 + k * beat, thump(70), .08)
         for k in range(1, 8, 2): add(music, t0 + k * beat / 2, click(), .04)
-    gain = np.ones(n) * 0.38                       # NHẠC NHỎ (theo yêu cầu): ~ −8 dB so với bản thử
+    gain = np.ones(n) * 0.304                      # NHẠC NHỎ: 0,38 giảm thêm 20% theo yêu cầu
     quiet = [(PEN[7], PEN[7] + 3.0), (PEN[41], PEN[41] + 3.0), (PEN[43] - 0.6, DUR)]
     for a, b in quiet:
         ia, ib = int(a * sr), min(n, int(b * sr)); gain[ia:ib] *= 0.0

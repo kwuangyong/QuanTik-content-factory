@@ -30,7 +30,7 @@ Vậy chiều nay mình sửa một ô, sáng nay máy đổi luôn quyết đ�
 
 Nếu bạn vừa nghĩ “thế thì xếp kiểu gì nó chẳng lãi”, thử đi xa thêm một bước. Tại sao lại đúng tám điểm, từng lần một?
 
-Mình đặt bốn ngày giảm cạnh nhau. Giờ bạn thử kéo mấy ngày tăng ra xa nhau hết mức có thể. Có cách nào ép cỗ máy này nhận dù chỉ một ngày lỗ không?
+Trong tám ngày này có bốn ngày giảm. Giờ bạn thử kéo mấy ngày tăng ra xa nhau hết mức có thể. Có cách nào ép cỗ máy này nhận dù chỉ một ngày lỗ không?
 
 Hai cộng ba cộng một cộng hai. Vẫn là tám. Nó chỉ nhặt tất cả những thẻ dương. Đổi thứ tự được chứ có đổi số viết trên thẻ đâu.
 
@@ -48,7 +48,7 @@ Giờ tưởng tượng phiên bốn rơi mạnh. Bản cũ sẽ lặng lẽ xó
 
 Trong Python, mình chèn một số không vào đầu rồi giữ lại tất cả các thẻ trừ thẻ cuối cùng. Tín hiệu của ngày cuối phải chờ phiên sau, mà file của mình đã hết rồi.
 
-Tổng bây giờ là âm năm điểm. Cả hai bản trên thứ tự gốc đều có bốn lượt. Trừ thêm một phần mười điểm chi phí giả định mỗi lượt, bản sửa còn âm năm phẩy bốn.
+Tổng bây giờ là âm năm điểm, trước chi phí. Cả hai bản trên thứ tự gốc đều có bốn lượt. Trừ thêm một phần mười điểm chi phí giả định mỗi lượt, bản sửa còn âm năm phẩy bốn.
 
 Bạn nhớ con số mình khóa ở đầu video không? Bây giờ mình sẽ thử phá nó bằng mọi cách có thể.
 
@@ -58,7 +58,7 @@ Trước khi chạy hết, thử đảo ngược như lúc đầu đã. Bạn ng
 
 Chỉ đổi lịch, từ lỗ năm thành lãi một. Mình mà chụp đúng màn hình này gửi sếp thì trông ý tưởng đã khá hơn hẳn.
 
-Bên trái là bản cũ. Tất cả dồn vào đúng một cột, cộng tám. Bên phải là bản sửa. Có cách xếp lỗ bảy điểm. Có cách xếp lãi bảy điểm. Vì bây giờ đổi vị trí một tấm thẻ là có thể thay đổi cả ngày mà nó cho phép mình tham gia.
+Bên trái là bản cũ. Tất cả dồn vào đúng một cột, cộng tám. Bên phải là bản sửa. Có cách xếp lỗ bảy điểm. Có cách xếp lãi bảy điểm. Trong bốn mươi nghìn ba trăm hai mươi cách xếp, có mười bốn nghìn tám trăm ba mươi hai cách có lãi, khoảng ba mươi bảy phần trăm, nhưng trung bình vẫn âm nửa điểm. Vì bây giờ đổi vị trí một tấm thẻ là có thể thay đổi cả ngày mà nó cho phép mình tham gia.
 
 Mình muốn bạn thử phản biện mình một chút. Nếu một chương trình cho cùng kết quả khi đảo lịch, có phải nó luôn nhìn trước tương lai không?
 

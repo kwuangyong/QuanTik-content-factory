@@ -75,7 +75,7 @@ Nếu bạn vừa nghĩ “thế thì xếp kiểu gì nó chẳng lãi”, th�
 
 > +2  −1  +3  +1  −2  −1  +2  −3
 
-Mình đặt bốn ngày giảm cạnh nhau. Giờ bạn thử kéo mấy ngày tăng ra xa nhau hết mức có thể. Có cách nào ép cỗ máy này nhận dù chỉ một ngày lỗ không?
+Trong tám ngày này có bốn ngày giảm. Giờ bạn thử kéo mấy ngày tăng ra xa nhau hết mức có thể. Có cách nào ép cỗ máy này nhận dù chỉ một ngày lỗ không?
 
 *Dừng. Cho bốn thẻ dương bay vào khay thu tiền.*
 
@@ -117,7 +117,7 @@ Trong Python, mình chèn một số không vào đầu rồi giữ lại tất 
 | Cũ | +2 | 0 | +3 | +1 | 0 | 0 | +2 | 0 | +8 |
 | Sửa | 0 | −1 | 0 | +1 | −2 | 0 | 0 | −3 | −5 |
 
-Tổng bây giờ là âm năm điểm. Cả hai bản trên thứ tự gốc đều có bốn lượt. Trừ thêm một phần mười điểm chi phí giả định mỗi lượt, bản sửa còn âm năm phẩy bốn.
+Tổng bây giờ là âm năm điểm, trước chi phí. Cả hai bản trên thứ tự gốc đều có bốn lượt. Trừ thêm một phần mười điểm chi phí giả định mỗi lượt, bản sửa còn âm năm phẩy bốn.
 
 ## 05:00 · Bây giờ đổi lịch
 
@@ -135,7 +135,7 @@ Chỉ đổi lịch, từ lỗ năm thành lãi một. Mình mà chụp đúng m
 
 *Chạy hết. Trái là một cột duy nhất tại +8. Phải là biểu đồ số cách xếp theo điểm từ −7 đến +7. Dùng cùng trục ngang.*
 
-Bên trái là bản cũ. Tất cả dồn vào đúng một cột, cộng tám. Bên phải là bản sửa. Có cách xếp lỗ bảy điểm. Có cách xếp lãi bảy điểm. Vì bây giờ đổi vị trí một tấm thẻ là có thể thay đổi cả ngày mà nó cho phép mình tham gia.
+Bên trái là bản cũ. Tất cả dồn vào đúng một cột, cộng tám. Bên phải là bản sửa. Có cách xếp lỗ bảy điểm. Có cách xếp lãi bảy điểm. Trong bốn mươi nghìn ba trăm hai mươi cách xếp, có mười bốn nghìn tám trăm ba mươi hai cách có lãi, khoảng ba mươi bảy phần trăm, nhưng trung bình vẫn âm nửa điểm. Vì bây giờ đổi vị trí một tấm thẻ là có thể thay đổi cả ngày mà nó cho phép mình tham gia.
 
 Mình muốn bạn thử phản biện mình một chút. Nếu một chương trình cho cùng kết quả khi đảo lịch, có phải nó luôn nhìn trước tương lai không?
 
