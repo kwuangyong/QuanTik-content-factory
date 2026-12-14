@@ -72,8 +72,11 @@ for si, (a, b) in enumerate(SCENE_PARAS):
     st = 0 if si == 0 else PST[a] - LEAD
     en = DUR if si == len(SCENE_PARAS) - 1 else PST[SCENE_PARAS[si + 1][0]] - LEAD
     SCENE_T.append((st, en))
-def S(p, s=0): return SENT[(p, s)][0]
-def SE(p, s=0): return SENT[(p, s)][1]
+def _k(p, s):
+    while (p, s) not in SENT and s > 0: s -= 1       # đoạn ít câu hơn cue: lùi về câu cuối có thật
+    return (p, s)
+def S(p, s=0): return SENT[_k(p, s)][0]
+def SE(p, s=0): return SENT[_k(p, s)][1]
 def seg(t, a, b): x = max(0.0, min(1.0, (t - a) / (b - a) if b > a else 1.0)); return x * x * (3 - 2 * x)
 def ease_out(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
 
@@ -260,7 +263,7 @@ def scene2(t, F):
     tabletop(F, (66, 48, 40), 200); d = F.d
     # màn hình TẠM
     rect(F.pd, 560, 60, 900, 220, (30, 34, 40), (90, 100, 110), 3); rect(F.pd, 580, 76, 880, 204, (12, 18, 16))
-    F.mascot(0 if t < S(8, 0) else 1, 120, 490, 200, bob=int(2 * math.sin(t * 3)))
+    F.mascot(0 if t < S(8, 0) else 1, 900, 492, 120, flip=True, bob=int(2 * math.sin(t * 3)))
     label_sim(d)
     # tin nhắn đồng nghiệp (góc phải trên)
     k = seg(t, PST[3], PST[3] + .5)
@@ -274,10 +277,10 @@ def scene2(t, F):
     # định nghĩa backtest: dòng chảy dữ liệu
     if PST[4] <= t < PST[6]:
         k = seg(t, PST[4], PST[4] + .6)
-        items = ["DỮ LIỆU CŨ", "MÁY ĐI QUA TỪNG NGÀY", "NẾU LÚC ĐÓ LÀM THEO QUY TẮC?"]
+        items = ["DỮ LIỆU CŨ", "MÁY ĐI QUA TỪNG NGÀY", "NẾU LÀM THEO QUY TẮC?"]
         for i, s_ in enumerate(items):
-            x0 = 300 + i * 520
-            panel(d, x0, 560, x0 + 480, 700, r=16); txt(d, (x0 + 240, 630), s_, F_(30, True), INK if i < 2 else ORANGE, "mm")
+            x0 = 180 + i * 540
+            panel(d, x0, 560, x0 + 460, 700, r=16); txt(d, (x0 + 230, 630), s_, F_(27, True), INK if i < 2 else ORANGE, "mm")
             if i < 2: txt(d, (x0 + 500, 630), "→", F_(52, True), ORANGE, "mm")
     if PST[5] <= t < PST[6]:
         a, b = seg(t, S(5, 1), S(5, 1) + .5), seg(t, S(5, 1) + .6, S(5, 1) + 1.1)
@@ -288,7 +291,7 @@ def scene2(t, F):
     # bảng ba phiên
     if t >= PST[6]:
         k = seg(t, PST[6] + 2.0, PST[6] + 3.0) if t < PST[7] else 1
-        ox, oy = 100, 300
+        ox, oy = 100, 280
         txt(d, (ox, oy - 40), "Nếu hôm nay ĐÓNG > MỞ ⇒ ngày mai giữ 1 đơn vị từ MỞ tới ĐÓNG", F_(30, True), ORANGE, "lm") if t < PST[7] else None
         cols = [("Phiên", 130), ("Mở", 160), ("Đóng", 170), ("Điểm máy ghi", 280)]
         panel(d, ox, oy, ox + 780, oy + 470, r=16)
@@ -316,16 +319,16 @@ def scene2(t, F):
                 d.rounded_rectangle([x0m, oy + 80, ox + 780 - 6, oy + 450], 8, fill=(236, 226, 196), outline=(150, 130, 90), width=4)
                 txt(d, ((x0m + ox + 780) / 2, oy + 260), "ĐÃ CHE", F_(32, True), (150, 130, 90), "mm")
         if t >= S(8, 0) and t < PST[10]:
-            panel(d, 920, 460, 1840, 700, r=16)
-            txt(d, (950, 500), "Sáng đầu tiên · giá 100", F_(38, True), INK)
-            lines = wrap("Tờ giấy báo 'hôm qua giá tăng' để tham gia sáng nay đâu?", F_(34), 840)
-            for i, ln in enumerate(lines): txt(d, (950, 560 + i * 44), ln, F_(34), DIM)
-            if t >= S(9, 0): txt(d, (1380, 660), "KHÔNG CÓ ⇒ ĐỨNG NGOÀI", F_(36, True), ROSE, "mm")
+            panel(d, 920, 440, 1660, 690, r=16)
+            txt(d, (950, 480), "Sáng đầu tiên · giá 100", F_(38, True), INK)
+            lines = wrap("Tờ giấy báo 'hôm qua giá tăng' để tham gia sáng nay đâu?", F_(34), 680)
+            for i, ln in enumerate(lines): txt(d, (950, 540 + i * 44), ln, F_(34), DIM)
+            if t >= S(9, 0): txt(d, (1290, 650), "KHÔNG CÓ ⇒ ĐỨNG NGOÀI", F_(36, True), ROSE, "mm")
         if t >= PST[10]:
-            panel(d, 920, 460, 1840, 700, r=16, o=ORANGE)
-            txt(d, (950, 500), "Nhưng máy đã ghi +2", F_(44, True), ORANGE)
-            txt(d, (950, 570), "Muốn có +2, nó phải vào lệnh từ lúc mở cửa.", F_(34), INK)
-            txt(d, (950, 625), "Ai cho phép nó làm thế?", F_(40, True), ORANGE)
+            panel(d, 920, 440, 1660, 690, r=16, o=ORANGE)
+            txt(d, (950, 480), "Nhưng máy đã ghi +2", F_(44, True), ORANGE)
+            txt(d, (950, 545), "Muốn có +2, nó phải vào lệnh từ lúc mở cửa.", F_(30), INK)
+            txt(d, (950, 620), "Ai cho phép nó làm thế?", F_(40, True), ORANGE)
 
 def scene3(t, F):
     dark(F); d = F.d; label_sim(d)
@@ -451,7 +454,7 @@ def scene5(t, F):
             txt(d, (1560, 760), "BẢN SỬA: vẫn ở đó, chịu lỗ", F_(26, True), GREEN, "mm") if fall > .6 else None
     # code
     if S(24, 0) <= t < PST[25]:
-        panel(d, 330, 360, 1590, 700, fill=PANEL)
+        d.rectangle([0, 130, W, 960], fill=(14, 20, 18)); panel(d, 330, 360, 1590, 700, fill=PANEL)
         txt(d, (370, 410), "lab.py", F_(26, False, True), (140, 150, 146), "lm")
         txt(d, (380, 520), "old = green", F_(54, True, True), ORANGE, "lm")
         txt(d, (380, 620), "new = [0] + green[:-1]", F_(54, True, True), INK, "lm")
@@ -563,7 +566,6 @@ def scene8(t, F):
                 txt(d, (960, 700), "Dữ liệu mô phỏng", F_(30, True), DIM, "mm")
         return
     dark(F, (18, 22, 24)); d = F.d; label_sim(d)
-    F.mascot(0 if t < PST[41] else 1, 1780, 560, 150)
     # chuỗi tin nhắn
     bubble(d, 80, 90, 760, "Vậy anh bỏ ý tưởng này luôn nhé?", k=seg(t, PST[36] - .3, PST[36]), fs=34)
     if t >= PST[36]:
@@ -575,29 +577,29 @@ def scene8(t, F):
         n = int(len(msg) * seg(t, PST[38], PEN[38] - 0.3));
         bubble(d, 80, 340, 1200, msg[:n] + ("▌" if n < len(msg) else ""), who="em", k=1, fs=32, mine=True)
         if t >= PEN[38]:
-            d.rounded_rectangle([1320, 480, 1560, 560], 18, fill=GREEN, outline=GREEN)
-            txt(d, (1440, 520), "GỬI" if t < PEN[38] + .8 else "ĐÃ GỬI", F_(36, True), (8, 24, 18), "mm")
+            d.rounded_rectangle([1320, 500, 1520, 570], 18, fill=GREEN, outline=GREEN)
+            txt(d, (1420, 535), "GỬI" if t < PEN[38] + .8 else "ĐÃ GỬI", F_(36, True), (8, 24, 18), "mm")
     if t >= PST[39]:
         k = ease_out((t - PST[39]) / 1.0)
-        yy = int(-200 + 780 * k)
-        d.rounded_rectangle([1400, yy, 1660, yy + 150], 14, fill=PAPER, outline=(60, 50, 40), width=4)
-        txt(d, (1530, yy + 40), "BÁO CÁO QUÝ", F_(28, True), (40, 36, 30), "mm"); txt(d, (1530, yy + 90), "(ví dụ giả lập)", F_(22), (90, 80, 70), "mm")
+        yy = int(-200 + 640 * k)
+        d.rounded_rectangle([1560, yy, 1820, yy + 150], 14, fill=PAPER, outline=(60, 50, 40), width=4)
+        txt(d, (1690, yy + 40), "BÁO CÁO QUÝ", F_(28, True), (40, 36, 30), "mm"); txt(d, (1690, yy + 90), "(ví dụ giả lập)", F_(22), (90, 80, 70), "mm")
     if t >= S(39, 1):
         # dòng thời gian
-        d.line([160, 780, 1760, 780], fill=(120, 128, 124), width=4)
+        d.line([160, 790, 1760, 790], fill=(120, 128, 124), width=4)
         marks = [(240, "31/3", "hết quý", DIM, S(39, 1)), (960, "giữa T4", "công bố", ORANGE, S(39, 2)), (1500, "đầu T4", "mô hình đã đọc", ROSE, S(39, 3))]
         for x, a, b, c, tt in marks:
             if t >= tt:
-                d.ellipse([x - 14, 766, x + 14, 794], fill=c); txt(d, (x, 740), a, F_(34, True), c, "mm"); txt(d, (x, 830), b, F_(28), c, "mm")
+                d.ellipse([x - 14, 776, x + 14, 804], fill=c); txt(d, (x, 750), a, F_(34, True), c, "mm"); txt(d, (x, 840), b, F_(28), c, "mm")
     if t >= S(40, 1):
-        d.rounded_rectangle([980, 590, 1760, 680], 14, fill=(28, 34, 40), outline=LINE, width=3)
-        txt(d, (1370, 635), "“Anh đã dời tín hiệu sang hôm sau rồi mà?”", F_(30), INK, "mm")
+        d.rounded_rectangle([980, 620, 1760, 700], 14, fill=(28, 34, 40), outline=LINE, width=3)
+        txt(d, (1370, 660), "“Anh đã dời tín hiệu sang hôm sau rồi mà?”", F_(30), INK, "mm")
     if t >= PST[41]:
         for i, (c, w_) in enumerate((("ngày kỳ báo cáo", 300), ("ngày công bố", 300), ("ngày hệ thống nhận", 360))):
             pass
         sel = PEN[41] + 1.2
-        txt(d, (160, 940 - 90), "Cột ngày cần xin:", F_(30, True), DIM, "lm")
-        cx = 480
+        txt(d, (100, 910), "Cột ngày cần xin:", F_(28, True), DIM, "lm")
+        cx = 520
         for c, w_ in (("ngày kỳ báo cáo", 300), ("ngày công bố", 300), ("ngày hệ thống nhận", 400)):
             on = (t >= sel and c == "ngày hệ thống nhận")
             d.rounded_rectangle([cx, 880, cx + w_, 940], 10, fill=(36, 24, 16) if on else (24, 28, 30), outline=ORANGE if on else LINE, width=4)
