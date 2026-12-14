@@ -8,6 +8,17 @@ HERE = ROOT / "episodes/quant-edu-long-markov"
 sys.path.insert(0, str(ROOT / ".claude/skills/quantik-video-factory/pipeline"))
 import vieneu_voice as v
 OUT = ROOT / "social-output/quant-edu-long-markov/voice"; OUT.mkdir(parents=True, exist_ok=True)
+VOICE_NAME = "Xuân Vĩnh"   # chủ kênh chọn (trầm hơn Hải Đăng, ~106 Hz); đổi ở đây để đổi giọng cả tập
+
+def speak(text, dest):
+    """Như vieneu_voice.speak nhưng chọn giọng preset theo VOICE_NAME."""
+    import tempfile
+    model, _ = v._model(); voice = model.get_preset_voice(VOICE_NAME)
+    w = model.infer(text, voice=voice)
+    if not w.size or not w.any(): raise RuntimeError("không tạo được âm thanh")
+    with tempfile.TemporaryDirectory() as work:
+        src = Path(work) / "voice.wav"; model.save(w, src)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ac", "1", "-ar", "44100", str(dest)], check=True)
 
 # Cách đọc ngữ âm chỉ cho TTS (phụ đề giữ nguyên chữ). "hát em em" theo BAN-GIAO của Codex.
 PHONETIC = [("máy A", "máy a"), ("máy B", "máy bê"), ("HMM", "hát em em"), ("Markov", "Mác-cốp"), ("Viterbi", "Vi-téc-bi"),
@@ -28,8 +39,8 @@ index = []
 for i, p in enumerate(paras[:upto + 1]):
     for j, s in enumerate(sentences(p)):
         f = OUT / f"p{i:02d}_s{j}.wav"
-        if not f.exists(): v.speak(tts_text(s), f)
+        if not f.exists(): speak(tts_text(s), f)
         index.append({"p": i, "s": j, "text": s, "file": f.name, "dur": dur(f)})
         print(i, j, round(index[-1]["dur"], 2), s[:60], flush=True)
 (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
-print("tổng", round(sum(x["dur"] for x in index), 1), "s;", v.LABEL)
+print("tổng", round(sum(x["dur"] for x in index), 1), "s; giọng", VOICE_NAME)
