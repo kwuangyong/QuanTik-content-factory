@@ -14,6 +14,10 @@ Chủ kênh chọn hi-bit pixel làm phong cách chính (so với pixel 9:16 hi�
 - **Nhãn:** "VÍ DỤ GIẢ LẬP" ngay ở cảnh có số, mã cổ phiếu bịa, không clone giọng người thật. Chart trong mẫu là dữ liệu mô phỏng ngẫu nhiên; tập thật phải lấy số qua placeholder `{key}`.
 - **Font tạm:** Inter và DejaVu Sans Mono vì máy dựng chưa có IBM Plex Mono và Be Vietnam Pro (xem `brand/identity.md`).
 
+## Quan hệ với chuẩn v3 (video ngắn dọc)
+
+`docs/research/playbook-5-dinh-dang-v3.md` là chuẩn cho video ngắn 1080×1920, 60 fps, mascot ngồi bàn học. Long-form YouTube 16:9 là định dạng riêng, không thay thế chuẩn đó. Tái dùng khi dựng long-form: `pipeline/mascot_actor.py` (biểu cảm, tư thế), `pipeline/motion.py` (nét vẽ, mũi tên, ngoặc, spotlight), nguyên tắc cảnh học thuật toàn khung không mascot, mỗi màu một nghĩa và số do code tính. Chưa chốt: 30 hay 60 fps cho long-form (chi phí render), cần đo ở bước thử.
+
 ## Dùng
 
 ```bash

@@ -19,6 +19,7 @@ Tập **07** (đọc CSV với pandas, đặt ngày làm chỉ mục) có bản 
 ## Chuẩn dựng video Quant Edu
 
 - Từ tập 07, dựng theo **[quy chuẩn Quant Edu v3](docs/research/playbook-5-dinh-dang-v3.md)**: kịch bản là một câu chuyện ghép từ [7 cách mở video](.claude/skills/quantik-video-factory/knowledge/hooks.md#7-cách-mở-video). Mascot ngồi bàn học dẫn chuyện và có biểu cảm. Cảnh chart, công thức, 3D và code không có mascot và chiếm toàn khung. Khung hình 1080×1920, 60 fps. Tập mẫu là tập 07.
+- **Video dài YouTube 16:9** (kênh long-form): theo [kế hoạch cuối](docs/research/youtube-long-quant-edu/ke-hoach-cuoi.md) và [phong cách hi-bit pixel](docs/research/youtube-long-quant-edu/phong-cach-hi-bit.md). Khác với chuẩn v3 dọc ở trên. Pilot là tập 02, đăng unlisted trước, chỉ công khai khi đủ điều kiện ở mục E của kế hoạch.
 - Theo [quy trình nhóm sản xuất và các mốc duyệt](docs/quy-trinh-san-xuat-quant-edu.md). Dùng [sprite mascot pixel art của chủ kênh](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) cho cảnh người dẫn.
 - Đọc [quy trình và luật nội dung](docs/luat-noi-dung.md) cùng [quy định nội dung và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md) trước khi viết kịch bản.
 - Dùng preset mặc định **Hải Đăng** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
