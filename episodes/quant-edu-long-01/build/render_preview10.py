@@ -16,7 +16,13 @@ hibit.SHEET = HERE / "assets/host-pixel-sprites.png"
 OUT = ROOT / "social-output/quant-edu-long-01"
 OUT.mkdir(parents=True, exist_ok=True)
 
-FPS, DUR = 30, 10.0
+FPS, DUR = 30, 12.6
+# Đồng bộ theo audio thật: thời gian "gốc" của hoạt họa (10 s) được kéo theo các mốc giọng đọc
+KO = [0, 1.1, 1.55, 2.0, 3.2, 5.4, 7.7, 10.0]
+KN = [0, 1.9, 2.4, 3.3, 4.6, 7.5, 9.7, 12.6]
+VOICE = [("a", 0.25), ("b", 4.75), ("c", 7.65), ("d", 9.85)]
+def to_new(o): return float(np.interp(o, KO, KN))
+def to_orig(n): return float(np.interp(n, KN, KO))
 W, H, LW, LH = 1920, 1080, 960, 540
 BG, INK, PAPER = (8, 13, 11), (232, 226, 210), (255, 249, 237)
 ORANGE, GREEN, ROSE, GREY = (255, 145, 77), (103, 214, 165), (240, 128, 136), (120, 128, 124)
@@ -250,15 +256,16 @@ def draw_ui(t):
     # phụ đề
     return im
 
-CAPS = [(0.0, 3.0, "Mình chỉ sửa giá đóng cửa. Cái máy đã đổi ý từ sáng."),
-        (3.2, 5.4, "Chiều đổi, quyết định buổi sáng đổi theo."),
-        (5.5, 7.7, "Bản cũ chỉ nhặt các thẻ dương: tám điểm."),
-        (7.8, 10.0, "40.320 cách xếp. Bản cũ vẫn tám.")]
+CAPS = [(0.15, 2.05, "Mình chỉ sửa giá cổ phiếu lúc đóng cửa."),
+        (2.2, 4.5, "Thế mà cái máy này vừa đổi ý từ sáng."),
+        (4.7, 7.4, "Xanh thì nhận cả đoạn tăng, còn lại thì đứng ngoài."),
+        (7.6, 9.65, "Nó chỉ nhặt tất cả những thẻ dương."),
+        (9.8, 12.5, "Tổng cộng có bốn mươi nghìn ba trăm hai mươi cách xếp.")]
 
-def draw_caps(im, t):
+def draw_caps(im, t, tn):
     d = ImageDraw.Draw(im)
     for a, b, s in CAPS:
-        if a <= t < b:
+        if a <= tn < b:
             f = font(54, True); w = d.textlength(s, font=f)
             y = 1010 if not (3.2 <= t < 5.4 or t >= 7.7) else 1042
             d.rounded_rectangle([960 - w / 2 - 28, y - 44, 960 + w / 2 + 28, y + 36], 14, fill=(8, 13, 11, 200))
@@ -269,7 +276,7 @@ def draw_caps(im, t):
 def audio(path):
     sr = 44100; n = int(sr * DUR); a = np.zeros(n)
     def tone(t0, dur, f, vol, kind="sin", dec=8):
-        i0 = int(t0 * sr); m = int(dur * sr); x = np.arange(m) / sr
+        i0 = int(to_new(t0) * sr); m = int(dur * sr); x = np.arange(m) / sr
         s = np.sin(2 * np.pi * f * x) if kind == "sin" else np.sign(np.sin(2 * np.pi * f * x))
         s = s * np.exp(-dec * x) * vol
         a[i0:i0 + m] += s[: n - i0]
@@ -277,11 +284,11 @@ def audio(path):
     for k, f in enumerate((110, 164.8, 220)):
         x = np.arange(n) / sr; a += 0.035 * np.sin(2 * np.pi * f * x) * (0.5 + 0.5 * np.sin(2 * np.pi * (.25 + k * .05) * x))
     for k in range(int(DUR * 2)):
-        tone(k * .5, .25, 55 if k % 2 == 0 else 82.4, .08, dec=10)
+        tone(to_orig(k * .5), .25, 55 if k % 2 == 0 else 82.4, .08, dec=10)
     for k in range(10): tone(0.2 + k * .1, .05, 1800, .03, "sq", 60)        # tick đồng hồ
     tone(1.55, .25, 520, .18, "sq", 18)                                       # gõ 99
     r = np.random.default_rng(3)
-    i0 = int(1.9 * sr); m = int(.5 * sr); x = np.arange(m) / sr
+    i0 = int(to_new(1.9) * sr); m = int(.5 * sr); x = np.arange(m) / sr
     a[i0:i0 + m] += 0.12 * np.sin(2 * np.pi * (900 - 800 * x / .5) * x) * (1 - x / .5)  # tua ngược
     tone(2.05, .5, 880, .2, "sin", 6); tone(2.05, .5, 1320, .1, "sin", 6)   # chuông đèn
     tone(2.2, .3, 160, .15, "sq", 12)                                         # đèn tắt
@@ -292,10 +299,15 @@ def audio(path):
     tone(7.8, .3, 196, .12, "sin", 6)
     for k in range(15): tone(7.9 + k * .045, .1, 300 + 40 * k, .05, "sin", 20)
     tone(9.2, .6, 392, .12, "sin", 4)
+    a *= 0.55
+    for k, off in VOICE:
+        with wave.open(str(OUT / "voice10" / f"{k}.wav")) as w:
+            v = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768
+        i0 = int(off * sr); a[i0:i0 + len(v)] += v[: n - i0] * 1.0
     a = np.clip(a, -1, 1); a *= np.minimum(1, np.minimum(np.arange(n) / (.05 * sr), (n - np.arange(n)) / (.5 * sr)))
     with wave.open(str(path), "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-        w.writeframes((a * 20000).astype("<i2").tobytes())
+        w.writeframes((a * 30000).astype("<i2").tobytes())
 
 def srt(path):
     def ts(s): return "%02d:%02d:%02d,%03d" % (0, 0, int(s), round((s % 1) * 1000))
@@ -306,16 +318,16 @@ if __name__ == "__main__":
     wav = OUT / "preview-10s.wav"; audio(wav); srt(OUT / "preview-10s.srt")
     mp4 = OUT / "preview-10s.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-i", str(wav), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium", "-c:a", "aac", "-b:a", "192k",
+                          "-i", str(wav), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium", "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", "44100", "-c:a", "aac", "-b:a", "192k",
                           "-shortest", "-movflags", "+faststart", str(mp4)], stdin=subprocess.PIPE)
     frames = OUT / "preview-10s-frames"; frames.mkdir(exist_ok=True)
     for fr in range(int(FPS * DUR)):
-        t = fr / FPS
+        tn = fr / FPS; t = to_orig(tn)
         base = pixel_layer(t).convert("RGBA")
-        base.alpha_composite(draw_ui(t)); draw_caps(base, t) if False else None
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); draw_caps(ov, t)
+        base.alpha_composite(draw_ui(t)); pass
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); draw_caps(ov, t, tn)
         base = Image.alpha_composite(base, ov).convert("RGB")
-        if fr % 30 == 15: base.save(frames / f"f{fr:03d}.png")
+        if fr % 36 == 18: base.save(frames / f"f{fr:03d}.png")
         p.stdin.write(base.tobytes())
     p.stdin.close(); p.wait()
     print(mp4)
