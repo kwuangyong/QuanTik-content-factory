@@ -12,8 +12,6 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent.parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/quantik-video-factory/pipeline"))
-import hibit
-hibit.SHEET = HERE / "assets/host-pixel-sprites.png"
 OUT = ROOT / "social-output/quant-edu-long-01"; OUT.mkdir(parents=True, exist_ok=True)
 VOICE = OUT / "voice"
 FPS, W, H, LW, LH = 30, 1920, 1080, 960, 540
@@ -46,7 +44,7 @@ assert round(8 - 4 * FEE, 2) == 7.6 and round(-5 - 4 * FEE, 2) == -5.4
 assert sum(MOVES[::-1][i] for i in range(8) if i > 0 and MOVES[::-1][i - 1] > 0) == 1   # đảo ngược bản sửa = +1
 MEAN_NEW = sum(p * c for p, c in zip(PTS, NEWC)) / NPERM
 def vn(n): return f"{n:,}".replace(",", ".")
-def sgn(n): return f"{n:+d}".replace("-", "−")
+def sgn(n): return "0" if n == 0 else f"{n:+d}".replace("-", "−")
 def fmt1(x): return f"{x:.1f}".replace("-", "−").replace(".", ",")
 
 # ================= TIMELINE THEO GIỌNG THẬT =================
@@ -81,24 +79,100 @@ def SE(p, s=0): return SENT[_k(p, s)][1]
 def seg(t, a, b): x = max(0.0, min(1.0, (t - a) / (b - a) if b > a else 1.0)); return x * x * (3 - 2 * x)
 def ease_out(x): x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
 
-# ================= SPRITE =================
+# ================= ẢNH CODEX (assets/pixel) =================
+AP = HERE / "assets/pixel"
+_img = {}
+def A(name):
+    if name not in _img: _img[name] = Image.open(AP / name).convert("RGBA")
+    return _img[name]
+SHEET0 = HERE / "assets/host-pixel-sprites.png"
+def cell0(i):
+    x, y = (i % 2) * 627, (i // 2) * 627
+    return A("../host-pixel-sprites.png").crop((x, y, x + 627, y + 627))
+def cell2(i):
+    x, y = (i % 3) * 627, (i // 3) * 627
+    return A("host-sheet-2.png").crop((x, y, x + 627, y + 627))
+POSES = {"idle": lambda: cell0(0), "point": lambda: cell0(1), "walk0": lambda: cell0(2), "walk1": lambda: cell0(3),
+         "chin": lambda: cell2(0), "surprise": lambda: cell2(1), "read": lambda: cell2(2), "offer": lambda: cell2(3), "arms": lambda: cell2(4),
+         "shrug": lambda: cell2(5), "finger": lambda: cell2(6), "tilt": lambda: cell2(7), "send": lambda: cell2(8)}
+def head_variant(k):
+    c = cell0(0).copy()
+    head = A("host-blink.png") if k == "blink" else A("host-mouth.png").crop((k * 160, 0, k * 160 + 160, 160))
+    head = head.resize((200, 200), Image.Resampling.NEAREST)
+    c.paste(Image.new("RGBA", (200, 200), (0, 0, 0, 0)), (228, 0)); c.alpha_composite(head, (228, 0)); return c
+def clean_cell(img, f):
+    n = max(8, round(img.width * f))
+    a = img.getchannel("A").point(lambda v: 255 if v > 150 else 0)
+    rgb = Image.new("RGB", img.size, (40, 30, 32)); rgb.paste(img.convert("RGB"), mask=a)
+    rgb = rgb.resize((n, n), Image.Resampling.LANCZOS); a = a.resize((n, n), Image.Resampling.LANCZOS).point(lambda v: 255 if v > 120 else 0)
+    rgb = rgb.quantize(colors=30, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    out = rgb.convert("RGBA"); out.putalpha(a); return out
 _sp = {}
-def sprite(idx, h):
-    if (idx, h) not in _sp: _sp[(idx, h)] = hibit.clean_sprite(idx, h)
-    return _sp[(idx, h)]
+def get_sprite(pose, f, flip):
+    key = (pose, round(f, 4), flip)
+    if key not in _sp:
+        if pose.startswith("idle_"):
+            k = pose.split("_")[1]; img = head_variant("blink" if k == "blink" else int(k))
+        else: img = POSES[pose]()
+        sp = clean_cell(img, f); ax = 331 * f
+        if flip: sp = sp.transpose(Image.Transpose.FLIP_LEFT_RIGHT); ax = sp.width - ax
+        _sp[key] = (sp, ax)
+    return _sp[key]
 
+# khẩu hình theo âm lượng giọng thật (30 fps)
+NFR = int(DUR * FPS) + 2
+LEVEL = np.zeros(NFR)
+def _build_level():
+    for ts, f in SPEECH:
+        with wave.open(str(VOICE / f)) as w:
+            v = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768; sr = w.getframerate()
+        hop = sr // FPS
+        for k in range(len(v) // hop):
+            fr = int(ts * FPS) + k
+            if fr < NFR: LEVEL[fr] = max(LEVEL[fr], float(np.sqrt((v[k * hop:(k + 1) * hop] ** 2).mean())))
+if IDX: _build_level()
+_LMAX = float(np.percentile(LEVEL[LEVEL > 0], 90)) if (LEVEL > 0).any() else 1.0
+def mouth_k(t):
+    fr = int(t * FPS); L = LEVEL[fr] / _LMAX if 0 <= fr < NFR else 0
+    if L < .10: return 0
+    if L < .35: return 1
+    if L < .75: return 2
+    return 3 if fr % 5 == 0 else 2
+def idle_pose(t): return "idle_blink" if (t % 4.2) < .14 else f"idle_{mouth_k(t)}"
+
+CURF = None
 class Frame:
     def __init__(self):
         self.px = Image.new("RGB", (LW, LH), BG); self.pd = ImageDraw.Draw(self.px)
         self.ui = Image.new("RGBA", (W, H), (0, 0, 0, 0)); self.d = ImageDraw.Draw(self.ui)
-    def mascot(self, pose, cx, feet, h=140, flip=False, bob=0):
-        # pose: 0 đứng, 1 chỉ tay (phải), 2/3 đi
-        sp = sprite(pose, h)
-        if flip: sp = sp.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-        self.px.paste(sp, (int(cx - sp.width // 2), int(feet - sp.height + bob)), sp)
+    def mascot(self, pose, cx, feet, h=200, flip=False, bob=0):
+        f = h / 580; sp, ax = get_sprite(pose, f, flip)
+        self.px.paste(sp, (int(cx - ax), int(feet - 596 * f + bob)), sp)
+    def paste(self, img, x, y): self.px.paste(img, (int(x), int(y)), img)
+    def paste_ui(self, img, x, y, scale=1): 
+        if scale != 1: img = img.resize((img.width * scale, img.height * scale), Image.Resampling.NEAREST)
+        self.ui.paste(img, (int(x), int(y)), img)
     def out(self):
         base = self.px.resize((W, H), Image.Resampling.NEAREST).convert("RGBA")
         base.alpha_composite(self.ui); return base
+
+def bg_room(F, afternoon=False, crop=None, dx=0, dim=0.0):
+    bg = A("room-bg-afternoon.png" if afternoon else "room-bg-morning.png"); x0, x1 = crop or (0, LW)
+    F.px.paste(bg.crop((x0, 0, x1, LH)).convert("RGB"), (dx, 0))
+    dk = A("room-desk-fg.png").crop((x0, 0, x1, LH)); F.px.paste(dk, (dx, 0), dk)
+    if dim: F.px.paste(Image.blend(F.px, Image.new("RGB", F.px.size, BG), dim))
+
+def dim(F, k): F.px.paste(Image.blend(F.px, Image.new("RGB", F.px.size, BG), k))
+
+def machine_sheet(F, cx, base, frame):
+    F.paste(A("machine-sheet.png").crop((frame * 128, 0, frame * 128 + 128, 128)), cx - 64, base - 120)
+
+def reader(F, name, cx, base, frame):
+    F.paste(A(f"card-reader-{name}-sheet.png").crop((frame * 192, 0, frame * 192 + 192, 128)), cx - 96, base - 120)
+
+def chip(d, xy, s, f, col, pad=22, anchor="mm"):
+    w = f.getlength(s); x, y = xy
+    d.rounded_rectangle([x - w / 2 - pad, y - f.size * .75, x + w / 2 + pad, y + f.size * .75], 14, fill=(8, 13, 11, 215)); d.text(xy, s, font=f, fill=col, anchor=anchor)
 
 def rect(d, x0, y0, x1, y1, c, o=None, w=1): d.rectangle([x0, y0, x1, y1], fill=c, outline=o, width=w)
 def txt(d, xy, s, f, fill=INK, anchor="la"): d.text(xy, s, font=f, fill=fill, anchor=anchor)
@@ -159,17 +233,14 @@ def clock(d, cx, cy, hh, r=78):
     d.line([cx, cy, cx + .75 * r * math.sin(am), cy - .75 * r * math.cos(am)], fill=(30, 28, 26), width=5)
 
 def card(d, x, y, w, h, val, flip=1.0, label=None, dim=False, outline=None):
-    k = abs(math.cos(math.pi * flip)); ww = max(6, int(w * k)); cx = x + w // 2; x0, x1 = cx - ww // 2, cx + ww // 2
-    if flip < .5:
-        d.rounded_rectangle([x0, y, x1, y + h], 10, fill=(58, 70, 82), outline=(160, 174, 188), width=3)
-        if ww > 30: txt(d, (cx, y + h // 2), "Q", F_(int(h * .24), True), (120, 140, 160), "mm")
-    else:
-        col = GREEN if val > 0 else ROSE if val < 0 else GREY
-        d.rounded_rectangle([x0, y, x1, y + h], 10, fill=PAPER if not dim else (190, 186, 176), outline=outline or (60, 50, 40), width=5 if outline else 3)
-        d.rounded_rectangle([x0 + 3, y + 3, x1 - 3, y + int(h * .12)], 6, fill=col)
-        if ww > 60:
-            txt(d, (cx, y + h * (.55 if label else .6)), sgn(val), F_(int(h * .27), True), (30, 28, 26), "mm")
-            if label: txt(d, (cx, y + h * .86), label, F_(int(h * .12)), (90, 80, 70), "mm")
+    k = abs(math.cos(math.pi * flip)); ww = max(6, int(w * k)); front = flip >= .5
+    base = A("card-back.png") if not front else A("card-blank-green.png" if val > 0 else "card-blank-red.png" if val < 0 else "card-blank-neutral.png")
+    img = base.resize((ww, h), Image.Resampling.NEAREST)
+    cx = x + w // 2; CURF.ui.paste(img, (cx - ww // 2, y), img)
+    if front and ww > w * .6:
+        txt(d, (cx, y + h * .52), sgn(val), F_(int(h * .27), True), (30, 28, 26), "mm")
+        if label: txt(d, (cx, y + h * .80), label, F_(int(h * .11)), (90, 80, 70), "mm")
+    if outline: d.rounded_rectangle([cx - ww // 2 - 4, y - 4, cx + ww // 2 + 4, y + h + 4], 12, outline=outline, width=6)
 
 def bubble(d, x, y, w, s, who="đồng nghiệp", k=1.0, fs=34, mine=False):
     if k <= 0: return 0
@@ -199,101 +270,107 @@ def label_sim(d): txt(d, (40, 30), "DỮ LIỆU MÔ PHỎNG", F_(26, True), DIM,
 # ================= CÁC CẢNH =================
 # mỗi cảnh: f(t, F) với t = giây tuyệt đối. Dùng S(p,s)/SE(p,s)/PST[p]/PEN[p] làm cue.
 def scene1(t, F):
-    a0 = S(0, 0); tA = SE(0, 0); tT = S(0, 1); tRW = tT + 1.1; tL = tT + 1.7
-    aft = t >= tA
-    # cảnh phòng chia đôi (đến khi p2 bắt đầu), sau đó bàn thẻ
-    p2 = PST[2] - 0.2
+    tA = SE(0, 0); tT = S(0, 1); tRW = tT + 1.1; tL = tT + 1.7; p2 = PST[2] - 0.2
+    d = F.d
     if t < p2:
-        room(F, aft, 0, 478); room(F, aft, 482, LW); rect(F.pd, 478, 0, 482, LH, BG)
-        lampL = lampR = None
-        if t >= tL: lampL, lampR = "in", "out"
-        machine(F, 120, 380, lampL, t); machine(F, 600, 380, lampR, t)
-        # mascot
-        wk = t < LEAD0 + 1.0
-        if wk: cx = -60 + 540 * seg(t, 0, LEAD0 + 1.0); F.mascot(2 + int(t * 7) % 2, cx, 492, 200)
-        else:
-            pt = t >= S(1, 0)
-            F.mascot(1 if pt else 0, 480 if not pt else 480, 492, 200, flip=(t >= S(1, 1)) and False, bob=int(2 * math.sin(t * 5)))
-        d = F.d
-        txt(d, (480, 64), "BÊN TRÁI", F_(30, True), INK, "mm"); txt(d, (1440, 64), "BÊN PHẢI", F_(30, True), INK, "mm")
+        aft = t >= tA
+        for dx in (0, 482): bg_room(F, aft, (100, 578), dx)
+        rect(F.pd, 478, 0, 482, LH, BG)
+        glitch = tT + .6 <= t < tRW
+        for side, mx in ((0, 330), (1, 812)):
+            if glitch: fr = 4 + int(t * 12) % 2
+            elif t >= tL: fr = 2 if side == 0 else 3
+            else: fr = 1 if int(t * 4) % 2 else 0
+            machine_sheet(F, mx, 372, fr)
+            F.paste(A("clock-face.png"), mx - 48, 52)
         if t < tA: hh = 8 + seg(t, 0, LEAD0 + 1.0)
         elif t < tT: hh = 9 + 6 * seg(t, tA, tT)
         elif t < tRW: hh = 15 - 6 * seg(t, tT + .6, tRW)
         else: hh = 9
-        if t < tT + .6: hh = hh
-        for cx in (480, 1440): clock(d, cx, 220, hh)
-        for side, cx in ((0, 480), (1, 1440)):
+        for mx in (330, 812):
+            cx, cy = mx * 2, 200
+            for k in range(12):
+                a = k * math.pi / 6; d.line([cx + 66 * math.sin(a), cy - 66 * math.cos(a), cx + 76 * math.sin(a), cy - 76 * math.cos(a)], fill=(60, 50, 40), width=4)
+            ah = (hh % 12) / 12 * 2 * math.pi; am = (hh % 1) * 2 * math.pi
+            d.line([cx, cy, cx + 38 * math.sin(ah), cy - 38 * math.cos(ah)], fill=(30, 28, 26), width=8)
+            d.line([cx, cy, cx + 58 * math.sin(am), cy - 58 * math.cos(am)], fill=(30, 28, 26), width=5)
+        chip(d, (480, 44), "BÊN TRÁI", F_(30, True), INK); chip(d, (1440, 44), "BÊN PHẢI", F_(30, True), INK)
+        for side, cx in ((0, 660), (1, 1624)):
             if t < tA + .3: c = None
             elif side == 0 or t < tT + .3: c = 102
             else: c = 99
-            board(d, cx, 596, 100, c, hl=(side == 1 and t >= tT + .3), ccol=ORANGE if (side == 1 and t >= tT + .3) else INK)
-        if tT + .6 <= t < tRW: txt(d, (960, 380), "◀◀", F_(64, True), ORANGE, "mm")
+            board(d, cx, 330, 100, c, hl=(side == 1 and t >= tT + .3), ccol=ORANGE if (side == 1 and t >= tT + .3) else INK, w=400)
+        if tT + .6 <= t < tRW: chip(d, (960, 420), "◀◀", F_(64, True), ORANGE)
         if t >= tL:
-            txt(d, (480, 800), "THAM GIA", F_(54, True), GREEN, "mm"); txt(d, (1440, 800), "ĐỨNG NGOÀI", F_(54, True), ROSE, "mm")
-        if S(1, 2) <= t:
-            q = int(t * 2) % 2
-            txt(d, (1440, 860), "Vì sao?", F_(40, True), ORANGE, "mm")
+            chip(d, (660, 880), "THAM GIA", F_(54, True), GREEN); chip(d, (1624, 880), "ĐỨNG NGOÀI", F_(54, True), ROSE)
+        if S(1, 2) <= t: chip(d, (1624, 770), "Vì sao?", F_(40, True), ORANGE)
         if tT + .3 <= t < tT + .42: d.rectangle([0, 0, W, H], fill=(255, 145, 77, 60))
+        wk = t < LEAD0 + 1.0
+        if wk: F.mascot("walk%d" % (int(t * 7) % 2), -60 + 540 * seg(t, 0, LEAD0 + 1.0), 492, 200)
+        else:
+            if t >= S(1, 2): pose, fl = "surprise", False
+            elif t >= S(1, 0): pose, fl = "point", t < S(1, 1)
+            else: pose, fl = idle_pose(t), False
+            F.mascot(pose, 480, 492, 200, flip=fl, bob=int(2 * math.sin(t * 5)))
     else:
-        tabletop(F); d = F.d
-        rect(F.pd, 690, 330, 910, 470, (58, 44, 38), (20, 14, 14), 2); rect(F.pd, 690, 330, 910, 338, (92, 70, 58)); rect(F.pd, 700, 346, 900, 352, (22, 16, 14))
-        F.mascot(1, 110, 490, 210)
-        txt(d, (960, 70), "8 PHIÊN GIẢ LẬP · THAY ĐỔI TRONG PHIÊN (ĐIỂM)", F_(34, True), INK, "mm")
-        cw, ch, gap = 150, 200, 28; x0 = 960 - (8 * cw + 7 * gap) // 2
+        bg_room(F, False, None, 0, dim=.3)
+        pose = idle_pose(t) if t < S(2, 1) else ("point" if t < S(2, 2) else "offer")
+        F.mascot(pose, 110, 490, 200)
+        chip(d, (1160, 70), "8 PHIÊN GIẢ LẬP · THAY ĐỔI TRONG PHIÊN (ĐIỂM)", F_(34, True), INK)
+        cw, ch, gap = 128, 176, 24; x0 = 1160 - (8 * cw + 7 * gap) // 2
         tr = S(2, 1)                              # "Đảo ngược thứ tự"
         rev = seg(t, tr + .2, tr + 1.4)
-        vals = MOVES
         for i in range(8):
             flip = seg(t, p2 + .3 + i * .08, p2 + .7 + i * .08)
-            j = i if rev < .5 else 7 - i
             xa = x0 + i * (cw + gap)
-            if 0 < rev < 1: xb = x0 + (7 - i) * (cw + gap); xx = xa + (xb - xa) * rev; yy = 300 - 90 * math.sin(math.pi * rev)
-            else: xx, yy = (xa if rev <= 0 else x0 + (7 - i) * (cw + gap)), 300
-            card(d, int(xx), int(yy), cw, ch, vals[i], flip)
-        rect_ok = t >= SE(2, 0)
+            if 0 < rev < 1: xb = x0 + (7 - i) * (cw + gap); xx = xa + (xb - xa) * rev; yy = 420 - 90 * math.sin(math.pi * rev)
+            else: xx, yy = (xa if rev <= 0 else x0 + (7 - i) * (cw + gap)), 420
+            card(d, int(xx), int(yy), cw, ch, MOVES[i], flip)
+        ok = t >= SE(2, 0)
         panel(d, 1500, 130, 1860, 250, r=16)
         txt(d, (1530, 160), "BẢN CŨ · TRƯỚC CHI PHÍ", F_(24, True), DIM)
-        txt(d, (1840, 218), sgn(8) if rect_ok else "…", F_(70, True), GREEN if rect_ok else GREY, "rm")
-        if rect_ok: txt(d, (1530, 218), "🔒", F_(1) if False else F_(30), ORANGE, "lm")
+        txt(d, (1840, 218), sgn(8) if ok else "…", F_(70, True), GREEN if ok else GREY, "rm")
         if tr <= t < tr + 2.5:
-            panel(d, 770, 560, 1150, 640, r=14); txt(d, (960, 600), "ĐẢO NGƯỢC" if t < tr + .6 else "VẪN +8", F_(40, True), ORANGE if t < tr + .6 else GREEN, "mm")
-        if t >= S(2, 2): txt(d, (960, 800), "Xếp tám thẻ theo thứ tự nào cũng được. Thử làm nó mất một điểm.", F_(36, True), INK, "mm")
+            panel(d, 770, 650, 1150, 730, r=14); txt(d, (960, 690), "ĐẢO NGƯỢC" if t < tr + .6 else "VẪN +8", F_(40, True), ORANGE if t < tr + .6 else GREEN, "mm")
+        if t >= S(2, 2): chip(d, (1160, 890), "Xếp tám thẻ theo thứ tự nào cũng được. Thử làm nó mất một điểm.", F_(34, True), INK)
     label_sim(F.d)
 
 def scene2(t, F):
-    tabletop(F, (66, 48, 40), 200); d = F.d
-    # màn hình TẠM
-    rect(F.pd, 560, 60, 900, 220, (30, 34, 40), (90, 100, 110), 3); rect(F.pd, 580, 76, 880, 204, (12, 18, 16))
-    F.mascot(0 if t < S(8, 0) else 1, 900, 492, 120, flip=True, bob=int(2 * math.sin(t * 3)))
+    bg_room(F, False, None, 0, dim=.4); d = F.d
     label_sim(d)
-    # tin nhắn đồng nghiệp (góc phải trên)
+    if t < PST[4]: pose = "chin"
+    elif t < PST[5]: pose = "read"
+    elif t < PST[6]: pose = "chin"
+    elif t < S(8, 0): pose = "offer"
+    elif t < S(9, 0): pose = "chin"
+    elif t < PST[10]: pose = "shrug"
+    else: pose = "surprise"
+    F.mascot(pose, 900, 492, 170)
+    # tin nhắn đồng nghiệp
     k = seg(t, PST[3], PST[3] + .5)
+    if k > 0:
+        F.paste_ui(A("colleague-avatar.png").crop((0 if int(t * 3) % 2 == 0 and t < PST[3] + 2.5 else 64, 0, (64 if int(t * 3) % 2 == 0 and t < PST[3] + 2.5 else 128), 64)), 980, 80, 3)
     bubble(d, 1180, 80, 660, "Anh chạy thử xong rồi. Em xem giúp anh có chuyển qua chạy mô phỏng được chưa?", k=k, fs=30)
     if t >= S(3, 2):
-        sk = seg(t, S(3, 2), S(3, 2) + .4)
         for i, (lab, col) in enumerate((("KÝ", GREEN), ("TRẢ VỀ", ROSE))):
             pulse = (t >= PST[7] and t < PEN[7] + 3) and int(t * 3) % 2 == 0
             d.rounded_rectangle([1240 + i * 290, 300, 1480 + i * 290, 380], 16, fill=(24, 32, 29), outline=col, width=7 if pulse else 4)
             txt(d, (1360 + i * 290, 340), lab, F_(38, True), col, "mm")
-    # định nghĩa backtest: dòng chảy dữ liệu
     if PST[4] <= t < PST[6]:
-        k = seg(t, PST[4], PST[4] + .6)
         items = ["DỮ LIỆU CŨ", "MÁY ĐI QUA TỪNG NGÀY", "NẾU LÀM THEO QUY TẮC?"]
         for i, s_ in enumerate(items):
             x0 = 180 + i * 540
             panel(d, x0, 560, x0 + 460, 700, r=16); txt(d, (x0 + 230, 630), s_, F_(27, True), INK if i < 2 else ORANGE, "mm")
             if i < 2: txt(d, (x0 + 500, 630), "→", F_(52, True), ORANGE, "mm")
     if PST[5] <= t < PST[6]:
-        a, b = seg(t, S(5, 1), S(5, 1) + .5), seg(t, S(5, 1) + .6, S(5, 1) + 1.1)
+        b = seg(t, S(5, 1) + .6, S(5, 1) + 1.1)
         for i, (x0, c, lab) in enumerate(((520, GREEN, "HÔM NAY TĂNG"), (1000, GREY, "NGÀY MAI?"))):
             d.rectangle([x0, 780 - (110 if i == 0 else 40), x0 + 90, 780], fill=c if (i == 0 or b > 0) else (50, 56, 52))
-            txt(d, (x0 + 45, 810), lab, F_(26, True), DIM, "mm")
+            chip(d, (x0 + 45, 830), lab, F_(26, True), DIM, pad=12)
         txt(d, (860, 740), "→", F_(60, True), ORANGE, "mm")
-    # bảng ba phiên
     if t >= PST[6]:
-        k = seg(t, PST[6] + 2.0, PST[6] + 3.0) if t < PST[7] else 1
         ox, oy = 100, 280
-        txt(d, (ox, oy - 40), "Nếu hôm nay ĐÓNG > MỞ ⇒ ngày mai giữ 1 đơn vị từ MỞ tới ĐÓNG", F_(30, True), ORANGE, "lm") if t < PST[7] else None
+        if t < PST[7]: chip(d, (ox + 460, oy - 50), "Nếu hôm nay ĐÓNG > MỞ ⇒ ngày mai giữ 1 đơn vị từ MỞ tới ĐÓNG", F_(30, True), ORANGE)
         cols = [("Phiên", 130), ("Mở", 160), ("Đóng", 170), ("Điểm máy ghi", 280)]
         panel(d, ox, oy, ox + 780, oy + 470, r=16)
         xx = ox
@@ -309,21 +386,16 @@ def scene2(t, F):
                 if t >= S(8, 0) and ci == 1 and ri == 0: c = ORANGE
                 if not hide: txt(d, (xx + cw_ / 2, y), vals[ci], F_(52, True), c, "mm")
                 xx += cw_ + 10
-            if t >= PST[7] and t < PST[10] and True:
-                pass
-        # tờ giấy che cột Đóng + Điểm
         m = seg(t, PEN[7] - 2.2, PEN[7] - 1.0)
-        if t >= PST[7] and t < PST[10] + 0.3:
+        if t >= PST[7] and t < PST[10] + 0.9:
             slide = ease_out(m) if t < PST[10] else 1 - seg(t, S(10, 0), S(10, 0) + .8)
-            x0m = ox + 300 + (1 - slide) * 600
             if slide > 0.01:
-                d.rounded_rectangle([x0m, oy + 80, ox + 780 - 6, oy + 450], 8, fill=(236, 226, 196), outline=(150, 130, 90), width=4)
-                txt(d, ((x0m + ox + 780) / 2, oy + 260), "ĐÃ CHE", F_(32, True), (150, 130, 90), "mm")
+                x0m = ox + 410 + (1 - slide) * 700
+                for q in range(2): F.paste_ui(A("paper-mask.png"), x0m + q * 240, oy + 60, 2)
         if t >= S(8, 0) and t < PST[10]:
             panel(d, 920, 440, 1660, 690, r=16)
             txt(d, (950, 480), "Sáng đầu tiên · giá 100", F_(38, True), INK)
-            lines = wrap("Tờ giấy báo 'hôm qua giá tăng' để tham gia sáng nay đâu?", F_(34), 680)
-            for i, ln in enumerate(lines): txt(d, (950, 540 + i * 44), ln, F_(34), DIM)
+            for i, ln in enumerate(wrap("Tờ giấy báo 'hôm qua giá tăng' để tham gia sáng nay đâu?", F_(34), 680)): txt(d, (950, 540 + i * 44), ln, F_(34), DIM)
             if t >= S(9, 0): txt(d, (1290, 650), "KHÔNG CÓ ⇒ ĐỨNG NGOÀI", F_(36, True), ROSE, "mm")
         if t >= PST[10]:
             panel(d, 920, 440, 1660, 690, r=16, o=ORANGE)
@@ -372,31 +444,30 @@ def scene3(t, F):
         txt(d, (960, 780), "Vì sao đúng +8, lần nào cũng +8?", F_(46, True), ORANGE, "mm")
 
 def scene4(t, F):
-    tabletop(F); d = F.d
-    rect(F.pd, 690, 330, 910, 470, (58, 44, 38), (20, 14, 14), 2); rect(F.pd, 690, 330, 910, 338, (92, 70, 58)); rect(F.pd, 700, 346, 900, 352, (22, 16, 14))
-    F.mascot(1 if t >= PST[17] else 0, 110, 490, 210)
-    label_sim(d); txt(d, (960, 70), "THAY ĐỔI TRONG PHIÊN (ĐIỂM) · MẶT SAU LẬT LÊN", F_(34, True), INK, "mm")
-    cw, ch, gap = 150, 200, 28; x0 = 960 - (8 * cw + 7 * gap) // 2
-    pos_idx = [i for i, m in enumerate(MOVES) if m > 0]; neg_idx = [i for i, m in enumerate(MOVES) if m < 0]
+    bg_room(F, False, None, 0, dim=.3); d = F.d
+    F.paste(A("card-tray.png"), 840 - 80, 395 - 104)
+    pose = "offer" if t < PST[17] else "point" if t < PST[18] else "chin" if t < PST[19] else "finger"
+    F.mascot(pose, 110, 490, 200)
+    label_sim(d); chip(d, (1160, 70), "THAY ĐỔI TRONG PHIÊN (ĐIỂM) · MẶT SAU LẬT LÊN", F_(34, True), INK)
+    cw, ch, gap = 128, 176, 24; x0 = 1160 - (8 * cw + 7 * gap) // 2
+    pos_idx = [i for i, m in enumerate(MOVES) if m > 0]
     for i, m in enumerate(MOVES):
         flip = seg(t, PST[16] + .4 + i * .07, PST[16] + .8 + i * .07)
-        x, y = x0 + i * (cw + gap), 300
-        outline = None
+        x, y = x0 + i * (cw + gap), 420; outline = None
         if m < 0 and S(16, 0) <= t < S(16, 1) + .5: outline = ROSE
         if m > 0:
             k = pos_idx.index(i); fi = seg(t, S(17, 0) + k * .5, S(17, 0) + k * .5 + .55)
             if fi >= 1: continue
-            x = x + (1520 + k * 30 - x) * fi; y = y + (690 - y) * fi - 120 * math.sin(math.pi * fi)
+            x = x + (1616 + k * 14 - x) * fi; y = y + (560 - y) * fi - 120 * math.sin(math.pi * fi)
         card(d, int(x), int(y), cw, ch, m, flip, outline=outline)
-    txt(d, (1600, 640), "KHAY", F_(28, True), (200, 190, 180), "mm")
     if t >= S(17, 0):
         tot = sum(MOVES[i] for k, i in enumerate(pos_idx) if t >= S(17, 0) + k * .5 + .55)
-        eq = " + ".join(str(MOVES[i]) for i in pos_idx)
-        txt(d, (800, 760), f"{eq} = {tot}", F_(60, True), GREEN, "mm")
+        chip(d, (800, 880), " + ".join(str(MOVES[i]) for i in pos_idx) + f" = {tot}", F_(60, True), GREEN)
     if t >= S(18, 1):
-        panel(d, 260, 830, 1660, 930, r=16, o=ORANGE)
-        txt(d, (960, 880), "Không có dòng nào hỏi: ngày hôm qua thế nào?", F_(40, True), ORANGE, "mm")
+        panel(d, 260, 760, 1360, 850, r=16, o=ORANGE, fill=(24, 18, 12))
+        txt(d, (810, 805), "Không có dòng nào hỏi: ngày hôm qua thế nào?", F_(36, True), ORANGE, "mm")
     if t >= PST[19]:
+        F.paste_ui(A("colleague-avatar.png").crop((0, 0, 64, 64)), 980, 100, 3)
         bubble(d, 1180, 100, 680, "Ừ, anh hiểu. Anh sửa rồi. Có cần phải xem tiếp không?", k=1, fs=30)
         if t >= S(19, 1):
             d.rounded_rectangle([1400, 300, 1860, 370], 14, fill=(40, 32, 20), outline=ORANGE, width=4)
@@ -470,47 +541,41 @@ def scene5(t, F):
             txt(d, (960, 890), f"SAU PHÍ GIẢ ĐỊNH 0,1 ĐIỂM/LƯỢT · CŨ {fmt1(8 - 4 * FEE)} · SỬA {fmt1(-5 - 4 * FEE)}", F_(34, True), INK, "mm")
 
 def scene6(t, F):
-    tabletop(F, (74, 52, 42), 150); d = F.d; label_sim(d)
-    if t < PST[30]: F.mascot(1, 110, 490, 190)
-    tag = "TRƯỚC CHI PHÍ"
-    txt(d, (1860, 38), tag, F_(26, True), ORANGE, "rm")
-    orig = MOVES; rev = orig[::-1]
-    # 8 thẻ có tên phiên
-    cw, ch, gap = 130, 170, 22; x0 = 960 - (8 * cw + 7 * gap) // 2
+    bg_room(F, False, None, 0, dim=.35); d = F.d; label_sim(d)
+    orig = MOVES
     tr = S(28, 0) + 1.0          # thẻ đảo ngược khi nói "thử đảo ngược"
-    reveal = PST[29] - 0.2        # đáp án chỉ lộ sau câu hỏi và khoảng dừng
+    reveal = PST[29] - 0.2       # đáp án chỉ lộ sau câu hỏi và khoảng dừng
+    if t < PST[30]:
+        pose = idle_pose(t) if t < PST[27] else "point" if t < PST[28] else "chin" if t < reveal else "surprise" if t < PST[29] + 1.5 else "shrug"
+        F.mascot(pose, 110, 490, 190)
+    chip(d, (1760, 44), "TRƯỚC CHI PHÍ", F_(26, True), ORANGE, pad=14)
+    cw, ch, gap = 128, 176, 24; x0 = 1160 - (8 * cw + 7 * gap) // 2
     sw = seg(t, tr, tr + 1.4)
     for i in range(8):
         flip = seg(t, PST[26] + .3 + i * .06, PST[26] + .7 + i * .06) if t < PST[27] else 1
         xa = x0 + i * (cw + gap); xb = x0 + (7 - i) * (cw + gap)
-        xx = xa + (xb - xa) * sw; yy = 230 - 80 * math.sin(math.pi * sw) if 0 < sw < 1 else 230
+        xx = xa + (xb - xa) * sw; yy = 300 - 80 * math.sin(math.pi * sw) if 0 < sw < 1 else 300
         card(d, int(xx), int(yy), cw, ch, orig[i], flip, label=f"phiên {i + 1}")
-    # nhân giai thừa
-    if PST[27] <= t < PST[29]:
-        digs = [8, 7, 6, 5, 4, 3, 2, 1]
-        ts = [S(27, 1) + k * 0.55 for k in range(8)]
+    if PST[27] <= t < PST[30]:
+        digs = [8, 7, 6, 5, 4, 3, 2, 1]; ts = [S(27, 1) + k * 0.55 for k in range(8)]
         shown = [x for x, tt in zip(digs, ts) if t >= tt]
         s_ = " × ".join(map(str, shown))
         if len(shown) == 8 and t >= ts[-1] + .5: s_ += " = " + vn(NPERM)
-        txt(d, (960, 450), s_, F_(64, True), ORANGE if len(shown) < 8 else GREEN, "mm")
-    # máy A/B
+        chip(d, (1160, 240), s_, F_(60, True), ORANGE if len(shown) < 8 else GREEN)
     if PST[28] <= t < PST[30]:
-        for k, (cx, name, v, col) in enumerate(((560, "BẢN CŨ", 8, ORANGE), (1360, "BẢN SỬA", -5 if t < reveal else 1, INK))):
-            panel(d, cx - 220, 540, cx + 220, 760, r=16, o=col)
-            txt(d, (cx, 580), name, F_(30, True), col, "mm")
-            txt(d, (cx, 670), sgn(v), F_(100, True), GREEN if v > 0 else ROSE, "mm")
-            if k == 1 and t >= reveal: txt(d, (cx, 735), "từ −5 thành +1", F_(26, True), ORANGE, "mm")
-    # chart
+        fa = 1 if t >= reveal else (1 if t >= tr else 0); fa = 2 if t >= reveal else (1 if t >= tr else 0)
+        reader(F, "a", 330, 395, fa); reader(F, "b", 812, 395, fa)
+        vB = -5 if t < reveal else 1
+        chip(d, (660, 830), "BẢN CŨ  " + sgn(8), F_(52, True), ORANGE); chip(d, (1624, 830), "BẢN SỬA  " + sgn(vB), F_(52, True), GREEN if vB > 0 else ROSE)
+        if t >= reveal: chip(d, (1624, 920), "từ −5 thành +1", F_(30, True), ORANGE, pad=14)
     if t >= PST[30]:
         k1 = seg(t, PST[30], PST[30] + 1.0); k2 = seg(t, S(30, 1), S(30, 1) + 1.6)
         d.rectangle([0, 130, W, 960], fill=(14, 20, 18))
         txt(d, (960, 60), f"8! = {vn(NPERM)} cách xếp tám thẻ · cùng trục ngang −8…+8", F_(36, True), INK, "mm")
         chart(d, 60, 130, 870, 790, OLDC, ORANGE, k1, "BẢN CŨ", ymax=NPERM, colorfn=lambda p: ORANGE, sub="luôn +8")
-        chart(d, 990, 130, 870, 790, NEWC, INK, k2, "BẢN SỬA", sub=f"−7 … +7 · trung bình {str(round(MEAN_NEW, 1)).replace('.', ',').replace('-', '−')}")
+        chart(d, 990, 130, 870, 790, NEWC, INK, k2, "BẢN SỬA", sub=f"−7 … +7 · trung bình {fmt1(MEAN_NEW)}")
         txt(d, (60 + 435, 215), vn(NPERM), F_(34, True), ORANGE, "mm") if k1 > .9 else None
         txt(d, (960, 940), "Xáo thẻ không tạo thêm dữ liệu mới", F_(30), DIM, "mm") if t >= PST[31] else None
-    if t >= S(31, 1) and t < PEN[31]:
-        pass
 
 def scene7(t, F):
     dark(F); d = F.d; label_sim(d)
@@ -540,24 +605,39 @@ def scene7(t, F):
         # đèn 8 phiên bật tuần tự
         n = 8; t0, t1 = S(35, 1), PEN[35] - 0.5
         for i in range(n):
-            on = t >= t0 + (t1 - t0) * i / n
+            ti = t0 + (t1 - t0) * i / n; row = 2 if t >= ti + .3 else 1 if t >= ti else 0
             cx = 330 + i * 160
-            d.ellipse([cx - 28, 800, cx + 28, 856], fill=GREEN if on else (40, 46, 44), outline=(20, 24, 26), width=3)
+            F.paste_ui(A("inspection-lamp-sheet.png").crop((i * 24, row * 24, i * 24 + 24, row * 24 + 24)), cx - 36, 790, 3)
             txt(d, (cx, 880), f"P{i + 1}", F_(24, True), DIM, "mm")
-        txt(d, (1700, 828), "quyết định đến sáng hôm ấy: giữ nguyên ✓" if t >= t1 else "", F_(24, True), GREEN, "rm")
+        if t >= t1: F.paste_ui(A("stamp-ok.png").crop((50, 50, 96, 96)), 1640, 760, 3)
+        pass
         if t >= S(35, 2) + .5: txt(d, (960, 940 - 12), "Quyết định ngày mai thì được phép đổi: đó chính là thứ đang đo", F_(30, True), ORANGE, "mm")
+
+_seat = {}
+def get_seated(frame, f):
+    key = (frame, round(f, 4))
+    if key not in _seat:
+        c = A("host-seated.png").crop((frame * 400, 0, frame * 400 + 400, 400)).copy(); c.alpha_composite(A("chair-front.png").crop((frame * 400, 0, frame * 400 + 400, 400)))
+        _seat[key] = clean_cell(c, f)
+    return _seat[key]
 
 def scene8(t, F):
     endt = VOICE_END
     if t >= PST[43]:
-        room(F, False, 0, 478); room(F, False, 482, LW); rect(F.pd, 478, 0, 482, LH, BG)
-        machine(F, 120, 380, "out", t); machine(F, 600, 380, "out", t)
-        d = F.d; label_sim(d)
-        for cx in (480, 1440): clock(d, cx, 220, 9)
-        txt(d, (480, 64), "BÊN TRÁI · ĐÓNG 102", F_(30, True), INK, "mm"); txt(d, (1440, 64), "BÊN PHẢI · ĐÓNG 99", F_(30, True), INK, "mm")
-        for cx, c in ((480, 102), (1440, 99)): board(d, cx, 596, 100, c)
-        for cx in (480, 1440): txt(d, (cx, 800), "ĐỨNG NGOÀI", F_(54, True), ROSE, "mm")
-        F.mascot(0, 480, 492, 200)
+        d = F.d
+        for dx in (0, 482): bg_room(F, False, (100, 578), dx)
+        rect(F.pd, 478, 0, 482, LH, BG)
+        for mx in (330, 812): machine_sheet(F, mx, 372, 3); F.paste(A("clock-face.png"), mx - 48, 52)
+        label_sim(d)
+        for mx in (330, 812):
+            cx, cy = mx * 2, 200
+            for k in range(12):
+                a = k * math.pi / 6; d.line([cx + 66 * math.sin(a), cy - 66 * math.cos(a), cx + 76 * math.sin(a), cy - 76 * math.cos(a)], fill=(60, 50, 40), width=4)
+            d.line([cx, cy, cx + 38 * math.sin(math.pi * 1.5), cy - 38 * math.cos(math.pi * 1.5)], fill=(30, 28, 26), width=8); d.line([cx, cy, cx, cy - 58], fill=(30, 28, 26), width=5)
+        chip(d, (480, 44), "BÊN TRÁI · ĐÓNG 102", F_(30, True), INK); chip(d, (1440, 44), "BÊN PHẢI · ĐÓNG 99", F_(30, True), INK)
+        for cx, c in ((660, 102), (1624, 99)): board(d, cx, 330, 100, c, w=400)
+        for cx in (660, 1624): chip(d, (cx, 880), "ĐỨNG NGOÀI", F_(54, True), ROSE)
+        F.mascot("arms", 480, 492, 200)
         if t >= endt:
             k = seg(t, endt, endt + .8)
             d.rectangle([0, 0, W, H], fill=(8, 13, 11, int(255 * k)))
@@ -568,7 +648,13 @@ def scene8(t, F):
                 txt(d, (960, 700), "Dữ liệu mô phỏng", F_(30, True), DIM, "mm")
         return
     dark(F, (18, 22, 24)); d = F.d; label_sim(d)
-    # chuỗi tin nhắn
+    # mascot: đứng phản ứng, ngồi gõ lúc soạn tin, bấm gửi
+    if PST[38] <= t < PEN[38]:
+        fr = 1 + int(t * 8) % 2
+        sp = get_seated(fr, .5); F.paste(sp, 850 - 200 * .5, 500 - 360 * .5)
+    else:
+        pose = "finger" if t < PST[37] else "tilt" if t < PST[38] else "send" if t < PEN[38] + 1.2 else "chin" if t < PST[42] else "finger"
+        F.mascot(pose, 850, 500, 150)
     bubble(d, 80, 90, 760, "Vậy anh bỏ ý tưởng này luôn nhé?", k=seg(t, PST[36] - .3, PST[36]), fs=34)
     if t >= PST[36]:
         panel(d, 880, 90, 1780, 300, r=16, o=ORANGE)
@@ -576,29 +662,27 @@ def scene8(t, F):
         txt(d, (920, 240), f"Không có thêm {vn(NPERM)} ngày giao dịch mới.", F_(30, True), INK)
     if t >= PST[38]:
         msg = "Em trả bản đầu vì nó lấy giá chiều để quyết định từ sáng. Bản mới đã qua kiểm tra đó. Em đề nghị thử trên một giai đoạn chưa dùng để chỉnh quy tắc, so ngày sau phiên xanh với một ngày bình thường và tính đủ chi phí trước khi kết luận."
-        n = int(len(msg) * seg(t, PST[38], PEN[38] - 0.3));
+        n = int(len(msg) * seg(t, PST[38], PEN[38] - 0.3))
         bubble(d, 80, 340, 1200, msg[:n] + ("▌" if n < len(msg) else ""), who="em", k=1, fs=32, mine=True)
         if t >= PEN[38]:
-            d.rounded_rectangle([1320, 500, 1520, 570], 18, fill=GREEN, outline=GREEN)
-            txt(d, (1420, 535), "GỬI" if t < PEN[38] + .8 else "ĐÃ GỬI", F_(36, True), (8, 24, 18), "mm")
+            d.rounded_rectangle([1230, 500, 1410, 570], 18, fill=GREEN, outline=GREEN)
+            txt(d, (1320, 535), "GỬI" if t < PEN[38] + .8 else "ĐÃ GỬI", F_(36, True), (8, 24, 18), "mm")
+            e = int((t - PEN[38]) / .12)
+            if e < 5: F.paste_ui(A("envelope-sheet.png").crop((min(e, 3) * 64, 0, min(e, 3) * 64 + 64, 64)), 1440, 400, 3)
     if t >= PST[39]:
-        k = ease_out((t - PST[39]) / 1.0)
-        yy = int(-200 + 640 * k)
-        d.rounded_rectangle([1560, yy, 1820, yy + 150], 14, fill=PAPER, outline=(60, 50, 40), width=4)
-        txt(d, (1690, yy + 40), "BÁO CÁO QUÝ", F_(28, True), (40, 36, 30), "mm"); txt(d, (1690, yy + 90), "(ví dụ giả lập)", F_(22), (90, 80, 70), "mm")
+        k = ease_out((t - PST[39]) / 1.0); yy = int(-320 + 640 * k)
+        F.paste_ui(A("report-folder.png"), 1480, yy, 2)
+        txt(d, (1690, yy + 170), "BÁO CÁO QUÝ", F_(28, True), (40, 36, 30), "mm"); txt(d, (1690, yy + 210), "(ví dụ giả lập)", F_(22), (90, 80, 70), "mm")
     if t >= S(39, 1):
-        # dòng thời gian
-        d.line([160, 790, 1760, 790], fill=(120, 128, 124), width=4)
-        marks = [(240, "31/3", "hết quý", DIM, S(39, 1)), (960, "giữa T4", "công bố", ORANGE, S(39, 2)), (1500, "đầu T4", "mô hình đã đọc", ROSE, S(39, 3))]
+        d.line([100, 790, 1500, 790], fill=(120, 128, 124), width=4)
+        marks = [(200, "31/3", "hết quý", DIM, S(39, 1)), (800, "giữa T4", "công bố", ORANGE, S(39, 2)), (1300, "đầu T4", "mô hình đã đọc", ROSE, S(39, 3))]
         for x, a, b, c, tt in marks:
             if t >= tt:
                 d.ellipse([x - 14, 776, x + 14, 804], fill=c); txt(d, (x, 750), a, F_(34, True), c, "mm"); txt(d, (x, 840), b, F_(28), c, "mm")
     if t >= S(40, 1):
-        d.rounded_rectangle([980, 620, 1760, 700], 14, fill=(28, 34, 40), outline=LINE, width=3)
-        txt(d, (1370, 660), "“Anh đã dời tín hiệu sang hôm sau rồi mà?”", F_(30), INK, "mm")
+        d.rounded_rectangle([980, 640, 1700, 720], 14, fill=(28, 34, 40), outline=LINE, width=3)
+        txt(d, (1340, 680), "“Anh đã dời tín hiệu sang hôm sau rồi mà?”", F_(30), INK, "mm")
     if t >= PST[41]:
-        for i, (c, w_) in enumerate((("ngày kỳ báo cáo", 300), ("ngày công bố", 300), ("ngày hệ thống nhận", 360))):
-            pass
         sel = PEN[41] + 1.2
         txt(d, (100, 910), "Cột ngày cần xin:", F_(28, True), DIM, "lm")
         cx = 520
@@ -726,7 +810,8 @@ def srt(path):
 
 def render_frame(t):
     si = next((i for i, (a, e) in enumerate(SCENE_T) if a <= t < e), len(SCENE_T) - 1)
-    F = Frame(); SCENES[si](t, F)
+    global CURF
+    F = Frame(); CURF = F; SCENES[si](t, F)
     im = F.out()
     a0 = SCENE_T[si][0]
     if si > 0 and t - a0 < .35:
