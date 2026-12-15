@@ -1,4 +1,4 @@
-"""Tạo giọng Hải Đăng (VieNeu-TTS v3 Turbo) cho tập Markov, từng câu một, từ loi-doc.txt.
+"""Tạo giọng Xuân Vĩnh (VieNeu-TTS v3 Turbo) cho tập Markov, từng câu một, từ loi-doc.txt.
 Chạy từ gốc repo:  python3 episodes/quant-edu-long-markov/build/gen_voice_markov.py [--upto N]   (N = chỉ số đoạn cuối, mặc định hết)
 Ra: social-output/quant-edu-long-markov/voice/pNN_sM.wav + index.json. Cần mạng tới huggingface.co lần đầu (xem tập Long 01)."""
 import sys, re, json, subprocess
@@ -8,7 +8,7 @@ HERE = ROOT / "episodes/quant-edu-long-markov"
 sys.path.insert(0, str(ROOT / ".claude/skills/quantik-video-factory/pipeline"))
 import vieneu_voice as v
 OUT = ROOT / "social-output/quant-edu-long-markov/voice"; OUT.mkdir(parents=True, exist_ok=True)
-VOICE_NAME = "Xuân Vĩnh"   # chủ kênh chọn (trầm hơn Hải Đăng, ~106 Hz); đổi ở đây để đổi giọng cả tập
+VOICE_NAME = v.VOICE   # = vieneu_voice.VOICE (Xuân Vĩnh, chủ kênh chọn; đổi ở pipeline/vieneu_voice.py)
 
 def speak(text, dest):
     """Như vieneu_voice.speak nhưng chọn giọng preset theo VOICE_NAME."""

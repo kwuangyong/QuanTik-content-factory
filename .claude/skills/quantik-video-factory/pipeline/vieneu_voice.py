@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 
-VOICE = "Hải Đăng"
+VOICE = "Xuân Vĩnh"   # chủ kênh chọn 12/2026 (trầm hơn Hải Đăng cũ). Đổi MỘT chỗ này để đổi giọng cho toàn pipeline.
 DEFAULT_VOICE = "male"
 LABEL = f"VieNeu-TTS · {VOICE} (nam miền Bắc)"
 

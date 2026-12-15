@@ -16,7 +16,7 @@
         "meme-quant": "12–20s giải trí"
       },
       "default_style": "code-reel",
-      "voice": "haidang",
+      "voice": "xuanvinh",
       "music": null,
       "tone": "Chuyên gia nói với bạn thông minh không học tài chính. 'mình/bạn', câu ngắn, mỗi câu một ý. Trực giác → công thức → số do code tính → giới hạn mô hình. Không hô hào, không hứa lãi. Chi tiết: brand/identity.md (Giọng văn).",
       "content": "Chủ đề = mô hình viết tay (garch, hurst, ou, hmm, monte_carlo, sharpe, sortino, var_cvar, kelly) hoặc id catalog (python catalog.py --list). Mọi số qua {key}. Hook là nghịch lý có thật. Kết bằng giới hạn mô hình. CTA thẻ cuối: theo dõi kênh.",

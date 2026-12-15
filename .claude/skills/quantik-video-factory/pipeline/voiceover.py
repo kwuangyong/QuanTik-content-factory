@@ -1,6 +1,6 @@
 """Vietnamese voice-over. Tries engines in order and reports which one was used.
 
-  vieneu  — VieNeu-TTS v3 Turbo, Hải Đăng (nam miền Bắc). Default for Vietnamese episodes (voice "haidang").
+  vieneu  — VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc). Default for Vietnamese episodes (voice "xuanvinh").
   edge    — Microsoft Edge neural voices: Vietnamese female (HoaiMy) and English. Needs Internet.
   gtts    — Google Translate TTS. Needs Internet.
   espeak  — espeak-ng offline, robotic; last resort before silence.
@@ -23,12 +23,12 @@ from pathlib import Path
 from core import BRAND, LANG
 from vieneu_voice import LABEL as VIENEU_LABEL, speak as _vieneu
 
-# Vietnamese male voice = Hải Đăng (VieNeu) only; the old Edge "nam trầm" (NamMinh) profile was removed (owner, 12/2026).
+# Vietnamese male voice = the single VieNeu preset set in vieneu_voice.VOICE (Xuân Vĩnh since 12/2026; was Hải Đăng); the old Edge "nam trầm" (NamMinh) profile was removed (owner, 12/2026).
 # Edge stays for the optional female voice and for English episodes. QT_RATE / QT_PITCH env vars still override.
 VOICES = {"female": "vi-VN-HoaiMyNeural"}
 PROFILES = {"female": ("vi-VN-HoaiMyNeural", "+0%", "+0Hz")}
-DEFAULT_VOICE = "haidang"
-VIENEU_VOICES = {None, "haidang", "male", "male-deep"}   # male names in Vietnamese all map to Hải Đăng
+DEFAULT_VOICE = "xuanvinh"
+VIENEU_VOICES = {None, "xuanvinh", "haidang", "male", "male-deep"}   # male names in Vietnamese all map to vieneu_voice.VOICE (Xuân Vĩnh)
 EDGE_DEFAULT = "female"        # Vietnamese voice when an Edge-family engine is forced
 
 
@@ -201,7 +201,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("text"); ap.add_argument("out")
     ap.add_argument("--engine", default="auto", choices=["auto"] + ENGINES)
-    ap.add_argument("--voice", default=DEFAULT_VOICE, help="haidang (mặc định, VieNeu Hải Đăng) | female | edge voice id; tiếng Anh: male-deep | male | female")
+    ap.add_argument("--voice", default=DEFAULT_VOICE, help="xuanvinh (mặc định, VieNeu Xuân Vĩnh) | female | edge voice id; tiếng Anh: male-deep | male | female")
     a = ap.parse_args()
     used, sec, errs = synth(a.text, a.out, a.engine, a.voice)
     print(json.dumps({"engine": used, "seconds": round(sec, 2), "errors": errs}, ensure_ascii=False))

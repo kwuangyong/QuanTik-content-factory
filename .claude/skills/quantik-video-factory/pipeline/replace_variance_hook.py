@@ -23,11 +23,11 @@ def ffmpeg(*args):
 
 
 def voice_tracks(intro, work, engine):
-    used, _ = V.probe_engine(engine, voice="haidang")
+    used, _ = V.probe_engine(engine, voice="xuanvinh")
     audio = []
     for scene in intro:
         wav = work / f"{scene.name}.wav"
-        actual, duration, errors = V.synth(scene.say, wav, used, voice="haidang")
+        actual, duration, errors = V.synth(scene.say, wav, used, voice="xuanvinh")
         if actual != used:
             raise RuntimeError(f"Voice synthesis failed for {scene.name}: {errors}")
         scene.duration = ceil(max(scene.min_dur, duration + 0.12) * FPS) / FPS
