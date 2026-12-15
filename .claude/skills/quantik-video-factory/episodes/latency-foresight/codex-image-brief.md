@@ -67,3 +67,20 @@ QUY TẮC CHUNG
 ````
 
 Sau khi Codex push: tải về, kiểm khung, viết `pipeline/render_latency_longform.py` (tái dùng renderer 16:9 hiện có, thêm cảnh theo `script.md`), dựng bản duyệt có giọng Xuân Vĩnh (Mốc 3).
+
+## ĐỢT 3: làm lại 12 giây đầu (cảnh 1.1 Flash Crash) cho dễ hiểu và gây ấn tượng
+
+Chủ kênh duyệt bản dựng long-form nhưng thấy cảnh mở đầu (12,5 giây đầu, hiện là màn hình sổ lệnh phẳng `flash-crash-book.png` + `flash-crash-ticks.png`) **khó hiểu và chưa gây ấn tượng**: người xem không thấy "chuyện gì vừa xảy ra". Cần kể bằng hình, không cần đọc số mới hiểu.
+
+Lời đọc của cảnh (giọng Xuân Vĩnh, ~12,5 s):
+1. "Ngày sáu tháng năm, hai nghìn không trăm mười." (≈ 0–2,5 s)
+2. "Hai giờ ba mươi hai chiều, giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường." (≈ 2,5–9 s)
+3. "Chưa đầy nửa tiếng sau, chỉ số Dow Jones tụt gần một nghìn điểm." (≈ 9–12,5 s)
+
+Ý tưởng hình (Codex được đổi nếu có cách trực quan hơn, nhưng giữ cấu trúc ba nhịp trùng ba câu):
+- **Nhịp A (0–2,5 s):** phố tài chính hi-bit lúc chiều, không khí bình thường, người đi làm; tờ lịch/biển chữ lớn chiếm giữa khung (chừa trống để pipeline điền "6/5/2010").
+- **Nhịp B (2,5–9 s):** đồng hồ lớn chuyển đến 14:32 (chừa mặt số để pipeline điền); một **cái phễu/băng chuyền khổng lồ đổ một khối hàng đỏ rất lớn** (mỗi thùng = một nhóm hợp đồng, chừa nhãn số cho pipeline điền "75.000") vào **chồng thùng xanh bên mua** của sổ lệnh; chồng xanh bị ăn mòn từng tầng, hàng đỏ tràn qua. Người xem phải thấy: một lệnh bán quá lớn nuốt hết người mua.
+- **Nhịp C (9–12,5 s):** bảng chỉ số Dow Jones lớn (chừa trống chữ số) với đường/kim rơi dốc; màn hình chuyển đỏ, rung nhẹ (cung cấp 4 khung "rung + nhấp nháy đỏ"); vài bóng người pixel (không mặt người thật) sững sờ nhìn bảng; biển cảnh báo đỏ nhấp nháy. Kết khung thật mạnh: kim chạm đáy.
+
+Yêu cầu kỹ thuật (giữ chuẩn hi-bit đợt trước): 1920×1080 PNG, lưới logic 960×540 phóng ×2, nearest, palette QuanTik + đỏ cảnh báo; mỗi nhịp là một **sprite sheet toàn khung** 6–8 khung, fps 8–10, kèm `index.json` (tên, số khung, fps, vùng chừa trống). Tên file: `fc-a-street.png`, `fc-b-dump.png`, `fc-c-crash.png`, `fc-fx-shake-red.png`. **Chừa trống mọi chữ số** (ngày, giờ, 75.000, điểm Dow): pipeline vẽ chữ đúng nguồn lên trên. Nhãn "TÁI HIỆN MINH HỌA" giữ ở góc. Không logo/thương hiệu thật, không người thật, không tên công ty; chỉ chữ "Dow Jones" là tên chỉ số được phép hiện (do pipeline vẽ).
+Giữ nguyên các sprite và nền khác; chỉ thay cảnh 1.1.
