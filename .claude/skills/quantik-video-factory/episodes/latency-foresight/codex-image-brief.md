@@ -72,19 +72,19 @@ Sau khi Codex push: tải về, kiểm khung, viết `pipeline/render_latency_lo
 
 Chủ kênh duyệt bản dựng long-form nhưng thấy cảnh mở đầu (12,5 giây đầu, hiện là màn hình sổ lệnh phẳng `flash-crash-book.png` + `flash-crash-ticks.png`) **khó hiểu và chưa gây ấn tượng**: người xem không thấy "chuyện gì vừa xảy ra". Cần kể bằng hình, không cần đọc số mới hiểu.
 
-**CẬP NHẬT lời mở đầu (chủ kênh):** cảnh bắt đầu bằng một câu hỏi lớn, nên cảnh dài ≈ 16–17 s với **bốn nhịp**.
+**CẬP NHẬT lời mở đầu (chủ kênh):** cảnh bắt đầu bằng một câu hỏi lớn, nên cảnh dài ≈ 18–19 s với **bốn nhịp**.
 Lời đọc của cảnh (giọng Xuân Vĩnh):
-0. "Nếu bạn biết trước tương lai được một giây, bạn có thể thay đổi cả thế giới như thế nào?" (≈ 0–4,5 s)
-1. "Ngày sáu tháng năm, hai nghìn không trăm mười." (≈ 4,5–7 s)
-2. "Hai giờ ba mươi hai chiều, giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường." (≈ 7–13,5 s)
-3. "Chưa đầy nửa tiếng sau, chỉ số Dow Jones tụt gần một nghìn điểm." (≈ 13,5–17 s)
+0. "Một giây. Chỉ đủ để bạn chớp mắt vài lần. Nhưng nếu bạn biết trước nó, bạn có thể thay đổi cả thế giới như thế nào?" (≈ 0–6 s)
+1. "Ngày sáu tháng năm, hai nghìn không trăm mười." (≈ 6–8,5 s)
+2. "Hai giờ ba mươi hai chiều, giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường." (≈ 8,5–15 s)
+3. "Chưa đầy nửa tiếng sau, chỉ số Dow Jones tụt gần một nghìn điểm." (≈ 15–18,5 s)
 
-**Nhịp 0 mới (câu hỏi mở đầu, 0–4,5 s), phải gây ấn tượng ngay khung đầu:** một chiếc đồng hồ bấm giờ pixel khổng lồ chiếm giữa khung, kim giây vừa nhích một vạch; thế giới xung quanh (phố, cảng, bầu trời) **đóng băng** như ảnh chụp, chỉ có kim đồng hồ và một vệt sáng chạy; mascot nhìn lên đồng hồ, hải âu đứng im giữa không trung; một tia sáng "nhìn trước" chạy từ đồng hồ ra phía trước thế giới, thế giới sau đó chạy lại (4–6 khung). Chừa trống mặt số/chữ, pipeline vẽ chữ "1 giây". Mọi nhịp sau đánh số như bên dưới nhưng dời thời điểm theo mốc mới ở trên.
+**Nhịp 0 mới (câu hỏi mở đầu, 0–6 s), phải gây ấn tượng ngay khung đầu, ăn theo lời:** "Một giây." → chữ số 1 khổng lồ bật lên giữa khung; "chớp mắt vài lần" → mascot chớp mắt, thế giới nháy sáng tối vài lần; "biết trước nó" → thế giới đóng băng, tia sáng chạy ra phía trước; "thay đổi cả thế giới" → thế giới chạy lại, hải âu cất cánh. một chiếc đồng hồ bấm giờ pixel khổng lồ chiếm giữa khung, kim giây vừa nhích một vạch; thế giới xung quanh (phố, cảng, bầu trời) **đóng băng** như ảnh chụp, chỉ có kim đồng hồ và một vệt sáng chạy; mascot nhìn lên đồng hồ, hải âu đứng im giữa không trung; một tia sáng "nhìn trước" chạy từ đồng hồ ra phía trước thế giới, thế giới sau đó chạy lại (4–6 khung). Chừa trống mặt số/chữ, pipeline vẽ chữ "1 giây". Mọi nhịp sau đánh số như bên dưới nhưng dời thời điểm theo mốc mới ở trên.
 
 Ý tưởng hình (Codex được đổi nếu có cách trực quan hơn, nhưng giữ cấu trúc ba nhịp trùng ba câu):
-- **Nhịp A (4,5–7 s):** phố tài chính hi-bit lúc chiều, không khí bình thường, người đi làm; tờ lịch/biển chữ lớn chiếm giữa khung (chừa trống để pipeline điền "6/5/2010").
-- **Nhịp B (7–13,5 s):** đồng hồ lớn chuyển đến 14:32 (chừa mặt số để pipeline điền); một **cái phễu/băng chuyền khổng lồ đổ một khối hàng đỏ rất lớn** (mỗi thùng = một nhóm hợp đồng, chừa nhãn số cho pipeline điền "75.000") vào **chồng thùng xanh bên mua** của sổ lệnh; chồng xanh bị ăn mòn từng tầng, hàng đỏ tràn qua. Người xem phải thấy: một lệnh bán quá lớn nuốt hết người mua.
-- **Nhịp C (13,5–17 s):** bảng chỉ số Dow Jones lớn (chừa trống chữ số) với đường/kim rơi dốc; màn hình chuyển đỏ, rung nhẹ (cung cấp 4 khung "rung + nhấp nháy đỏ"); vài bóng người pixel (không mặt người thật) sững sờ nhìn bảng; biển cảnh báo đỏ nhấp nháy. Kết khung thật mạnh: kim chạm đáy.
+- **Nhịp A (6–8,5 s):** phố tài chính hi-bit lúc chiều, không khí bình thường, người đi làm; tờ lịch/biển chữ lớn chiếm giữa khung (chừa trống để pipeline điền "6/5/2010").
+- **Nhịp B (8,5–15 s):** đồng hồ lớn chuyển đến 14:32 (chừa mặt số để pipeline điền); một **cái phễu/băng chuyền khổng lồ đổ một khối hàng đỏ rất lớn** (mỗi thùng = một nhóm hợp đồng, chừa nhãn số cho pipeline điền "75.000") vào **chồng thùng xanh bên mua** của sổ lệnh; chồng xanh bị ăn mòn từng tầng, hàng đỏ tràn qua. Người xem phải thấy: một lệnh bán quá lớn nuốt hết người mua.
+- **Nhịp C (15–18,5 s):** bảng chỉ số Dow Jones lớn (chừa trống chữ số) với đường/kim rơi dốc; màn hình chuyển đỏ, rung nhẹ (cung cấp 4 khung "rung + nhấp nháy đỏ"); vài bóng người pixel (không mặt người thật) sững sờ nhìn bảng; biển cảnh báo đỏ nhấp nháy. Kết khung thật mạnh: kim chạm đáy.
 
 Yêu cầu kỹ thuật (giữ chuẩn hi-bit đợt trước): 1920×1080 PNG, lưới logic 960×540 phóng ×2, nearest, palette QuanTik + đỏ cảnh báo; mỗi nhịp là một **sprite sheet toàn khung** 6–8 khung, fps 8–10, kèm `index.json` (tên, số khung, fps, vùng chừa trống). Tên file: `fc-0-freeze.png` (nhịp 0, mới), `fc-a-street.png`, `fc-b-dump.png`, `fc-c-crash.png`, `fc-fx-shake-red.png`. **Chừa trống mọi chữ số** (ngày, giờ, 75.000, điểm Dow): pipeline vẽ chữ đúng nguồn lên trên. Nhãn "TÁI HIỆN MINH HỌA" giữ ở góc. Không logo/thương hiệu thật, không người thật, không tên công ty; chỉ chữ "Dow Jones" là tên chỉ số được phép hiện (do pipeline vẽ).
 Giữ nguyên các sprite và nền khác; chỉ thay cảnh 1.1.
