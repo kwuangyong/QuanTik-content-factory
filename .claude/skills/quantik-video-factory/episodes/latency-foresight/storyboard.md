@@ -45,7 +45,7 @@ Không quiz A/B. Hook dài ~30 s, không chào, hình động từ khung đầu,
 
 Vòng mở "nhìn trước 1 giây" được đóng ở beat 4 bằng số mô phỏng ({net_all}, {gross}). Hai hook cũ (in medias res thuần, pattern interrupt) bỏ.
 
-## 4. Beat sheet ~10 phút (đề xuất)
+## 4. Beat sheet (khung ban đầu ~10 phút; kịch bản hiện ước lượng ~6,6 phút, trong khoảng 6–10 phút chủ kênh cho phép; mốc giờ thật tính theo giọng đọc, xem script.md)
 
 | # | Thời điểm | Nội dung | Mức | Nhạc / hình |
 | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Giọng đọc tổng hợp ghi trong mô tả và thẻ cuối; "ví dụ giả
 ## 6. Việc phải làm trước Mốc 2
 
 - **Mô phỏng mới** (mọi số qua `{key}`): quét spread 1–4 bước; quét n người chạy đua 1–5 (đã có phần); mô hình trễ d: tỷ lệ giây mà giá đã bị người nhanh hơn dịch trước khi bạn tới; mô hình đấu giá theo lô 1 giây (tốc độ không còn đổi kết quả). Viết `latency_foresight_demo.py` thành module có `compute()` chuẩn như `render_quant_edu_07.py`.
-- **Kịch bản đầy đủ** ~1.400–1.600 chữ + scene sheet + bảng âm thanh theo cảnh.
+- **Kịch bản đầy đủ**: đã có ở [`script.md`](script.md) (1.221 từ lời đọc, 22 cảnh, ước lượng ~6,6 phút).
 - **Nguồn:** mở bản gốc Spread Networks/Budish (ghi quyền dùng hình), quy định T+n hiện hành; nếu dùng thẻ lịch sử có ảnh thật thì lấy từ Wikimedia Commons có giấy phép.
 - **Asset Codex (nếu duyệt):** biểu đồ sổ lệnh hi-bit, thẻ lịch sử minh họa (cáp quang, giấy tờ nghiên cứu) và các cảnh nền kem cho code. Sprite hiện có dùng lại.
 - **Giọng:** Xuân Vĩnh theo ý chủ kênh; thử ổn định 10 phút liên tục, và kiểm điều khoản dùng thương mại (ke-hoach-cuoi D4).
