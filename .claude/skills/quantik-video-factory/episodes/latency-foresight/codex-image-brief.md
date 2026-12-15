@@ -37,3 +37,10 @@ CHẤT LƯỢNG
 BÀN GIAO
 Đường dẫn file, số khung, bảng index, ảnh xem trước ghép (contact sheet), lưu ý còn lại. Dừng ở Mốc 2, không dựng video, không đăng.
 ````
+
+## CẬP NHẬT: chuyển sang 16:9 (1920×1080)
+
+Chủ kênh đổi tập này sang khung ngang 16:9, lưới logic hi-bit 960×540 phóng ×2 (như `pipeline/hibit.py`). Sprite (mascot, thương lái, hải âu, thẻ A/B, thùng cá, đồng hồ, bảng giá, fx) dùng lại nguyên, không vẽ lại. Cần vẽ MỚI:
+1. `bg-dock-dawn-169.png` 1920×1080: cùng cảnh cảng bình minh. Nửa trái phía dưới là cầu gỗ để mascot đứng (chân ở y ≈ 960), nửa phải thoáng để đặt biểu đồ và thùng cá; mặt trời lệch về giữa-phải; để trống vùng trên cùng y < 280 cho khung tiêu đề.
+2. `thumb-latency-169.png` 1920×1080 theo mẫu series (không lộ đáp án, số tập trống).
+Khi chưa có file 1, renderer dùng bản phác tạm cắt từ nền dọc (mờ, không có cầu gỗ cho mascot đứng).

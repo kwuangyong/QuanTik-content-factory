@@ -26,6 +26,7 @@ from PIL import Image, ImageDraw
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--voice", default="Xuân Vĩnh")
+ap.add_argument("--aspect", default="16:9", choices=["16:9", "9:16"])
 ap.add_argument("--silent", action="store_true")
 ap.add_argument("--stills", action="store_true")
 ap.add_argument("--scale", type=float, default=1.0)
@@ -35,12 +36,15 @@ os.environ["QUANTIK_VOICE"] = ARGS.voice            # phải đặt trước khi
 import frames as F                                   # noqa: E402
 import render as R                                   # noqa: E402
 import voiceover as V                                # noqa: E402
-from core import DEFAULT_OUT, H, SKILL, THEME, W, font  # noqa: E402
+from core import DEFAULT_OUT, SKILL, THEME, font  # noqa: E402
+
+LAND = ARGS.aspect == "16:9"
+W, H = (1920, 1080) if LAND else (1080, 1920)
 from latency_foresight_demo import run as run_sim    # noqa: E402
 from pixel_latency_assets import ASSETS, load_frame  # noqa: E402
 
 FPS = 30
-OUT = DEFAULT_OUT / "latency-foresight"
+OUT = DEFAULT_OUT / ("latency-foresight" if LAND else "latency-foresight-9x16")
 CREAM, INK = "#edf4ef", "#080d0b"
 ORANGE, GREEN, RED, GOLD, MUTED = "#ff914d", "#67d6a5", "#f08088", "#e3c16c", "#a6b9ad"
 SURF, BORDER = (13, 25, 19), (41, 67, 55)
@@ -114,12 +118,24 @@ def put(img, sprite, cx, bottom, flip=False, alpha=1.0):
     img.paste(sp, (int(cx - sp.width / 2), int(bottom - sp.height)), sp)
 
 
+def bg_base():
+    if not LAND:
+        return asset("bg-dock-dawn.png").convert("RGB")
+    real = ASSETS / "bg-dock-dawn-169.png"
+    if real.exists():
+        return asset("bg-dock-dawn-169.png").convert("RGB")
+    if "ph169" not in _cache:        # PHÁC TẠM: cắt dải biển + cầu từ nền dọc, chờ Codex vẽ nền 16:9 thật
+        v = asset("bg-dock-dawn.png").convert("RGB")
+        _cache["ph169"] = v.crop((0, 560, 1080, 1167)).resize((1920, 1080), Image.LANCZOS)
+    return _cache["ph169"]
+
+
 def bg_frame(t_total, total):
-    base = asset("bg-dock-dawn.png").convert("RGB")
+    base = bg_base()
     z = 1.0 + 0.035 * (t_total / total)
     w, h = int(W * z), int(H * z)
     im = base.resize((w, h), Image.BILINEAR)
-    return im.crop(((w - W) // 2, int((h - H) * .35), (w - W) // 2 + W, int((h - H) * .35) + H))
+    return im.crop(((w - W) // 2, int((h - H) * .5), (w - W) // 2 + W, int((h - H) * .5) + H))
 
 
 def panel(img, box, alpha=205, outline=BORDER, radius=34):
@@ -133,6 +149,12 @@ def label(img, text, box, size=48, color=CREAM, kind="sans-bold", align="center"
 
 
 def title(img, text, sub=None, color=CREAM):
+    if LAND:
+        panel(img, (60, 110, 1860, 270))
+        label(img, text, (90, 118, 1830, 195), 58, color, tag="title")
+        if sub:
+            label(img, sub, (90, 190, 1830, 262), 36, MUTED, "sans", tag="sub")
+        return
     panel(img, (60, 190, 1020, 410 if sub else 330))
     label(img, text, (90, 205, 990, 310 if sub else 320), 62, color, tag="title")
     if sub:
@@ -144,15 +166,16 @@ def sim_tag(img):
     f = font("mono-bold", 26)
     txt = "DỮ LIỆU MÔ PHỎNG · MÃ QTA BỊA"
     tw = d.textlength(txt, font=f)
-    d.rounded_rectangle((1020 - tw - 40, 108, 1020, 156), 16, fill=SURF, outline=BORDER, width=3)
-    d.text((1020 - tw - 20, 119), txt, font=f, fill=GOLD)
+    r, y = (1860, 36) if LAND else (1020, 108)
+    d.rounded_rectangle((r - tw - 40, y, r, y + 48), 16, fill=SURF, outline=BORDER, width=3)
+    d.text((r - tw - 20, y + 11), txt, font=f, fill=GOLD)
 
 
 def logo(img):
     p = SKILL / "brand/assets/logo.jpg"
     if p.exists():
         lg = Image.open(p).convert("RGB").resize((96, 96), Image.LANCZOS)
-        img.paste(lg, (60, 80))
+        img.paste(lg, (60, 6) if LAND else (60, 80))
 
 
 def ease(x):
@@ -167,7 +190,10 @@ def bob(t, amp=5, hz=.8):
     return int(amp * math.sin(t * 2 * math.pi * hz))
 
 
-def gull(img, t, x0=-120, x1=1200, y=520, dur=8.0, amp=36):
+def gull(img, t, x0=-120, x1=None, y=520, dur=8.0, amp=36):
+    x1 = x1 or W + 120
+    if LAND:
+        y = 330 + (y % 60)
     k = (t % dur) / dur
     names = ["fly-0", "fly-1", "fly-2", "fly-3", "fly-4", "fly-5", "fly-2", "fly-1"]
     sp = frame("seagull-seer.png", names[int(t * 10) % len(names)])
@@ -239,6 +265,8 @@ def beats(v):
              "Mô phỏng này chưa tính phí, thuế và ảnh hưởng của chính lệnh mình.",
         end=FOLLOW,
     )
+    if LAND:
+        return beats_land(v, S)
     T = dict(sub_quiz=f"Mỗi giây giá nhích tối đa vài bước · {v['depth']} cổ phiếu mỗi lệnh")
 
     def quiz(img, t, d, e):
@@ -344,18 +372,126 @@ def beats(v):
     return [(n, S[n], mn, fn) for n, fn, mn in plan]
 
 
+# ------------------------------------------------------------------ bố cục 16:9 (1920x1080)
+def beats_land(v, S):
+    LX, GY = 300, 960            # mascot trái, chân đứng trên cầu gỗ
+    CB = (420, 300, 1860, 900)   # vùng nội dung bên phải mascot
+
+    def cards_l(img, sa, sb, labels=("", ""), y=300):
+        for i, (st, lb) in enumerate(zip((sa, sb), labels)):
+            cx = 900 + 560 * i
+            put(img, frame("ab-cards.png", f"{'AB'[i]}-{st}"), cx, y + 192)
+            if lb:
+                panel(img, (cx - 245, y + 215, cx + 245, y + 330), alpha=225, radius=26)
+                label(img, lb, (cx - 235, y + 220, cx + 235, y + 325), 40, GREEN if i == 0 else RED, tag=f"card{i}")
+
+    def quiz(img, t, d, e):
+        gull(img, t)
+        title(img, "Biết trước giá 1 giây, mua bán liên tục cả phiên", "A hay B? Chọn trước khi xem đáp án")
+        cards_l(img, "lit", "lit", (f"Lãi hơn {v['quiz_m']}", f"Lỗ hơn {v['quiz_m']}"))
+        mascot(img, "point-right" if t > 3 else "curious", t, cx=LX, bottom=GY, shown=seg(t, 0, .5))
+
+    def think(img, t, d, e):
+        gull(img, t)
+        title(img, "Bạn chọn A hay B?", f"Một phiên có {v['seconds_s']} giây giao dịch liên tục")
+        cards_l(img, "lit", "lit")
+        put(img, frame("clock-hud.png", f"tick-{int(t * 10) % 8}"), 1180, 900)
+        mascot(img, "curious", t, cx=LX, bottom=GY)
+
+    def spread(img, t, d, e):
+        title(img, "Phí qua cầu = spread", f"mỗi vòng mua rồi bán trả đủ 1 bước giá = {v['spread_vnd']} đồng")
+        put(img, asset("crates-bid-ask.png"), 1180, 760 + bob(t, 3))
+        k = ease(seg(t, 1.0, 1.8))
+        if k:
+            ImageDraw.Draw(img).line((1180 - 40 * k, 700, 1180 + 40 * k, 700), fill=GOLD, width=5)
+        walk = ["walk-0", "walk-1"][int(t * 4) % 2]
+        x = 260 + 360 * seg(t, 0.4, d - .6)
+        mascot(img, walk if t < d - .6 else "point-right", t, cx=x, bottom=GY)
+
+    def hand(img, t, d, e):
+        title(img, "Phép tính tay", f"mỗi bước giá = {v['tick_s']} đồng · spread = 1 bước")
+        panel(img, (160, 300, 1760, 920), alpha=230)
+        rows = [("Giá nhích 1 bước", f"{v['tick_s']} − {v['tick_s']} = {v['tick0_s']}", MUTED),
+                ("Giá nhích 2 bước", f"{v['tick2_s']} − {v['tick_s']} = +{v['tick_s']}", GREEN),
+                ("Giá đứng im", f"0 − {v['tick_s']} = −{v['tick_s']}", RED)]
+        for i, (a, b, c) in enumerate(rows):
+            k = ease(seg(t, .4 + 1.5 * i, .9 + 1.5 * i))
+            if k <= 0:
+                continue
+            y = 330 + 195 * i + int(30 * (1 - k))
+            ImageDraw.Draw(img).rounded_rectangle((200, y, 1720, y + 170), 26, fill=(8, 13, 11), outline=c, width=4)
+            F.text_box(img, a, (240, y + 10, 700, y + 160), "sans-bold", 46, CREAM, "left", "middle", label=f"ra{i}")
+            F.text_box(img, f"lãi − phí = {b}", (700, y + 10, 1690, y + 160), "mono-bold", 46, c, "right", "middle", label=f"rb{i}")
+
+    def answer(img, t, d, e):
+        title(img, "Đáp án: B", "vào lệnh mọi giây, spread ăn hết lợi thế", RED if t > d * .6 else CREAM)
+        bars(img, [("Lãi gộp", v["gross_vnd"], GREEN, .4), ("Ròng khi vào lệnh mọi giây", v["net_all_vnd"], RED, 2.0)],
+             t, box=(160, 290, 1500, 900), unit_note=f"{v['seconds_s']} giây · {v['depth']} cổ phiếu/lệnh · mô phỏng")
+        put(img, frame("ab-cards.png", "B-lit" if t > d * .6 else "B-dim"), 1700, 560)
+        put(img, frame("ab-cards.png", "A-dim"), 1700, 330)
+
+    def select(img, t, d, e):
+        title(img, "Chọn đúng giây để vào", f"chỉ {v['move_pct']} số giây giá đi xa hơn spread")
+        bars(img, [("Lãi gộp", v["gross_vnd"], GREEN, 0.0), ("Vào mọi giây", v["net_all_vnd"], RED, 0.0),
+                   (f"Chỉ {v['n_trades_selective']} lệnh", v["net_selective_vnd"], GOLD, 1.0)], t,
+             box=(160, 290, 1760, 900), unit_note="lãi ròng sau khi trả spread")
+
+    def race(img, t, d, e):
+        title(img, "Nhiều người cùng nhanh?", "kỳ vọng mỗi người = tổng lợi thế ÷ số người")
+        gull(img, t)
+        k = int(seg(t, .6, d - 1.0) * 4)
+        sp = frame("traders-share.png", f"share-{min(3, k)}")
+        sp = sp.resize((sp.width // 2, sp.height // 2), Image.NEAREST)
+        put(img, sp, 1180, 720)
+        n = [1, 2, 3, 5][min(3, k)]
+        panel(img, (700, 740, 1700, 850), alpha=225, radius=26)
+        label(img, f"{n} người chia · mỗi người ≈ {mil(v['race_vnd'][n])}", (720, 745, 1680, 845), 44,
+              ORANGE if n == 5 else CREAM, tag="race")
+        mascot(img, "shrug", t, cx=LX, bottom=GY, shown=seg(t, 0, .4))
+
+    def take(img, t, d, e):
+        title(img, "Mang về được", "Mô phỏng chưa tính phí, thuế, trượt giá và ảnh hưởng của lệnh")
+        panel(img, (560, 300, 1860, 900), alpha=225)
+        pts = [("1", "Biết trước chưa đủ", GOLD), ("2", "Lợi thế phải lớn hơn phí", GREEN),
+               ("3", "Và nhanh hơn người khác", ORANGE)]
+        for i, (n, st, c) in enumerate(pts):
+            kk = ease(seg(t, .3 + 1.2 * i, .8 + 1.2 * i))
+            if kk <= 0:
+                continue
+            y = 330 + 190 * i + int(25 * (1 - kk))
+            ImageDraw.Draw(img).rounded_rectangle((600, y, 1820, y + 165), 24, fill=(8, 13, 11), outline=c, width=4)
+            F.text_box(img, n, (620, y + 10, 720, y + 155), "mono-bold", 84, c, "center", "middle", label=f"n{i}")
+            F.text_box(img, st, (740, y + 10, 1800, y + 155), "sans-bold", 52, CREAM, "left", "middle", label=f"p{i}")
+        mascot(img, "idle", t, cx=LX, bottom=GY)
+
+    def end(img, t, d, e):
+        panel(img, (360, 130, 1560, 900), alpha=235)
+        lp = SKILL / "brand/assets/logo.jpg"
+        if lp.exists():
+            img.paste(Image.open(lp).convert("RGB").resize((200, 200), Image.LANCZOS), (860, 160))
+        label(img, "Học quant cùng QuanTik", (390, 380, 1530, 470), 62, CREAM, tag="end1")
+        label(img, FOLLOW, (420, 470, 1500, 590), 42, GOLD, tag="end2")
+        label(img, DISCLAIMER, (420, 610, 1500, 870), 32, MUTED, "sans", "center", "top", tag="disc")
+        mascot(img, "idle", t, cx=1740, bottom=1040)
+
+    plan = [("quiz", quiz, 9.0), ("think", think, 3.2), ("spread", spread, 9.0), ("hand", hand, 9.0),
+            ("answer", answer, 9.0), ("select", select, 8.0), ("race", race, 8.0), ("take", take, 10.0),
+            ("end", end, 5.0)]
+    return [(n, S[n], mn, fn) for n, fn, mn in plan]
+
+
 # ------------------------------------------------------------------ phụ đề + âm thanh
 def caption(img, text):
     if not text:
         return
     d = ImageDraw.Draw(img)
     f = font("sans-bold", 46)
-    lines = F.wrap(text, f, 880, d)[:2]
-    y = 1370
+    lines = F.wrap(text, f, 1500 if LAND else 880, d)[:2]
+    y = 930 if LAND else 1370
     for ln in lines:
         tw = d.textlength(ln, font=f)
-        d.rounded_rectangle((540 - tw / 2 - 22, y - 6, 540 + tw / 2 + 22, y + 62), 16, fill=(8, 13, 11), outline=BORDER, width=3)
-        d.text((540 - tw / 2, y), ln, font=f, fill=CREAM)
+        d.rounded_rectangle((W / 2 - tw / 2 - 22, y - 6, W / 2 + tw / 2 + 22, y + 62), 16, fill=(8, 13, 11), outline=BORDER, width=3)
+        d.text((W / 2 - tw / 2, y), ln, font=f, fill=CREAM)
         y += 78
 
 
@@ -477,10 +613,11 @@ def produce(v):
 
 def stills(v):
     bs = beats(v)
-    sheet = Image.new("RGB", (5 * 360, 2 * 640), "white")
+    tw_, th_ = (640, 360) if LAND else (360, 640)
+    sheet = Image.new("RGB", (5 * tw_, 2 * th_), "white")
     for i, (name, say, mn, draw) in enumerate(bs):
         img = bg_frame(i, len(bs)); draw(img, mn * .75, mn, 0); logo(img); sim_tag(img); caption(img, say[:60])
-        sheet.paste(img.resize((360, 640)), ((i % 5) * 360, (i // 5) * 640))
+        sheet.paste(img.resize((tw_, th_)), ((i % 5) * tw_, (i // 5) * th_))
     OUT.mkdir(parents=True, exist_ok=True)
     sheet.save(OUT / "stills.png"); print(OUT / "stills.png")
 
