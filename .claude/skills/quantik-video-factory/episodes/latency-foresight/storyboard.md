@@ -28,25 +28,36 @@ Nhãn: **[Đ]** đã đối chiếu nguồn mức tra cứu (cần mở bản g�
 
 L1 trực giác (thế giới cảng cá) → L2 cơ chế (spread, phép tính tay, chia phần) → L3 code chạy thật (quét tham số) → L4 phản biện (giới hạn, thiết kế thị trường). Thế giới ví dụ và bảng ánh xạ giữ như bản trước (cảng cá bình minh: thùng bid/ask, ván SPREAD, hải âu = người thấy trước, thương lái = người chạy đua, chỗ ẩn dụ gãy: cá hao mòn còn cổ phiếu thì không).
 
-## 3. Ba hook (chọn #1)
+## 3. Hook theo ý chủ kênh: ba nhịp (sự kiện sốc → thông tin thú vị → bối cảnh lịch sử đổi hướng)
 
-1. **In medias res + vòng mở (chọn):** mở giữa hành động, không chào. Màn hình sổ lệnh pixel: giá sắp nhảy, đồng hồ đếm xuống 1 giây, hải âu liếc xuống. Lời: "Giá sắp nhảy. Bạn biết trước một giây. Bạn vào lệnh, rồi vào tiếp, cả phiên. Và đến cuối phiên bạn lỗ {net_all}." Vòng mở: *tại sao biết trước mà vẫn lỗ?* đóng ở beat 3–4. Lý do: nghịch lý có số do code tính, hình động từ khung đầu.
-2. **Hiểu lầm + sự kiện thật:** "Năm 2010, có công ty bỏ khoảng 300 triệu đô đào một đường cáp thẳng hơn, chỉ để nhanh hơn vài phần nghìn giây. Còn bạn, nếu biết trước một giây, bạn tưởng mình sẽ giàu?" Mạnh về bối cảnh nhưng số 300 triệu đô phải đọc kèm nguồn trên màn hình.
-3. **Pattern interrupt:** tắt phụt nhạc 0,3 s, chữ lớn "Biết trước 1 giây không làm bạn giàu." rồi hồi tưởng cảng cá. Rủi ro: dễ thành khẳng định tuyệt đối, cần giữ câu "trong mô phỏng này".
+Không quiz A/B. Hook dài ~30 s, không chào, hình động từ khung đầu, mở một vòng lớn: *nếu bạn nhìn trước 1 giây thì kiếm được bao nhiêu?* (đóng ở beat 4).
+
+| Nhịp | Nội dung | Dữ kiện và nguồn (nhãn) | Hình |
+| --- | --- | --- | --- |
+| 1. Sự kiện gây sốc | **6/5/2010 (Flash Crash):** 14:32 giờ New York, một chương trình bán 75.000 hợp đồng E-mini được đưa vào thị trường; chưa đầy nửa giờ sau Dow Jones tụt gần 1.000 điểm. | Báo cáo chung SEC–CFTC 30/9/2010 [Đ: [SEC](https://SEC.GOV/files/marketevents-report.pdf), [CNBC](https://www.cnbc.com/id/39460227)]. "Gần 1.000 điểm" (một nguồn ghi 998,5) và "E-mini giảm 5% giữa 14:30–14:45" (một nguồn học thuật) → dùng "gần 1.000 điểm". Tốc độ hồi phục [?] chưa xác nhận, không nói. | Màn hình sổ lệnh hi-bit, giá rơi, đồng hồ đếm mili-giây; nhãn "tái hiện minh họa" |
+| 2. Thông tin rất thú vị | **1850, bồ câu chở giá chứng khoán:** Paul Julius Reuter dùng bồ câu đưa thư giữa Aachen và Brussels vì đường điện báo còn đứt một khúc; bay ~76 dặm trong ~2 giờ, nhanh hơn tàu hỏa hơn một nửa thời gian. | [Đ: [Press Gazette](https://pressgazette.co.uk/news/happy-200th-birthday-to-paul-julius-reuter-journalism-innovator-who-founded-a-news-empire-with-pigeons/), [historyofinformation](https://historyofinformation.com/detail.php?id=46)]. Số bồ câu (45 hay hơn 200) và ngày nối đường dây (cuối 1850 hay 1851) các nguồn lệch → **không nói**. | Hải âu pixel thành bồ câu, hai thành phố, tàu hỏa so với bồ câu; thẻ lịch sử "minh họa" |
+| 3. Bối cảnh lịch sử đổi hướng về sau | **1866, cáp điện báo xuyên Đại Tây Dương:** trước đó giá bông Liverpool đến New York chậm có khi cả tuần; sau cáp, giá hai bờ hội tụ. Từ đó thông tin giá đi nhanh hơn con người, tốc độ thành thứ có thể bán, và 150 năm sau thành cuộc đua mili-giây (nối sang Spread Networks 2010, ~300 triệu đô, beat 2). | [Đ sơ bộ: [Cambridge](https://www.cambridge.org/core/product/22F545380439BC64E572626FDCAAADE6/core-reader), [Richmond Fed](https://www.richmondfed.org/publications/research/econ_focus/2018/q2/economic_history), Garbade–Silber 1978, *J. Finance* 33(3): 819–832, kết quả cụ thể **[?] cần mở bản gốc**]. "Cả tuần" là từ nguồn thứ cấp, phải kiểm trước khi nói con số. | Cáp xuyên biển (minh họa pixel), bản đồ hai bờ, giá hai thành phố chập lại |
+
+**Lời đọc nháp (≈ 30 s, số lịch sử là `facts` có `source`, số mô phỏng qua `{key}`):**
+1. "Ngày sáu tháng năm năm hai nghìn không trăm mười. Hai giờ ba mươi hai chiều giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường. Chưa đầy nửa tiếng sau, Dow Jones tụt gần một nghìn điểm."
+2. "Nhưng chạy đua với thời gian không phải chuyện của máy tính. Năm một nghìn tám trăm năm mươi, Paul Reuter dùng bồ câu chở giá chứng khoán, vì đường điện báo còn đứt một khúc. Bồ câu bay nhanh hơn cả tàu hỏa."
+3. "Mười sáu năm sau, sợi cáp điện báo đầu tiên nối hai bờ Đại Tây Dương. Từ đó, thông tin giá nhanh hơn con người, và tốc độ trở thành thứ có thể bán. Vậy nếu bạn nhìn trước giá một giây, bạn kiếm được bao nhiêu?"
+
+Vòng mở "nhìn trước 1 giây" được đóng ở beat 4 bằng số mô phỏng ({net_all}, {gross}). Hai hook cũ (in medias res thuần, pattern interrupt) bỏ.
 
 ## 4. Beat sheet ~10 phút (đề xuất)
 
 | # | Thời điểm | Nội dung | Mức | Nhạc / hình |
 | --- | --- | --- | --- | --- |
-| 1 | 0:00–0:25 | Hook #1, không chào. Nhãn "ví dụ giả lập" ngay cảnh có số | — | Nhạc căng nhẹ, cắt nhanh, mascot nhìn lên hải âu |
-| 2 | 0:25–2:00 | Tình huống: thẻ lịch sử Spread Networks 2010 (minh họa vẽ, ghi "minh họa"), nhắc tiền đề bid/ask ≤20 s ở đầu beat. But/Therefore: "bỏ 300 triệu đô để nhanh hơn… nhưng vì sao đáng?" | L1 | Cảng cá + thẻ lịch sử; mascot đi vào/ra khung |
+| 1 | 0:00–0:30 | Hook ba nhịp (Flash Crash 2010 → bồ câu 1850 → cáp 1866), không chào. Nhãn "ví dụ giả lập"/"minh họa" ngay cảnh có số | — | Nhạc căng nhẹ, cắt nhanh, mascot nhìn lên hải âu |
+| 2 | 0:30–2:00 | Tình huống: nối từ cáp 1866 sang Spread Networks 2010 (thẻ lịch sử) (minh họa vẽ, ghi "minh họa"), nhắc tiền đề bid/ask ≤20 s ở đầu beat. But/Therefore: "bỏ 300 triệu đô để nhanh hơn… nhưng vì sao đáng?" | L1 | Cảng cá + thẻ lịch sử; mascot đi vào/ra khung |
 | 3 | 2:00–4:40 | Thế giới ví dụ → cơ chế: cầu cảng, thùng bid/ask, ván SPREAD, hải âu thấy trước. Phép tính tay (3 hàng). Nói thẳng chỗ ẩn dụ gãy. Re-hook: "vậy vì sao vào mọi giây lại lỗ?" | L1→L2 | Nhạc nhẹ → tắt ở phép tính, tick |
 | 4 | 4:40–7:20 | Code chạy thật, tắt nhạc: (a) mô phỏng 15.300 giây: lãi gộp vs ròng khi vào mọi giây, đóng vòng mở hook; (b) quét spread 1→4 bước: số giây còn đáng vào; (c) chọn lệnh theo ngưỡng; (d) chia cho n người chạy đua; (e) trễ d mili-giây: lợi thế còn lại. Nền kem, song song code | chart | L3 | Chia đôi code | chart, mascot thu nhỏ góc |
 | 5 | 7:20–8:50 | Phản biện: giới hạn mô hình (phí, thuế, ảnh hưởng lệnh, hàng đợi, T+n [?]); thẻ Budish–Cramton–Shim 2015: đấu giá theo lô "mỗi 1 giây" làm tốc độ hết đáng giá | L4 | Nhạc căng nhẹ → nhẹ nhõm |
 | 6 | 8:50–9:30 | Đóng vòng: trả lời hook, hai tầng thông điệp, mở câu hỏi tập sau (trượt giá, chi phí backtest) | — | Quay lại cảng, ánh sáng khác |
 | 7 | 9:30–10:00 | CTA mềm + miễn trừ + "giọng đọc tổng hợp (VieNeu-TTS)" + end screen | — | Nhạc nhẹ |
 
-Chapters YouTube: 00:00 · 00:25 · 02:00 · 04:40 · 07:20 · 08:50 (mỗi chương ≥ 10 s).
+Chapters YouTube: 00:00 · 00:30 · 02:00 · 04:40 · 07:20 · 08:50 (mỗi chương ≥ 10 s).
 
 ## 5. Compliance long-form (theo ke-hoach-cuoi mục A8)
 Giọng đọc tổng hợp ghi trong mô tả và thẻ cuối; "ví dụ giả lập" ngay cảnh có số; mã bịa QTA, không dùng mã/chỉ số thật; thẻ lịch sử không ngụ ý ai bảo chứng QuanTik, không bịa chân dung (hình vẽ ghi "minh họa"); CTA không kêu mở tài khoản/giao dịch; tiêu đề/thumbnail có số phải có bối cảnh giả lập; Shorts cắt từ beat 1 và 5.
@@ -60,4 +71,4 @@ Giọng đọc tổng hợp ghi trong mô tả và thẻ cuối; "ví dụ giả
 - **Giọng:** Xuân Vĩnh theo ý chủ kênh; thử ổn định 10 phút liên tục, và kiểm điều khoản dùng thương mại (ke-hoach-cuoi D4).
 
 ## 7. Câu hỏi cho chủ kênh
-1. Duyệt hook #1 (in medias res)? 2. Độ dài 10 phút (9–11) hay ngắn hơn? 3. Đăng như tập đặc biệt ngoài 100 tập, hay gắn số tập (gần tập 08–09)? 4. Cho phép thêm asset hi-bit mới ở Codex?
+1. Duyệt hook ba nhịp ở mục 3 (Flash Crash → bồ câu Reuter → cáp 1866)? 2. Độ dài 10 phút (9–11) hay ngắn hơn? 3. Đăng như tập đặc biệt ngoài 100 tập, hay gắn số tập (gần tập 08–09)? 4. Cho phép thêm asset hi-bit mới ở Codex?
