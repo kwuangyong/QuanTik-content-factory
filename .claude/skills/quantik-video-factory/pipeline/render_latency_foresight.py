@@ -126,6 +126,7 @@ def bg_base():
         return asset("bg-dock-dawn-169.png").convert("RGB")
     if "ph169" not in _cache:        # PHÁC TẠM: cắt dải biển + cầu từ nền dọc, chờ Codex vẽ nền 16:9 thật
         v = asset("bg-dock-dawn.png").convert("RGB")
+        print("CẢNH BÁO: thiếu bg-dock-dawn-169.png, đang dùng nền phác tạm (không đăng)", file=sys.stderr)
         _cache["ph169"] = v.crop((0, 560, 1080, 1167)).resize((1920, 1080), Image.LANCZOS)
     return _cache["ph169"]
 
@@ -606,7 +607,11 @@ def produce(v):
     (OUT / "subtitles.srt").write_text("\n".join(f"{i}\n{R.srt_time(a)} --> {R.srt_time(z)}\n{c}\n" for i, (a, z, c) in enumerate(srt, 1)),
                                        encoding="utf-8")
     json.dump([{k: b[k] for k in ("name", "say", "dur")} for b in plan], open(OUT / "plan.json", "w"), ensure_ascii=False, indent=1)
-    shutil.copy(ASSETS / "thumb-latency.png", OUT / "thumbnail.png")
+    thumb = ASSETS / ("thumb-latency-169.png" if LAND else "thumb-latency.png")
+    if LAND and not thumb.exists():
+        print("CẢNH BÁO: thiếu thumb-latency-169.png (Codex chưa giao), không xuất thumbnail ngang", file=sys.stderr)
+    else:
+        shutil.copy(thumb, OUT / "thumbnail.png")
     print(f"{final}  {total:.1f}s  engine={engine}")
     return total, engine, plan
 
