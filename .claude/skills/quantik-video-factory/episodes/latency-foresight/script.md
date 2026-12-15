@@ -4,8 +4,8 @@ Dòng bắt đầu bằng `>` là **lời đọc**. Số chỉ có hai nguồn: 
 Giọng: Xuân Vĩnh. Khung 1920×1080, 30 fps. **Độ dài thật do giọng đọc quyết định**: chạy `python pipeline/latency_script_check.py --timing` để xem ước lượng từng cảnh (≈3,85 từ/giây theo lần đo VieNeu trước, cộng nghỉ và hình). Chủ kênh cho phép 6–10 phút. Nhãn "ví dụ giả lập" / "minh họa" hiện ngay cảnh có số hoặc hình vẽ lại. Mã bịa QTA.
 
 ## Beat 1 · Hook ba nhịp · mục tiêu: sốc → tò mò → mở vòng lớn
-**1.1 · Flash Crash.** Hình: màn hình sổ lệnh hi-bit, giá rơi, đồng hồ mili-giây; nhãn "tái hiện minh họa". Mascot: không (giữ khung đầu sạch). Nhạc: căng nhẹ, một nhát stinger ở "tụt".
-> Ngày sáu tháng năm, hai nghìn không trăm mười. Hai giờ ba mươi hai chiều, giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường. Chưa đầy nửa tiếng sau, chỉ số Dow Jones tụt gần một nghìn điểm.
+**1.1 · Câu hỏi mở đầu + Flash Crash.** Hình: nhịp 0 là câu hỏi "biết trước một giây" (đồng hồ một giây, thế giới đứng im rồi chạy), sau đó tái hiện Flash Crash; nhãn "tái hiện minh họa". Mascot: không (giữ khung đầu sạch). Nhạc: căng nhẹ, một nhát stinger ở "tụt".
+> Nếu bạn biết trước tương lai một giây, bạn có thể thay đổi thế giới đến mức nào? Ngày sáu tháng năm, hai nghìn không trăm mười. Hai giờ ba mươi hai chiều, giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường. Chưa đầy nửa tiếng sau, chỉ số Dow Jones tụt gần một nghìn điểm.
 
 **1.2 · Bồ câu.** Hình: hải âu pixel hóa thành bồ câu bay giữa hai thành phố, tàu hỏa chạy chậm hơn; thẻ lịch sử "Aachen → Brussels, 1850 (minh họa)". Nhạc: nhẹ, cắt nhịp.
 > Nhưng chạy đua với thời gian không phải chuyện riêng của máy tính. Năm một nghìn tám trăm năm mươi, Paul Reuter dùng bồ câu để chở giá chứng khoán, vì đường điện báo còn đứt một khúc. Bồ câu bay bảy mươi sáu dặm trong khoảng hai giờ, nhanh hơn cả tàu hỏa.
