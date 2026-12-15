@@ -304,10 +304,10 @@ def beats(v):
         frame_name = f"share-{min(3, k)}"
         put(img, frame("traders-share.png", frame_name), 540, 1050)
         n = [1, 2, 3, 5][min(3, k)]
-        panel(img, (70, 1085, 1010, 1195), alpha=225, radius=26)
-        label(img, f"{n} người chia · mỗi người ≈ {mil(v['race_vnd'][n])}", (70, 1090, 1010, 1190), 44,
+        panel(img, (50, 1085, 700, 1195), alpha=225, radius=26)
+        label(img, f"{n} người chia · mỗi người ≈ {mil(v['race_vnd'][n])}", (60, 1090, 690, 1190), 38,
               ORANGE if n == 5 else CREAM, tag="race")
-        mascot(img, "shrug", t, cx=240, bottom=1360, shown=seg(t, 0, .4))
+        mascot(img, "shrug", t, cx=880, bottom=1360, shown=seg(t, 0, .4))
 
     def take(img, t, d, e):
         title(img, "Mang về được")
