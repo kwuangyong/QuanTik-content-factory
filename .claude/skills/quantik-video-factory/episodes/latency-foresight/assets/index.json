@@ -1,0 +1,39 @@
+{
+  "seagull-seer.png": {
+    "cell_px_logic": [
+      24,
+      16
+    ],
+    "frames": 6,
+    "scale": 4,
+    "fps": 10
+  },
+  "traders-x5.png": {
+    "cell_px_logic": [
+      20,
+      32
+    ],
+    "frames": 25,
+    "scale": 4,
+    "fps": 10,
+    "layout": "5 hàng thương lái x 5 khung (đi 0-3, giơ tay 4); in-line: i*5+step"
+  },
+  "ab-cards.png": {
+    "cell_px_logic": [
+      96,
+      72
+    ],
+    "frames": 4,
+    "scale": 4,
+    "fps": 10
+  },
+  "clock-hud.png": {
+    "cell_px_logic": [
+      32,
+      40
+    ],
+    "frames": 8,
+    "scale": 4,
+    "fps": 10
+  }
+}
