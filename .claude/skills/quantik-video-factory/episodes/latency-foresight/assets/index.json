@@ -180,5 +180,126 @@
       "share-2",
       "share-3"
     ]
+  },
+  "pigeon-fly.png": {
+    "cell_px_logic": [
+      128,
+      136
+    ],
+    "scale": 2,
+    "columns": 6,
+    "frames": 6,
+    "fps": 10,
+    "names": [
+      "fly-0",
+      "fly-1",
+      "fly-2",
+      "fly-3",
+      "fly-4",
+      "fly-5"
+    ],
+    "anchor": [
+      30,
+      64
+    ],
+    "direction": "left",
+    "flight_y_logic": 202
+  },
+  "train.png": {
+    "cell_px_logic": [
+      312,
+      124
+    ],
+    "scale": 2,
+    "columns": 2,
+    "frames": 4,
+    "fps": 10,
+    "names": [
+      "steam-0",
+      "steam-1",
+      "steam-2",
+      "steam-3"
+    ],
+    "anchor": [
+      156,
+      117
+    ],
+    "direction": "left",
+    "rail_y_logic": 424
+  },
+  "cable-line.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 3,
+    "frames": 6,
+    "fps": 8,
+    "names": [
+      "connect-0",
+      "connect-1",
+      "connect-2",
+      "connect-3",
+      "connect-4",
+      "connect-5"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame",
+    "hold_last": true
+  },
+  "flash-crash-ticks.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 3,
+    "frames": 6,
+    "fps": 10,
+    "names": [
+      "tick-0",
+      "tick-1",
+      "tick-2",
+      "tick-3",
+      "tick-4",
+      "tick-5"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame"
+  },
+  "batch-clock.png": {
+    "cell_px_logic": [
+      224,
+      224
+    ],
+    "scale": 2,
+    "columns": 4,
+    "frames": 8,
+    "fps": 8,
+    "names": [
+      "batch-0",
+      "batch-1",
+      "batch-2",
+      "batch-3",
+      "batch-4",
+      "batch-5",
+      "batch-6",
+      "batch-7"
+    ],
+    "anchor": [
+      112,
+      112
+    ],
+    "center_logic": [
+      767,
+      280
+    ]
   }
 }
