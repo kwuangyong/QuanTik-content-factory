@@ -4,14 +4,16 @@ Dán khối dưới vào Codex (hoặc nói "Làm ảnh cho tập latency-foresi
 
 ````text
 NHIỆM VỤ
-Vẽ bộ asset pixel art cho video 9:16 "Nhìn trước 1 giây, kiếm được bao nhiêu?" của QuanTik. Thế giới: CẢNG CÁ LÚC BÌNH MINH, chợ đấu giá trên cầu gỗ.
+Vẽ bộ asset hi-bit pixel art cho video 9:16 "Nhìn trước 1 giây, kiếm được bao nhiêu?" của QuanTik. Thế giới: CẢNG CÁ LÚC BÌNH MINH, chợ đấu giá trên cầu gỗ.
 Đọc trước: AGENTS.md, docs/luat-noi-dung.md, brand/identity.md, episodes/latency-foresight/storyboard.md (mục 4 thế giới + bảng ánh xạ, mục 5 kịch bản).
 
-QUY CÁCH
-- Lưới logic 270×480, phóng nguyên số nguyên (×4) lên 1080×1920, nearest-neighbor, không làm mịn.
+PHONG CÁCH: HI-BIT PIXEL ART (Codex vẽ toàn bộ, không dùng ảnh trong assets/ làm sản phẩm cuối)
+- Hi-bit: pixel vẫn thấy rõ nhưng chi tiết dày hơn 8/16-bit: shading nhiều bậc, ánh sáng bình minh có rim light, bóng đổ mềm theo bậc, phản chiếu nước, texture gỗ/cá/vải, khói sương và hạt sáng nhiều lớp, nhân vật có biểu cảm mặt rõ. Tham chiếu tinh thần: Octopath Traveler, Eastward, Sea of Stars.
+- Lưới logic 540×960, phóng nguyên số nguyên ×2 lên 1080×1920, nearest-neighbor, không làm mịn, không pixel nửa kích thước lẫn lộn trong cùng cảnh.
+- Các file trong episodes/latency-foresight/assets/ là bản phác bố cục vẽ bằng code (lưới thấp 270×480), chỉ để tham khảo vị trí và kích thước; vẽ lại từ đầu theo hi-bit, giữ cùng tên file và cùng ý nghĩa từng vật.
 - Palette chung QuanTik (nền #080d0b, bề mặt #0d1913, cam #ff914d, xanh #67d6a5, đỏ nhạt #f08088, vàng #e3c16c) + vài màu bình minh (cam hồng, xanh nhạt). Outline nhất quán, dither thay gradient.
 - Chừa vùng an toàn x 60–940, y 170–1500: không đặt chữ/nhân vật quan trọng ngoài vùng.
-- Mascot chủ kênh: dùng sprite gốc episodes/02-testable-hypothesis/host-pixel-sprites.png (kính tròn, tóc side part, áo khoác sáng), giữ nhận diện; thêm tư thế: point-left, point-right, curious, shrug, nhìn lên (hải âu).
+- Mascot chủ kênh: lấy nhận diện từ sprite gốc episodes/02-testable-hypothesis/host-pixel-sprites.png (kính tròn, tóc side part, áo khoác sáng) và vẽ lại ở độ chi tiết hi-bit, đồng bộ với nhân vật phụ; thêm tư thế: point-left, point-right, curious, shrug, nhìn lên (hải âu).
 
 DANH SÁCH ASSET (xuất PNG nền trong suốt vào episodes/latency-foresight/assets/)
 1. bg-dock-dawn.png: nền cảng 3 lớp parallax (trời/biển, cầu gỗ, tiền cảnh) + bg-dock-dawn-layers/ (tách lớp).
@@ -22,7 +24,8 @@ DANH SÁCH ASSET (xuất PNG nền trong suốt vào episodes/latency-foresight/
 6. ab-cards.png: hai thẻ "A" và "B" dạng bảng gỗ, có biến thể sáng/mờ khi lật đáp án.
 7. clock-hud.png: đồng hồ đếm giây dạng đèn hiệu, 8 khung quay.
 8. fx-set.png: sóng, tia sáng bình minh, bụi nước, đồng xu (4 khung mỗi hiệu ứng).
-9. thumb-latency.png: thumbnail 1080×1920 theo mẫu series (brand/thumbnail.md), KHÔNG lộ đáp án quiz, số tập để trống.
+9. mascot-host.png: sprite sheet mascot chủ kênh, tư thế point-left, point-right, curious, shrug, look-up, idle, walk; 10. fx-set đã nêu ở mục 8 gồm cả đồng xu và chia thùng cá cho 5 thương lái.
+9b. thumb-latency.png: thumbnail 1080×1920 theo mẫu series (brand/thumbnail.md), KHÔNG lộ đáp án quiz, số tập để trống.
 
 CHẤT LƯỢNG
 - Mỗi sprite sheet đi kèm index.json (tên, kích thước ô, số khung, fps gợi ý 8–12).

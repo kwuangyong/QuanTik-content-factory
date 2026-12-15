@@ -76,6 +76,6 @@ Re-hook: cảnh 5 (đáp án) và cảnh 7 (câu hỏi mới "nếu có người
 ## 6. Việc tiếp theo
 
 - Mốc 1 duyệt: hook, thế giới cảng cá, nguồn lịch sử (Terra).
-- Ảnh/asset pixel: bản 1 đã vẽ bằng code (`pipeline/pixel_latency_dock.py` → `assets/`). Còn thiếu: mascot chủ kênh các tư thế mới, thùng cá chia cho 5 thương lái, fx. Chữ SPREAD còn nhỏ.
+- Ảnh/asset: giao **Codex vẽ toàn bộ theo phong cách hi-bit** ([`codex-image-brief.md`](codex-image-brief.md)). Các file trong `assets/` (từ `pipeline/pixel_latency_dock.py`) chỉ là phác bố cục, sẽ bị thay.
 - Nối `latency_foresight_demo.py` vào episode JSON + pipeline để QA số chạy được (Sol), thêm khoá `race5_vnd`.
 - Nhật ký `knowledge/episodes.csv` và `QUANT_EDU.md` chỉ cập nhật khi có bản dựng.
