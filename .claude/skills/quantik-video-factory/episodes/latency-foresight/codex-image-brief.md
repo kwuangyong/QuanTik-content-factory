@@ -44,3 +44,26 @@ Chủ kênh đổi tập này sang khung ngang 16:9, lưới logic hi-bit 960×5
 1. `bg-dock-dawn-169.png` 1920×1080: cùng cảnh cảng bình minh. Nửa trái phía dưới là cầu gỗ để mascot đứng (chân ở y ≈ 960), nửa phải thoáng để đặt biểu đồ và thùng cá; mặt trời lệch về giữa-phải; để trống vùng trên cùng y < 280 cho khung tiêu đề.
 2. `thumb-latency-169.png` 1920×1080 theo mẫu series (không lộ đáp án, số tập trống).
 Khi chưa có file 1, renderer dùng bản phác tạm cắt từ nền dọc (mờ, không có cầu gỗ cho mascot đứng).
+
+## ĐỢT 2: asset cho bản long-form (kịch bản đã duyệt, xem `script.md`)
+
+Dán khối dưới vào Codex. Phong cách và lưới giữ như phần HI-BIT ở trên: lưới logic 960×540 phóng nearest ×2 ra 1920×1080, không làm mịn; palette QuanTik + màu bình minh; sprite hiện có (mascot-host, traders-x5, traders-share, seagull-seer, ab-cards, clock-hud, crates-bid-ask, price-board, fx-set) **giữ nguyên, không vẽ lại**. Mọi hình vẽ lại sự kiện/địa danh thật phải trông là **minh họa pixel**, không giả ảnh chụp, không có người thật, không logo/thương hiệu thật, không mã cổ phiếu thật (chỉ "QTA"). Chữ trên hình dùng tiếng Việt đủ dấu, đọc rõ ở chiều rộng 1920.
+
+````text
+NHIỆM VỤ: vẽ 6 nhóm asset hi-bit 16:9 (1920×1080, PNG) cho video "Nhìn trước 1 giây, kiếm được bao nhiêu?". Lưu vào episodes/latency-foresight/assets/, thêm index.json cho sprite sheet (tên, kích thước ô, số khung, fps), commit và push lên nhánh claude/zealous-sagan-730z4f.
+
+1. flash-crash-book.png (nền 1920×1080) + flash-crash-ticks.png (sprite 6 khung): màn hình sổ lệnh hi-bit tối: cột bid xanh, cột ask đỏ, đường giá rơi dốc, đồng hồ mili-giây ở góc, nhãn nhỏ "TÁI HIỆN MINH HỌA". Không số thật, không tên sàn. Khung chừa vùng trên y<280 cho tiêu đề.
+2. pigeon-1850.png (nền 1920×1080) + pigeon-fly.png (sprite 6 khung bay, cùng phong cách hải âu seagull-seer) + train.png (sprite tàu hỏa hơi nước 4 khung): bản đồ cổ đơn giản giữa hai thành phố (nhãn "Aachen" và "Brussels", đường điện báo đứt một khúc), tàu hỏa chạy chậm bên dưới, bồ câu bay thẳng bên trên. Nhãn "MINH HỌA, 1850".
+3. cable-1866.png (nền 1920×1080) + cable-line.png (sprite cáp nối 6 khung phát sáng chạy từ trái sang phải): đáy biển và mặt biển, sợi cáp nối hai bờ Đại Tây Dương (nhãn "London" và "New York"), hai bảng giá nhỏ hai bờ chập thành một khi cáp sáng. Nhãn "MINH HỌA, 1866".
+4. map-chicago-nj.png (nền 1920×1080): bản đồ pixel nước Mỹ phía đông, hai chấm "Chicago" và "New Jersey", một đường cáp quang thẳng nhất có thể nối hai chấm, thước đo "khoảng 1.331 km" (ghi đúng số này), nhãn "MINH HỌA, 2010".
+5. paper-card.png (1920×1080) + batch-clock.png (sprite 8 khung đồng hồ chia lô 1 giây): thẻ "bài báo nghiên cứu" hi-bit (tờ giấy có tiêu đề "The High-Frequency Trading Arms Race, 2015", tác giả "Budish, Cramton, Shim") không mặt người; đồng hồ cát/đồng hồ chia thành các lô 1 giây. Nhãn "MINH HỌA".
+6. bg-cream-split.png (1920×1080): nền kem phẳng nhẹ, có lưới mờ, chia đôi trái/phải bằng khung code (trái) và khung chart (phải), viền theo palette QuanTik, còn chỗ thu nhỏ mascot ở góc dưới phải. Không có nội dung, chỉ khung, để pipeline vẽ code và chart lên.
+
+QUY TẮC CHUNG
+- Giữ ánh sáng ấm bình minh ở cảnh kể chuyện; cảnh 6 là nền kem, không pixel hóa phần chữ/code (pipeline vẽ).
+- Kiểm tra: xuất contact sheet các sprite sheet, không jitter, không viền thừa.
+- Không viết thêm số nào ngoài những số đã nêu ở trên. Nếu cần số, để trống cho pipeline điền.
+- Báo lại: đường dẫn file, kích thước, số khung, hash commit.
+````
+
+Sau khi Codex push: tải về, kiểm khung, viết `pipeline/render_latency_longform.py` (tái dùng renderer 16:9 hiện có, thêm cảnh theo `script.md`), dựng bản duyệt có giọng Xuân Vĩnh (Mốc 3).
