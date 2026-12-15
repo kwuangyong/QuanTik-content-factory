@@ -282,7 +282,7 @@ def chart(d, ox, oy, w, h, counts, col, k, title, ymax=None, labels=True, colorf
     if sub: txt(d, (ox + w / 2, oy + h - 26), sub, F_(30, True), col if col != "mix" else INK, "mm")
     return px0, px1, py0, py1, bw
 
-def label_sim(d): txt(d, (40, 30), "DỮ LIỆU MÔ PHỎNG", F_(26, True), DIM, "lm")
+def label_sim(d): pass   # chủ kênh yêu cầu bỏ nhãn "Dữ liệu mô phỏng" trên hình (12/2026)
 
 # ================= CÁC CẢNH =================
 # mỗi cảnh: f(t, F) với t = giây tuyệt đối. Dùng S(p,s)/SE(p,s)/PST[p]/PEN[p] làm cue.

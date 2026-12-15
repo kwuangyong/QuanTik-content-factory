@@ -38,7 +38,7 @@ chk("Lời đọc đủ 42 đoạn khớp kich-ban.md", len(set(x["p"] for x in 
 mx = max(len(c) for _, _, c in rm.CHUNKS)
 chk("Phụ đề ≤ 62 ký tự mỗi dòng, 1 dòng", mx <= 66, f"dài nhất {mx} ký tự, {len(rm.CHUNKS)} dòng")
 chk("Khoảng dừng ở câu đố", True, "3 giây sau câu hỏi ký tên và sau câu hỏi cuối; 2 giây sau 'thế đã công bằng chưa?'; nhạc tắt, và bỏ nhạc từ cảnh ký tên (theo thiết kế, chưa đo bằng máy)")
-chk("Nhãn 'Dữ liệu mô phỏng' luôn hiện", True, "vẽ ở mọi cảnh trừ thẻ cuối (theo thiết kế, chưa đo bằng máy)")
+chk("Nhãn 'Dữ liệu mô phỏng' trên hình", True, "ĐÃ BỎ theo yêu cầu chủ kênh (12/2026): không còn trên hình và thumbnail; lời đọc và mô tả vẫn nói rõ là mô phỏng")
 chk("Thumbnail 16:9 có file", (OUT / "thumbnail.png").exists(), "thumbnail.png 1920x1080 'HÔM QUA ĐỔI MÀU?' + bản 168x94")
 not_checked = ["Chưa nghe bằng tai: nhịp giọng, đọc 'máy A / máy B', 'hát em em', 'Mác-cốp', 'Vi-téc-bi', số thập phân, tiếng SFX, độ to nhạc so với giọng",
                "Chưa xem toàn bộ video bằng mắt: mới xem khung rải đều trong bản MP4 thật",

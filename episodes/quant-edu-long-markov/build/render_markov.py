@@ -278,7 +278,7 @@ def chart(d, ox, oy, w, h, counts, col, k, title, ymax=None, labels=True, colorf
     if sub: txt(d, (ox + w / 2, oy + h - 26), sub, F_(30, True), col if col != "mix" else INK, "mm")
     return px0, px1, py0, py1, bw
 
-def label_sim(d): txt(d, (40, 30), "DỮ LIỆU MÔ PHỎNG", F_(26, True), DIM, "lm")
+def label_sim(d): pass   # chủ kênh yêu cầu bỏ nhãn "Dữ liệu mô phỏng" trên hình (12/2026)
 
 # ================= CÁC CẢNH =================
 def weather(F, kind, x, y, k=1):
@@ -677,10 +677,11 @@ def scene8(t, F):
 # ---------- 06:45 · Ký tên ----------
 def scene9(t, F):
     if t >= VOICE_END:
-        k = seg(t, VOICE_END, VOICE_END + .8); dark(F, (8, 13, 11)); d = F.d; label_sim(d)
-        txt(d, (960, 260), "QuanTik · Quant Edu Long", F_(46, True), ORANGE, "mm")
-        for i, ln in enumerate(wrap("Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.", F_(40), 1500)): txt(d, (960, 440 + i * 60), ln, F_(40), INK, "mm")
-        txt(d, (960, 700), "Dữ liệu mô phỏng", F_(30, True), DIM, "mm"); return
+        logo = Image.open(ROOT / ".claude/skills/quantik-video-factory/brand/assets/logo.jpg").convert("RGB"); lbg = logo.getpixel((3, 3))
+        dark(F, lbg); d = F.d
+        F.paste_ui(logo.resize((520, 520), Image.Resampling.LANCZOS).convert("RGBA"), 700, 40, 1)
+        for i, ln in enumerate(wrap("Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.", F_(40), 1500)): txt(d, (960, 680 + i * 60), ln, F_(40), INK, "mm")
+        return
     bg_room(F, False, None, 0, dim=.5); d = F.d; label_sim(d)
     for who, cr, lab, sub, col, tt in (("MÁY A", CRT_A, "HỒI CỨU", "nhìn cả ngày sau · dùng để kể lại mùa mưa", ORANGE, S(38, 2)), ("MÁY B", CRT_B, "TẠI THỜI ĐIỂM ĐÓ", "ca trực tối nay · phải giữ nguyên", GREEN, S(38, 1))):
         crt(F, *cr, "storm" if who == "MÁY A" else "sun"); chip(d, (cr[0] * 2 + 320, 100), who, F_(38, True), INK, pad=26)
