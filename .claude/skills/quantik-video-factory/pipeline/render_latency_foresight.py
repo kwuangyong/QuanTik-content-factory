@@ -396,18 +396,15 @@ def beats_land(v, S):
         gull(img, t)
         title(img, "Bạn chọn A hay B?", f"Một phiên có {v['seconds_s']} giây giao dịch liên tục")
         cards_l(img, "lit", "lit")
-        put(img, frame("clock-hud.png", f"tick-{int(t * 10) % 8}"), 1180, 900)
+        put(img, frame("clock-hud.png", f"tick-{int(t * 10) % 8}"), 1180, 760)
         mascot(img, "curious", t, cx=LX, bottom=GY)
 
     def spread(img, t, d, e):
         title(img, "Phí qua cầu = spread", f"mỗi vòng mua rồi bán trả đủ 1 bước giá = {v['spread_vnd']} đồng")
-        put(img, asset("crates-bid-ask.png"), 1180, 760 + bob(t, 3))
-        k = ease(seg(t, 1.0, 1.8))
-        if k:
-            ImageDraw.Draw(img).line((1180 - 40 * k, 700, 1180 + 40 * k, 700), fill=GOLD, width=5)
-        walk = ["walk-0", "walk-1"][int(t * 4) % 2]
-        x = 260 + 360 * seg(t, 0.4, d - .6)
-        mascot(img, walk if t < d - .6 else "point-right", t, cx=x, bottom=GY)
+        put(img, asset("crates-bid-ask.png"), 430, 915)
+        if t < 2.4:                               # mascot đi ngang rồi rời khung để nhường chỗ đọc
+            walk = ["walk-0", "walk-1"][int(t * 4) % 2]
+            mascot(img, walk, t, cx=-80 + 1400 * seg(t, 0, 2.4), bottom=1050, flip=False)
 
     def hand(img, t, d, e):
         title(img, "Phép tính tay", f"mỗi bước giá = {v['tick_s']} đồng · spread = 1 bước")
@@ -442,13 +439,13 @@ def beats_land(v, S):
         gull(img, t)
         k = int(seg(t, .6, d - 1.0) * 4)
         sp = frame("traders-share.png", f"share-{min(3, k)}")
-        sp = sp.resize((sp.width // 2, sp.height // 2), Image.NEAREST)
-        put(img, sp, 1180, 720)
+        sp = sp.resize((int(sp.width * .75), int(sp.height * .75)), Image.NEAREST)
+        put(img, sp, 480, 915)
         n = [1, 2, 3, 5][min(3, k)]
-        panel(img, (700, 740, 1700, 850), alpha=225, radius=26)
-        label(img, f"{n} người chia · mỗi người ≈ {mil(v['race_vnd'][n])}", (720, 745, 1680, 845), 44,
+        panel(img, (900, 420, 1860, 560), alpha=225, radius=26)
+        label(img, f"{n} người chia · mỗi người ≈ {mil(v['race_vnd'][n])}", (920, 430, 1840, 550), 44,
               ORANGE if n == 5 else CREAM, tag="race")
-        mascot(img, "shrug", t, cx=LX, bottom=GY, shown=seg(t, 0, .4))
+        mascot(img, "shrug", t, cx=120, bottom=1050, shown=min(seg(t, 0, .4), 1 - seg(t, 1.6, 2.2)))
 
     def take(img, t, d, e):
         title(img, "Mang về được", "Mô phỏng chưa tính phí, thuế, trượt giá và ảnh hưởng của lệnh")
