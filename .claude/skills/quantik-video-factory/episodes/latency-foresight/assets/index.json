@@ -1,39 +1,184 @@
 {
-  "seagull-seer.png": {
+  "mascot-host.png": {
     "cell_px_logic": [
-      24,
-      16
+      164,
+      212
     ],
-    "frames": 6,
-    "scale": 4,
-    "fps": 10
+    "scale": 2,
+    "columns": 4,
+    "frames": 8,
+    "fps": 10,
+    "names": [
+      "point-left",
+      "point-right",
+      "curious",
+      "shrug",
+      "look-up",
+      "idle",
+      "walk-0",
+      "walk-1"
+    ],
+    "anchor": [
+      82,
+      208
+    ]
   },
   "traders-x5.png": {
     "cell_px_logic": [
-      20,
-      32
+      90,
+      84
     ],
+    "scale": 2,
+    "columns": 5,
     "frames": 25,
-    "scale": 4,
     "fps": 10,
-    "layout": "5 hàng thương lái x 5 khung (đi 0-3, giơ tay 4); in-line: i*5+step"
+    "names": [
+      "yellow-walk-0",
+      "yellow-walk-1",
+      "yellow-walk-2",
+      "yellow-walk-3",
+      "yellow-bid",
+      "coral-walk-0",
+      "coral-walk-1",
+      "coral-walk-2",
+      "coral-walk-3",
+      "coral-bid",
+      "mint-walk-0",
+      "mint-walk-1",
+      "mint-walk-2",
+      "mint-walk-3",
+      "mint-bid",
+      "purple-walk-0",
+      "purple-walk-1",
+      "purple-walk-2",
+      "purple-walk-3",
+      "purple-bid",
+      "blue-walk-0",
+      "blue-walk-1",
+      "blue-walk-2",
+      "blue-walk-3",
+      "blue-bid"
+    ],
+    "anchor": [
+      45,
+      81
+    ]
+  },
+  "seagull-seer.png": {
+    "cell_px_logic": [
+      128,
+      136
+    ],
+    "scale": 2,
+    "columns": 7,
+    "frames": 7,
+    "fps": 10,
+    "names": [
+      "fly-0",
+      "fly-1",
+      "fly-2",
+      "fly-3",
+      "fly-4",
+      "fly-5",
+      "look-down"
+    ],
+    "anchor": [
+      64,
+      76
+    ],
+    "loop": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      2,
+      1
+    ]
   },
   "ab-cards.png": {
     "cell_px_logic": [
-      96,
-      72
+      128,
+      96
     ],
+    "scale": 2,
+    "columns": 4,
     "frames": 4,
-    "scale": 4,
-    "fps": 10
+    "fps": 10,
+    "names": [
+      "A-lit",
+      "B-lit",
+      "A-dim",
+      "B-dim"
+    ]
   },
   "clock-hud.png": {
     "cell_px_logic": [
-      32,
-      40
+      104,
+      104
     ],
+    "scale": 2,
+    "columns": 8,
     "frames": 8,
-    "scale": 4,
-    "fps": 10
+    "fps": 10,
+    "names": [
+      "tick-0",
+      "tick-1",
+      "tick-2",
+      "tick-3",
+      "tick-4",
+      "tick-5",
+      "tick-6",
+      "tick-7"
+    ]
+  },
+  "fx-set.png": {
+    "cell_px_logic": [
+      160,
+      96
+    ],
+    "scale": 2,
+    "columns": 4,
+    "frames": 20,
+    "fps": 10,
+    "names": [
+      "wave-0",
+      "wave-1",
+      "wave-2",
+      "wave-3",
+      "dawn-0",
+      "dawn-1",
+      "dawn-2",
+      "dawn-3",
+      "spray-0",
+      "spray-1",
+      "spray-2",
+      "spray-3",
+      "coin-0",
+      "coin-1",
+      "coin-2",
+      "coin-3",
+      "share-0",
+      "share-1",
+      "share-2",
+      "share-3"
+    ]
+  },
+  "traders-share.png": {
+    "cell_px_logic": [
+      440,
+      180
+    ],
+    "scale": 2,
+    "columns": 2,
+    "frames": 4,
+    "fps": 10,
+    "names": [
+      "share-0",
+      "share-1",
+      "share-2",
+      "share-3"
+    ]
   }
 }
