@@ -10,7 +10,7 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
 
 Tập **07** (đọc CSV với pandas, đặt ngày làm chỉ mục) có bản kể chuyện theo quy chuẩn v3, dài 60,8 giây, 60 fps, chờ duyệt. Chưa có thumbnail. [Kịch bản và tham số](.claude/skills/quantik-video-factory/episodes/07-pandas-csv-date-index.json)
 
-Tập bổ sung **Latency** (vi cấu trúc, ngoài 100 tập): bản ngắn quiz A/B 16:9 64,7 giây đã bị thay; đang làm bản long-form 10 phút theo [storyboard Mốc 1](.claude/skills/quantik-video-factory/episodes/latency-foresight/storyboard.md), chờ chủ kênh duyệt hook. Bản ngắn cũ, giọng Xuân Vĩnh, ảnh hi-bit của Codex, số từ mô phỏng. Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_latency_foresight.py`. Chưa đăng. [Storyboard](.claude/skills/quantik-video-factory/episodes/latency-foresight/storyboard.md)
+Tập bổ sung **Latency** (vi cấu trúc, ngoài 100 tập): bản long-form 16:9, 5 phút 50 giây, giọng Xuân Vĩnh, hook ba nhịp (Flash Crash 2010, bồ câu Reuter 1850, cáp 1866) và cảnh mở đầu hi-bit của Codex, **chủ kênh đã duyệt bản cuối**, chưa đăng. Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_latency_longform.py`. [Kịch bản](.claude/skills/quantik-video-factory/episodes/latency-foresight/script.md) · [Storyboard Mốc 1](.claude/skills/quantik-video-factory/episodes/latency-foresight/storyboard.md). Bản ngắn quiz A/B cũ đã bị thay.
 
 ## Tiếp tục series
 
