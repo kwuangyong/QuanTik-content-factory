@@ -74,7 +74,7 @@ Chủ kênh duyệt bản dựng long-form nhưng thấy cảnh mở đầu (12,
 
 **CẬP NHẬT lời mở đầu (chủ kênh):** cảnh bắt đầu bằng một câu hỏi lớn, nên cảnh dài ≈ 16–17 s với **bốn nhịp**.
 Lời đọc của cảnh (giọng Xuân Vĩnh):
-0. "Nếu bạn biết trước tương lai một giây, bạn có thể thay đổi thế giới đến mức nào?" (≈ 0–4,5 s)
+0. "Nếu bạn biết trước tương lai được một giây, bạn có thể thay đổi cả thế giới như thế nào?" (≈ 0–4,5 s)
 1. "Ngày sáu tháng năm, hai nghìn không trăm mười." (≈ 4,5–7 s)
 2. "Hai giờ ba mươi hai chiều, giờ New York, một chương trình bán bảy mươi lăm nghìn hợp đồng chỉ số được đưa vào thị trường." (≈ 7–13,5 s)
 3. "Chưa đầy nửa tiếng sau, chỉ số Dow Jones tụt gần một nghìn điểm." (≈ 13,5–17 s)
