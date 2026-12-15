@@ -188,10 +188,46 @@ def overlay(bg, sheet, t, dur):
     return Image.alpha_composite(base, top).convert("RGB")
 
 
+FC = json.loads((ASSETS / "index.json").read_text(encoding="utf-8"))
+FC_BEATS = ["fc-0-freeze.png", "fc-a-street.png", "fc-b-dump.png", "fc-c-crash.png"]
+FC_EXPECT = [0.0, 6.0, 8.5, 15.0, 18.5]      # mốc thời gian Codex đã canh (index.json: end_s)
+BEATS11 = None                                # [start0, start1, start2, start3] thật theo giọng đọc, gán trong plan_scenes
+
+
+def fc_text(img, key_box, text, color, size=96, kind="mono-bold"):
+    x0, y0, x1, y1 = key_box
+    F.text_box(img, text, (x0, y0, x1, y1), kind, size, color, "center", "middle", label=f"fc_{text[:6]}")
+
+
 def s11(t, d):
-    img = overlay("flash-crash-book.png", "flash-crash-ticks.png", t, d - .5)
-    banner(img, "Flash Crash · 6/5/2010", CREAM)
+    """Flash Crash: 4 nhịp hi-bit của Codex; chữ số vẽ vào vùng chừa trống, nhịp quy theo giọng đọc thật."""
+    bs = BEATS11 or [0, d * .32, d * .45, d * .78]; edges = list(bs) + [d]
+    i = max(k for k in range(4) if t >= edges[k] - 1e-6)
+    te = FC_EXPECT[i] + (t - edges[i]) / max(edges[i + 1] - edges[i], .1) * (FC_EXPECT[i + 1] - FC_EXPECT[i])
+    name = FC_BEATS[i]; e = FC[name]; starts = e["frame_start_s"]
+    fi = max(k for k in range(len(starts)) if te >= starts[k] - 1e-6)
+    img = sheet_frame(name, fi).convert("RGB")
+    if img.size != (W, H): img = img.resize((W, H), Image.NEAREST)
+    r = e["reserved_xyxy_px"]; col = e["text_color"]
+    if i == 0 and te > 1.2:  fc_text(img, r["one_second"], "1 giây", col, 120)
+    if i == 1:               fc_text(img, r["date"], "6/5/2010", col, 150)
+    if i == 2:
+        if te > 11.0:        fc_text(img, r["time"], "14:32", col, 88)
+        fc_text(img, r["contracts"], "75.000", col, 74)
+    if i == 3:
+        fc_text(img, r["index_name"], "Dow Jones", col, 70, "sans-bold")
+        if te > 16.2:        fc_text(img, r["points"], "gần 1.000 điểm", "#ff8a8a", 64, "sans-bold")
+        fx = FC["fc-fx-shake-red.png"]
+        if te >= fx["start_s"]:
+            k = min(3, int((te - fx["start_s"]) * fx["fps"])); dx, dy = fx["offset_xy_px"][k]
+            img = ImageChops_offset(img, dx, dy)
+            ov = sheet_frame("fc-fx-shake-red.png", k)
+            img = Image.alpha_composite(img.convert("RGBA"), ov.resize((W, H)) if ov.size != (W, H) else ov).convert("RGB")
     return img
+
+
+def ImageChops_offset(img, dx, dy):
+    out = Image.new("RGB", img.size, (0, 0, 0)); out.paste(img, (dx, dy)); return out
 
 
 def s12(t, d):
@@ -457,7 +493,7 @@ def s71(t, d):
 SCENES = {"1.1": s11, "1.2": s12, "1.3": s13, "2.1": s21, "2.2": s22, "2.3": s23, "3.1": s31, "3.2": s32, "3.3": s33, "3.4": s34,
           "3.5": s35, "4.0": s40, "4.1": s41, "4.2": s42, "4.3": s43, "4.4": s44, "5.0": s50, "5.1": s51, "5.2": s52, "5.3": s53,
           "6.1": s61, "7.1": s71}
-MIN_S = {"1.1": 11, "1.2": 10, "1.3": 11, "3.3": 12, "3.4": 20, "4.0": 12, "4.1": 14, "4.2": 10, "4.3": 9, "4.4": 12, "5.0": 12,
+MIN_S = {"1.1": 1, "1.2": 10, "1.3": 11, "3.3": 12, "3.4": 20, "4.0": 12, "4.1": 14, "4.2": 10, "4.3": 9, "4.4": 12, "5.0": 12,
          "5.1": 11, "5.2": 12, "6.1": 18, "7.1": 8}
 
 
@@ -472,17 +508,38 @@ def caption(img, text):
 
 
 def plan_scenes():
+    global BEATS11
     sc = [s for s in parse_script() if (not ARGS.only or s["id"] in ARGS.only.split(","))]
     cache = OUT / "audio" / ARGS.voice.replace(" ", "_"); cache.mkdir(parents=True, exist_ok=True)
     for s in sc:
         s["audio"], dur = None, MIN_S.get(s["id"], 6)
-        if not ARGS.silent:
+        if s["id"] == "1.1":                                   # 4 nhịp: [câu 1-3 mở đầu] [ngày] [14:32 + lệnh bán] [Dow tụt]
+            sents = re.split(r"(?<=[.?!])\s+", s["say"]); groups = [" ".join(sents[:3]), sents[3], sents[4], sents[5]]
+            if ARGS.silent:
+                lens = [len(g.split()) / 3.85 + .15 for g in groups]
+            else:
+                parts, lens = [], []
+                for g in groups:
+                    a = cache / (hashlib.sha1(g.encode()).hexdigest()[:12] + ".wav")
+                    if not a.exists(): V.synth(g, a, engine="vieneu")
+                    parts.append(a); lens.append(V.duration_of(a) + .15)
+                s["audio"] = cache / ("fc11_" + hashlib.sha1("|".join(groups).encode()).hexdigest()[:10] + ".wav")
+                if not s["audio"].exists():
+                    lst = cache / "fc11.txt"; pads = []
+                    for k, a in enumerate(parts):
+                        pad = cache / f"fc11_pad{k}.wav"
+                        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", "apad=pad_dur=0.15", "-ac", "1", "-ar", "44100", str(pad)], check=True)
+                        pads.append(f"file '{pad}'")
+                    lst.write_text("\n".join(pads))
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(s["audio"])], check=True)
+            BEATS11 = [sum(lens[:k]) for k in range(4)]; s["sec"] = sum(lens); dur = sum(lens) + .7
+        elif not ARGS.silent:
             a = cache / (hashlib.sha1(s["say"].encode()).hexdigest()[:12] + ".wav")
             if not a.exists(): V.synth(s["say"], a, engine="vieneu")
             sec = V.duration_of(a); dur = max(dur, sec + .7); s["audio"] = a; s["sec"] = sec
         else:
             dur = max(dur, len(s["say"].split()) / 3.85 + 1.5)
-        s["dur"] = dur; s["draw"] = SCENES[s["id"]]
+        s["dur"] = max(dur, s.get("sec", 0) + .7) if s["id"] == "1.1" else dur; s["draw"] = SCENES[s["id"]]
         print(f"  {s['id']} {s['dur']:.1f}s  {s['name'][:40]}", flush=True)
     return sc
 
