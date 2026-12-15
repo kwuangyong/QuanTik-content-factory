@@ -301,5 +301,240 @@
       767,
       280
     ]
+  },
+  "fc-0-freeze.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 4,
+    "frames": 8,
+    "fps": 8,
+    "names": [
+      "0-freeze-0",
+      "0-freeze-1",
+      "0-freeze-2",
+      "0-freeze-3",
+      "0-freeze-4",
+      "0-freeze-5",
+      "0-freeze-6",
+      "0-freeze-7"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame",
+    "reserved_xyxy_px": {
+      "one_second": [
+        760,
+        448,
+        1160,
+        722
+      ]
+    },
+    "frame_start_s": [
+      0,
+      1.22,
+      1.37,
+      1.84,
+      2.01,
+      3.25,
+      4.82,
+      5.1
+    ],
+    "hold_last": true,
+    "end_s": 6,
+    "text_color": "#fff4d5"
+  },
+  "fc-a-street.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 3,
+    "frames": 6,
+    "fps": 8,
+    "names": [
+      "a-street-0",
+      "a-street-1",
+      "a-street-2",
+      "a-street-3",
+      "a-street-4",
+      "a-street-5"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame",
+    "reserved_xyxy_px": {
+      "date": [
+        600,
+        368,
+        1360,
+        678
+      ]
+    },
+    "frame_start_s": [
+      6,
+      6.4,
+      6.8,
+      7.2,
+      7.6,
+      8
+    ],
+    "hold_last": true,
+    "end_s": 8.5,
+    "text_color": "#091a1c"
+  },
+  "fc-b-dump.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 4,
+    "frames": 8,
+    "fps": 8,
+    "names": [
+      "b-dump-0",
+      "b-dump-1",
+      "b-dump-2",
+      "b-dump-3",
+      "b-dump-4",
+      "b-dump-5",
+      "b-dump-6",
+      "b-dump-7"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame",
+    "reserved_xyxy_px": {
+      "time": [
+        149,
+        548,
+        481,
+        674
+      ],
+      "contracts": [
+        970,
+        224,
+        1460,
+        314
+      ]
+    },
+    "frame_start_s": [
+      8.5,
+      11,
+      11.65,
+      12.25,
+      12.8,
+      13.35,
+      14,
+      14.55
+    ],
+    "hold_last": true,
+    "end_s": 15,
+    "text_color": "#fff4d5"
+  },
+  "fc-c-crash.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 4,
+    "frames": 8,
+    "fps": 8,
+    "names": [
+      "c-crash-0",
+      "c-crash-1",
+      "c-crash-2",
+      "c-crash-3",
+      "c-crash-4",
+      "c-crash-5",
+      "c-crash-6",
+      "c-crash-7"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame",
+    "reserved_xyxy_px": {
+      "index_name": [
+        282,
+        174,
+        858,
+        270
+      ],
+      "points": [
+        300,
+        458,
+        842,
+        610
+      ]
+    },
+    "frame_start_s": [
+      15,
+      15.64,
+      16.12,
+      16.56,
+      17,
+      17.36,
+      17.71,
+      18.04
+    ],
+    "hold_last": true,
+    "end_s": 18.5,
+    "text_color": "#fff4d5"
+  },
+  "fc-fx-shake-red.png": {
+    "cell_px_logic": [
+      960,
+      540
+    ],
+    "scale": 2,
+    "columns": 2,
+    "frames": 4,
+    "fps": 8,
+    "names": [
+      "fx-shake-red-0",
+      "fx-shake-red-1",
+      "fx-shake-red-2",
+      "fx-shake-red-3"
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "placement": "full-frame",
+    "reserved_xyxy_px": {},
+    "overlay": true,
+    "offset_xy_px": [
+      [
+        -6,
+        4
+      ],
+      [
+        6,
+        -4
+      ],
+      [
+        -4,
+        2
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "apply_to": "fc-c-crash.png",
+    "start_s": 17.92
   }
 }
