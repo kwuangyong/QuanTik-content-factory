@@ -1,0 +1,408 @@
+1
+00:00:00,300 --> 00:00:02,788
+Mình vừa viết một đoạn code tạo ra một phiên chợ.
+
+2
+00:00:02,788 --> 00:00:06,140
+Trong đó có 100 người buôn, ai cũng thông minh, ai cũng biết tính.
+
+3
+00:00:06,740 --> 00:00:09,180
+Nghe như một thiên đường, ai cũng sẽ có lợi thế.
+
+4
+00:00:09,180 --> 00:00:13,043
+Nhưng khi bấm chạy, phiên chợ này làm một việc mà chính mình cũng không ngờ.
+
+5
+00:00:13,043 --> 00:00:15,940
+Để hiểu vì sao, mình bắt đầu từ một bến cá lúc bình minh.
+
+6
+00:00:16,540 --> 00:00:17,172
+Chương một.
+
+7
+00:00:17,172 --> 00:00:18,380
+Chợ cá lúc bình minh.
+
+8
+00:00:19,280 --> 00:00:22,459
+Ở bến này, giá một mẻ cá phụ thuộc vào thứ không ai thấy ngay:
+
+9
+00:00:22,459 --> 00:00:24,459
+hôm nay lưới kéo lên được bao nhiêu cá.
+
+10
+00:00:24,459 --> 00:00:26,920
+Có người trả một đồng xu để ra khơi xem tận mắt.
+
+11
+00:00:26,920 --> 00:00:29,331
+Có người chỉ đứng ở bến nhìn bảng giá rồi đoán.
+
+12
+00:00:29,331 --> 00:00:32,920
+Và có những vị khách vãng lai mua bán bất chợt, làm bảng giá nhiễu đi.
+
+13
+00:00:33,520 --> 00:00:35,026
+Đổi sang ngôn ngữ mô hình.
+
+14
+00:00:35,026 --> 00:00:36,879
+Mẻ cá thật là giá trị ẩn thê-ta.
+
+15
+00:00:36,879 --> 00:00:38,732
+Bảng giá là giá quan sát được P.
+
+16
+00:00:38,732 --> 00:00:40,643
+Người ra khơi chiếm tỷ lệ lam-đa.
+
+17
+00:00:40,643 --> 00:00:42,091
+Khách vãng lai tạo nhiễu.
+
+18
+00:00:42,091 --> 00:00:44,755
+Và đồng xu cho chuyến đi là chi phí tìm tin c.
+
+19
+00:00:44,755 --> 00:00:46,145
+Câu hỏi của cả video là:
+
+20
+00:00:46,145 --> 00:00:47,940
+bảng giá ấy thông minh đến đâu?
+
+21
+00:00:48,540 --> 00:00:49,244
+Chương hai.
+
+22
+00:00:49,244 --> 00:00:50,460
+Giá cho ta biết gì?
+
+23
+00:00:51,360 --> 00:00:57,680
+Năm 1970, Eugene Fama tổng hợp các kiểm định về thị trường hiệu quả, xếp theo tập thông tin mà giá đã phản ánh.
+
+24
+00:00:57,680 --> 00:01:01,323
+Mười năm sau, Grossman và Stiglitz đặt một câu hỏi khó chịu hơn.
+
+25
+00:01:01,323 --> 00:01:07,700
+Rồi đến thập niên chín mươi, nhóm nghiên cứu ở Santa Fe đưa những tác nhân biết học vào một thị trường nhân tạo.
+
+26
+00:01:08,300 --> 00:01:10,340
+Giả thuyết thị trường hiệu quả có ba mức.
+
+27
+00:01:10,340 --> 00:01:10,788
+Dạng yếu:
+
+28
+00:01:10,788 --> 00:01:12,928
+lịch sử giá và khối lượng đã nằm trong giá.
+
+29
+00:01:12,928 --> 00:01:13,624
+Dạng bán mạnh:
+
+30
+00:01:13,624 --> 00:01:15,665
+mọi thông tin công khai đã nằm trong giá.
+
+31
+00:01:15,665 --> 00:01:16,162
+Dạng mạnh:
+
+32
+00:01:16,162 --> 00:01:17,556
+cả thông tin riêng cũng vậy.
+
+33
+00:01:17,556 --> 00:01:20,790
+Nhưng nếu giá đã biết hết, thì ai là người đưa thông tin vào giá?
+
+34
+00:01:21,390 --> 00:01:22,003
+Chương ba.
+
+35
+00:01:22,003 --> 00:01:23,230
+Ai trả tiền tìm tin?
+
+36
+00:01:24,130 --> 00:01:26,443
+Grossman và Stiglitz chỉ ra một vòng lặp.
+
+37
+00:01:26,443 --> 00:01:29,038
+Nhiều người tìm tin thì giá phản ánh thêm tin.
+
+38
+00:01:29,038 --> 00:01:31,464
+Lợi thế thu hẹp, nên ít người muốn trả phí.
+
+39
+00:01:31,464 --> 00:01:33,890
+Ít người tìm tin thì giá kém chính xác hơn.
+
+40
+00:01:33,890 --> 00:01:37,388
+Lúc đó tin riêng lại có giá trị, và lại có người chịu trả phí.
+
+41
+00:01:37,388 --> 00:01:41,450
+Vì vậy một thị trường không thể hiệu quả hoàn toàn khi tìm tin tốn tiền.
+
+42
+00:01:42,050 --> 00:01:42,645
+Chương bốn.
+
+43
+00:01:42,645 --> 00:01:44,050
+Một phiên chợ bằng Python.
+
+44
+00:01:44,950 --> 00:01:48,067
+Mình dựng một mô hình đồ chơi lấy cảm hứng từ nghịch lý này.
+
+45
+00:01:48,067 --> 00:01:51,184
+Ban đầu, cả 100 người buôn đều trả phí để biết giá trị thật.
+
+46
+00:01:51,184 --> 00:01:54,924
+Lợi thế được đo bằng sai số mà họ tránh được so với người chỉ nhìn bảng.
+
+47
+00:01:54,924 --> 00:01:57,469
+Mỗi vòng, năm người ngẫu nhiên được đổi cách làm:
+
+48
+00:01:57,469 --> 00:02:00,430
+lợi thế vượt phí thì đi biển, thấp hơn phí thì ở lại bến.
+
+49
+00:02:01,030 --> 00:02:02,153
+Tính tay một lượt.
+
+50
+00:02:02,153 --> 00:02:04,773
+Giả sử một nửa chợ đi biển, phí là 1,6 xu.
+
+51
+00:02:04,773 --> 00:02:08,016
+Lợi thế bằng 4 nhân với một trừ lam-đa, tức là 2 xu.
+
+52
+00:02:08,016 --> 00:02:11,759
+Trừ phí còn 0,4 xu, nên người được đổi lượt sẽ chọn đi biển.
+
+53
+00:02:11,759 --> 00:02:15,190
+Lưu ý, đây là sai số tránh được, không phải lãi đầu tư.
+
+54
+00:02:15,790 --> 00:02:16,917
+Đây là đoạn code thật.
+
+55
+00:02:16,917 --> 00:02:18,812
+Tất cả cùng tính tỷ lệ người đi biển.
+
+56
+00:02:18,812 --> 00:02:21,424
+Càng nhiều người đi biển, lợi thế tìm tin càng nhỏ.
+
+57
+00:02:21,424 --> 00:02:24,292
+Nếu lợi thế vừa bằng phí, mọi người giữ nguyên lựa chọn.
+
+58
+00:02:24,292 --> 00:02:26,750
+Mỗi vòng, một nhóm ngẫu nhiên được đổi cách làm.
+
+59
+00:02:27,350 --> 00:02:28,041
+Chương năm.
+
+60
+00:02:28,041 --> 00:02:29,110
+Khi cả chợ đổi ý.
+
+61
+00:02:30,010 --> 00:02:32,439
+Đây là 100 người buôn trong dữ liệu mô phỏng.
+
+62
+00:02:32,439 --> 00:02:33,842
+Màu vàng là người ra khơi.
+
+63
+00:02:33,842 --> 00:02:37,242
+Ở vòng đầu, cả chợ đều là thiên tài, đều trả phí để biết mẻ cá.
+
+64
+00:02:37,242 --> 00:02:41,290
+Nhưng lúc đó lợi thế của mỗi người bằng không, thấp hơn đồng xu họ vừa trả.
+
+65
+00:02:41,890 --> 00:02:44,578
+Ai cũng thông minh thì không ai còn lợi thế.
+
+66
+00:02:44,578 --> 00:02:46,716
+Thế là người ta lần lượt ở lại bến.
+
+67
+00:02:46,716 --> 00:02:51,970
+Tỷ lệ đi biển tụt dần, chạm 60% ở vòng thứ 12, rồi dao động quanh đó đến cuối 80 vòng.
+
+68
+00:02:52,570 --> 00:02:53,645
+Vì sao lại là 60%?
+
+69
+00:02:53,645 --> 00:02:56,093
+Đường cam là lợi thế, đường ngang là phí.
+
+70
+00:02:56,093 --> 00:02:59,198
+Hai đường gặp nhau đúng ở điểm lợi thế bằng chi phí.
+
+71
+00:02:59,198 --> 00:03:00,810
+Ở đó không ai muốn đổi nữa.
+
+72
+00:03:01,410 --> 00:03:02,488
+Còn bảng giá thì sao?
+
+73
+00:03:02,488 --> 00:03:05,105
+Càng ít người đi biển, giá càng lệch xa mẻ cá thật.
+
+74
+00:03:05,105 --> 00:03:09,570
+Chợ dừng ở mức hiệu quả vừa đủ để người tìm tin được trả công đúng bằng chi phí của họ.
+
+75
+00:03:10,170 --> 00:03:14,612
+Giờ mình chủ động thêm một cú sốc giả định, kéo giá lệch tới 14 xu so với giá trị.
+
+76
+00:03:14,612 --> 00:03:17,970
+Đây là cú sốc mình đặt vào, không phải thứ mô hình tự sinh ra.
+
+77
+00:03:17,970 --> 00:03:20,570
+Nhìn cách giá lệch rồi quay về quanh mẻ cá thật.
+
+78
+00:03:21,170 --> 00:03:21,839
+Chương sáu.
+
+79
+00:03:21,839 --> 00:03:22,690
+Chỗ ẩn dụ gãy.
+
+80
+00:03:23,590 --> 00:03:24,784
+Đến đây phải nói thẳng.
+
+81
+00:03:24,784 --> 00:03:26,653
+Ở bến cá, mở lưới ra là đếm được cá.
+
+82
+00:03:26,653 --> 00:03:29,353
+Còn giá trị của một tài sản phụ thuộc vào tương lai.
+
+83
+00:03:29,353 --> 00:03:31,430
+Đi biển cũng chưa chắc biết đúng thê-ta:
+
+84
+00:03:31,430 --> 00:03:33,715
+nghiên cứu thật vẫn có thể cho tín hiệu sai.
+
+85
+00:03:33,715 --> 00:03:38,180
+Và ngoài đời, mỗi người có chi phí và nguồn tin riêng, chứ không trả cùng một mức phí.
+
+86
+00:03:38,780 --> 00:03:39,448
+Chương bảy.
+
+87
+00:03:39,448 --> 00:03:40,540
+Thử đổi luật chơi.
+
+88
+00:03:41,440 --> 00:03:42,837
+Một câu hỏi để bạn tự nghĩ:
+
+89
+00:03:42,837 --> 00:03:45,578
+nếu đường phí dịch lên, giao điểm sẽ dời về phía nào?
+
+90
+00:03:45,578 --> 00:03:47,802
+Điểm cân bằng phụ thuộc vào luật đặt trước.
+
+91
+00:03:47,802 --> 00:03:50,337
+Muốn biết thì phải chạy lại mô phỏng, không đoán.
+
+92
+00:03:50,337 --> 00:03:54,320
+Đây là mô hình minh họa, không phải kiểm định giả thuyết thị trường hiệu quả.
+
+93
+00:03:54,920 --> 00:03:55,647
+Chương tám.
+
+94
+00:03:55,647 --> 00:03:56,440
+Khi chợ tan.
+
+95
+00:03:57,340 --> 00:03:58,017
+Tóm lại ba ý.
+
+96
+00:03:58,017 --> 00:04:01,768
+Giá có chứa thông tin, nhưng hãy hỏi nó đã phản ánh những thông tin nào.
+
+97
+00:04:01,768 --> 00:04:05,519
+Tìm tin có chi phí, và càng nhiều người biết thì lợi thế riêng càng nhỏ.
+
+98
+00:04:05,519 --> 00:04:07,186
+Và luật chơi quyết định kết quả.
+
+99
+00:04:07,186 --> 00:04:10,780
+Độ chính xác của giá phụ thuộc vào việc ai sẵn lòng trả tiền tìm tin.
+
+100
+00:04:11,380 --> 00:04:14,527
+Bạn nghĩ thị trường bạn đang theo dõi gần với bến cá nào hơn?
+
+101
+00:04:14,527 --> 00:04:18,292
+Viết suy nghĩ của bạn xuống bình luận, và lưu video lại nếu thấy hữu ích.
+
+102
+00:04:18,292 --> 00:04:20,820
+Nội dung giáo dục, không phải khuyến nghị đầu tư.
+

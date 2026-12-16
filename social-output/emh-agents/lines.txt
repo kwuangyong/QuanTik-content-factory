@@ -1,0 +1,53 @@
+Mình vừa viết một đoạn code tạo ra một phiên chợ. Trong đó có 100 người buôn, ai cũng thông minh, ai cũng biết tính.
+
+Nghe như một thiên đường, ai cũng sẽ có lợi thế. Nhưng khi bấm chạy, phiên chợ này làm một việc mà chính mình cũng không ngờ. Để hiểu vì sao, mình bắt đầu từ một bến cá lúc bình minh.
+
+Chương một. Chợ cá lúc bình minh.
+
+Ở bến này, giá một mẻ cá phụ thuộc vào thứ không ai thấy ngay: hôm nay lưới kéo lên được bao nhiêu cá. Có người trả một đồng xu để ra khơi xem tận mắt. Có người chỉ đứng ở bến nhìn bảng giá rồi đoán. Và có những vị khách vãng lai mua bán bất chợt, làm bảng giá nhiễu đi.
+
+Đổi sang ngôn ngữ mô hình. Mẻ cá thật là giá trị ẩn thê-ta. Bảng giá là giá quan sát được P. Người ra khơi chiếm tỷ lệ lam-đa. Khách vãng lai tạo nhiễu. Và đồng xu cho chuyến đi là chi phí tìm tin c. Câu hỏi của cả video là: bảng giá ấy thông minh đến đâu?
+
+Chương hai. Giá cho ta biết gì?
+
+Năm 1970, Eugene Fama tổng hợp các kiểm định về thị trường hiệu quả, xếp theo tập thông tin mà giá đã phản ánh. Mười năm sau, Grossman và Stiglitz đặt một câu hỏi khó chịu hơn. Rồi đến thập niên chín mươi, nhóm nghiên cứu ở Santa Fe đưa những tác nhân biết học vào một thị trường nhân tạo.
+
+Giả thuyết thị trường hiệu quả có ba mức. Dạng yếu: lịch sử giá và khối lượng đã nằm trong giá. Dạng bán mạnh: mọi thông tin công khai đã nằm trong giá. Dạng mạnh: cả thông tin riêng cũng vậy. Nhưng nếu giá đã biết hết, thì ai là người đưa thông tin vào giá?
+
+Chương ba. Ai trả tiền tìm tin?
+
+Grossman và Stiglitz chỉ ra một vòng lặp. Nhiều người tìm tin thì giá phản ánh thêm tin. Lợi thế thu hẹp, nên ít người muốn trả phí. Ít người tìm tin thì giá kém chính xác hơn. Lúc đó tin riêng lại có giá trị, và lại có người chịu trả phí. Vì vậy một thị trường không thể hiệu quả hoàn toàn khi tìm tin tốn tiền.
+
+Chương bốn. Một phiên chợ bằng Python.
+
+Mình dựng một mô hình đồ chơi lấy cảm hứng từ nghịch lý này. Ban đầu, cả 100 người buôn đều trả phí để biết giá trị thật. Lợi thế được đo bằng sai số mà họ tránh được so với người chỉ nhìn bảng. Mỗi vòng, năm người ngẫu nhiên được đổi cách làm: lợi thế vượt phí thì đi biển, thấp hơn phí thì ở lại bến.
+
+Tính tay một lượt. Giả sử một nửa chợ đi biển, phí là 1,6 xu. Lợi thế bằng 4 nhân với một trừ lam-đa, tức là 2 xu. Trừ phí còn 0,4 xu, nên người được đổi lượt sẽ chọn đi biển. Lưu ý, đây là sai số tránh được, không phải lãi đầu tư.
+
+Đây là đoạn code thật. Tất cả cùng tính tỷ lệ người đi biển. Càng nhiều người đi biển, lợi thế tìm tin càng nhỏ. Nếu lợi thế vừa bằng phí, mọi người giữ nguyên lựa chọn. Mỗi vòng, một nhóm ngẫu nhiên được đổi cách làm.
+
+Chương năm. Khi cả chợ đổi ý.
+
+Đây là 100 người buôn trong dữ liệu mô phỏng. Màu vàng là người ra khơi. Ở vòng đầu, cả chợ đều là thiên tài, đều trả phí để biết mẻ cá. Nhưng lúc đó lợi thế của mỗi người bằng không, thấp hơn đồng xu họ vừa trả.
+
+Ai cũng thông minh thì không ai còn lợi thế. Thế là người ta lần lượt ở lại bến. Tỷ lệ đi biển tụt dần, chạm 60% ở vòng thứ 12, rồi dao động quanh đó đến cuối 80 vòng.
+
+Vì sao lại là 60%? Đường cam là lợi thế, đường ngang là phí. Hai đường gặp nhau đúng ở điểm lợi thế bằng chi phí. Ở đó không ai muốn đổi nữa.
+
+Còn bảng giá thì sao? Càng ít người đi biển, giá càng lệch xa mẻ cá thật. Chợ dừng ở mức hiệu quả vừa đủ để người tìm tin được trả công đúng bằng chi phí của họ.
+
+Giờ mình chủ động thêm một cú sốc giả định, kéo giá lệch tới 14 xu so với giá trị. Đây là cú sốc mình đặt vào, không phải thứ mô hình tự sinh ra. Nhìn cách giá lệch rồi quay về quanh mẻ cá thật.
+
+Chương sáu. Chỗ ẩn dụ gãy.
+
+Đến đây phải nói thẳng. Ở bến cá, mở lưới ra là đếm được cá. Còn giá trị của một tài sản phụ thuộc vào tương lai. Đi biển cũng chưa chắc biết đúng thê-ta: nghiên cứu thật vẫn có thể cho tín hiệu sai. Và ngoài đời, mỗi người có chi phí và nguồn tin riêng, chứ không trả cùng một mức phí.
+
+Chương bảy. Thử đổi luật chơi.
+
+Một câu hỏi để bạn tự nghĩ: nếu đường phí dịch lên, giao điểm sẽ dời về phía nào? Điểm cân bằng phụ thuộc vào luật đặt trước. Muốn biết thì phải chạy lại mô phỏng, không đoán. Đây là mô hình minh họa, không phải kiểm định giả thuyết thị trường hiệu quả.
+
+Chương tám. Khi chợ tan.
+
+Tóm lại ba ý. Giá có chứa thông tin, nhưng hãy hỏi nó đã phản ánh những thông tin nào. Tìm tin có chi phí, và càng nhiều người biết thì lợi thế riêng càng nhỏ. Và luật chơi quyết định kết quả. Độ chính xác của giá phụ thuộc vào việc ai sẵn lòng trả tiền tìm tin.
+
+Bạn nghĩ thị trường bạn đang theo dõi gần với bến cá nào hơn? Viết suy nghĩ của bạn xuống bình luận, và lưu video lại nếu thấy hữu ích. Nội dung giáo dục, không phải khuyến nghị đầu tư.
