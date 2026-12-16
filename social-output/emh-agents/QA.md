@@ -18,3 +18,43 @@ python episodes/code_view.py
 bash episodes/sequence.sh
 python episodes/audit.py
 ```
+
+## Hình bổ sung cho bản dài · assets/more/
+
+Các clip rời dùng được với danh sách SEGS trong `episodes/render_emh_long.py`. Mốc dưới đây lấy theo `chapters.txt`, tính từ đầu bản dài. Giữ nguyên video gốc và lựa chọn cảnh hiện tại của SEGS. Có thể cắt theo câu hoặc phát lặp khi lồng tiếng.
+
+| Mốc | Tệp trong assets/more/ | Điểm dựng |
+|---|---|---|
+| Mở đầu | hook-geniuses.mp4 | Bóng đèn bật đồng loạt sau khi cả chợ đã vào bến. |
+| 00:15 | ch1-scout.mp4, ch1-reader.mp4, ch1-guest.mp4 | Chọn từng đoạn theo lời về người đi biển, người nhìn giá và khách mua bất chợt. Giá trên bảng lấy từ P. |
+| 00:15 | mapping-anim.mp4 | Sáu dòng theo thứ tự của cards/mapping. |
+| 00:47 | timeline-anim.mp4, emh-stairs.mp4 | Năm từ facts, tiếp đến ba mức thông tin. |
+| 01:20 | loop-anim.mp4 | Đi theo chiều kim đồng hồ. Số thuyền minh họa hướng thay đổi. |
+| 02:23 | ch5-unmask.mp4 | Ghép với D5 hoặc D1. Mỗi người giữ một vị trí theo hàng và cột. Người đi biển đeo kính trên thuyền vàng, người ở bến mặc áo xám. |
+| 02:23 | ch5-shock.mp4 | Ghép với D4. Bảng hiện P làm tròn hai chữ số thập phân. Biên độ rung tỷ lệ với shock, không cộng cú sốc lần thứ hai. |
+| 03:16 | limits-a.mp4, limits-b.mp4, limits-c.mp4 | Lần lượt dùng khi nói về tương lai, sai tín hiệu và chênh lệch chi phí. |
+| 03:49 | dusk-close.mp4 | Thuyền về, sạp đóng cửa, mascot vẫy tay. Giữ thẻ miễn trừ gốc sau đoạn này. |
+| Ảnh bìa | thumbnail-b.png | Biến thể ngang 1280 × 720. Số người lấy từ N. |
+
+Hai clip chương 5 lấy chỉ số vòng bằng `min(T, round(frame * T / 192))`, bắt đầu ở frame 0 như D1, D4, D5. Dữ liệu chạy thuận qua tất cả các vòng, giữ quan sát cuối đến hết frame 217 rồi khép và mở màn để lặp. Khi ghép cạnh chart và cần giữ nguyên vòng cuối, cắt trước frame 218. Badge gốc được đặt sau hiệu ứng chuyển cảnh. Chương 1 cũng có badge ở hai cảnh hiện giá.
+
+### Lệnh dựng lại
+
+Tại gốc repo, dùng Python 3.10+, Pillow, NumPy, FFmpeg có libx264 và ffprobe. Cần giữ các PNG gốc, logo, font và values.json. Chạy bước này sau quy trình dựng gốc để cập nhật các dòng riêng trong phiếu nguồn.
+
+```bash
+python episodes/emh_more.py
+```
+
+Để chỉ dựng vài tệp, truyền tên không kèm đuôi rồi chạy kiểm tra toàn bộ và cập nhật SHA256.
+
+```bash
+python episodes/emh_more.py ch5-unmask ch5-shock thumbnail-b
+python episodes/emh_more.py --audit
+```
+
+### Kết quả kiểm tra bộ bổ sung
+
+- Đã giải mã 4.320 frame của 14 MP4. Mỗi tệp có một luồng H.264 yuv420p, 1920 × 1080, 30 fps, không audio. Hai clip chương 5 dài 8 giây, bốn clip đồ họa dài 12 giây, tám clip còn lại dài 10 giây.
+- Đã so sánh frame đầu và cuối sau khi thu về 480 × 270 mức xám. Sai khác tuyệt đối trung bình lớn nhất là 0,208 trên thang 255. Những cảnh có trình tự một chiều dùng chuyển màn khi lặp.
+- Kiểm tra vùng chữ của badge trên từng frame ở ch1-reader, ch1-guest, ch5-unmask và ch5-shock. Đã kiểm tra đủ các vòng, số người trong states và tỷ lệ khớp lam. Đã xem khung mẫu của từng clip và kiểm tra thumbnail B 1280 × 720.
