@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "social-output/emh-agents"
 A, C = OUT / "assets", OUT / "charts"
+X = OUT / "extras"  # clip bổ sung từ episodes/extras.py
 WORK = OUT / "build"
 WORK.mkdir(exist_ok=True)
 sys.path.insert(0, str(ROOT / ".claude/skills/quantik-video-factory/pipeline"))
@@ -62,7 +63,7 @@ def fill(text, spoken):
 # Cảnh: (nhãn chương, [hình], lời). Hình: ("png", tên) | ("mp4", đường dẫn) | ("scene", dawn/dusk, [sprite])
 G = ["scout-genius", "reader-genius", "guest-genius"]
 SEGS = [
-    (None, [("scene", "dawn", ["host-think"] + G)],
+    (None, [("scene", "dawn", ["host-think"] + G), ("mp4", X / "terminal.mp4")],
      "Mình vừa viết một đoạn code tạo ra một phiên chợ. Trong đó có {N} người buôn, ai cũng thông minh, ai cũng biết tính."),
     (None, [("scene", "dawn", ["host-point"] + G)],
      "Nghe như một thiên đường, ai cũng sẽ có lợi thế. Nhưng khi bấm chạy, phiên chợ này làm một việc mà chính mình cũng không ngờ. Để hiểu vì sao, mình bắt đầu từ một bến cá lúc bình minh."),
@@ -80,20 +81,20 @@ SEGS = [
     (None, [("png", "loop")],
      "Grossman và Stiglitz chỉ ra một vòng lặp. Nhiều người tìm tin thì giá phản ánh thêm tin. Lợi thế thu hẹp, nên ít người muốn trả phí. Ít người tìm tin thì giá kém chính xác hơn. Lúc đó tin riêng lại có giá trị, và lại có người chịu trả phí. Vì vậy một thị trường không thể hiệu quả hoàn toàn khi tìm tin tốn tiền."),
     ("04", [("png", "chapter-04")], "Chương bốn. Một phiên chợ bằng Python."),
-    (None, [("png", "rules")],
+    (None, [("png", "rules"), ("mp4", X / "code-simulate.mp4")],
      "Mình dựng một mô hình đồ chơi lấy cảm hứng từ nghịch lý này. Ban đầu, cả {N} người buôn đều trả phí để biết giá trị thật. Lợi thế được đo bằng sai số mà họ tránh được so với người chỉ nhìn bảng. Mỗi vòng, năm người ngẫu nhiên được đổi cách làm: lợi thế vượt phí thì đi biển, thấp hơn phí thì ở lại bến."),
-    (None, [("png", "whiteboard")],
+    (None, [("png", "whiteboard"), ("mp4", X / "formula.mp4")],
      "Tính tay một lượt. Giả sử một nửa chợ đi biển, phí là {c} xu. Lợi thế bằng {top} nhân với một trừ lam-đa, tức là {adv_ex} xu. Trừ phí còn {net_ex} xu, nên người được đổi lượt sẽ chọn đi biển. Lưu ý, đây là sai số tránh được, không phải lãi đầu tư."),
-    (None, [("mp4", A / "python.mp4")],
+    (None, [("mp4", X / "code-step.mp4"), ("mp4", A / "python.mp4")],
      "Đây là đoạn code thật. Tất cả cùng tính tỷ lệ người đi biển. Càng nhiều người đi biển, lợi thế tìm tin càng nhỏ. Nếu lợi thế vừa bằng phí, mọi người giữ nguyên lựa chọn. Mỗi vòng, một nhóm ngẫu nhiên được đổi cách làm."),
     ("05", [("png", "chapter-05")], "Chương năm. Khi cả chợ đổi ý."),
     (None, [("mp4", C / "D5.mp4")],
      "Đây là {N} người buôn trong dữ liệu mô phỏng. Màu vàng là người ra khơi. Ở vòng đầu, cả chợ đều là thiên tài, đều trả phí để biết mẻ cá. Nhưng lúc đó lợi thế của mỗi người bằng không, thấp hơn đồng xu họ vừa trả."),
     (None, [("mp4", C / "D1.mp4")],
      "Ai cũng thông minh thì không ai còn lợi thế. Thế là người ta lần lượt ở lại bến. Tỷ lệ đi biển tụt dần, chạm {star_pct}% ở vòng thứ {cross}, rồi dao động quanh đó đến cuối {T} vòng."),
-    (None, [("mp4", C / "D2.mp4")],
+    (None, [("mp4", C / "D2.mp4"), ("mp4", X / "surface3d.mp4")],
      "Vì sao lại là {star_pct}%? Đường cam là lợi thế, đường ngang là phí. Hai đường gặp nhau đúng ở điểm lợi thế bằng chi phí. Ở đó không ai muốn đổi nữa."),
-    (None, [("mp4", C / "D3.mp4")],
+    (None, [("mp4", C / "D3.mp4"), ("mp4", X / "histogram.mp4")],
      "Còn bảng giá thì sao? Càng ít người đi biển, giá càng lệch xa mẻ cá thật. Chợ dừng ở mức hiệu quả vừa đủ để người tìm tin được trả công đúng bằng chi phí của họ."),
     (None, [("mp4", A / "board.mp4"), ("mp4", C / "D4.mp4")],
      "Giờ mình chủ động thêm một cú sốc giả định, kéo giá lệch tới {shock} xu so với giá trị. Đây là cú sốc mình đặt vào, không phải thứ mô hình tự sinh ra. Nhìn cách giá lệch rồi quay về quanh mẻ cá thật."),
@@ -101,7 +102,7 @@ SEGS = [
     (None, [("scene", "dawn", ["host-surprise", "scout", "reader"]), ("png", "limits")],
      "Đến đây phải nói thẳng. Ở bến cá, mở lưới ra là đếm được cá. Còn giá trị của một tài sản phụ thuộc vào tương lai. Đi biển cũng chưa chắc biết đúng thê-ta: nghiên cứu thật vẫn có thể cho tín hiệu sai. Và ngoài đời, mỗi người có chi phí và nguồn tin riêng, chứ không trả cùng một mức phí."),
     ("07", [("png", "chapter-07")], "Chương bảy. Thử đổi luật chơi."),
-    (None, [("mp4", C / "D2.mp4")],
+    (None, [("mp4", X / "ribbons3d.mp4"), ("mp4", X / "seeds.mp4")],
      "Một câu hỏi để bạn tự nghĩ: nếu đường phí dịch lên, giao điểm sẽ dời về phía nào? Điểm cân bằng phụ thuộc vào luật đặt trước. Muốn biết thì phải chạy lại mô phỏng, không đoán. Đây là mô hình minh họa, không phải kiểm định giả thuyết thị trường hiệu quả."),
     ("08", [("png", "chapter-08")], "Chương tám. Khi chợ tan."),
     (None, [("scene", "dusk", ["host-think", "scout", "reader", "guest"]), ("png", "summary")],
@@ -148,7 +149,7 @@ def item_clip(item, length, out):
     elif kind == "mp4":
         d = dur(item[1])
         # chart: kéo chậm animation cho khớp lời đọc (tối đa 3 lần), phần dư giữ khung cuối
-        k = min(3.0, max(1.0, (length - 1.0) / d)) if item[1].parent == C else 1.0
+        k = min(3.0, max(1.0, (length - 1.0) / d)) if item[1].parent in (C, X) else 1.0
         pad = max(0.0, length - d * k)
         run(["ffmpeg", "-v", "error", "-y", "-i", str(item[1]), "-vf",
              f"setpts={k:.4f}*PTS,fps=30,scale=1920:1080,tpad=stop_mode=clone:stop_duration={pad:.3f}", "-t", f"{length:.3f}", *ENC, str(out)])
