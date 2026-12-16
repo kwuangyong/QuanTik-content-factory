@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "social-output/emh-agents"
 A, C = OUT / "assets", OUT / "charts"
-X = OUT / "extras"  # clip bổ sung từ episodes/extras.py
+X = OUT / "extras"
+MO = A / "more"  # clip pixel do Codex dựng (episodes/emh_more.py)  # clip bổ sung từ episodes/extras.py
 WORK = OUT / "build"
 WORK.mkdir(exist_ok=True)
 sys.path.insert(0, str(ROOT / ".claude/skills/quantik-video-factory/pipeline"))
@@ -63,22 +64,22 @@ def fill(text, spoken):
 # Cảnh: (nhãn chương, [hình], lời). Hình: ("png", tên) | ("mp4", đường dẫn) | ("scene", dawn/dusk, [sprite])
 G = ["scout-genius", "reader-genius", "guest-genius"]
 SEGS = [
-    (None, [("scene", "dawn", ["host-think"] + G), ("mp4", X / "terminal.mp4")],
+    (None, [("mp4", MO / "hook-geniuses.mp4"), ("mp4", X / "terminal.mp4")],
      "Mình vừa viết một đoạn code tạo ra một phiên chợ. Trong đó có {N} người buôn, ai cũng thông minh, ai cũng biết tính."),
     (None, [("scene", "dawn", ["host-point"] + G)],
      "Nghe như một thiên đường, ai cũng sẽ có lợi thế. Nhưng khi bấm chạy, phiên chợ này làm một việc mà chính mình cũng không ngờ. Để hiểu vì sao, mình bắt đầu từ một bến cá lúc bình minh."),
     ("01", [("png", "chapter-01")], "Chương một. Chợ cá lúc bình minh."),
-    (None, [("scene", "dawn", ["host-point", "scout", "reader", "guest"])],
+    (None, [("mp4", MO / "ch1-scout.mp4"), ("mp4", MO / "ch1-reader.mp4"), ("mp4", MO / "ch1-guest.mp4")],
      "Ở bến này, giá một mẻ cá phụ thuộc vào thứ không ai thấy ngay: hôm nay lưới kéo lên được bao nhiêu cá. Có người trả một đồng xu để ra khơi xem tận mắt. Có người chỉ đứng ở bến nhìn bảng giá rồi đoán. Và có những vị khách vãng lai mua bán bất chợt, làm bảng giá nhiễu đi."),
-    (None, [("png", "mapping")],
+    (None, [("mp4", MO / "mapping-anim.mp4")],
      "Đổi sang ngôn ngữ mô hình. Mẻ cá thật là giá trị ẩn thê-ta. Bảng giá là giá quan sát được P. Người ra khơi chiếm tỷ lệ lam-đa. Khách vãng lai tạo nhiễu. Và đồng xu cho chuyến đi là chi phí tìm tin c. Câu hỏi của cả video là: bảng giá ấy thông minh đến đâu?"),
     ("02", [("png", "chapter-02")], "Chương hai. Giá cho ta biết gì?"),
-    (None, [("png", "timeline")],
+    (None, [("mp4", MO / "timeline-anim.mp4")],
      "Năm 1970, Eugene Fama tổng hợp các kiểm định về thị trường hiệu quả, xếp theo tập thông tin mà giá đã phản ánh. Mười năm sau, Grossman và Stiglitz đặt một câu hỏi khó chịu hơn. Rồi đến thập niên chín mươi, nhóm nghiên cứu ở Santa Fe đưa những tác nhân biết học vào một thị trường nhân tạo."),
-    (None, [("png", "emh")],
+    (None, [("mp4", MO / "emh-stairs.mp4")],
      "Giả thuyết thị trường hiệu quả có ba mức. Dạng yếu: lịch sử giá và khối lượng đã nằm trong giá. Dạng bán mạnh: mọi thông tin công khai đã nằm trong giá. Dạng mạnh: cả thông tin riêng cũng vậy. Nhưng nếu giá đã biết hết, thì ai là người đưa thông tin vào giá?"),
     ("03", [("png", "chapter-03")], "Chương ba. Ai trả tiền tìm tin?"),
-    (None, [("png", "loop")],
+    (None, [("mp4", MO / "loop-anim.mp4")],
      "Grossman và Stiglitz chỉ ra một vòng lặp. Nhiều người tìm tin thì giá phản ánh thêm tin. Lợi thế thu hẹp, nên ít người muốn trả phí. Ít người tìm tin thì giá kém chính xác hơn. Lúc đó tin riêng lại có giá trị, và lại có người chịu trả phí. Vì vậy một thị trường không thể hiệu quả hoàn toàn khi tìm tin tốn tiền."),
     ("04", [("png", "chapter-04")], "Chương bốn. Một phiên chợ bằng Python."),
     (None, [("png", "rules"), ("mp4", X / "code-simulate.mp4")],
@@ -88,7 +89,7 @@ SEGS = [
     (None, [("mp4", X / "code-step.mp4"), ("mp4", A / "python.mp4")],
      "Đây là đoạn code thật. Tất cả cùng tính tỷ lệ người đi biển. Càng nhiều người đi biển, lợi thế tìm tin càng nhỏ. Nếu lợi thế vừa bằng phí, mọi người giữ nguyên lựa chọn. Mỗi vòng, một nhóm ngẫu nhiên được đổi cách làm."),
     ("05", [("png", "chapter-05")], "Chương năm. Khi cả chợ đổi ý."),
-    (None, [("mp4", C / "D5.mp4")],
+    (None, [("mp4", MO / "ch5-unmask.mp4"), ("mp4", C / "D5.mp4")],
      "Đây là {N} người buôn trong dữ liệu mô phỏng. Màu vàng là người ra khơi. Ở vòng đầu, cả chợ đều là thiên tài, đều trả phí để biết mẻ cá. Nhưng lúc đó lợi thế của mỗi người bằng không, thấp hơn đồng xu họ vừa trả."),
     (None, [("mp4", C / "D1.mp4")],
      "Ai cũng thông minh thì không ai còn lợi thế. Thế là người ta lần lượt ở lại bến. Tỷ lệ đi biển tụt dần, chạm {star_pct}% ở vòng thứ {cross}, rồi dao động quanh đó đến cuối {T} vòng."),
@@ -96,16 +97,16 @@ SEGS = [
      "Vì sao lại là {star_pct}%? Đường cam là lợi thế, đường ngang là phí. Hai đường gặp nhau đúng ở điểm lợi thế bằng chi phí. Ở đó không ai muốn đổi nữa."),
     (None, [("mp4", C / "D3.mp4"), ("mp4", X / "histogram.mp4")],
      "Còn bảng giá thì sao? Càng ít người đi biển, giá càng lệch xa mẻ cá thật. Chợ dừng ở mức hiệu quả vừa đủ để người tìm tin được trả công đúng bằng chi phí của họ."),
-    (None, [("mp4", A / "board.mp4"), ("mp4", C / "D4.mp4")],
+    (None, [("mp4", MO / "ch5-shock.mp4"), ("mp4", C / "D4.mp4")],
      "Giờ mình chủ động thêm một cú sốc giả định, kéo giá lệch tới {shock} xu so với giá trị. Đây là cú sốc mình đặt vào, không phải thứ mô hình tự sinh ra. Nhìn cách giá lệch rồi quay về quanh mẻ cá thật."),
     ("06", [("png", "chapter-06")], "Chương sáu. Chỗ ẩn dụ gãy."),
-    (None, [("scene", "dawn", ["host-surprise", "scout", "reader"]), ("png", "limits")],
+    (None, [("mp4", MO / "limits-a.mp4"), ("mp4", MO / "limits-b.mp4"), ("mp4", MO / "limits-c.mp4"), ("png", "limits")],
      "Đến đây phải nói thẳng. Ở bến cá, mở lưới ra là đếm được cá. Còn giá trị của một tài sản phụ thuộc vào tương lai. Đi biển cũng chưa chắc biết đúng thê-ta: nghiên cứu thật vẫn có thể cho tín hiệu sai. Và ngoài đời, mỗi người có chi phí và nguồn tin riêng, chứ không trả cùng một mức phí."),
     ("07", [("png", "chapter-07")], "Chương bảy. Thử đổi luật chơi."),
     (None, [("mp4", X / "ribbons3d.mp4"), ("mp4", X / "seeds.mp4")],
      "Một câu hỏi để bạn tự nghĩ: nếu đường phí dịch lên, giao điểm sẽ dời về phía nào? Điểm cân bằng phụ thuộc vào luật đặt trước. Muốn biết thì phải chạy lại mô phỏng, không đoán. Đây là mô hình minh họa, không phải kiểm định giả thuyết thị trường hiệu quả."),
     ("08", [("png", "chapter-08")], "Chương tám. Khi chợ tan."),
-    (None, [("scene", "dusk", ["host-think", "scout", "reader", "guest"]), ("png", "summary")],
+    (None, [("mp4", MO / "dusk-close.mp4"), ("png", "summary")],
      "Tóm lại ba ý. Giá có chứa thông tin, nhưng hãy hỏi nó đã phản ánh những thông tin nào. Tìm tin có chi phí, và càng nhiều người biết thì lợi thế riêng càng nhỏ. Và luật chơi quyết định kết quả. Độ chính xác của giá phụ thuộc vào việc ai sẵn lòng trả tiền tìm tin."),
     (None, [("png", "end")],
      "Bạn nghĩ thị trường bạn đang theo dõi gần với bến cá nào hơn? Viết suy nghĩ của bạn xuống bình luận, và lưu video lại nếu thấy hữu ích. Nội dung giáo dục, không phải khuyến nghị đầu tư."),
@@ -148,6 +149,10 @@ def item_clip(item, length, out):
              "-t", f"{length:.3f}", *ENC, str(out)])
     elif kind == "mp4":
         d = dur(item[1])
+        if item[1].parent == MO:  # clip lặp được: lặp thay vì đứng hình
+            run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(item[1]), "-vf", "scale=1920:1080",
+                 "-t", f"{length:.3f}", *ENC, str(out)])
+            return
         # chart: kéo chậm animation cho khớp lời đọc (tối đa 3 lần), phần dư giữ khung cuối
         k = min(3.0, max(1.0, (length - 1.0) / d)) if item[1].parent in (C, X) else 1.0
         pad = max(0.0, length - d * k)
