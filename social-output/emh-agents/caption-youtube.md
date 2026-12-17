@@ -5,13 +5,13 @@ Nếu ai cũng thông minh, ai còn trả tiền để tìm tin? Mình code ra m
 
 0:00 Mở đầu
 0:16 Chương 01
-0:48 Chương 02
+0:47 Chương 02
 1:21 Chương 03
-1:42 Chương 04
-2:25 Chương 05
-3:17 Chương 06
-3:34 Chương 07
-3:50 Chương 08
+1:41 Chương 04
+2:26 Chương 05
+3:18 Chương 06
+3:36 Chương 07
+3:51 Chương 08
 
 Nguồn: Fama (1970), Journal of Finance, doi:10.2307/2325486 · Grossman & Stiglitz (1980), American Economic Review, JSTOR 1805228 · Arthur và cộng sự (1997), Santa Fe artificial stock market.
 Dữ liệu mô phỏng, mô hình đồ chơi với tham số giả định. Giọng đọc tổng hợp.
