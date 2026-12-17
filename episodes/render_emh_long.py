@@ -4,7 +4,8 @@ Tái dùng toàn bộ assets/, charts/ và values.json trong social-output/emh-a
 Mọi con số trong lời đọc và phụ đề lấy từ values.json (do emh_agents.py tính).
 Chạy tại gốc repo:  python episodes/render_emh_long.py
 """
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
+os.environ.setdefault("VIENEU_VOICE", "Xuân Vĩnh")  # giọng chủ kênh chọn cho tập này
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
