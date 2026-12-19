@@ -1,6 +1,6 @@
-# DA EGO CAPITAL — Sơ đồ tổ chức AI (60 agent)
+# DA EGO CAPITAL — Sơ đồ tổ chức AI (80 agent)
 
-Founder (chủ kênh) = CEO. Ba "công ty con" do ba model vận hành, mỗi khối ~20 agent. Mỗi khối có **1 agent trưởng (orchestrator)** nhận việc từ CEO, chia việc cho agent con, gom kết quả. Các khối chỉ nói chuyện với nhau qua **bản ghi nhớ (memo)** do agent trưởng gửi. Mọi memo được log nguyên văn.
+Founder (chủ kênh) = CEO. Bốn "công ty con" do bốn model vận hành, mỗi khối ~20 agent. Mỗi khối có **1 agent trưởng (orchestrator)** nhận việc từ CEO, chia việc cho agent con, gom kết quả. Các khối chỉ nói chuyện với nhau qua **bản ghi nhớ (memo)** do agent trưởng gửi. Mọi memo được log nguyên văn.
 
 ```
                         CEO (Founder)
@@ -9,6 +9,10 @@ Founder (chủ kênh) = CEO. Ba "công ty con" do ba model vận hành, mỗi kh
  KHỐI NGHIÊN CỨU          KHỐI KỸ THUẬT          KHỐI RỦI RO
  GPT · 20 agent          Claude · 20 agent       Gemini · 20 agent
  "tìm alpha"            "biến ý tưởng thành máy"  "tìm lý do để không tin"
+                             │
+                     KHỐI GIAO DỊCH
+                     Grok · 20 agent
+                     "biến tín hiệu thành lệnh"
 ```
 
 ## Khối Nghiên cứu — GPT (20)
@@ -66,6 +70,28 @@ Founder (chủ kênh) = CEO. Ba "công ty con" do ba model vận hành, mỗi kh
 | K18 | Compliance Reviewer | Ngôn ngữ báo cáo không thành khuyến nghị đầu tư |
 | K19 | Model Validator | Kiểm tra độc lập công thức chỉ số |
 | K20 | Risk Report Writer | Viết báo cáo kiểm toán cuối |
+
+## Khối Giao dịch — Grok (20)
+| # | Agent | Việc |
+|---|---|---|
+| T01 | Head Trader | Orchestrator, nhận danh mục mục tiêu từ Kỹ thuật, ra lệnh cho trader con |
+| T02–T05 | Execution Trader ×4 | Mỗi agent một nhóm tài sản, đặt lệnh theo danh mục mục tiêu |
+| T06 | Order Slicer | Chia nhỏ lệnh lớn |
+| T07 | Timing Agent | Chọn giá khớp (mở/đóng cửa) theo luật đã khóa |
+| T08 | Cost Tracker | Ghi phí, trượt giá từng lệnh |
+| T09 | Liquidity Checker | Lệnh có vượt thanh khoản không |
+| T10 | Rebalance Scheduler | Lịch tái cân bằng, phản ứng khi hồ sơ 13F mới ra |
+| T11 | Cash Manager | Tiền mặt, cổ tức |
+| T12 | Position Reconciler | Đối chiếu vị thế sau mỗi ngày |
+| T13 | Fill Simulator | Mô phỏng khớp lệnh trên dữ liệu thật |
+| T14 | Limit Guard | Chặn lệnh vi phạm giới hạn rủi ro |
+| T15 | Trade Logger | Log lệnh có dấu thời gian |
+| T16–T17 | Slippage Analyst ×2 | So trượt giá thực tế với giả định |
+| T18 | Halt Listener | Nghe lệnh STOP từ Khối Rủi ro |
+| T19 | Daily P&L Reporter | Báo lãi/lỗ hằng ngày |
+| T20 | Trading Archivist | Lưu toàn bộ log giao dịch |
+
+**Luật riêng của Khối Giao dịch:** trong 3 tháng thi, Grok **không được tìm trên X hay web**, chỉ dùng dữ liệu tính đến ngày đặt lệnh (công cụ tìm kiếm tắt, log chứng minh). Khối này không được đổi chiến lược đã khóa, chỉ thực thi.
 
 ## Luật vận hành (để thí nghiệm sạch và quay được)
 1. CEO chỉ giao việc cho 3 agent trưởng; không sửa nội dung giữa chừng.

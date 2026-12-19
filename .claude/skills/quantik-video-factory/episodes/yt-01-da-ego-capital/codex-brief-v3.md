@@ -50,6 +50,10 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 **CH-13 Da Ego Capital racer (robot xanh).** Robot nhỏ xanh Da Ego `#00FF88` ramp, ~34px, viết "AC" ngực (tuyệt đối không logo quỹ, không cờ quỹ). Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt/ngã 4 · mệt 3 · reo mừng 4 · đứng bục 4. Cảnh: S19–S23.
 
+**CH-15 Trader (robot trưởng Khối Giao dịch, Grok).** Robot dáng nhanh nhẹn, áo gile sọc kiểu sàn giao dịch, tai nghe micro, hai màn hình mini gắn cổ tay, đèn mắt đổi màu theo lãi/lỗ. ~42px. Thiết kế nguyên bản, không gợi logo/màu hãng. Clip: idle 4 · đi 6 · nói 4 · đặt lệnh (gõ cổ tay) 4 · ra hiệu tay kiểu sàn 6 · nhận chìa khóa 3 · bị rút cáp mạng, nhún vai 4 · phản ứng 3. Cảnh: S07, S18, S21.
+
+**CH-16 Trader mini (Khối Giao dịch).** Sprite gốc ~28px + 19 biến thể phụ kiện (phiếu lệnh, tai nghe, đồng hồ). Clip: chuyền phiếu 4 · gõ 4 · hô 3. Cảnh: S07, S21.
+
 **CH-14 Người gác cổng Citadel.** Người pixel ~36px đứng giữa phòng điều khiển, giơ biển STOP đỏ. Clip: idle 4 · giơ biển 3 · quay đầu 3. Cảnh: S15. Ghi chú: người nguyên bản, không dựa người thật.
 
 ### 3.2 Nền (BG-) — mỗi nền 3–5 lớp parallax + 1 vật chuyển động ở nền
@@ -72,7 +76,8 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 | BG-17 | Phòng điều khiển Citadel, 5–6 màn nhỏ trừu tượng, người gác ở giữa | 480×270 | màn nhấp 4f, đèn đỏ quét 6f | nền + ramp Citadel + đỏ | S15 | Màn hình không có số thật |
 | BG-18 | Toàn cảnh thành phố đêm: ba tháp lớn nền xa và phòng nhỏ DA EGO CAPITAL sáng đèn | 480×270 + zoom-out | đèn 4f | nền + ramp quỹ mờ + cam | S25 | Tháp xa là khối màu, không logo |
 | BG-19 | Mặt cắt trong tháp: nhiều tầng đầy người, bảng đen kín ký hiệu toán | 480×540 (cuộn dọc) | người viết 4f | nền + vàng | S02 | Không chữ số trên bảng |
-| BG-20 | Tòa DA EGO CAPITAL cắt ngang 3 tầng như nhà búp bê | 480×360 (cuộn dọc) | mini làm việc 6f | nền + màu khối | S07 | Biển khối là ô trống chữ; tầng 3 có nút đỏ có nắp |
+| BG-20 | Tòa DA EGO CAPITAL cắt ngang 4 tầng như nhà búp bê (tầng 4: Giao dịch) | 480×420 (cuộn dọc) | mini làm việc 6f | nền + màu khối | S07 | Biển khối là ô trống chữ; tầng 3 có nút đỏ có nắp |
+| BG-25 | Tầng giao dịch DA EGO: bảng giá pixel chạy chữ, bàn trader, ống phiếu lệnh, dây mạng bị rút + biển OFFLINE | 480×270 | bảng giá 6f | nền + xanh Da Ego + cam | S18, S21 | Bảng giá chỉ hiện ký hiệu trừu tượng, không mã thật |
 | BG-21 | Đỉnh núi trong mây + bục xếp hạng 5 bậc | 480×270 | mây tan 12f | nền + xám + màu quỹ | S23 | Cờ cắm lần lượt |
 | BG-22 / 23 / 24 | Ba tháp quỹ riêng (Renaissance / Citadel / Two Sigma) | 96×220 mỗi tháp | đèn tắt/bật 6f, cửa sổ nhấp 4f | ramp từng quỹ từ logo | S01, S12, S15 | Biển logo: ô giữ chỗ 40×16 ở mặt tiền; xuất bản "có logo" và "không logo" |
 
@@ -131,7 +136,7 @@ Lưới 320×180 ×4 = 1280×720, chữ ≤4 từ, chữ do lớp dựng thêm (
 
 - **THUMB-01 "Ba tháp, một căn phòng":** mascot to bên trái nhìn lên; ba tháp màu quỹ sau lưng, logo trên mặt tiền tháp (bản pixel hóa); căn phòng nhỏ sáng đèn xanh Da Ego ở phía đối diện, không logo. Chữ gợi ý: "AI VS 3 QUỸ?"
 - **THUMB-02 "Biểu đồ trước vực":** mascot nhíu mày nhìn chart, đường xanh Da Ego lao xuống vực đỏ giữa ba đường màu quỹ (không logo trên đường); robot Risk Manager giơ nút STOP phía sau. Chữ gợi ý: "AI BỊ DỪNG?"
-- **THUMB-03 "Két sắt và 60 robot":** mascot khóa két, đội robot mini xếp hàng sau; hash khắc cửa; cờ logo ba quỹ nhỏ trên đỉnh ba tháp ở nền xa. Chữ gợi ý: "{SO_AGENT} AI. 1 QUỸ." (số điền bằng code).
+- **THUMB-03 "Két sắt và 80 robot":** mascot khóa két, đội robot mini xếp hàng sau; hash khắc cửa; cờ logo ba quỹ nhỏ trên đỉnh ba tháp ở nền xa. Chữ gợi ý: "{SO_AGENT} AI. 1 QUỸ." (số điền bằng code).
 
 ## 4. Giao nộp
 
@@ -140,7 +145,7 @@ Mỗi asset: sprite sheet PNG + JSON index (tên, kích thước, số khung, fp
 ## 5. Thứ tự giao nộp và duyệt
 
 1. `palette-v3.json` + bảng màu (kèm màu lấy mẫu từ logo thật khi có) → Boss duyệt.
-2. Contact sheet nhân vật: CH-01 (đủ tư thế cận mặt), CH-02/03/04, CH-07..09 (sheet gốc + phụ kiện), CH-10..14 → Boss duyệt (Mốc nhân vật).
+2. Contact sheet nhân vật: CH-01 (đủ tư thế cận mặt), CH-02/03/04, CH-07..09 (sheet gốc + phụ kiện), CH-10..16 → Boss duyệt (Mốc nhân vật).
 3. REF-01..03 (khi chủ kênh gửi) → BG-22/23/24 và BG-12 (cảnh hook) → duyệt riêng vì rủi ro logo.
 4. Nền BG theo thứ tự cảnh: S01–S08, S09–S14, S15–S18b, S19–S23 (BG-11 bốn biến thể), S24–S26.
 5. UI + FX (UI-01..15, FX-01..09); thẻ cuối UI-11 duyệt cùng Compliance.

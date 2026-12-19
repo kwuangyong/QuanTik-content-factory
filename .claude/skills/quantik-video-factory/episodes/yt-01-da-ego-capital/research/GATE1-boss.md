@@ -24,4 +24,5 @@ Kết luận: **ĐẠT có điều kiện.** Writer dùng R1, R2, R3 với các 
 - Số báo chí 2020–2024 không còn dùng trong cuộc đua. Sự kiện thị trường từng tháng: placeholder, điền sau khi có dữ liệu và nguồn.
 - Bản sao 13F: hồ sơ quý mới nộp trong cửa sổ thi → cái bóng đổi danh mục giữa đường đua (S21), dùng ngày nộp thật.
 
-- (Chủ kênh chốt) **Chỉ làm 1 tập.** Không tease tập sau, không thêm Grok. Kết bằng câu hỏi comment.
+- (Chủ kênh chốt) **Chỉ làm 1 tập.** Không tease tập sau. Kết bằng câu hỏi comment.
+- (Chủ kênh chốt) **Thêm Grok làm Khối Giao dịch** (20 agent, tổng 80). Trong 3 tháng thi: không tìm X/web, chỉ dữ liệu tính đến ngày đặt lệnh; chỉ thực thi, không đổi chiến lược.

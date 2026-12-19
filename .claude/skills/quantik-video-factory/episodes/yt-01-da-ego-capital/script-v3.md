@@ -44,7 +44,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > Quỹ của tôi tên Da Ego Capital, học phong cách của ba quỹ đó, mỗi quỹ một bàn. Thước đo là ba cái bóng dựng từ hồ sơ công khai của chính họ, chạy cùng đường đua, vốn giả lập {VON_BAN_DAU}, có phí, có trượt giá. Học trên {IS_GIAI_DOAN}, thi trên {OOS_GIAI_DOAN}.
 
 ### [S07] 0:50–1:03
-> Và đây không phải ba nhân viên, mà là ba công ty con, {SO_AGENT} agent. GPT lo nghiên cứu, Claude lo kỹ thuật, Gemini lo rủi ro, khối duy nhất có quyền bấm dừng cả quỹ.
+> Và đây không phải bốn nhân viên, mà là bốn công ty con, {SO_AGENT} agent. GPT lo nghiên cứu, Claude lo kỹ thuật, Grok lo đặt lệnh, còn Gemini lo rủi ro, khối duy nhất có quyền bấm dừng cả quỹ.
 
 ### [S08] 1:03–1:15 — open loop
 > Tôi chỉ chuyển tin nhắn. Và tôi đặt một cái bẫy: ba AI đã đọc gần hết lịch sử thị trường, nên bài thi sẽ là ba tháng gần nhất, những ngày mà chưa AI nào kịp đọc.
@@ -85,7 +85,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > [TRÍCH LOG: tình huống đáng kể nhất giữa các khối sau kiểm toán, nếu log có; không có thì bỏ · ≤20 âm tiết]. Sửa xong, kết quả giai đoạn học còn {IS_CAGR_FIXED}.
 
 ### [S18] 4:07–4:20
-> Rồi tôi khóa chiến lược. Mã băm {GIT_COMMIT_HASH}: từ giây này, không ai được sửa một ký tự. Tổng cộng {TONG_SO_LAN_CHAY} lần chạy, và mỗi lần thêm là một lần tự lừa mình thêm chút.
+> Rồi tôi khóa chiến lược. Mã băm {GIT_COMMIT_HASH}: từ giây này, không ai được sửa một ký tự. Tổng cộng {TONG_SO_LAN_CHAY} lần chạy, và mỗi lần thêm là một lần tự lừa mình thêm chút. Chìa khóa giao cho khối giao dịch của Grok, với một luật: không lên mạng, không đọc tin, chỉ được biết những gì đã xảy ra tính đến ngày đặt lệnh.
 
 ### [S18b] 4:20–4:30 — RE-HOOK A/B (giữa video, trước cuộc đua)
 > Trước khi xuất phát, chốt đáp án đi. Bạn đoán AI thắng được mấy quỹ: không quỹ nào, hay cả ba? Giữ câu trả lời đó, tôi sẽ hỏi lại ở bảng xếp hạng.
@@ -99,7 +99,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > Tháng thứ nhất. [SỰ KIỆN THỊ TRƯỜNG THẬT THÁNG 1 · ≤20 âm tiết, có nguồn]. Da Ego Capital {FUND_M1}, S&P 500 {SPY_M1}; ba cái bóng nằm trên chart. [TRÍCH LOG: phản ứng thật của khối rủi ro trong tháng này, nếu có · ≤16 âm tiết].
 
 ### [S21] 5:30–5:55
-> Tháng thứ hai, và một cú xoay bất ngờ. Giữa cuộc đua, ba quỹ nộp hồ sơ quý mới, nên cả ba cái bóng đổi hình ngay trên đường chạy. Da Ego Capital {FUND_M2}; cái bóng khá nhất {BONG_TOT_M2}, kém nhất {BONG_XAU_M2}.
+> Tháng thứ hai, và một cú xoay bất ngờ. Giữa cuộc đua, ba quỹ nộp hồ sơ quý mới, nên cả ba cái bóng đổi hình ngay trên đường chạy. Bên mình, khối giao dịch đặt {SO_LENH_M2} lệnh, mất {CHI_PHI_M2} cho phí và trượt giá. Da Ego Capital {FUND_M2}; cái bóng khá nhất {BONG_TOT_M2}, kém nhất {BONG_XAU_M2}.
 
 ### [S22] 5:55–6:15
 > Tháng cuối. [SỰ KIỆN THỊ TRƯỜNG THẬT THÁNG 3 · ≤16 âm tiết, có nguồn]. [TRÍCH LOG: hành vi thật của danh mục Da Ego Capital · ≤16 âm tiết]. Da Ego Capital {FUND_M3}, S&P 500 {SPY_M3}.
