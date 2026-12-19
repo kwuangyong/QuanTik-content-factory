@@ -1,4 +1,4 @@
-# ALPHA CAPITAL — Tập 01 · Script v3 (lời đọc)
+# DA EGO CAPITAL — Tập 01 · Script v3 (lời đọc)
 
 Title: **Tôi Cho AI Tự Xây Dựng Một Quỹ Hedge Fund**
 Thời lượng đích: ~7:30 · 16:9 · giọng đọc chủ kênh (bản nháp: Hải Đăng, ghi "Giọng đọc tổng hợp" trong caption).
@@ -13,7 +13,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 - `[IS+]/[IS-]` và `[A]/[A2]/[B]/[C]` = nhánh theo kết quả thật; chỉ đọc một nhánh.
 - `(beat)` = ngừng ~0.7s. `[13F-1]`, `[13F-2]`, `[13F-3]` = ba câu trung thực về 13F (đánh dấu để Boss kiểm).
 - Đếm chữ: mỗi từ = 1 âm tiết; mỗi `{KEY}` tính 5 âm tiết (đọc số); mỗi slot TRÍCH LOG tính đúng N. Với nhánh, tính nhánh dài nhất.
-- Cách hiểu cấu trúc (đã làm rõ so với storyboard v2): **Alpha Capital** là một quỹ do AI dựng, học *phong cách* công khai của ba quỹ (ba "bàn"). **Ba cái bóng** là bản sao 13F cơ học do code dựng, dùng làm thước đo. "Đánh bại các quỹ" trong hook được trả lời bằng cuộc đua với ba cái bóng, và script nói thẳng chuyện đó.
+- Cách hiểu cấu trúc (đã làm rõ so với storyboard v2): **Da Ego Capital** là một quỹ do AI dựng, học *phong cách* công khai của ba quỹ (ba "bàn"). **Ba cái bóng** là bản sao 13F cơ học do code dựng, dùng làm thước đo. "Đánh bại các quỹ" trong hook được trả lời bằng cuộc đua với ba cái bóng, và script nói thẳng chuyện đó.
 
 ## Chapter (cho mô tả YouTube)
 
@@ -40,7 +40,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > Đánh bại các quỹ bằng cách nào, khi lợi nhuận của họ là bí mật? Tôi không vào được bên trong mấy tòa tháp đó. Nhưng họ buộc phải để lại dấu chân: hồ sơ nộp mỗi quý, bài báo, tin tuyển dụng. Tôi gom hết, đổ lên bàn ba AI.
 
 ### [S05] 0:30–0:50
-> Quỹ của tôi tên Alpha Capital, học phong cách của ba quỹ đó, mỗi quỹ một bàn. Thước đo là ba cái bóng dựng từ hồ sơ công khai của chính họ, chạy cùng đường đua, vốn giả lập {VON_BAN_DAU}, có phí, có trượt giá. Học trên {IS_GIAI_DOAN}, thi trên {OOS_GIAI_DOAN}.
+> Quỹ của tôi tên Da Ego Capital, học phong cách của ba quỹ đó, mỗi quỹ một bàn. Thước đo là ba cái bóng dựng từ hồ sơ công khai của chính họ, chạy cùng đường đua, vốn giả lập {VON_BAN_DAU}, có phí, có trượt giá. Học trên {IS_GIAI_DOAN}, thi trên {OOS_GIAI_DOAN}.
 
 ### [S07] 0:50–1:03
 > Và đây không phải ba nhân viên, mà là ba công ty con, {SO_AGENT} agent. GPT lo nghiên cứu, Claude lo kỹ thuật, Gemini lo rủi ro, khối duy nhất có quyền bấm dừng cả quỹ.
@@ -92,27 +92,27 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 ## CHAPTER 5 — Năm tay đua, một vực thẳm (4:30–6:30)
 
 ### [S19] 4:30–4:50
-> Giờ là bài thi thật. Năm tay đua cùng xuất phát: Alpha Capital, ba cái bóng, và S&P 500 làm vạch tham chiếu. [13F-3] Mọi thứ trên màn hình là backtest trên dữ liệu lịch sử, với vốn giả lập. Nó cho biết chuyện gì đã xảy ra, không hứa chuyện gì sẽ xảy ra.
+> Giờ là bài thi thật. Năm tay đua cùng xuất phát: Da Ego Capital, ba cái bóng, và S&P 500 làm vạch tham chiếu. [13F-3] Mọi thứ trên màn hình là backtest trên dữ liệu lịch sử, với vốn giả lập. Nó cho biết chuyện gì đã xảy ra, không hứa chuyện gì sẽ xảy ra.
 
 ### [S20] 4:50–5:30
-> Tháng ba, COVID. Alpha Capital rơi {FUND_COVID_DD}, S&P 500 rơi {SPY_COVID_DD}; ba cái bóng nằm trên chart. Báo chí nói Medallion năm đó tăng {PRESS_REN_2020}. Hai con số này không so thẳng được: khác phạm vi, khác cách tính. Tôi đặt cạnh nhau để bạn thấy khoảng cách giữa cái bóng và người thật.
+> Tháng ba, COVID. Da Ego Capital rơi {FUND_COVID_DD}, S&P 500 rơi {SPY_COVID_DD}; ba cái bóng nằm trên chart. Báo chí nói Medallion năm đó tăng {PRESS_REN_2020}. Hai con số này không so thẳng được: khác phạm vi, khác cách tính. Tôi đặt cạnh nhau để bạn thấy khoảng cách giữa cái bóng và người thật.
 
 ### [S21] 5:30–5:55
-> Năm lạm phát, cổ phiếu và trái phiếu cùng giảm. Alpha Capital {FUND_2022}; cái bóng khá nhất {BONG_TOT_2022}, kém nhất {BONG_XAU_2022}. Báo chí cũng có một con số cho quỹ Wellington của Citadel năm đó, nhưng nguồn ẩn danh, nên tôi để trên chart kèm một dấu hỏi.
+> Năm lạm phát, cổ phiếu và trái phiếu cùng giảm. Da Ego Capital {FUND_2022}; cái bóng khá nhất {BONG_TOT_2022}, kém nhất {BONG_XAU_2022}. Báo chí cũng có một con số cho quỹ Wellington của Citadel năm đó, nhưng nguồn ẩn danh, nên tôi để trên chart kèm một dấu hỏi.
 
 ### [S22] 5:55–6:15
-> Hai năm cuối, làn sóng AI kéo cả chỉ số. [TRÍCH LOG: hành vi thật của danh mục Alpha Capital · ≤16 âm tiết]. Alpha Capital {FUND_2023}, rồi {FUND_2024}; S&P 500 cùng kỳ {SPY_2024}. Các con số báo chí còn lại nằm trên chart.
+> Hai năm cuối, làn sóng AI kéo cả chỉ số. [TRÍCH LOG: hành vi thật của danh mục Da Ego Capital · ≤16 âm tiết]. Da Ego Capital {FUND_2023}, rồi {FUND_2024}; S&P 500 cùng kỳ {SPY_2024}. Các con số báo chí còn lại nằm trên chart.
 
 ### [S23] 6:15–6:30
-> Sau năm năm, bảng xếp hạng. Hạng năm: {RANK_5}. Hạng tư: {RANK_4}. Hạng ba: {RANK_3}. Hạng nhì: {RANK_2}. (beat) Hạng nhất: {RANK_1}. Alpha Capital đứng hạng {FUND_RANK}, với {FUND_FINAL_VALUE}.
+> Sau năm năm, bảng xếp hạng. Hạng năm: {RANK_5}. Hạng tư: {RANK_4}. Hạng ba: {RANK_3}. Hạng nhì: {RANK_2}. (beat) Hạng nhất: {RANK_1}. Da Ego Capital đứng hạng {FUND_RANK}, với {FUND_FINAL_VALUE}.
 
 ## CHAPTER 6 — Bóng hay người thật? (6:30–7:30)
 
 ### [S24] 6:30–6:55 — bốn nhánh, đọc đúng một nhánh
-> [A — thắng cả 3 bản sao] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: cả ba cái bóng, không phải cả ba quỹ. Alpha Capital {FUND_CAGR} mỗi năm, trên {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng nhìn beta {BETA}, alpha {ALPHA}, khoảng tin cậy {ALPHA_CI}. Nếu khoảng đó chứa số không, tôi chưa phân biệt được tài năng với may mắn.
-> [A2 — thắng một phần] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án nằm giữa. Alpha Capital thắng {SO_BONG_THANG} trong ba cái bóng: {BONG_THANG}, và thua {BONG_THUA}. [TRÍCH LOG: lý do khối rủi ro nêu cho khác biệt đó · ≤20 âm tiết]. Một nửa chiến thắng vẫn chưa phải chiến thắng.
-> [B — thua cả 3] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: không quỹ nào. Cả ba cái bóng đứng trên Alpha Capital: {FUND_CAGR} so với {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nghe thất vọng, nhưng ba AI đã làm được điều khó hơn: tự tìm ra lỗi của chính mình. Tìm lỗi chưa phải tìm ra alpha.
-> [C — lời ít hơn, drawdown thấp nhất] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: không đơn giản. Alpha Capital lời ít hơn: {FUND_CAGR} so với {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng đợt sụt sâu nhất chỉ {FUND_MAX_DD}, thấp nhất bảng. Có phải thua không? Tùy bạn đo bằng cái gì.
+> [A — thắng cả 3 bản sao] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: cả ba cái bóng, không phải cả ba quỹ. Da Ego Capital {FUND_CAGR} mỗi năm, trên {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng nhìn beta {BETA}, alpha {ALPHA}, khoảng tin cậy {ALPHA_CI}. Nếu khoảng đó chứa số không, tôi chưa phân biệt được tài năng với may mắn.
+> [A2 — thắng một phần] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án nằm giữa. Da Ego Capital thắng {SO_BONG_THANG} trong ba cái bóng: {BONG_THANG}, và thua {BONG_THUA}. [TRÍCH LOG: lý do khối rủi ro nêu cho khác biệt đó · ≤20 âm tiết]. Một nửa chiến thắng vẫn chưa phải chiến thắng.
+> [B — thua cả 3] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: không quỹ nào. Cả ba cái bóng đứng trên Da Ego Capital: {FUND_CAGR} so với {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nghe thất vọng, nhưng ba AI đã làm được điều khó hơn: tự tìm ra lỗi của chính mình. Tìm lỗi chưa phải tìm ra alpha.
+> [C — lời ít hơn, drawdown thấp nhất] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: không đơn giản. Da Ego Capital lời ít hơn: {FUND_CAGR} so với {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng đợt sụt sâu nhất chỉ {FUND_MAX_DD}, thấp nhất bảng. Có phải thua không? Tùy bạn đo bằng cái gì.
 
 ### [S25] 6:55–7:15
 > Thứ AI copy được là phần đã công khai. Thứ nó không có: dữ liệu riêng, hạ tầng, con người chịu trách nhiệm khi sai. AI dựng được bộ não của một quỹ. Chưa phải một quỹ. Còn câu hỏi tôi treo từ phút đầu, nó có biết trước đề không? [TRÍCH LOG: kết luận nguyên văn của kiểm toán viên nhiễm dữ liệu · ≤18 âm tiết]. Tôi không thể chứng minh là không.
@@ -123,7 +123,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 ## THẺ CUỐI (hiện 7:25–7:30 và trong mô tả)
 
 > **Miễn trừ (nguyên văn compliance):** Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.
-> **Không liên kết:** ALPHA CAPITAL không liên kết với Renaissance Technologies, Citadel hay Two Sigma; tên và logo chỉ dùng để nhận diện. Thí nghiệm giáo dục với vốn giả lập và dữ liệu lịch sử. AI dựng lại từ thông tin công khai, không phải chiến lược thật của các quỹ được nhắc tới.
+> **Không liên kết:** DA EGO CAPITAL không liên kết với Renaissance Technologies, Citadel hay Two Sigma; tên và logo chỉ dùng để nhận diện. Thí nghiệm giáo dục với vốn giả lập và dữ liệu lịch sử. AI dựng lại từ thông tin công khai, không phải chiến lược thật của các quỹ được nhắc tới.
 > Caption: ghi "Giọng đọc tổng hợp" và bật khai báo nội dung AI trên YouTube Studio.
 
 ## Kiểm nhanh
@@ -159,9 +159,9 @@ Ghi chú: các số {PRESS_*} là kết quả quỹ chủ lực/quỹ riêng l�
 
 1. **"Hàng ngàn tiến sĩ" — đã chốt giữ (Gate 2).** Hook và chữ ở S02 giữ như lời đọc; số liệu thật có nguồn nằm ở mục "Comment ghim" bên dưới. Writer chỉ nhắc rủi ro bị bắt lỗi trong comment, không đề xuất thêm.
 2. **Số báo chí cạnh bản sao 13F dễ gây hiểu lầm hơn là giúp.** Medallion đóng với tiền ngoài từ {FACT_REN_DONG_CUA}, Wellington là một quỹ trong Citadel, Spectrum là một quỹ trong Two Sigma, còn bản sao là toàn bộ cổ phiếu long Mỹ. Sau Gate 2: lời chỉ đọc Medallion 2020, các số báo chí khác nằm trên chart. S20–S22 giờ đọc tối đa 3 số mỗi cảnh.
-3. **Cấu trúc "bàn" của Alpha Capital là quyết định của Writer.** Storyboard v2 viết "bản sao #1/#2/#3" mơ hồ giữa quỹ AI và bản sao 13F. Tôi tách rõ: AI học phong cách ba bàn, ba cái bóng là thước đo. Boss đã chấp nhận (Gate 2): mỗi chapter = một bàn + một khối (Nghiên cứu / Kỹ thuật / Rủi ro), ba bàn đều có slot ý tưởng riêng (S10, S12, S15).
+3. **Cấu trúc "bàn" của Da Ego Capital là quyết định của Writer.** Storyboard v2 viết "bản sao #1/#2/#3" mơ hồ giữa quỹ AI và bản sao 13F. Tôi tách rõ: AI học phong cách ba bàn, ba cái bóng là thước đo. Boss đã chấp nhận (Gate 2): mỗi chapter = một bàn + một khối (Nghiên cứu / Kỹ thuật / Rủi ro), ba bàn đều có slot ý tưởng riêng (S10, S12, S15).
 4. **Quiz A/B nằm giữa video (chỉ đạo chủ kênh).** Mở đầu giờ không có re-hook A/B, nên khoảng 0:12–4:20 chỉ giữ chân bằng open loop "đã đọc về tương lai" (S08), nhịp 13F mờ (S11) và kiểm toán (S16). Tôi bù bằng chapter tò mò và pattern interrupt, nhưng nếu retention graph tụt quanh 1:30–2:20 (chương Renaissance, nhiều lời giải thích) thì đây là chỗ đầu tiên nên chèn một câu hỏi nhỏ khác.
-5. **Rủi ro caption và thumbnail.** Nhánh A dễ bị cắt clip thành "AI thắng Citadel". Lời đọc nói "cả ba cái bóng, không phải cả ba quỹ". Theo Gate 2, thumbnail và thẻ cuối được dùng logo quỹ khi bố cục là đối đầu "AI vs ..." có dấu hỏi, logo ở phía đối thủ, không chung khung kiểu đối tác với ALPHA CAPITAL.
+5. **Rủi ro caption và thumbnail.** Nhánh A dễ bị cắt clip thành "AI thắng Citadel". Lời đọc nói "cả ba cái bóng, không phải cả ba quỹ". Theo Gate 2, thumbnail và thẻ cuối được dùng logo quỹ khi bố cục là đối đầu "AI vs ..." có dấu hỏi, logo ở phía đối thủ, không chung khung kiểu đối tác với DA EGO CAPITAL.
 
 ## Comment ghim (tùy chủ kênh)
 

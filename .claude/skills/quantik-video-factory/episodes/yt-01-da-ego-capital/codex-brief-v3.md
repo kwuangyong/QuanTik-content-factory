@@ -1,4 +1,4 @@
-# ALPHA CAPITAL — Tập 01 · Codex brief v3 (bộ hình hi-bit pixel)
+# DA EGO CAPITAL — Tập 01 · Codex brief v3 (bộ hình hi-bit pixel)
 
 Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboard-v3.md` (mã cảnh S01–S26) và `script-v3.md`.
 Đọc trước khi vẽ: `docs/prompt-codex-quant-video.md` (phần E, F), `brand/identity.md`, `research/GATE1-boss.md` (ưu tiên cao nhất), sprite mascot `.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png` và `storyboard.md` cùng tập.
@@ -7,7 +7,7 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 - **Lưới logic 480×270**, phóng ×4 nearest-neighbor lên 1920×1080. Không làm mịn, không subpixel, không xoay ảnh khác bội 90° trừ khi vẽ tay từng khung.
 - **30 fps.** Animation vẽ ở 8–12 khung hình/giây hiệu dụng (giữ khung 2–4 nhịp video); ghi `fps` trong JSON index.
-- **Palette** (Gate 1 mục 7, thay palette cũ `#0A0A12` của production-bible): nền `#080d0b` · bề mặt `#0d1913` · viền `#294337` · chữ `#edf4ef` · chữ phụ `#a6b9ad` · cam QuanTik `#ff914d` (UI, thẻ cuối) · xanh Alpha `#00FF88` (ramp `#00B862`, `#006B3C`) · xám S&P `#8A8A84` (ramp `#5c5c58`, `#b9b9b2`) · đỏ lỗi `#FF3B3B` (ramp `#a31f1f`, `#ff8a8a`, chỉ cho lỗi/drawdown) · vàng trung tính `#e3c16c` · tăng `#67d6a5` / giảm `#f08088` (chỉ chữ UI).
+- **Palette** (Gate 1 mục 7, thay palette cũ `#0A0A12` của production-bible): nền `#080d0b` · bề mặt `#0d1913` · viền `#294337` · chữ `#edf4ef` · chữ phụ `#a6b9ad` · cam QuanTik `#ff914d` (UI, thẻ cuối) · xanh Da Ego `#00FF88` (ramp `#00B862`, `#006B3C`) · xám S&P `#8A8A84` (ramp `#5c5c58`, `#b9b9b2`) · đỏ lỗi `#FF3B3B` (ramp `#a31f1f`, `#ff8a8a`, chỉ cho lỗi/drawdown) · vàng trung tính `#e3c16c` · tăng `#67d6a5` / giảm `#f08088` (chỉ chữ UI).
 - **Màu ba quỹ:** lấy mẫu từ file logo thật trong `refs/` (REF-01..03), mỗi quỹ một ramp 4 bậc nội suy từ màu chủ đạo. Không đoán màu từ trí nhớ. Nếu file chưa có thì để ô tạm `TBD_REN`, `TBD_CIT`, `TBD_TS`, không tự chọn.
 - **Tổng ≤ 48 màu** cho toàn tập (ba ramp quỹ 12 màu; mascot theo sprite gốc; robot dùng thép + một màu nhấn). Xuất `palette-v3.json` và `palette-v3.png`.
 - **Màu robot (nguyên bản, không gợi hãng):** Researcher áo lab trắng ngà + bóng đèn vàng `#e3c16c`; Developer thân thép xanh xám `#6f8f99` (ramp 3 bậc) + LED `#67d6a5`; Risk Manager thân than + dải mũ/kính lúp cam `#ff914d`. Robot mini cùng bảng màu khối nhưng đổi phụ kiện.
@@ -20,10 +20,10 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 ## 2. Luật logo và hình thật (Gate 1 mục 8, sửa theo Gate 2)
 
 1. Chủ kênh MUỐN dùng logo ba quỹ, để nhận diện đối thủ. Hai cách: (a) pixel hóa giữ đúng hình dạng và màu, hạ về lưới thấp, dùng palette quỹ, không méo hay đổi chi tiết; (b) ảnh gốc đặt trong khung CRT / bảng tin (`UI-13`), có thể dither nhẹ.
-2. File gốc vào `.claude/skills/quantik-video-factory/episodes/yt-01-alpha-capital/refs/`: `renaissance-logo.*`, `citadel-logo.*`, `two-sigma-logo.*` (REF-01..03) và nếu có ảnh tòa nhà (REF-04..06). Hiện `refs/` còn trống, chủ kênh gửi. Ghi từng file vào `refs/SOURCES.md` (nguồn, ngày lấy). Chưa có file thì vẽ tháp/cờ với ô giữ chỗ, không tự vẽ lại logo theo trí nhớ.
+2. File gốc vào `.claude/skills/quantik-video-factory/episodes/yt-01-da-ego-capital/refs/`: `renaissance-logo.*`, `citadel-logo.*`, `two-sigma-logo.*` (REF-01..03) và nếu có ảnh tòa nhà (REF-04..06). Hiện `refs/` còn trống, chủ kênh gửi. Ghi từng file vào `refs/SOURCES.md` (nguồn, ngày lấy). Chưa có file thì vẽ tháp/cờ với ô giữ chỗ, không tự vẽ lại logo theo trí nhớ.
 3. **Được phép:** logo trên tháp quỹ; trên ngực bóng đen (S05); **trên cờ nhỏ của racer bóng 13F** (CH-10/11/12 ở S19–S23); thumbnail và thẻ cuối khi bố cục là đối đầu "AI vs …" có dấu hỏi, logo nằm trên tháp hoặc phía đối thủ.
-4. **Cấm:** logo trên robot Alpha Capital hoặc racer CH-13; logo cùng biển/bàn/cờ/khung kiểu đối tác với chữ ALPHA CAPITAL; logo trong cảnh S03 (cắt tuyệt đối khỏi S01–S02); logo hãng AI (OpenAI, Anthropic, Google). Ba robot là thiết kế nguyên bản, không gợi hình dạng/màu hãng.
-5. Thẻ cuối (UI-11) được kèm logo ba quỹ ở hàng "đối thủ" với câu không liên kết, tách khỏi tiêu đề ALPHA CAPITAL.
+4. **Cấm:** logo trên robot Da Ego Capital hoặc racer CH-13; logo cùng biển/bàn/cờ/khung kiểu đối tác với chữ DA EGO CAPITAL; logo trong cảnh S03 (cắt tuyệt đối khỏi S01–S02); logo hãng AI (OpenAI, Anthropic, Google). Ba robot là thiết kế nguyên bản, không gợi hình dạng/màu hãng.
+5. Thẻ cuối (UI-11) được kèm logo ba quỹ ở hàng "đối thủ" với câu không liên kết, tách khỏi tiêu đề DA EGO CAPITAL.
 6. Mỗi tháp ghi rõ cảnh nào hiện logo trong bảng BG bên dưới.
 
 ## 3. Danh sách asset
@@ -46,9 +46,9 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 **CH-07 / CH-08 / CH-09 Robot mini ba khối (R-mini đọc sách, E-mini gõ code, K-mini kính lúp).** Mỗi khối một sprite gốc ~28px cao, bảng màu của khối trưởng, + 6 phụ kiện overlay (mũ, kính, khăn, ba lô, tai nghe, cờ) × 3 bảng màu = 18 biến thể + trưởng = 19 con/khối. Clip mỗi gốc: idle 4 · làm việc đặc trưng 6 · đi 6 · phản ứng 3. Xuất 1 sheet gốc + 1 sheet phụ kiện + script ghép; không vẽ tay 57 con. Cảnh: S07, S13 (E-mini).
 
-**CH-10 / CH-11 / CH-12 Ba bóng (bản sao 13F) — Renaissance / Citadel / Two Sigma.** Bóng người ~34px, đổ màu ramp của quỹ lấy từ logo thật, viền đứt nhẹ, hơi trong suốt (dither 50%). Hai bản: bóng đen (S05, ngực có chỗ trống cho logo 12×12) và bóng màu racer, **cầm một lá cờ nhỏ 16×12 mang logo quỹ** (ô giữ chỗ khi chưa có REF; cờ vẫy 4 khung), tag chữ "BÓNG RENAISSANCE" / "BÓNG CITADEL" / "BÓNG TWO SIGMA". Cờ là chi tiết nhận diện đối thủ, không đặt trên Alpha Capital. Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt 4 · mệt 3 · đứng bục 4 · mờ viền (S11) 3. Cảnh: S05, S11, S18b, S19–S24 (cờ logo ở S19–S23).
+**CH-10 / CH-11 / CH-12 Ba bóng (bản sao 13F) — Renaissance / Citadel / Two Sigma.** Bóng người ~34px, đổ màu ramp của quỹ lấy từ logo thật, viền đứt nhẹ, hơi trong suốt (dither 50%). Hai bản: bóng đen (S05, ngực có chỗ trống cho logo 12×12) và bóng màu racer, **cầm một lá cờ nhỏ 16×12 mang logo quỹ** (ô giữ chỗ khi chưa có REF; cờ vẫy 4 khung), tag chữ "BÓNG RENAISSANCE" / "BÓNG CITADEL" / "BÓNG TWO SIGMA". Cờ là chi tiết nhận diện đối thủ, không đặt trên Da Ego Capital. Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt 4 · mệt 3 · đứng bục 4 · mờ viền (S11) 3. Cảnh: S05, S11, S18b, S19–S24 (cờ logo ở S19–S23).
 
-**CH-13 Alpha Capital racer (robot xanh).** Robot nhỏ xanh Alpha `#00FF88` ramp, ~34px, viết "AC" ngực (tuyệt đối không logo quỹ, không cờ quỹ). Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt/ngã 4 · mệt 3 · reo mừng 4 · đứng bục 4. Cảnh: S19–S23.
+**CH-13 Da Ego Capital racer (robot xanh).** Robot nhỏ xanh Da Ego `#00FF88` ramp, ~34px, viết "AC" ngực (tuyệt đối không logo quỹ, không cờ quỹ). Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt/ngã 4 · mệt 3 · reo mừng 4 · đứng bục 4. Cảnh: S19–S23.
 
 **CH-14 Người gác cổng Citadel.** Người pixel ~36px đứng giữa phòng điều khiển, giơ biển STOP đỏ. Clip: idle 4 · giơ biển 3 · quay đầu 3. Cảnh: S15. Ghi chú: người nguyên bản, không dựa người thật.
 
@@ -56,9 +56,9 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 | ID | Mô tả | Kích thước logic | Khung/anim | Palette | Cảnh | Ghi chú |
 |---|---|---|---|---|---|---|
-| BG-01 | Phòng server: dãy tủ, LED nhấp nháy, quạt, màn LIVE lớn | 480×270 (+ lớp rộng 640) | LED 4f, quạt 3f | nền + xanh Alpha + cam | S26 | Màn LIVE là ô trống cho code |
+| BG-01 | Phòng server: dãy tủ, LED nhấp nháy, quạt, màn LIVE lớn | 480×270 (+ lớp rộng 640) | LED 4f, quạt 3f | nền + xanh Da Ego + cam | S26 | Màn LIVE là ô trống cho code |
 | BG-03 | Bàn Founder gần: bàn gỗ, tờ luật chơi, đèn bàn | 480×270 | đèn hơi nhấp 2f | nền + cam + vàng | S05 | Chỗ đặt UI-02 |
-| BG-04 | Văn phòng ALPHA CAPITAL (ngày / tối / tối ban đêm); phòng nhỏ có bàn ba robot | 480×270 ×3 biến thể | đèn 2f | nền + cam | S03, S04, S24 | Cửa sổ nhìn ra tháp xa |
+| BG-04 | Văn phòng DA EGO CAPITAL (ngày / tối / tối ban đêm); phòng nhỏ có bàn ba robot | 480×270 ×3 biến thể | đèn 2f | nền + cam | S03, S04, S24 | Cửa sổ nhìn ra tháp xa |
 | BG-07 | Nhà máy 5 trạm (Data/Clean/Signal/Portfolio/Report) có băng chuyền và màn lớn | 640×270 cuộn ngang | băng chuyền 4f, trạm sáng 3f | thép + xanh + cam | S13, S14 | Màn lớn = ô trống cho CHART-01 |
 | BG-08 | Phòng kiểm toán đèn đỏ: bàn soi, khung diff, đèn quay | 480×270 | đèn quét 6f | nền + đỏ (hạn chế) | S16, S17 | Đỏ chỉ cho lỗi |
 | BG-09 | Két sắt lớn, bánh xe quay số, tường có bộ đếm | 480×270 + cận 160×160 | quay số 6f, cửa đóng 4f | thép + vàng + cam | S18 | Hash do code khắc lên cửa |
@@ -70,9 +70,9 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 | BG-15 | Thư viện điều tra + bảng ghim chỉ đỏ | 480×270 | sách bay 4f, chỉ nối 6f | nền + đỏ chỉ + vàng | S09 | Ô trống 48×32 cho UI-13 |
 | BG-16 | Mỏ dữ liệu trong tháp Two Sigma, băng chuyền khối dữ liệu | 480×270 | băng chuyền 6f | nền + ramp Two Sigma | S12 | Logo chỉ ở tháp ngoài |
 | BG-17 | Phòng điều khiển Citadel, 5–6 màn nhỏ trừu tượng, người gác ở giữa | 480×270 | màn nhấp 4f, đèn đỏ quét 6f | nền + ramp Citadel + đỏ | S15 | Màn hình không có số thật |
-| BG-18 | Toàn cảnh thành phố đêm: ba tháp lớn nền xa và phòng nhỏ ALPHA CAPITAL sáng đèn | 480×270 + zoom-out | đèn 4f | nền + ramp quỹ mờ + cam | S25 | Tháp xa là khối màu, không logo |
+| BG-18 | Toàn cảnh thành phố đêm: ba tháp lớn nền xa và phòng nhỏ DA EGO CAPITAL sáng đèn | 480×270 + zoom-out | đèn 4f | nền + ramp quỹ mờ + cam | S25 | Tháp xa là khối màu, không logo |
 | BG-19 | Mặt cắt trong tháp: nhiều tầng đầy người, bảng đen kín ký hiệu toán | 480×540 (cuộn dọc) | người viết 4f | nền + vàng | S02 | Không chữ số trên bảng |
-| BG-20 | Tòa ALPHA CAPITAL cắt ngang 3 tầng như nhà búp bê | 480×360 (cuộn dọc) | mini làm việc 6f | nền + màu khối | S07 | Biển khối là ô trống chữ; tầng 3 có nút đỏ có nắp |
+| BG-20 | Tòa DA EGO CAPITAL cắt ngang 3 tầng như nhà búp bê | 480×360 (cuộn dọc) | mini làm việc 6f | nền + màu khối | S07 | Biển khối là ô trống chữ; tầng 3 có nút đỏ có nắp |
 | BG-21 | Đỉnh núi trong mây + bục xếp hạng 5 bậc | 480×270 | mây tan 12f | nền + xám + màu quỹ | S23 | Cờ cắm lần lượt |
 | BG-22 / 23 / 24 | Ba tháp quỹ riêng (Renaissance / Citadel / Two Sigma) | 96×220 mỗi tháp | đèn tắt/bật 6f, cửa sổ nhấp 4f | ramp từng quỹ từ logo | S01, S12, S15 | Biển logo: ô giữ chỗ 40×16 ở mặt tiền; xuất bản "có logo" và "không logo" |
 
@@ -85,7 +85,7 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 | UI-03 | Ống khí nén + cuộn giấy | 160×200 | phong bì chạy 6f | S08 | |
 | UI-04 | Khung diff code (đỏ/xanh) | 200×120 | 1f + nhãn dán 3f | S13, S16 | Code thật do dựng thêm |
 | UI-05 | Bảng metrics 2–4 cột | 220×110 | hiện từng dòng 6f | S14, S17, S24 | Số là `{KEY}` |
-| UI-06 | Bảng kiểm 3 quỹ + dấu ✅ ⚠️ ❌; bản "13F — CÁI BÓNG" ba dòng gạch đỏ | 200×100 ×2 | dấu đóng 4f | S09 (13F), S11 | Màu quỹ theo logo; không robot Alpha trong khung |
+| UI-06 | Bảng kiểm 3 quỹ + dấu ✅ ⚠️ ❌; bản "13F — CÁI BÓNG" ba dòng gạch đỏ | 200×100 ×2 | dấu đóng 4f | S09 (13F), S11 | Màu quỹ theo logo; không robot Da Ego trong khung |
 | UI-07 | Bục xếp hạng 5 bậc + cờ | 200×100 | cờ cắm 4f | S23 | Ô trống tên |
 | UI-08 | Thẻ quiz A/B: 2 ô lớn + ô giữa "?" + đồng hồ đếm lùi | 480×270 | nhấp 4f, đếm 5 nhịp | S18b, S24 | Biến thể tô sáng cho 4 đáp án |
 | UI-09 | Nhãn "DỮ LIỆU LỊCH SỬ · VỐN GIẢ LẬP · BACKTEST" góc dưới trái | 200×12 | 1f | S05, S13, S14, S18–S24 | Cam `#ff914d` chữ nền tối |
@@ -114,8 +114,8 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 CSV thật từ `results/*.csv`, style pixel, nhãn ≥44px trên 1080p, trục/đơn vị rõ, số là `{KEY}`.
 
-- **CHART-01** equity giai đoạn học (Alpha xanh `#00FF88`, S&P xám). Cảnh S14.
-- **CHART-02** giai đoạn thi: 5 đường (Alpha xanh, ba bóng màu quỹ, S&P xám) + vùng drawdown đỏ; render thành địa hình của BG-11. Cảnh S20–S23.
+- **CHART-01** equity giai đoạn học (Da Ego xanh `#00FF88`, S&P xám). Cảnh S14.
+- **CHART-02** giai đoạn thi: 5 đường (Da Ego xanh, ba bóng màu quỹ, S&P xám) + vùng drawdown đỏ; render thành địa hình của BG-11. Cảnh S20–S23.
 - **CHART-03** đóng góp nhóm vốn hóa lớn (dữ liệu có nguồn). Cảnh S22.
 - **CHART-04** scatter rủi ro/lợi suất cho bảng cuối. Cảnh S24.
 - **CHART-05** lớp mốc "theo báo chí": điểm kim cương tách riêng khỏi đường backtest, icon `?` cho nguồn ẩn danh, chú thích "khác phạm vi, khác cách tính". Cảnh S20–S22.
@@ -127,10 +127,10 @@ CSV thật từ `results/*.csv`, style pixel, nhãn ≥44px trên 1080p, trục/
 
 ### 3.7 Thumbnail (THUMB-)
 
-Lưới 320×180 ×4 = 1280×720, chữ ≤4 từ, chữ do lớp dựng thêm (Codex vẽ nền và nhân vật). Được dùng logo quỹ khi bố cục là đối đầu "AI vs …" có dấu hỏi, logo nằm trên tháp hoặc phía đối thủ, không chung khung kiểu đối tác với ALPHA CAPITAL. Không chữ khẳng định "AI thắng quỹ", không hứa kết quả.
+Lưới 320×180 ×4 = 1280×720, chữ ≤4 từ, chữ do lớp dựng thêm (Codex vẽ nền và nhân vật). Được dùng logo quỹ khi bố cục là đối đầu "AI vs …" có dấu hỏi, logo nằm trên tháp hoặc phía đối thủ, không chung khung kiểu đối tác với DA EGO CAPITAL. Không chữ khẳng định "AI thắng quỹ", không hứa kết quả.
 
-- **THUMB-01 "Ba tháp, một căn phòng":** mascot to bên trái nhìn lên; ba tháp màu quỹ sau lưng, logo trên mặt tiền tháp (bản pixel hóa); căn phòng nhỏ sáng đèn xanh Alpha ở phía đối diện, không logo. Chữ gợi ý: "AI VS 3 QUỸ?"
-- **THUMB-02 "Biểu đồ trước vực":** mascot nhíu mày nhìn chart, đường xanh Alpha lao xuống vực đỏ giữa ba đường màu quỹ (không logo trên đường); robot Risk Manager giơ nút STOP phía sau. Chữ gợi ý: "AI BỊ DỪNG?"
+- **THUMB-01 "Ba tháp, một căn phòng":** mascot to bên trái nhìn lên; ba tháp màu quỹ sau lưng, logo trên mặt tiền tháp (bản pixel hóa); căn phòng nhỏ sáng đèn xanh Da Ego ở phía đối diện, không logo. Chữ gợi ý: "AI VS 3 QUỸ?"
+- **THUMB-02 "Biểu đồ trước vực":** mascot nhíu mày nhìn chart, đường xanh Da Ego lao xuống vực đỏ giữa ba đường màu quỹ (không logo trên đường); robot Risk Manager giơ nút STOP phía sau. Chữ gợi ý: "AI BỊ DỪNG?"
 - **THUMB-03 "Két sắt và 60 robot":** mascot khóa két, đội robot mini xếp hàng sau; hash khắc cửa; cờ logo ba quỹ nhỏ trên đỉnh ba tháp ở nền xa. Chữ gợi ý: "{SO_AGENT} AI. 1 QUỸ." (số điền bằng code).
 
 ## 4. Giao nộp

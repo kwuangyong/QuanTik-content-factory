@@ -9,8 +9,8 @@ Kết luận: **ĐẠT có điều kiện.** Writer dùng R1, R2, R3 với các 
 4. **Ba câu trung thực về 13F phải nói** (R2): chỉ long cổ phiếu Mỹ, ảnh chụp cuối quý trễ tới 45 ngày, không short; quỹ quant đổi danh mục liên tục nên bản sao ≠ quỹ thật; kết quả là backtest.
 5. **Không dùng** con số 24,3% (Schroeder & Posch) — chưa kiểm chứng. Không dùng chuyện tranh chấp Two Sigma (lạc đề).
 6. **Dùng được để kể chuyện:** Medallion đóng với tiền ngoài từ 1993 (R1); Medallion 2020 +76% theo Institutional Investor — đặt cạnh RIEF 2020 âm (nhưng R1 ghi hai nguồn RIEF lệch → chỉ nói "quỹ mở cho người ngoài lại lỗ" nếu xác minh; nếu không, bỏ).
-7. **Brand:** nền `#080d0b`, cam QuanTik `#ff914d` cho UI/thẻ cuối, xanh Alpha `#00FF88`, xám S&P `#8A8A84`, đỏ lỗi `#FF3B3B`; 3 quỹ theo màu logo thật. Long-form 16:9 lưới 480×270 ×4. Số: IBM Plex Mono. Mascot: `.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png`.
-8. **Logo quỹ:** chủ kênh đã quyết định dùng (pixel hóa hoặc ảnh gốc trong khung). Giữ điều kiện: chỉ để nhận diện, không đặt cạnh Alpha Capital, thẻ cuối có câu không liên kết. Logo hãng AI: không dùng.
+7. **Brand:** nền `#080d0b`, cam QuanTik `#ff914d` cho UI/thẻ cuối, xanh Da Ego `#00FF88`, xám S&P `#8A8A84`, đỏ lỗi `#FF3B3B`; 3 quỹ theo màu logo thật. Long-form 16:9 lưới 480×270 ×4. Số: IBM Plex Mono. Mascot: `.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png`.
+8. **Logo quỹ:** chủ kênh đã quyết định dùng (pixel hóa hoặc ảnh gốc trong khung). Giữ điều kiện: chỉ để nhận diện, không đặt cạnh Da Ego Capital, thẻ cuối có câu không liên kết. Logo hãng AI: không dùng.
 9. **Tổ chức:** 3 khối × 20 agent theo `org-chart.md`. Không bịa memo; chỗ trích memo = `[TRÍCH LOG: ...]`.
 10. **Giữ chân (R3):** chapter tên gợi tò mò; re-hook ~mỗi 45s; pattern interrupt mỗi 2–3 phút (đổi bối cảnh pixel, im lặng, cận mascot); open loop "AI đã đọc về tương lai" đóng ở Act 6; thất bại/đảo chiều giữa video (gate rủi ro).
 11. Cụm cấm và câu miễn trừ theo R3 + `brand/compliance.md`.

@@ -1,4 +1,4 @@
-# ALPHA CAPITAL — Sơ đồ tổ chức AI (60 agent)
+# DA EGO CAPITAL — Sơ đồ tổ chức AI (60 agent)
 
 Founder (chủ kênh) = CEO. Ba "công ty con" do ba model vận hành, mỗi khối ~20 agent. Mỗi khối có **1 agent trưởng (orchestrator)** nhận việc từ CEO, chia việc cho agent con, gom kết quả. Các khối chỉ nói chuyện với nhau qua **bản ghi nhớ (memo)** do agent trưởng gửi. Mọi memo được log nguyên văn.
 
