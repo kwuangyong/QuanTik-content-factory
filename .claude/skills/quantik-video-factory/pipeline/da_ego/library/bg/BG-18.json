@@ -1,0 +1,70 @@
+{
+  "id": "BG-18",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 222,
+  "layers": [
+    {
+      "name": "midnight",
+      "file": "BG-18-midnight.png",
+      "scroll": 0.08,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "riverbank",
+      "file": "BG-18-riverbank.png",
+      "scroll": 0.22,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "towers",
+      "file": "BG-18-towers.png",
+      "scroll": 0.42,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "water",
+      "file": "BG-18-water.png",
+      "scroll": 0.65,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "roof",
+      "file": "BG-18-roof.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-18-motion.png",
+      "scroll": 0.65,
+      "frames": 6,
+      "hold": 3
+    }
+  ],
+  "slots": {},
+  "fps": 30,
+  "scale": 4,
+  "window": [
+    319,
+    134,
+    153,
+    88
+  ],
+  "window_floor_y": 222,
+  "cast": [
+    [
+      "CH-01",
+      420,
+      222
+    ]
+  ],
+  "variant": "window"
+}

@@ -1,0 +1,83 @@
+{
+  "id": "BG-04-lamp",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "sky",
+      "file": "BG-04-lamp-sky.png",
+      "scroll": 0.12,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "district",
+      "file": "BG-04-lamp-district.png",
+      "scroll": 0.36,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "loft",
+      "file": "BG-04-lamp-loft.png",
+      "scroll": 0.84,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "furniture",
+      "file": "BG-04-lamp-furniture.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-04-lamp-motion.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "capital": [
+      182,
+      82,
+      116,
+      56
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [
+    [
+      "CH-01",
+      86,
+      232
+    ],
+    [
+      "CH-02",
+      149,
+      202
+    ],
+    [
+      "CH-03",
+      232,
+      232
+    ],
+    [
+      "CH-04",
+      310,
+      203
+    ],
+    [
+      "CH-15",
+      401,
+      232
+    ]
+  ],
+  "variant": "lamp"
+}

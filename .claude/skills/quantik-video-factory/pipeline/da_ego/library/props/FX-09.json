@@ -1,0 +1,14 @@
+{
+  "name": "FX-09",
+  "cell": [
+    16,
+    12
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 4,
+  "fps": 10,
+  "image": "FX-09.png"
+}

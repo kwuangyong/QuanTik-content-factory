@@ -1,0 +1,14 @@
+{
+  "name": "desk",
+  "cell": [
+    337,
+    51
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "desk.png"
+}

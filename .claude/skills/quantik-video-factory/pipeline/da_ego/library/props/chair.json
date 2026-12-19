@@ -1,0 +1,14 @@
+{
+  "name": "chair",
+  "cell": [
+    39,
+    61
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "chair.png"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tube",
+  "cell": [
+    16,
+    96
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "tube.png"
+}

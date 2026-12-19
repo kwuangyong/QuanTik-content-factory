@@ -1,0 +1,14 @@
+{
+  "name": "cube",
+  "cell": [
+    18,
+    20
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 6,
+  "fps": 10,
+  "image": "cube.png"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "BG-15",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "stacks",
+      "file": "BG-15-stacks.png",
+      "scroll": 0.35,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "cork",
+      "file": "BG-15-cork.png",
+      "scroll": 0.78,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "joinery",
+      "file": "BG-15-joinery.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "dust",
+      "file": "BG-15-dust.png",
+      "scroll": 0.9,
+      "frames": 6,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "medallion": [
+      306,
+      105,
+      47,
+      35
+    ],
+    "strategy": [
+      108,
+      27,
+      263,
+      140
+    ]
+  },
+  "fps": 30,
+  "scale": 4
+}

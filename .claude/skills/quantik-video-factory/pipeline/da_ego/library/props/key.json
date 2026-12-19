@@ -1,0 +1,14 @@
+{
+  "name": "key",
+  "cell": [
+    24,
+    12
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "key.png"
+}

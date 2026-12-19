@@ -1,0 +1,14 @@
+{
+  "name": "lamp",
+  "cell": [
+    55,
+    54
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "lamp.png"
+}

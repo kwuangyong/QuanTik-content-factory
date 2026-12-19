@@ -1,0 +1,14 @@
+{
+  "name": "FX-05-fog",
+  "cell": [
+    480,
+    270
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 6,
+  "fps": 10,
+  "image": "FX-05-fog.png"
+}

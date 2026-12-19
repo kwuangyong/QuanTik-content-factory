@@ -1,0 +1,61 @@
+{
+  "id": "BG-07",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "wall",
+      "file": "BG-07-wall.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "conduits",
+      "file": "BG-07-conduits.png",
+      "scroll": 0.62,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "machines",
+      "file": "BG-07-machines.png",
+      "scroll": 0.86,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "runway",
+      "file": "BG-07-runway.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-07-motion.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "CHART-01": [
+      44,
+      37,
+      213,
+      83
+    ],
+    "code": [
+      286,
+      37,
+      149,
+      83
+    ]
+  },
+  "fps": 30,
+  "scale": 4
+}

@@ -1,0 +1,68 @@
+{
+  "id": "BG-11",
+  "size": [
+    1440,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "alpine",
+      "file": "BG-11-alpine.png",
+      "scroll": 0.32,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "forest",
+      "file": "BG-11-forest.png",
+      "scroll": 0.63,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "lanes",
+      "file": "BG-11-lanes.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "course",
+      "file": "BG-11-course.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "mist",
+      "file": "BG-11-mist.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3
+    },
+    {
+      "name": "sample-hud",
+      "file": "BG-11-sample-hud.png",
+      "scroll": 0,
+      "frames": 1,
+      "hold": 3
+    }
+  ],
+  "slots": {},
+  "fps": 30,
+  "scale": 4,
+  "heightmap": "BG-11-heightmap.json",
+  "source": "example.csv",
+  "label": "DỮ LIỆU MẪU",
+  "sample": true,
+  "lanes": {
+    "CH-13": "DE",
+    "CH-10": "REN",
+    "CH-11": "CIT",
+    "CH-12": "TS",
+    "CH-06": "SP500"
+  },
+  "foot_rule": "lanes[actor][world_x]",
+  "month_width": 480
+}

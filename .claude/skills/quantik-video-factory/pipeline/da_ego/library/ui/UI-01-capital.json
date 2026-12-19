@@ -1,0 +1,11 @@
+{
+  "id": "UI-01-capital",
+  "image": "UI-01-capital.png",
+  "size": [
+    116,
+    56
+  ],
+  "slots": {},
+  "key": "VON_BAN_DAU",
+  "default_usd": 1000000
+}

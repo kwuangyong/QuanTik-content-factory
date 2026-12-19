@@ -1,0 +1,14 @@
+{
+  "name": "binoculars",
+  "cell": [
+    26,
+    16
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "binoculars.png"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "memo",
+  "cell": [
+    18,
+    12
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "memo.png"
+}

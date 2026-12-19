@@ -1,0 +1,64 @@
+{
+  "id": "BG-18-wide",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 222,
+  "layers": [
+    {
+      "name": "midnight",
+      "file": "BG-18-wide-midnight.png",
+      "scroll": 0.08,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "riverbank",
+      "file": "BG-18-wide-riverbank.png",
+      "scroll": 0.22,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "towers",
+      "file": "BG-18-wide-towers.png",
+      "scroll": 0.42,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "water",
+      "file": "BG-18-wide-water.png",
+      "scroll": 0.65,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "roof",
+      "file": "BG-18-wide-roof.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-18-wide-motion.png",
+      "scroll": 0.65,
+      "frames": 6,
+      "hold": 3
+    }
+  ],
+  "slots": {},
+  "fps": 30,
+  "scale": 4,
+  "window": [
+    363,
+    183,
+    84,
+    39
+  ],
+  "window_floor_y": 222,
+  "cast": [],
+  "variant": "wide"
+}
