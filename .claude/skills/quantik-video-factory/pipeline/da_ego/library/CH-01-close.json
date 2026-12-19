@@ -1,0 +1,80 @@
+{
+  "name": "CH-01-close",
+  "image": "CH-01-close.png",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    64
+  ],
+  "fps": 10,
+  "video_fps": 30,
+  "hold": 3,
+  "clips": {
+    "glance": {
+      "row": 0,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "doubt": {
+      "row": 1,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "surprise": {
+      "row": 2,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "tilt": {
+      "row": 3,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "signs": {
+      "row": 4,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "sigh": {
+      "row": 5,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "shrug": {
+      "row": 6,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    }
+  }
+}

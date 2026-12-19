@@ -1,0 +1,89 @@
+{
+  "name": "CH-13",
+  "image": "CH-13.png",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    56
+  ],
+  "fps": 10,
+  "video_fps": 30,
+  "hold": 3,
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "start": {
+      "row": 1,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "run": {
+      "row": 2,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        2,
+        0
+      ]
+    },
+    "climb": {
+      "row": 3,
+      "frames": 8,
+      "fps": 10,
+      "advance": [
+        2,
+        -1
+      ]
+    },
+    "fall": {
+      "row": 4,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "tired": {
+      "row": 5,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "podium": {
+      "row": 6,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "cheer": {
+      "row": 7,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "CH-03",
+  "image": "CH-03.png",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    56
+  ],
+  "fps": 10,
+  "video_fps": 30,
+  "hold": 3,
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "walk": {
+      "row": 1,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        2,
+        0
+      ]
+    },
+    "talk": {
+      "row": 2,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "react": {
+      "row": 3,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "boot": {
+      "row": 4,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "type4": {
+      "row": 5,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "data": {
+      "row": 6,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "cheer": {
+      "row": 7,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "bow": {
+      "row": 8,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    }
+  }
+}
