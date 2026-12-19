@@ -63,7 +63,7 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 | BG-08 | Phòng kiểm toán đèn đỏ: bàn soi, khung diff, đèn quay | 480×270 | đèn quét 6f | nền + đỏ (hạn chế) | S16, S17 | Đỏ chỉ cho lỗi |
 | BG-09 | Két sắt lớn, bánh xe quay số, tường có bộ đếm | 480×270 + cận 160×160 | quay số 6f, cửa đóng 4f | thép + vàng + cam | S18 | Hash do code khắc lên cửa |
 | BG-10 | Cổng thời gian: vòm đá, lịch lật | 480×270 | lịch lật 8f | nền + cam | S19 | Chữ lịch là ô trống |
-| BG-11 | Dãy núi equity, track 5 làn: 3 biến thể thời tiết (nắng / bão / tuyết) + bình minh | 960×270 cuộn ngang ×4 | mưa/sét/tuyết 4–6f | nền + xám + đỏ (vực) + màu quỹ | S19–S23 | Đường núi lấy từ CHART-02; làn 5 màu; có biển "LÃI SUẤT ↑" |
+| BG-11 | Dãy núi equity, track 5 làn: đủ bộ thời tiết (nắng / mưa / bão / sương / tuyết) để ghép theo sự kiện thật của 3 tháng thi, chọn sau khi có dữ liệu | 960×270 cuộn ngang ×4 | mưa/sét/tuyết 4–6f | nền + xám + đỏ (vực) + màu quỹ | S19–S23 | Đường núi lấy từ CHART-02; làn 5 màu; có biển "LÃI SUẤT ↑" |
 | BG-12 | Thành phố tài chính đêm, 3 tháp cao (bản sương + bản bình minh) | 480×270 ×2 | đèn tầng 6f, máy bay 4f | nền + 3 ramp quỹ | S01 | Thứ tự trái→phải: Renaissance, Citadel, Two Sigma |
 | BG-13 | Chân tháp: đường phố, người qua đường, sương | 480×270 | người đi 6f | nền | S01, S04 | Mascot quay lưng đứng đây |
 | BG-14 | Cửa tháp lớn đóng, ổ khóa, camera an ninh, rèm cửa sổ | 480×270 | camera quay 6f, rèm 6f | thép + nền | S04 | Không logo (cố ý) |
@@ -105,6 +105,7 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 | FX-03 | Mưa giấy: hồ sơ 13F, sách, bài báo, tin tuyển dụng | mỗi loại 24×32 | xoay 3f | S04 |
 | FX-04 | Ẩn dụ chiến lược: dây chun kéo chấm giá rồi bật về (mặc định; chờ log để xác nhận) | 200×120 | căng/chùng 8f | S10 |
 | FX-05 | Thời tiết: mưa, sét, tuyết, sương, bão | overlay 480×270 | 4–6f | S20–S22, S01 |
+| FX-06 | Phong bì "13F" rơi + bóng đen biến hình (đổi dáng) | 32×32 + 48×48 | 6f | S21 |
 | FX-06 | Bloom LED/đèn tòa nhà | sprite 8×8 | 3f | toàn tập |
 | FX-07 | Hạt tiền xu | 8×8 | 4f | S14 (nhánh đẹp), S23 |
 | FX-08 | Flash trắng chụp ảnh + con dấu đóng "cộp" | 480×270 / 48×48 | 2f / 4f | S05, S11 |

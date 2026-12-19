@@ -24,7 +24,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 | 1:15 | Cái tên không ai được góp vốn |
 | 2:20 | Mỏ dữ liệu và lần chạy đầu tiên |
 | 3:15 | Kẻ có quyền nói "dừng" |
-| 4:30 | Năm tay đua, một vực thẳm |
+| 4:30 | Năm tay đua, chín mươi ngày |
 | 6:30 | Bóng hay người thật? |
 
 ---
@@ -46,7 +46,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > Và đây không phải ba nhân viên, mà là ba công ty con, {SO_AGENT} agent. GPT lo nghiên cứu, Claude lo kỹ thuật, Gemini lo rủi ro, khối duy nhất có quyền bấm dừng cả quỹ.
 
 ### [S08] 1:03–1:15 — open loop
-> Tôi chỉ chuyển tin nhắn. Và có một điều mà chính ba AI cũng biết: chúng đã đọc về những năm tôi sắp dùng để kiểm tra chúng.
+> Tôi chỉ chuyển tin nhắn. Và tôi đặt một cái bẫy: ba AI đã đọc gần hết lịch sử thị trường, nên bài thi sẽ là ba tháng gần nhất, những ngày mà chưa AI nào kịp đọc.
 
 ## CHAPTER 2 — Cái tên không ai được góp vốn (1:15–2:20)
 
@@ -89,36 +89,36 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 ### [S18b] 4:20–4:30 — RE-HOOK A/B (giữa video, trước cuộc đua)
 > Trước khi xuất phát, chốt đáp án đi. Bạn đoán AI thắng được mấy quỹ: không quỹ nào, hay cả ba? Giữ câu trả lời đó, tôi sẽ hỏi lại ở bảng xếp hạng.
 
-## CHAPTER 5 — Năm tay đua, một vực thẳm (4:30–6:30)
+## CHAPTER 5 — Năm tay đua, chín mươi ngày (4:30–6:30)
 
 ### [S19] 4:30–4:50
-> Giờ là bài thi thật. Năm tay đua cùng xuất phát: Da Ego Capital, ba cái bóng, và S&P 500 làm vạch tham chiếu. [13F-3] Mọi thứ trên màn hình là backtest trên dữ liệu lịch sử, với vốn giả lập. Nó cho biết chuyện gì đã xảy ra, không hứa chuyện gì sẽ xảy ra.
+> Giờ là bài thi thật: ba tháng gần nhất, từ {OOS_START} đến {OOS_END}. Năm tay đua cùng xuất phát: Da Ego Capital, ba cái bóng, và S&P 500 làm vạch tham chiếu. [13F-3] Đây là kiểm tra trên dữ liệu thật của thị trường, với vốn giả lập. Nó cho biết chuyện gì đã xảy ra, không hứa chuyện gì sẽ xảy ra.
 
 ### [S20] 4:50–5:30
-> Tháng ba, COVID. Da Ego Capital rơi {FUND_COVID_DD}, S&P 500 rơi {SPY_COVID_DD}; ba cái bóng nằm trên chart. Báo chí nói Medallion năm đó tăng {PRESS_REN_2020}. Hai con số này không so thẳng được: khác phạm vi, khác cách tính. Tôi đặt cạnh nhau để bạn thấy khoảng cách giữa cái bóng và người thật.
+> Tháng thứ nhất. [SỰ KIỆN THỊ TRƯỜNG THẬT THÁNG 1 · ≤20 âm tiết, có nguồn]. Da Ego Capital {FUND_M1}, S&P 500 {SPY_M1}; ba cái bóng nằm trên chart. [TRÍCH LOG: phản ứng thật của khối rủi ro trong tháng này, nếu có · ≤16 âm tiết].
 
 ### [S21] 5:30–5:55
-> Năm lạm phát, cổ phiếu và trái phiếu cùng giảm. Da Ego Capital {FUND_2022}; cái bóng khá nhất {BONG_TOT_2022}, kém nhất {BONG_XAU_2022}. Báo chí cũng có một con số cho quỹ Wellington của Citadel năm đó, nhưng nguồn ẩn danh, nên tôi để trên chart kèm một dấu hỏi.
+> Tháng thứ hai, và một cú xoay bất ngờ. Giữa cuộc đua, ba quỹ nộp hồ sơ quý mới, nên cả ba cái bóng đổi hình ngay trên đường chạy. Da Ego Capital {FUND_M2}; cái bóng khá nhất {BONG_TOT_M2}, kém nhất {BONG_XAU_M2}.
 
 ### [S22] 5:55–6:15
-> Hai năm cuối, làn sóng AI kéo cả chỉ số. [TRÍCH LOG: hành vi thật của danh mục Da Ego Capital · ≤16 âm tiết]. Da Ego Capital {FUND_2023}, rồi {FUND_2024}; S&P 500 cùng kỳ {SPY_2024}. Các con số báo chí còn lại nằm trên chart.
+> Tháng cuối. [SỰ KIỆN THỊ TRƯỜNG THẬT THÁNG 3 · ≤16 âm tiết, có nguồn]. [TRÍCH LOG: hành vi thật của danh mục Da Ego Capital · ≤16 âm tiết]. Da Ego Capital {FUND_M3}, S&P 500 {SPY_M3}.
 
 ### [S23] 6:15–6:30
-> Sau năm năm, bảng xếp hạng. Hạng năm: {RANK_5}. Hạng tư: {RANK_4}. Hạng ba: {RANK_3}. Hạng nhì: {RANK_2}. (beat) Hạng nhất: {RANK_1}. Da Ego Capital đứng hạng {FUND_RANK}, với {FUND_FINAL_VALUE}.
+> Sau chín mươi ngày, bảng xếp hạng. Hạng năm: {RANK_5}. Hạng tư: {RANK_4}. Hạng ba: {RANK_3}. Hạng nhì: {RANK_2}. (beat) Hạng nhất: {RANK_1}. Da Ego Capital đứng hạng {FUND_RANK}, với {FUND_FINAL_VALUE}.
 
 ## CHAPTER 6 — Bóng hay người thật? (6:30–7:30)
 
 ### [S24] 6:30–6:55 — bốn nhánh, đọc đúng một nhánh
-> [A — thắng cả 3 bản sao] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: cả ba cái bóng, không phải cả ba quỹ. Da Ego Capital {FUND_CAGR} mỗi năm, trên {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng nhìn beta {BETA}, alpha {ALPHA}, khoảng tin cậy {ALPHA_CI}. Nếu khoảng đó chứa số không, tôi chưa phân biệt được tài năng với may mắn.
+> [A — thắng cả 3 bản sao] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: cả ba cái bóng, không phải cả ba quỹ. Da Ego Capital {FUND_CAGR} mỗi năm, trên {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng nhìn beta {BETA}, alpha {ALPHA}, khoảng tin cậy {ALPHA_CI}. Nhưng ba tháng là quá ngắn: khoảng tin cậy {ALPHA_CI} cho thấy tôi chưa phân biệt được tài năng với may mắn.
 > [A2 — thắng một phần] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án nằm giữa. Da Ego Capital thắng {SO_BONG_THANG} trong ba cái bóng: {BONG_THANG}, và thua {BONG_THUA}. [TRÍCH LOG: lý do khối rủi ro nêu cho khác biệt đó · ≤20 âm tiết]. Một nửa chiến thắng vẫn chưa phải chiến thắng.
 > [B — thua cả 3] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: không quỹ nào. Cả ba cái bóng đứng trên Da Ego Capital: {FUND_CAGR} so với {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nghe thất vọng, nhưng ba AI đã làm được điều khó hơn: tự tìm ra lỗi của chính mình. Tìm lỗi chưa phải tìm ra alpha.
 > [C — lời ít hơn, drawdown thấp nhất] Nhớ câu hỏi trước giờ xuất phát chứ? Đáp án: không đơn giản. Da Ego Capital lời ít hơn: {FUND_CAGR} so với {REN_CAGR}, {CIT_CAGR}, {TS_CAGR}. Nhưng đợt sụt sâu nhất chỉ {FUND_MAX_DD}, thấp nhất bảng. Có phải thua không? Tùy bạn đo bằng cái gì.
 
 ### [S25] 6:55–7:15
-> Thứ AI copy được là phần đã công khai. Thứ nó không có: dữ liệu riêng, hạ tầng, con người chịu trách nhiệm khi sai. AI dựng được bộ não của một quỹ. Chưa phải một quỹ. Còn câu hỏi tôi treo từ phút đầu, nó có biết trước đề không? [TRÍCH LOG: kết luận nguyên văn của kiểm toán viên nhiễm dữ liệu · ≤18 âm tiết]. Tôi không thể chứng minh là không.
+> Thứ AI copy được là phần đã công khai. Thứ nó không có: dữ liệu riêng, hạ tầng, con người chịu trách nhiệm khi sai. AI dựng được bộ não của một quỹ. Chưa phải một quỹ. Lần này ít nhất tôi chắc một điều: nó không thể biết trước đề, vì đề ra sau khi nó học xong. Nhưng ba tháng chưa đủ để gọi là kỹ năng.
 
 ### [S26] 7:15–7:30
-> Có một bài kiểm tra không AI nào gian lận được: tương lai thật. Tập sau, {SO_NGAY_LIVE} ngày chạy trực tiếp, bằng tiền giả lập. Bạn nghĩ bản sao này sống sót không?
+> Có một bài kiểm tra không AI nào gian lận được: tương lai thật. Ba tháng vừa rồi đã là tương lai đối với nó. Tập sau, tôi để nó chạy tiếp {SO_NGAY_LIVE} ngày, tính từng ngày, bằng tiền giả lập. Bạn nghĩ bản sao này sống sót không?
 
 ## THẺ CUỐI (hiện 7:25–7:30 và trong mô tả)
 
@@ -133,7 +133,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 - Không dùng: 24,3%; tranh chấp Two Sigma; RIEF; ngưỡng 100 triệu 13F (chưa xác minh còn hiện hành); chủ kênh chốt giữ "hàng ngàn tiến sĩ" (xem mục Comment ghim).
 - Quiz A/B ở S18b; re-hook nhẹ (không phải quiz) ở cuối S11.
 - Cụm cấm: đã rà theo danh sách compliance, không có. "Đánh bại" chỉ xuất hiện trong hook (câu hỏi). Caption/thumbnail không được viết "AI thắng quỹ".
-- Số năm cụ thể (2020…) không đọc trong lời, lấy qua "COVID", "năm lạm phát", {OOS_*}.
+- Giai đoạn thi = 3 tháng gần nhất {OOS_START}–{OOS_END} (chủ kênh chốt, bỏ COVID/2020–2024). {OOS_START} phải sau mốc dữ liệu huấn luyện của cả ba model (ghi mốc và nguồn vào bảng facts).
 
 ## Nguồn (key → giá trị trong R1 → URL)
 
@@ -141,7 +141,7 @@ Giá trị chỉ để người duyệt đối chiếu; code điền số vào v
 
 | Key | Giá trị (R1) | Tin cậy | URL |
 |---|---|---|---|
-| {PRESS_REN_2020} | Medallion 2020 tăng 76%, theo Institutional Investor | Trung bình (một nguồn, chưa xác nhận ngày đăng) | https://institutionalinvestor.com/article/b1q3fndg77d0tg/Renaissance-s-Medallion-Fund-Surged-76-in-2020-But-Funds-Open-to-Outsiders-Tanked |
+| ~~{PRESS_REN_2020}~~ (không dùng sau khi đổi giai đoạn) | Medallion 2020 tăng 76%, theo Institutional Investor | Trung bình (một nguồn, chưa xác nhận ngày đăng) | https://institutionalinvestor.com/article/b1q3fndg77d0tg/Renaissance-s-Medallion-Fund-Surged-76-in-2020-But-Funds-Open-to-Outsiders-Tanked |
 | {PRESS_REN_2024} | Medallion 2024 khoảng 30%, theo Business Insider qua AlphaMaven (chỉ ghi chú, không đọc trong lời) | Thấp (thứ cấp) | https://alpha-maven.com/story/hedge-fund/quant-hedge-funds-led-by-industry-stalwarts-like-renaissance-technologies-had-a-strong-2024-business-insider |
 | {PRESS_CIT_2022} | Wellington 2022 tăng 38,1%, theo Reuters dẫn nguồn ẩn danh | Trung bình (chưa mở bài gốc) | Đoạn trích tìm kiếm; tham chiếu Fortune 2023-01-23: https://fortune.com/2023/01/23/how-ken-griffins-citadel-beat-the-rest-of-the-hedge-fund-industry-and-soared-to-a-16-billion-return-in-2022/ |
 | {PRESS_CIT_2023} | Wellington 2023 tăng 15,3%, theo Bloomberg | Cao | https://www.bloomberg.com/news/articles/2024-01-03/hedge-funds-millennium-eisler-close-out-2023-with-10-gains |

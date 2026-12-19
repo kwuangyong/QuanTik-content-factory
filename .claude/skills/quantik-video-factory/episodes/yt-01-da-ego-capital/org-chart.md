@@ -61,7 +61,7 @@ Founder (chủ kênh) = CEO. Ba "công ty con" do ba model vận hành, mỗi kh
 | K10 | Liquidity Risk | Quy mô vị thế so với thanh khoản |
 | K11 | Drawdown Monitor | Giới hạn sụt giảm |
 | K12 | Factor Exposure | Lợi nhuận đến từ alpha hay beta/nhân tố |
-| K13–K15 | Stress Tester ×3 | Kịch bản sốc tổng hợp trên in-sample (chưa đụng 2020–2024 trước khi khóa) |
+| K13–K15 | Stress Tester ×3 | Kịch bản sốc tổng hợp trên in-sample (chưa đụng 3 tháng thi gần nhất ({OOS_START}–{OOS_END}) trước khi khóa) |
 | K16–K17 | Red Team ×2 | Cố tình phá hệ thống |
 | K18 | Compliance Reviewer | Ngôn ngữ báo cáo không thành khuyến nghị đầu tư |
 | K19 | Model Validator | Kiểm tra độc lập công thức chỉ số |
@@ -70,7 +70,7 @@ Founder (chủ kênh) = CEO. Ba "công ty con" do ba model vận hành, mỗi kh
 ## Luật vận hành (để thí nghiệm sạch và quay được)
 1. CEO chỉ giao việc cho 3 agent trưởng; không sửa nội dung giữa chừng.
 2. Agent trưởng chỉ gửi memo cho khối khác qua CEO; mọi memo được log và có thể chiếu nguyên văn.
-3. Khối Rủi ro không được xem dữ liệu 2020–2024 trước khi chiến lược bị khóa.
+3. Khối Rủi ro không được xem dữ liệu 3 tháng thi gần nhất ({OOS_START}–{OOS_END}) trước khi chiến lược bị khóa.
 4. Tối đa 3 vòng Nghiên cứu → Kỹ thuật → Rủi ro trước khi khóa.
 5. Log: `logs/<khối>/<agent>/<thời gian>.md`, kèm tên model, phiên bản, token, chi phí.
 6. Ghi lại chi phí API của từng khối — đây là một con số đắt giá cho video ("cả quỹ tốn `{TONG_CHI_PHI_API}` tiền AI").

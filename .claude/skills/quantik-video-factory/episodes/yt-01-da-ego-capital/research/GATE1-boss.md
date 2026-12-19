@@ -4,7 +4,7 @@ Kết luận: **ĐẠT có điều kiện.** Writer dùng R1, R2, R3 với các 
 
 ## Quyết định bắt buộc
 1. **Hook giữ nguyên văn** theo chủ kênh (chỉ sửa "Qũy" → "Quỹ"). R1 thấy "hàng ngàn tiến sĩ" không có nguồn (Two Sigma tự báo 250+, Renaissance ~90–100) → báo chủ kênh, KHÔNG tự sửa.
-2. (Chủ kênh chốt) **Không có quiz ở phần hook/mở đầu.** Câu hỏi A/B chuyển xuống **giữa video, ngay sau khi khóa chiến lược và trước cuộc đua 2020–2024 (~4:15–4:30)**: "Bạn đoán AI thắng được mấy quỹ: không quỹ nào, hay cả ba?" — trả lời ở reveal.
+2. (Chủ kênh chốt) **Không có quiz ở phần hook/mở đầu.** Câu hỏi A/B chuyển xuống **giữa video, ngay sau khi khóa chiến lược và trước cuộc đua 3 tháng gần nhất (~4:15–4:30)**: "Bạn đoán AI thắng được mấy quỹ: không quỹ nào, hay cả ba?" — trả lời ở reveal.
 3. **Đối thủ:** 3 bản sao 13F (số do code tính) + lợi nhuận báo chí đưa tin (chỉ năm có nguồn trong R1, ghi "theo [báo]") + S&P 500 tham chiếu. Mọi số = placeholder `{key}`; số báo chí dùng key `{PRESS_<QUỸ>_<NĂM>}` và bảng nguồn ở cuối script.
 4. **Ba câu trung thực về 13F phải nói** (R2): chỉ long cổ phiếu Mỹ, ảnh chụp cuối quý trễ tới 45 ngày, không short; quỹ quant đổi danh mục liên tục nên bản sao ≠ quỹ thật; kết quả là backtest.
 5. **Không dùng** con số 24,3% (Schroeder & Posch) — chưa kiểm chứng. Không dùng chuyện tranh chấp Two Sigma (lạc đề).
@@ -17,3 +17,9 @@ Kết luận: **ĐẠT có điều kiện.** Writer dùng R1, R2, R3 với các 
 
 ## Câu hỏi trả về chủ kênh
 - "Hàng ngàn tiến sĩ": chủ kênh đã chốt GIỮ NGUYÊN (đã biết R1 không tìm thấy nguồn). Không nêu lại vấn đề này.
+
+## Thay đổi sau Gate 3 (chủ kênh chốt)
+- Bỏ COVID và giai đoạn thi 2020–2024. **Giai đoạn thi = 3 tháng gần nhất** `{OOS_START}`–`{OOS_END}`; giai đoạn học kết thúc ngay trước `{OOS_START}`.
+- `{OOS_START}` phải sau mốc dữ liệu huấn luyện của cả 3 model (ghi mốc + nguồn) → nghi vấn "AI biết trước đề" được giải, thay bằng "3 tháng quá ngắn để gọi là kỹ năng".
+- Số báo chí 2020–2024 không còn dùng trong cuộc đua. Sự kiện thị trường từng tháng: placeholder, điền sau khi có dữ liệu và nguồn.
+- Bản sao 13F: hồ sơ quý mới nộp trong cửa sổ thi → cái bóng đổi danh mục giữa đường đua (S21), dùng ngày nộp thật.
