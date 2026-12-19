@@ -1,0 +1,14 @@
+{
+  "name": "FX-03-paper",
+  "cell": [
+    40,
+    40
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 3,
+  "fps": 10,
+  "image": "FX-03-paper.png"
+}

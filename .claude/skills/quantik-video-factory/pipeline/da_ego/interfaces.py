@@ -133,3 +133,23 @@ def interfaces():
         p.text(240, 76 + j * 17, t, W if j < 4 else M, 12, "ma")
     p.text(240, 231, "Giọng đọc tổng hợp", O, 11, "ma")
     emit("UI-11", p)
+    for name, title, key, default, suffix in [
+        ("UI-03", "KỲ KIỂM TRA", "OOS_GIAI_DOAN", None, ""),
+        ("UI-12", "CHI PHÍ API", "TONG_CHI_PHI_API", None, ""),
+        ("clock-days", "THỜI GIAN", "days", 90, "NGÀY"),
+        ("clock-agents", "DA EGO CAPITAL", "agents", 80, "AGENT ONLINE"),
+    ]:
+        p = panel(172, 56, title)
+        p.box(7, 25, 158, 24, I, L)
+        if default is not None:
+            p.text(86, 29, f"{default} {suffix}", G2, 13, "ma", True)
+        emit(name, p, {"value": [8, 26, 156, 22]}, key=key, default=default)
+    p = panel(328, 82, "LOG")
+    emit(
+        "UI-14",
+        p,
+        dict(
+            agent=[52, 6, 140, 14], timestamp=[194, 6, 110, 14], quote=[10, 26, 308, 48]
+        ),
+        requires_log=True,
+    )

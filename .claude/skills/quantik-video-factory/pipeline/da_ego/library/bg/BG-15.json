@@ -9,14 +9,14 @@
     {
       "name": "stacks",
       "file": "BG-15-stacks.png",
-      "scroll": 0.35,
+      "scroll": 0.38,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "cork",
       "file": "BG-15-cork.png",
-      "scroll": 0.78,
+      "scroll": 1,
       "frames": 1,
       "hold": 3
     },
@@ -31,22 +31,22 @@
       "name": "dust",
       "file": "BG-15-dust.png",
       "scroll": 0.9,
-      "frames": 6,
+      "frames": 12,
       "hold": 3
     }
   ],
   "slots": {
-    "medallion": [
-      306,
-      105,
-      47,
-      35
-    ],
     "strategy": [
-      108,
-      27,
-      263,
-      140
+      128,
+      52,
+      227,
+      96
+    ],
+    "medallion": [
+      304,
+      98,
+      50,
+      34
     ]
   },
   "fps": 30,
