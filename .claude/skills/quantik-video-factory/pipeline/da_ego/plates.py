@@ -1,6 +1,6 @@
 """Integer-only DA EGO scenery, transparent prop masters and parallax plates."""
 
-import json, random, math
+import math, random
 from pathlib import Path
 from PIL import Image, ImageDraw
 from .build import LIB, OUT, label, proof, save
@@ -267,6 +267,27 @@ def props():
             p.oval(x, 9, 4, 4, S0, S3)
             p.dot(x - 2, 8, W)
 
+    # FX-03 sheets rotate around their centre, independent of the camera.
+    for kind, title in (
+        ("13F", "13F"),
+        ("book", ""),
+        ("paper", "PDF"),
+        ("jobs", "JOB"),
+    ):
+
+        @prop("FX-03-" + kind, 40, 40, 3)
+        def fly(p, i):
+            p.box(10, 7, 20, 26, C3 if title else F0, I)
+            if title:
+                p.text(20, 9, title, I, 9, "ma")
+                for y in range(21, 30, 3):
+                    p.line(13, y, 26 - (y % 4), y, C0)
+            else:
+                p.box(12, 8, 2, 24, C0)
+                p.box(16, 12, 11, 8, F0, Y)
+                p.line(14, 30, 28, 30, C2)
+            p.im.paste(p.im.rotate((-28, 0, 30)[i], resample=NN))
+
 
 class Scene:
     def __init__(self, name, w=480, floor=232):
@@ -313,347 +334,221 @@ class Scene:
         return composite
 
 
-def skyline(p, seed=4, far=False, bottom=210):
-    rng = random.Random(seed)
-    x = -12
-    while x < p.im.width:
-        w = rng.randrange(13, 34) if far else rng.randrange(24, 60)
-        y = bottom - rng.randrange(34, 106 if far else 91)
-        c = H2 if far else H1
-        p.box(x, y, w, bottom - y, c)
-        p.box(x, y, w // 4, bottom - y, S0 if far else H0)
-        p.box(x + 3, y - 5, w // 2, 6, c)
-        p.line(x + 5, y - 12, x + 5, y, H1)
-        p.dot(x + 5, y - 12, O)
-        for j in range(y + 3, bottom - 2, 6):
-            for u in range(x + 2, x + w - 2, 5):
-                if rng.random() < 0.38:
-                    p.box(
-                        u,
-                        j,
-                        3,
-                        2,
-                        rng.choice([C1, Y, C0, H2, S2] if far else [O, H2, S1, C1, Y]),
-                    )
-        x += w + rng.randint(0, 3)
+def indexed(raw, audit=False, night=False):
+    """Map source pixels to material ramps before splitting into native plates."""
+    from .loft import material, band
+    from PIL import ImageColor
+
+    art = blank(*raw.size)
+    colors = {}
+    px = raw.convert("RGB").load()
+    for y in range(raw.height):
+        for x in range(raw.width):
+            r, g, b = px[x, y]
+            if night and b > r * 1.15 and g < 185:
+                c = band(b, (31, 62, 101, 139, 178), (I, H0, S0, S1, S2, S3))
+            elif audit and r > g * 2 and r > b * 1.7:
+                c = band(r, (40, 75, 132, 205, 244), (H0, F0, R0, R1, R2, W))
+            elif b > r * 1.2 and b > g and b > 140 and g < 190:
+                c = S2 if g > 114 else S1
+            elif g > r * 1.35 and b < g and g > 135:
+                c = G1 if g < 190 else N
+            else:
+                c = material((r, g, b), x, y, 2)
+            if c not in colors:
+                colors[c] = (*ImageColor.getrgb(c), 255)
+            art.putpixel((x, y), colors[c])
+    return art
 
 
-def night(p, h):
-    p.fade(0, h // 2, H0, H1)
-    p.fade(h // 2, h, H1, H2)
-    p.box(0, h, 480, 270 - h, H0)
-    rng = random.Random(18)
-    for _ in range(120):
-        p.dot(rng.randrange(480), rng.randrange(h), rng.choice([S2, S1, H2, W]))
-    p.oval(370, 42, 18, 18, C2)
-    p.oval(376, 37, 17, 17, H1)
-    for j in range(14):
-        x = rng.randrange(480)
-        y = rng.randrange(30, h)
-        p.line(x, y, x + rng.randrange(12, 100), y, H2)
+def source(col, row):
+    from .sprites import ROOT
+
+    with Image.open(ROOT / "masters/sets.png") as atlas:
+        return indexed(
+            atlas.crop(
+                (col * 480 + 1, row * 270 + 1, col * 480 + 479, row * 270 + 269)
+            ).resize((480, 270), NN),
+            row == 1 and col == 0,
+            row == 1 and col == 1,
+        )
 
 
-def tower(p, x, y, w, style):
-    for a in range(3):
-        k = (2 - a) * [4, 8, 5][style]
-        v = y + a * 22
-        p.block(x + k, v, w - k * 2, 218 - v, H0, S1)
-        p.box(x + k + 2, v + 2, (w - 2 * k) // 3, 215 - v, S0)
-        p.line(x + k, v, x + w - k - 2, v, [S2, C1, S3][style])
-        for u in range(x + k + 5, x + w - k - 3, 6):
-            p.line(u, v + 4, u, v + 21, H1)
-        if not a:
-            p.box(x + w // 2 - 10, y + 5, 20, 10, H1, S1)
-            p.line(x + w // 2, y, x + w // 2, y - 20, S2)
-            p.dot(x + w // 2, y - 20, O)
-    rng = random.Random(x)
-    for v in range(y + 23, 213, 6):
-        k = 7 if v < y + 44 else 1
-        for u in range(x + k + 3, x + w - k - 4, 6):
-            p.box(u, v, 4, 3, rng.choice([H1, S1, S1, S0, S2, C1, Y]))
-        if v % 24 < 6:
-            p.line(x + k, v + 4, x + w - k, v + 4, I)
+def cut(s, art, name, speed, poly):
+    from .loft import mask
 
-
-def floor(p, wood=False):
-    p.box(0, 205, 480, 65, H0)
-    for i in range(-4, 6):
-        p.line(240 + 54 * i, 205, 240 + 83 * i, 269, H1)
-    for y in (210, 218, 231, 249, 268):
-        p.line(0, y, 479, y, I)
-        p.line(0, y + 1, 479, y + 1, H1 if wood else S0)
-    p.box(0, 202, 480, 4, I)
-    p.line(0, 202, 479, 202, C0 if wood else S1)
-
-
-def city(wide):
-    s = Scene("BG-18-wide" if wide else "BG-18")
-    p = s.layer("midnight", 0.08)
-    night(p, 170)
-    p = s.layer("riverbank", 0.22)
-    skyline(p, 23, True, 186)
-    p = s.layer("towers", 0.42)
-    for j, (x, y, w) in enumerate([(22, 53, 63), (103, 26, 73), (200, 66, 61)]):
-        tower(p, x + 30 * wide, y + 12 * wide, w - 6 * wide, j)
-    p = s.layer("water", 0.65)
-    skyline(p, 24, False, 239)
-    p.box(0, 191, 480, 79, H0)
-    rng = random.Random(17)
-    for i in range(1200):
-        x = rng.randrange(480)
-        y = rng.randrange(191, 270)
-        c = rng.choice([H1, H1, S0, H2] if (x % 80) > 18 else [Y, C1, H2, H1])
-        p.line(x, y, x + rng.randrange(1, 9), y, c)
-    p = s.layer("roof", 1)
-    x, y = (363, 169) if wide else (319, 120)
-    w = 84 if wide else 153
-    p.block(x - 8, y + 7, w + 22, 151, H0, H2)
-    p.block(x - 12, y, w + 28, 9, I, S1)
-    p.block(x + 4, y - 12, 29, 13, H1, H2)
-    p.grate(x + 7, y - 9, 22, 8, S0)
-    p.line(x + 16, y - 13, x + 16, y - 39, S2)
-    p.line(x + 10, y - 33, x + 24, y - 33, S3)
-    p.wire(x + 13, y - 11, x + w - 6, y - 4, 9)
-    p.box(x, y + 14, w, 216 - y, F0)
-    p.box(x + 6, y + 19, w - 12, 203 - y, C0)
-    p.box(x + 9, y + 21, w - 18, 5, Y)
-    p.box(x + 14, y + 22, w - 28, 2, C3)
-    for u in range(x + 3, x + w - 7, 22):
-        p.block(u, 230, 19, 40, H0, H1)
-        p.box(u + 4, 238, 9, 13, H1)
-    p.box(x - 4, 222, w + 7, 11, I)
-    p.line(x - 4, 222, x + w + 3, 222, O)
-    if not wide:
-        p.block(335, 155, 66, 32, H0, C1)
-        p.box(339, 159, 58, 24, B)
-        p.text(368, 160, "DA EGO", G2, 10, "ma", True)
-        p.text(368, 171, "CAPITAL", W, 9, "ma", True)
-        p.box(324, 196, 77, 26, H1)
-        p.put("papers", 337, 186)
-        for u in (405, 450):
-            p.box(u, 151, 3, 71, F0)
-            p.box(u + 3, 151, 1, 71, C1)
-        p.box(423, 149, 1, 11, F0)
-        p.oval(423, 161, 6, 3, Y)
-        p.box(420, 162, 7, 2, C3)
-        p.box(458, 205, 8, 16, F0)
-        for n in range(6):
-            p.line(462, 205, 459 + n * 2, 192 + n * 2, L, 2)
-        p.grate(403, 120, 44, 8, H2)
-    else:
-        for u in (x + 17, x + 50):
-            p.box(u, y + 14, 3, 39, H0)
-    for j in range(4):
-        u = j * 64
-        p.block(u - 8, 256 - j * 3, 63, 32, H0, S0)
-        for m in range(2):
-            p.block(u + 7 + m * 22, 247 - j * 3, 15, 9, H1, H2)
-    for i, p in enumerate(s.layer("motion", 0.65, 6)):
-        for u in range(12, 291, 17):
-            v = 197 + (u * 3 + i * 2) % 38
-            p.line(u, v, u + 4, v, C1 if u % 2 else S2)
-        if i < 3:
-            p.dot(x + 16, y - 39, O)
-        p.box(85, 207, 19, 3, I)
-        p.box(89, 204, 8, 3, C1)
-        p.dot(100, 206, Y if i < 3 else C1)
-    s.info.update(
-        floor_y=222,
-        window=[x, y + 14, w, 208 - y],
-        window_floor_y=222,
-        cast=[] if wide else [["CH-01", 420, 222]],
-        variant="wide" if wide else "window",
-    )
-    return s.export()
+    layer = s.layer(name, speed)
+    layer.im.paste(art, (0, 0), mask(poly))
+    return layer
 
 
 def archive():
     s = Scene("BG-15")
-    rng = random.Random(13)
-    p = s.layer("stacks", 0.35)
-    p.box(0, 0, 480, 270, H0)
-    for col in range(6):
-        x = col * 80
-        p.block(x, 0, 80, 212, F0, C0)
-        for y in range(4, 200, 34):
-            p.box(x + 4, y, 73, 30, I)
-            u = x + 6
-            while u < x + 69:
-                w = rng.randint(3, 8)
-                h = rng.randint(17, 29)
-                ink = rng.choice([S1, F0, H2, C0, L, G0, H1])
-                p.box(u, y + 30 - h, w, h, ink)
-                p.line(u, y + 31 - h, u, y + 29, C1 if w > 6 else H2)
-                p.box(u + 1, y + 34 - h, w - 2, 1, Y if w > 6 else C1)
-                p.box(u + 1, y + 26, w - 2, 2, C0)
-                u += w + 1
-            p.line(x + 2, y + 31, x + 78, y + 31, C1)
-    p = s.layer("cork", 0.78)
-    p.block(102, 20, 276, 153, F0, C1)
-    p.box(109, 26, 262, 139, C0, H0)
-    for j in range(1100):
-        p.dot(rng.randrange(111, 368), rng.randrange(28, 164), rng.choice([C1, F0]))
-    for x, y, w, h in [
-        (118, 44, 49, 53),
-        (137, 111, 48, 43),
-        (307, 40, 47, 51),
-        (302, 100, 55, 54),
-        (190, 48, 99, 96),
-    ]:
-        p.box(x + 3, y + 3, w, h, F0)
-        p.box(x, y, w, h, C2 if x != 190 else C3)
-        if x == 302:
-            p.box(x + 4, y + 5, w - 8, h - 19, H1)
-            p.text(x + 27, y + 40, "Medallion", F0, 9, "ma")
-        elif x == 190:
-            p.text(239, 55, "13F", F0, 25, "ma", True)
-            p.line(199, 89, 279, 89, F1)
-            p.text(239, 91, "CÁI BÓNG", I, 14, "ma")
-            for j in range(4):
-                p.box(201, 117 + j * 5, 63 - j % 2 * 14, 2, C1)
-        else:
-            p.box(x + 6, y + 8, w - 12, 7, C0)
-            for j in range(18, h - 4, 4):
-                p.box(x + 6, y + j, rng.randint(14, w - 10), 1, C0)
-    for pts in [
-        [(139, 49), (167, 115), (199, 85)],
-        [(141, 48), (226, 49), (327, 42), (279, 97), (324, 104)],
-        [(164, 115), (252, 141), (324, 104)],
-    ]:
-        p.d.line(pts, R0, 2)
-        for u, v in pts:
-            p.oval(u, v, 2, 2, R1, R0)
-            p.dot(u - 1, v - 1, W)
-    p = s.layer("joinery", 1)
-    floor(p, True)
-    for x in (57, 419):
-        p.line(x, 0, x, 28, I, 2)
-        p.poly([(x - 5, 21), (x + 5, 21), (x + 17, 35), (x - 17, 35)], G0)
-        p.box(x - 13, 35, 27, 3, Y)
-        p.box(x - 8, 37, 17, 2, C3)
-    p.block(167, 15, 143, 9, H1, C0)
-    p.box(172, 23, 133, 3, Y)
-    for x in (11, 377):
-        p.block(x, 174, 92, 45, F0, C0)
-        for y in (178, 197):
-            for u in (x + 4, x + 47):
-                p.block(u, y, 40, 17, C0, C1)
-                p.box(u + 14, y + 5, 11, 5, Y, F0)
-        p.put("papers", x + 4, 162)
-    p.put("lamp", 403, 122)
-    for i, p in enumerate(s.layer("dust", 0.9, 6)):
-        for j in range(25):
-            x = (j * 83 + 2 * i) % 480
-            y = 55 + (j * 43 + i) % 128
-            if not 109 < x < 371:
-                p.dot(x, y, Y if j % 2 else C2)
-    s.info["slots"] = {"medallion": [306, 105, 47, 35], "strategy": [108, 27, 263, 140]}
+    art = source(0, 0)
+    s.layer("stacks", 0.38).im.paste(art)
+    p = cut(s, art, "cork", 1, [(126, 47), (353, 47), (353, 151), (126, 151)])
+    p.box(190, 72, 99, 63, F0)
+    p.box(188, 70, 99, 63, C3, C1)
+    p.text(237, 76, "13F", F0, 19, "ma")
+    p.line(196, 100, 279, 100, C1)
+    p.text(237, 105, "CÁI BÓNG", I, 13, "ma")
+    p.box(300, 94, 58, 51, C2, F0)
+    p.box(304, 98, 50, 34, H1, I)
+    p.text(329, 132, "Medallion", I, 9, "ma")
+    pins = [
+        (162, 65),
+        (237, 72),
+        (326, 71),
+        (278, 113),
+        (219, 127),
+        (179, 119),
+        (155, 94),
+        (162, 65),
+    ]
+    for a, b in zip(pins, pins[1:]):
+        p.d.line([a, b], R0, 2)
+        p.d.line([a, b], R1)
+    for x, y in pins:
+        p.oval(x, y, 2, 2, R1, R0)
+        p.dot(x, y - 1, W)
+    cut(
+        s,
+        art,
+        "joinery",
+        1,
+        [
+            (0, 169),
+            (130, 169),
+            (130, 149),
+            (298, 149),
+            (365, 147),
+            (365, 169),
+            (479, 169),
+            (479, 269),
+            (0, 269),
+        ],
+    )
+    rng = random.Random(15)
+    dust = [(rng.randrange(50, 430), rng.randrange(28, 172)) for _ in range(48)]
+    for i, p in enumerate(s.layer("dust", 0.9, 12)):
+        for j, (x, y) in enumerate(dust):
+            if not 135 < x < 360 and (i + j) % 12 < 8:
+                p.dot(x, y - (i + j) % 12, C1 if (i + j) % 12 != 4 else Y)
+    s.info["slots"] = dict(strategy=[128, 52, 227, 96], medallion=[304, 98, 50, 34])
     return s.export()
 
 
 def industrial(audit):
     s = Scene("BG-08" if audit else "BG-07")
-    p = s.layer("wall", 0.3)
-    p.box(0, 0, 480, 270, H0)
-    for x in range(0, 480, 60):
-        for y in range(0, 200, 49):
-            p.block(x, y, 59, 48, H1, H2)
-            for a in [x + 3, x + 54]:
-                p.dot(a, y + 3, S1)
-                p.dot(a, y + 43, S1)
-            p.grate(x + 8, y + 30, 38, 10, H0)
-    p = s.layer("conduits", 0.62)
-    for x in (12, 25, 448, 463):
-        p.pipe(x, 8, x, 196)
-        for y in range(33, 197, 45):
-            p.block(x - 5, y, 11, 7)
-    for y in [9, 20, 126, 137]:
-        p.pipe(4, y, 475, y)
-    for x in (36, 195, 361):
-        p.wire(x, 0, x + 94, 4, 33)
-        p.wire(x - 14, 0, x + 91, 3, 25, S0)
-        p.block(x, 12, 67, 7)
-        p.box(x + 4, 17, 58, 3, R1 if audit else S3)
-    p = s.layer("machines", 0.86)
+    art = source(int(not audit), int(audit))
+    s.layer("wall", 0.45).im.paste(art)
+    cut(s, art, "conduits", 0.78, [(0, 0), (479, 0), (479, 16), (0, 16)])
+    p = cut(s, art, "machines", 1, [(0, 16), (479, 16), (479, 211), (0, 211)])
     if audit:
-        for x in (21, 385):
-            p.block(x, 55, 74, 129, H1, S1)
-            for y in (60, 118):
-                p.block(x + 5, y, 64, 53, H0, H2)
-                p.oval(x + 36, y + 26, 21, 21, S0, I)
-                p.oval(x + 36, y + 26, 17, 17, I, S1)
-                for n in range(6):
-                    t = n * math.pi / 3
-                    p.line(
-                        x + 36,
-                        y + 26,
-                        x + 36 + round(math.cos(t) * 15),
-                        y + 26 + round(math.sin(t) * 15),
-                        S1,
-                        5,
-                    )
-                p.oval(x + 36, y + 26, 5, 5, H2, I)
-            p.box(x, 49, 74, 6, R0)
-            p.put("papers", x + 4, 165)
         p.screen(118, 42, 244, 105)
-        s.info.update(slots={"UI-04": [118, 42, 244, 105]})
+        s.info["slots"] = {"UI-04": [118, 42, 244, 105]}
     else:
-        p.screen(44, 37, 213, 83)
-        p.screen(286, 37, 149, 83)
-        s.info.update(slots={"CHART-01": [44, 37, 213, 83], "code": [286, 37, 149, 83]})
-        for j, t in enumerate(["DATA", "CLEAN", "SIGNAL", "PORTFOLIO", "REPORT"]):
-            x = 18 + j * 90
-            p.block(x, 136, 82, 56, S0, S2)
-            p.box(x + 5, 141, 72, 41, I)
-            p.text(x + 41, 141, t, S3, 10, "ma", True)
-            p.box(x + 15, 155, 53, 24, B, L)
-            for u in (x + 6, x + 71):
-                p.box(u, 154, 5, 25, H1)
-                p.grate(u, 154, 4, 24, S1, 4)
-    p = s.layer("runway", 1)
-    floor(p)
-    if audit:
-        p.block(112, 171, 258, 29, S0, H2)
-        for x in (120, 346):
-            p.block(x, 191, 15, 29, H1, S1)
-        p.box(130, 174, 220, 6, S3)
-        p.box(149, 175, 184, 3, W)
-        p.put("papers", 145, 162)
-        p.put("papers", 304, 163)
-        p.line(352, 170, 381, 146, S2, 3)
-        p.line(381, 146, 381, 126, S2, 3)
-        p.oval(381, 121, 10, 10, S0, S3)
-        p.line(376, 121, 380, 117, W)
-    else:
-        p.block(0, 179, 480, 23, S0, S1)
-        p.box(0, 181, 480, 13, I)
-        for u in range(4, 478, 14):
-            p.oval(u, 187, 5, 5, S1, H2)
-            p.oval(u, 187, 2, 2, I)
-        for x in range(0, 480, 12):
-            p.line(x, 199, x + 4, 195, Y, 3)
-    for i, p in enumerate(s.layer("motion", 1, 6)):
+        s.info["slots"] = {"CHART-01": [44, 37, 213, 83], "code": [286, 37, 149, 83]}
+        for rect in s.info["slots"].values():
+            p.screen(*rect)
+        for x, label_text in zip(
+            [95, 171, 244, 319, 395], ["DATA", "CLEAN", "SIGNAL", "PORTFOLIO", "REPORT"]
+        ):
+            p.box(x - 34, 179, 69, 15, I, S1)
+            p.text(x, 180, label_text, N, 10, "ma", True)
+    cut(s, art, "runway", 1, [(0, 211), (479, 211), (479, 269), (0, 269)])
+    for i, p in enumerate(s.layer("motion", 1, 12)):
         if audit:
-            for x in (41, 405):
-                u = x + 16
-                p.poly([(u, 42), (u - 53 + i * 16, 0), (u - 26 + i * 16, 0)], R0)
-                p.put("beacon", x, 26, i)
-                for j in (86, 144):
-                    t = i * math.pi / 3
-                    p.oval(
-                        x + 16 + round(math.cos(t) * 10),
-                        j + round(math.sin(t) * 10),
-                        2,
-                        2,
-                        R2,
+            for x in (106, 375):
+                u = round(math.sin(i * math.pi / 6) * 23)
+                p.box(x - 5 + u // 6, 19, 4, 6, W if i < 6 else R2)
+                for y in range(29, 90):
+                    k = x + u * (y - 25) // 66
+                    for a in range(k - 2, k + 3):
+                        if (a + y) % 3 == 0:
+                            p.dot(a, y, R1 if y < 50 else R0)
+                for k in range(8):
+                    p.dot(
+                        x + (-58 if x < 200 else 57),
+                        97 + k * 9,
+                        N if (i + k) % 4 else R1,
                     )
+            p.line(158 + i * 14, 170, 158 + i * 14, 180, N)
         else:
-            for x in range(-36, 481, 36):
-                p.put("cube", x + i * 6, 159, i)
-            for u in range(4, 478, 14):
-                p.dot(
-                    u + round(3 * math.cos(i * math.pi / 3)),
-                    187 + round(3 * math.sin(i * math.pi / 3)),
-                    S3,
-                )
+            for x in range(12, 465, 24):
+                p.line(x + 2 * i, 175, x + 2 * i + 5, 175, S3)
+            for j, x in enumerate([95, 171, 244, 319, 395]):
+                y = 164 - (i + j) % 12 * 2
+                p.line(x - 11, y, x + 10, y, N)
+                p.dot(x + 3, y - 2, W)
+                p.box(x - 27, 196, 6, 2, G2 if (i + j) % 4 else G0)
+    return s.export()
+
+
+def city(wide):
+    s = Scene("BG-18-wide" if wide else "BG-18", floor=222)
+    art = source(1, 1)
+    # The window and river share the same view in both cuts.
+    left, top = (0, 0) if wide else (148, 71)
+
+    def pt(x, y):
+        return round((x - left) * 479 / (479 - left)), round(
+            (y - top) * 269 / (269 - top)
+        )
+
+    if not wide:
+        art = art.crop((left, top, 480, 270)).resize((480, 270), NN)
+    sky = s.layer("midnight", 0.12)
+    sky.im.paste(art)
+    # Erase the silhouettes behind the nearer planes to avoid double spires in pans.
+    if wide:
+        for x0, x1 in [(34, 116), (116, 182), (182, 243)]:
+            sky.im.paste(art.crop((246, 0, 246 + x1 - x0, 106)), (x0, 0))
+
+    def region(name, speed, points):
+        return cut(s, art, name, speed, [pt(*q) for q in points])
+
+    bank = region("riverbank", 0.28, [(0, 106), (479, 106), (479, 269), (0, 269)])
+    if wide:
+        bank.im.paste(art.crop((245, 106, 305, 177)).resize((240, 71), NN), (0, 106))
+    region(
+        "towers", 0.55, [(0, 178), (0, 106), (34, 106), (34, 0), (243, 0), (245, 178)]
+    )
+    region("water", 0.73, [(0, 239), (313, 155), (479, 178), (479, 269), (0, 269)])
+    p = region(
+        "roof",
+        1,
+        [
+            (173, 269),
+            (173, 227),
+            (284, 177),
+            (392, 69),
+            (438, 65),
+            (445, 27),
+            (479, 27),
+            (479, 269),
+        ],
+    )
+    if wide:
+        p.box(408, 179, 45, 12, I, S1)
+        p.text(430, 180, "DA EGO", N, 8, "ma")
+    else:
+        p.box(340, 114, 126, 18, I, S1)
+        p.text(403, 116, "DA EGO CAPITAL", N, 12, "ma")
+    for i, p in enumerate(s.layer("motion", 0.73, 12)):
+        for x, y in [(76, 21), (149, 8), (211, 42)]:
+            if i < 4:
+                p.dot(*pt(x, y), R1)
+        for j in range(32):
+            x = 165 + j % 6 * 6
+            y = 213 + (i + j * 7) % 53
+            if x < 189 or y < 220:
+                u, v = pt(x, y)
+                p.line(u, v, u + 3, v, [S2, Y, S3][j % 3])
+    s.info.update(
+        window=[326, 132, 151, 90] if not wide else [331, 136, 147, 86],
+        window_floor_y=222,
+        cast=[] if wide else [["CH-01", 420, 222]],
+        variant="wide" if wide else "window",
+    )
     return s.export()

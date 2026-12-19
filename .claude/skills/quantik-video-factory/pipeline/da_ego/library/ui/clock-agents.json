@@ -1,0 +1,18 @@
+{
+  "id": "clock-agents",
+  "image": "clock-agents.png",
+  "size": [
+    172,
+    56
+  ],
+  "slots": {
+    "value": [
+      8,
+      26,
+      156,
+      22
+    ]
+  },
+  "key": "agents",
+  "default": 80
+}

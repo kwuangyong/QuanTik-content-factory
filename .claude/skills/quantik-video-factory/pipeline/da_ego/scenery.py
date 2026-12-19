@@ -44,7 +44,17 @@ def plate(name, tick=0, scroll=0):
 
 
 def actor(im, key, pose, i, x, y):
-    im.alpha_composite(frame(key, pose, i), (x - 32, y - 56))
+    sprite = frame(key, pose, i)
+    pos = (x - 32, y - 56)
+    if pose == "run":
+        from PIL import ImageFilter
+        from .sprites import I
+
+        mask = sprite.getchannel("A").filter(ImageFilter.MaxFilter(3))
+        im.paste(I, (*pos, pos[0] + 64, pos[1] + 64), mask)
+    elif y in (212, 232, 222):
+        contact_shadow(im, x, y)
+    im.alpha_composite(sprite, pos)
 
 
 def demo(name, i=0, scroll=0):
@@ -52,7 +62,6 @@ def demo(name, i=0, scroll=0):
     if name.startswith("BG-04"):
         im.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
         for key, x, y in index(name)["cast"]:
-            contact_shadow(im, x, y)
             actor(im, key, "point" if key == "CH-01" else "idle", i, x, y)
     elif name == "BG-07":
         actor(im, "CH-03", "type4", i, 120, 232)

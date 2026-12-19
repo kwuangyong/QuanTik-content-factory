@@ -104,68 +104,14 @@ def paths(path):
 
 
 def mountains(p):
-    rng = random.Random(190)
-    p.fade(0, 55, S1, S2)
-    p.fade(55, 112, S2, S3)
-    p.box(0, 112, WIDTH, 158, S3)
-    for x in (379, 810, 1245):
-        p.oval(x, 51, 24, 24, C2)
-        p.oval(x, 51, 20, 20, C3)
-    for n in range(73):
-        x = rng.randrange(WIDTH)
-        y = rng.randrange(17, 112)
-        w = rng.randrange(12, 98)
-        p.box(x, y, w, 2, S3)
-        p.box(x + 12, y - 2, w // 2, 2, M)
-    for layer, c, shade, snow in [(0, S2, S1, W), (1, S1, S0, S3), (2, S0, H1, S2)]:
-        for x in range(-50, WIDTH + 130, 98 + layer * 17):
-            y = rng.randint(29, 84) + layer * 33
-            p.poly(
-                [
-                    (x - 154, y + 127),
-                    (x - 43, y + 34),
-                    (x - 22, y + 27),
-                    (x, y),
-                    (x + 24, y + 19),
-                    (x + 35, y + 44),
-                    (x + 134, y + 115),
-                    (x + 140, 270),
-                    (x - 150, 270),
-                ],
-                c,
-            )
-            p.poly(
-                [
-                    (x, y),
-                    (x + 24, y + 19),
-                    (x + 35, y + 44),
-                    (x + 134, y + 115),
-                    (x + 32, y + 124),
-                    (x + 5, y + 55),
-                    (x + 18, y + 53),
-                ],
-                shade,
-            )
-            p.poly(
-                [
-                    (x - 45, y + 36),
-                    (x - 22, y + 27),
-                    (x, y),
-                    (x + 24, y + 19),
-                    (x + 14, y + 15),
-                    (x + 23, y + 34),
-                    (x + 4, y + 14),
-                    (x - 1, y + 29),
-                    (x - 5, y + 16),
-                    (x - 24, y + 42),
-                    (x - 17, y + 25),
-                ],
-                snow,
-            )
-            for j in range(23):
-                u = rng.randrange(10, 83)
-                v = rng.randrange(u + 3, u + 25)
-                p.line(x - u, y + v, x - u - 9, y + v + 12, shade)
+    from PIL import Image, ImageOps
+    from .sprites import ROOT
+    from .plates import indexed
+
+    with Image.open(ROOT / "masters/range.png") as raw:
+        ridge = indexed(raw)
+    p.im.paste(ridge, (0, 0))
+    p.im.paste(ImageOps.mirror(ridge), (ridge.width, 0))
 
 
 def terrain(path):
@@ -176,7 +122,7 @@ def terrain(path):
     p = s.layer("forest", 0.63)
     rng = random.Random(310)
     for x in range(0, WIDTH, 4):
-        y = 172 + round(21 * math.sin(x / 69)) + rng.randint(-21, 18)
+        y = 239 + round(9 * math.sin(x / 69)) + rng.randint(-21, 18)
         p.box(x, y, 5, 270 - y, H0)
         for h in (5, 10, 16):
             w = h // 2
@@ -197,7 +143,7 @@ def terrain(path):
         lanes[actor] = ys = [bases[j] - round(v * 14 / peak) for v in values]
         chart[actor] = [135 - round(v * 88 / peak) for v in values]
         for x, y in enumerate(ys):
-            p.box(x, y, 1, 10, I)
+            p.box(x, y - 1, 1, 11, I)
             p.box(x, y + 2, 1, 5, H1 if j % 2 else S0)
             if x % 11 < 5:
                 p.dot(x, y + 5, S1)

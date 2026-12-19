@@ -9,21 +9,21 @@
     {
       "name": "wall",
       "file": "BG-07-wall.png",
-      "scroll": 0.3,
+      "scroll": 0.45,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "conduits",
       "file": "BG-07-conduits.png",
-      "scroll": 0.62,
+      "scroll": 0.78,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "machines",
       "file": "BG-07-machines.png",
-      "scroll": 0.86,
+      "scroll": 1,
       "frames": 1,
       "hold": 3
     },
@@ -38,7 +38,7 @@
       "name": "motion",
       "file": "BG-07-motion.png",
       "scroll": 1,
-      "frames": 6,
+      "frames": 12,
       "hold": 3
     }
   ],
