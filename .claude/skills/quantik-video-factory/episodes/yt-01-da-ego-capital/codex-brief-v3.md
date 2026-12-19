@@ -48,7 +48,7 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 **CH-10 / CH-11 / CH-12 Ba bóng (bản sao 13F) — Renaissance / Citadel / Two Sigma.** Bóng người ~34px, đổ màu ramp của quỹ lấy từ logo thật, viền đứt nhẹ, hơi trong suốt (dither 50%). Hai bản: bóng đen (S05, ngực có chỗ trống cho logo 12×12) và bóng màu racer, **cầm một lá cờ nhỏ 16×12 mang logo quỹ** (ô giữ chỗ khi chưa có REF; cờ vẫy 4 khung), tag chữ "BÓNG RENAISSANCE" / "BÓNG CITADEL" / "BÓNG TWO SIGMA". Cờ là chi tiết nhận diện đối thủ, không đặt trên Da Ego Capital. Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt 4 · mệt 3 · đứng bục 4 · mờ viền (S11) 3. Cảnh: S05, S11, S18b, S19–S24 (cờ logo ở S19–S23).
 
-**CH-13 Da Ego Capital racer (robot xanh).** Robot nhỏ xanh Da Ego `#00FF88` ramp, ~34px, viết "AC" ngực (tuyệt đối không logo quỹ, không cờ quỹ). Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt/ngã 4 · mệt 3 · reo mừng 4 · đứng bục 4. Cảnh: S19–S23.
+**CH-13 Da Ego Capital racer (robot xanh).** Robot nhỏ xanh Da Ego `#00FF88` ramp, ~34px, viết "DE" ngực (tuyệt đối không logo quỹ, không cờ quỹ). Clip: idle 4 · khởi động 3 · chạy 6 · leo 8 · trượt/ngã 4 · mệt 3 · reo mừng 4 · đứng bục 4. Cảnh: S19–S23.
 
 **CH-15 Trader (robot trưởng Khối Giao dịch, Grok).** Robot dáng nhanh nhẹn, áo gile sọc kiểu sàn giao dịch, tai nghe micro, hai màn hình mini gắn cổ tay, đèn mắt đổi màu theo lãi/lỗ. ~42px. Thiết kế nguyên bản, không gợi logo/màu hãng. Clip: idle 4 · đi 6 · nói 4 · đặt lệnh (gõ cổ tay) 4 · ra hiệu tay kiểu sàn 6 · nhận chìa khóa 3 · bị rút cáp mạng, nhún vai 4 · phản ứng 3. Cảnh: S07, S18, S21.
 
