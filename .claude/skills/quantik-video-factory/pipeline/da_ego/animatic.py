@@ -174,7 +174,7 @@ SCENES = [
     L("S17", 237, 247, "BG-08", "Rủi ro chỉ vào Nghiên cứu", None,
       [("CH-04", "point", 170, FLOOR, 0, 0), ("CH-02", "hide", 310, FLOOR, 1, 0)], "Chỉ dùng nếu log có"),
     L("S18", 247, 260, "BG-09 + BG-25", "Két sắt → trao chìa khóa cho Trader", "safe",
-      [("CH-01", "dial", 150, FLOOR, 0, 0), ("CH-15", "receive", 340, FLOOR, 1, 0)], "Thiếu clip rút cáp/OFFLINE"),
+      [("CH-01", "dial", 150, FLOOR, 0, 0), ("CH-15", "unplug", 340, FLOOR, 1, 0)], "BG-09 + BG-25 chờ lượt 2"),
     L("S18b", 260, 270, "BG-04", "Cận mascot hỏi A/B", None, [("CH-01-close", "doubt", 240, 200, 0, 0)], "UI thẻ A/B"),
     L("S19", 270, 290, "BG-10", "Cổng thời gian, vạch xuất phát 5 làn", "gate",
       [("CH-13", "start", 120, FLOOR, 0, 0), ("CH-10", "start", 190, FLOOR, 0, 0), ("CH-11", "start", 250, FLOOR, 0, 0),
@@ -184,7 +184,7 @@ SCENES = [
        ("CH-12", "climb", 240, 205, 0, 0), ("CH-06", "climb", 280, 212, 0, 0)], "CHART-02 làm địa hình, FX-05"),
     L("S21", 330, 355, "BG-11", "Tháng 2 · phong bì 13F rơi, bóng biến hình (FX-06)", "mountain",
       [("CH-10", "fall", 180, 210, 0, 0), ("CH-11", "fade", 220, 210, 0, 0), ("CH-12", "fall", 260, 210, 0, 0),
-       ("CH-13", "run", 140, 210, 0, 0), ("CH-16", "work", 400, FLOOR, 0, 0)], "Chèn 2s BG-25 tầng giao dịch"),
+       ("CH-13", "run", 140, 210, 0, 0), ("CH-06", "run", 300, 210, 0, 0)], "Chèn 2s BG-25 tầng giao dịch"),
     L("S22", 355, 375, "BG-11", "Tháng 3 · về đích trong sương", "mountain",
       [("CH-13", "run", 100, 212, 0, 1), ("CH-10", "run", 80, 214, 0, 1), ("CH-06", "tired", 300, 214, 0, 0)], ""),
     L("S23", 375, 390, "BG-21", "Đỉnh núi + bục xếp hạng 5 bậc", "podium",
@@ -194,11 +194,43 @@ SCENES = [
     L("S24", 390, 415, "BG-04", "Văn phòng tối, bảng metrics + biểu cảm theo nhánh", None,
       [("CH-01-close", "shrug", 330, 200, 0, 0)], "UI-05 bảng metrics"),
     L("S25", 415, 435, "BG-18", "Toàn cảnh: 3 tháp lớn và phòng nhỏ DA EGO", "towers",
-      [("CH-01", "window", 420, FLOOR, 1, 0)], ""),
+      [("CH-01", "window", 420, 222, 1, 0)], ""),
     L("S26", 435, 450, "BG-18", "Kết: 4 robot tắt mắt → thẻ cuối UI-11", "towers",
-      [("CH-01", "look", 60, FLOOR, 0, 0), ("CH-02", "idle", 130, FLOOR, 0, 0), ("CH-03", "idle", 190, FLOOR, 0, 0),
-       ("CH-04", "idle", 250, FLOOR, 0, 0), ("CH-15", "idle", 310, FLOOR, 0, 0)], "Thiếu clip tắt mắt"),
+      [("CH-01", "look", 60, 222, 0, 0), ("CH-02", "shutdown", 125, 222, 0, 0), ("CH-03", "shutdown", 190, 222, 0, 0),
+       ("CH-04", "shutdown", 255, 222, 0, 0), ("CH-15", "shutdown", 320, 222, 0, 0)], ""),
 ]
+
+
+# ------------------------------------------------------------ real plates
+# sid -> (tên nền, (scroll đầu, scroll cuối)). Nền chưa có vẫn dùng ô tạm.
+PLATES = {
+    "S03": ("BG-04", (0, 0)), "S08": ("BG-04-dim", (0, 8)), "S18b": ("BG-04-dim", (8, 0)),
+    "S24": ("BG-04-lamp", (-8, 8)),
+    "S09": ("BG-15", (0, 0)), "S10": ("BG-15", (0, 0)),
+    "S13": ("BG-07", (0, 0)), "S14": ("BG-07", (0, 0)),
+    "S16": ("BG-08", (0, 0)), "S17": ("BG-08", (0, 0)),
+    "S20": ("BG-11", (0, 320)), "S21": ("BG-11", (320, 640)), "S22": ("BG-11", (640, 960)),
+    "S25": ("BG-18", (0, 0)), "S26": ("BG-18", (0, 0)),
+}
+RACE = {"CH-13", "CH-10", "CH-11", "CH-12", "CH-06"}
+_lanes = None
+
+
+def lanes():
+    global _lanes
+    if _lanes is None:
+        from .scenery import index
+        _lanes = index("BG-11-heightmap")["lanes"]
+    return _lanes
+
+
+def cast_for(sid, actors):
+    """S03 dùng vị trí cast Codex đặt trong BG-04 (hai hàng)."""
+    if sid != "S03":
+        return actors
+    from .scenery import index
+    pos = {k: (x, y) for k, x, y in index("BG-04")["cast"]}
+    return [(a, c, *pos.get(a, (x, y)), m, w) for a, c, x, y, m, w in actors]
 
 
 # ------------------------------------------------------------- captions
@@ -265,9 +297,21 @@ Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Effect, Text
 def frame_at(t, bgs):
     sc = next(s for s in SCENES if s[1] <= t < s[2])
     sid, a, b, bg, title, prop, actors, note = sc
-    img = bgs[sid].copy()
     lt = t - a
-    for actor, clip, x, y, mirror, walk in actors:
+    cam = 0
+    if sid in PLATES:
+        from .scenery import plate
+        from .loft import contact_shadow
+        name, (c0, c1) = PLATES[sid]
+        cam = round(c0 + (c1 - c0) * lt / (b - a))
+        img = plate(name, tick=int(lt * FPS), scroll=cam)
+    else:
+        img = bgs[sid].copy()
+    for actor, clip, x, y, mirror, walk in cast_for(sid, actors):
+        if sid in PLATES and PLATES[sid][0] == "BG-11" and actor in RACE:
+            y = lanes()[actor][min(len(lanes()[actor]) - 1, cam + x)]
+        elif sid in PLATES and PLATES[sid][0].startswith(("BG-04", "BG-18")) and actor != "CH-01-close":
+            contact_shadow(img, int(x), int(y))
         place(img, actor, clip, x, y, lt, bool(mirror), bool(walk))
     return img
 
