@@ -22,7 +22,8 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 1. Chủ kênh MUỐN dùng logo ba quỹ, để nhận diện đối thủ. Hai cách: (a) pixel hóa giữ đúng hình dạng và màu, hạ về lưới thấp, dùng palette quỹ, không méo hay đổi chi tiết; (b) ảnh gốc đặt trong khung CRT / bảng tin (`UI-13`), có thể dither nhẹ.
 2. File gốc vào `.claude/skills/quantik-video-factory/episodes/yt-01-da-ego-capital/refs/`: `renaissance-logo.*`, `citadel-logo.*`, `two-sigma-logo.*` (REF-01..03) và nếu có ảnh tòa nhà (REF-04..06). Hiện `refs/` còn trống, chủ kênh gửi. Ghi từng file vào `refs/SOURCES.md` (nguồn, ngày lấy). Chưa có file thì vẽ tháp/cờ với ô giữ chỗ, không tự vẽ lại logo theo trí nhớ.
 3. **Được phép:** logo trên tháp quỹ; trên ngực bóng đen (S05); **trên cờ nhỏ của racer bóng 13F** (CH-10/11/12 ở S19–S23); thumbnail và thẻ cuối khi bố cục là đối đầu "AI vs …" có dấu hỏi, logo nằm trên tháp hoặc phía đối thủ.
-4. **Cấm:** logo trên robot Da Ego Capital hoặc racer CH-13; logo cùng biển/bàn/cờ/khung kiểu đối tác với chữ DA EGO CAPITAL; logo trong cảnh S03 (cắt tuyệt đối khỏi S01–S02); logo hãng AI (OpenAI, Anthropic, Google). Ba robot là thiết kế nguyên bản, không gợi hình dạng/màu hãng.
+4. **Cấm:** logo trên robot Da Ego Capital hoặc racer CH-13; logo cùng biển/bàn/cờ/khung kiểu đối tác với chữ DA EGO CAPITAL; logo trong cảnh S03 (cắt tuyệt đối khỏi S01–S02); logo hãng AI trên racer, robot mini hoặc bố cục kiểu đối tác.
+4b. **Logo hãng AI (OpenAI, Anthropic, Google, xAI): được dùng trên ngực 4 robot trưởng** CH-02/03/04/15 (chủ kênh xác nhận, xem REVIEW_M1.md), chỉ để nhận diện. Thẻ cuối có câu không liên kết với các hãng AI.
 5. Thẻ cuối (UI-11) được kèm logo ba quỹ ở hàng "đối thủ" với câu không liên kết, tách khỏi tiêu đề DA EGO CAPITAL.
 6. Mỗi tháp ghi rõ cảnh nào hiện logo trong bảng BG bên dưới.
 
