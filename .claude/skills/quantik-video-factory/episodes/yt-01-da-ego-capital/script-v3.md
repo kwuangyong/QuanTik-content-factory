@@ -124,7 +124,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 ## THẺ CUỐI (hiện 7:25–7:30 và trong mô tả)
 
 > **Miễn trừ (nguyên văn compliance):** Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.
-> **Không liên kết:** DA EGO CAPITAL không liên kết với Renaissance Technologies, Citadel hay Two Sigma; tên và logo chỉ dùng để nhận diện. Thí nghiệm giáo dục với vốn giả lập và dữ liệu lịch sử. AI dựng lại từ thông tin công khai, không phải chiến lược thật của các quỹ được nhắc tới.
+> **Không liên kết:** DA EGO CAPITAL không liên kết với Renaissance Technologies, Citadel hay Two Sigma; tên và logo chỉ dùng để nhận diện. Không liên kết với OpenAI, Anthropic, Google hay xAI. Thí nghiệm giáo dục với vốn giả lập và dữ liệu lịch sử. AI dựng lại từ thông tin công khai, không phải chiến lược thật của các quỹ được nhắc tới.
 > Caption: ghi "Giọng đọc tổng hợp" và bật khai báo nội dung AI trên YouTube Studio.
 
 ## Kiểm nhanh

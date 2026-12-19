@@ -8,7 +8,7 @@ Kéo bản mới nhất của nhánh `claude/focused-hawking-fjbvt8` trước kh
 - Thư mục output: `social-output/da-ego-capital-ep01/art/`.
 
 ## 2. Thêm Khối Giao dịch (Grok) — tổng 4 khối, 80 agent
-- **CH-15 Trader (robot trưởng):** dáng nhanh nhẹn, áo gile sọc kiểu sàn giao dịch, tai nghe micro, hai màn hình mini ở cổ tay, đèn mắt đổi màu theo lãi/lỗ. ~42px. Thiết kế nguyên bản, không gợi logo/màu hãng xAI. Clip: idle 4 · đi 6 · nói 4 · đặt lệnh gõ cổ tay 4 · ra hiệu tay kiểu sàn 6 · nhận chìa khóa 3 · bị rút cáp mạng + nhún vai 4 · phản ứng 3.
+- **CH-15 Trader (robot trưởng):** dáng nhanh nhẹn, áo gile sọc kiểu sàn giao dịch, tai nghe micro, hai màn hình mini ở cổ tay, đèn mắt đổi màu theo lãi/lỗ. ~42px. Mang logo Grok trên ngực (chủ kênh cho phép, chỉ nhận diện). Clip: idle 4 · đi 6 · nói 4 · đặt lệnh gõ cổ tay 4 · ra hiệu tay kiểu sàn 6 · nhận chìa khóa 3 · bị rút cáp mạng + nhún vai 4 · phản ứng 3.
 - **CH-16 Trader mini:** 1 sprite gốc ~28px + 19 biến thể phụ kiện (phiếu lệnh, tai nghe, đồng hồ). Clip: chuyền phiếu 4 · gõ 4 · hô 3.
 - **BG-25 Tầng giao dịch:** bảng giá pixel chạy ký hiệu trừu tượng (không mã thật), bàn trader, ống chuyền phiếu lệnh, dây mạng bị rút + biển **OFFLINE**. 480×270, bảng giá 6f.
 - **BG-20** tòa DA EGO cắt ngang: **4 tầng** (Nghiên cứu / Kỹ thuật / Rủi ro / Giao dịch), 480×420 cuộn dọc. Đồng hồ trên tường: "80 AGENT ONLINE".
@@ -28,5 +28,5 @@ Kéo bản mới nhất của nhánh `claude/focused-hawking-fjbvt8` trước kh
 - **S26 mới:** toàn cảnh BG-18, mascot đứng ở cửa sổ căn phòng nhỏ DA EGO quay lại nhìn camera, 4 robot trưởng tắt đèn mắt lần lượt, cắt sang thẻ cuối UI-11.
 
 ## 5. Giữ nguyên
-- Hook S01–S03, thông số pixel (480×270 ×4, 30 fps), palette, luật logo (logo quỹ được dùng; robot/racer Da Ego không mang logo; không logo hãng AI), thứ tự 5 mốc giao nộp trong CODEX_TASK.md.
+- Hook S01–S03, thông số pixel (480×270 ×4, 30 fps), palette, luật logo (logo quỹ được dùng; racer Da Ego không mang logo; **logo hãng AI được dùng trên 4 robot trưởng** theo xác nhận chủ kênh, xem REVIEW_M1.md), thứ tự 5 mốc giao nộp trong CODEX_TASK.md.
 - Contact sheet mốc 1 cần thêm CH-15, CH-16.

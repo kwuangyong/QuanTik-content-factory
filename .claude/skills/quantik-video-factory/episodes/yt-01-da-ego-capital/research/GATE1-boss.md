@@ -26,3 +26,4 @@ Kết luận: **ĐẠT có điều kiện.** Writer dùng R1, R2, R3 với các 
 
 - (Chủ kênh chốt) **Chỉ làm 1 tập.** Không tease tập sau. Kết bằng câu hỏi comment.
 - (Chủ kênh chốt) **Thêm Grok làm Khối Giao dịch** (20 agent, tổng 80). Trong 3 tháng thi: không tìm X/web, chỉ dữ liệu tính đến ngày đặt lệnh; chỉ thực thi, không đổi chiến lược.
+- (Chủ kênh chốt) **Giữ logo GPT/Claude/Gemini/Grok trên 4 robot trưởng**; thẻ cuối thêm câu không liên kết với các hãng AI.
