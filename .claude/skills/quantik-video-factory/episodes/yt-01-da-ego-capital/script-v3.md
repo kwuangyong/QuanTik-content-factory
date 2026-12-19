@@ -1,5 +1,6 @@
 # DA EGO CAPITAL — Tập 01 · Script v3 (lời đọc)
 
+Định dạng: video độc lập, một tập (không có tập sau).
 Title: **Tôi Cho AI Tự Xây Dựng Một Quỹ Hedge Fund**
 Thời lượng đích: ~7:30 · 16:9 · giọng đọc chủ kênh (bản nháp: Hải Đăng, ghi "Giọng đọc tổng hợp" trong caption).
 Ghi chú: câu hỏi A/B đã chuyển xuống S18b (~4:20) theo chủ kênh.
@@ -118,7 +119,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > Thứ AI copy được là phần đã công khai. Thứ nó không có: dữ liệu riêng, hạ tầng, con người chịu trách nhiệm khi sai. AI dựng được bộ não của một quỹ. Chưa phải một quỹ. Lần này ít nhất tôi chắc một điều: nó không thể biết trước đề, vì đề ra sau khi nó học xong. Nhưng ba tháng chưa đủ để gọi là kỹ năng.
 
 ### [S26] 7:15–7:30
-> Có một bài kiểm tra không AI nào gian lận được: tương lai thật. Ba tháng vừa rồi đã là tương lai đối với nó. Tập sau, tôi để nó chạy tiếp {SO_NGAY_LIVE} ngày, tính từng ngày, bằng tiền giả lập. Bạn nghĩ bản sao này sống sót không?
+> Ba tháng vừa rồi là tương lai đối với nó, và đó là bài thi công bằng nhất tôi đặt ra được. Vậy AI có thay được những tòa tháp kia không? Câu trả lời của tôi nằm ở bảng xếp hạng. Còn bạn: bạn sẽ giao tiền cho quỹ này chứ?
 
 ## THẺ CUỐI (hiện 7:25–7:30 và trong mô tả)
 

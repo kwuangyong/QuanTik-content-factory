@@ -56,7 +56,7 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 
 | ID | Mô tả | Kích thước logic | Khung/anim | Palette | Cảnh | Ghi chú |
 |---|---|---|---|---|---|---|
-| BG-01 | Phòng server: dãy tủ, LED nhấp nháy, quạt, màn LIVE lớn | 480×270 (+ lớp rộng 640) | LED 4f, quạt 3f | nền + xanh Da Ego + cam | S26 | Màn LIVE là ô trống cho code |
+| BG-01 | Phòng server: dãy tủ, LED nhấp nháy, quạt (không cần màn LIVE — video một tập) | 480×270 (+ lớp rộng 640) | LED 4f, quạt 3f | nền + xanh Da Ego + cam | (tùy dùng) | Màn LIVE là ô trống cho code |
 | BG-03 | Bàn Founder gần: bàn gỗ, tờ luật chơi, đèn bàn | 480×270 | đèn hơi nhấp 2f | nền + cam + vàng | S05 | Chỗ đặt UI-02 |
 | BG-04 | Văn phòng DA EGO CAPITAL (ngày / tối / tối ban đêm); phòng nhỏ có bàn ba robot | 480×270 ×3 biến thể | đèn 2f | nền + cam | S03, S04, S24 | Cửa sổ nhìn ra tháp xa |
 | BG-07 | Nhà máy 5 trạm (Data/Clean/Signal/Portfolio/Report) có băng chuyền và màn lớn | 640×270 cuộn ngang | băng chuyền 4f, trạm sáng 3f | thép + xanh + cam | S13, S14 | Màn lớn = ô trống cho CHART-01 |
@@ -94,7 +94,6 @@ Người viết: Writer (Sonnet) · Chờ Boss duyệt Gate 2. Khớp `storyboar
 | UI-12 | Dashboard agent online + bộ đếm chi phí API | 160×80 | số chạy 4f | S07, S13, S18 | Số do code |
 | UI-13 | Khung CRT / bảng tin để đặt logo gốc | 64×48 + biến thể 96×64 | nhấp 3f | S09, S11 | Dùng cho cách (b) |
 | UI-14 | Khung trích log: tên agent, timestamp, chữ nguyên văn | 200×80 (co giãn 9-slice) | gõ chữ 6f | S10, S12, S13, S15, S16, S17, S22, S25 | Chép nguyên văn từ `logs/`, không viết lại |
-| UI-15 | Đồng hồ đếm `{SO_NGAY_LIVE}` ngày + chữ LIVE | 120×70 | tick 4f | S26 | |
 
 ### 3.4 FX (FX-)
 

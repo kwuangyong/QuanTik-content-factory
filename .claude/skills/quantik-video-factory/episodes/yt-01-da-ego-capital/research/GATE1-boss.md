@@ -23,3 +23,5 @@ Kết luận: **ĐẠT có điều kiện.** Writer dùng R1, R2, R3 với các 
 - `{OOS_START}` phải sau mốc dữ liệu huấn luyện của cả 3 model (ghi mốc + nguồn) → nghi vấn "AI biết trước đề" được giải, thay bằng "3 tháng quá ngắn để gọi là kỹ năng".
 - Số báo chí 2020–2024 không còn dùng trong cuộc đua. Sự kiện thị trường từng tháng: placeholder, điền sau khi có dữ liệu và nguồn.
 - Bản sao 13F: hồ sơ quý mới nộp trong cửa sổ thi → cái bóng đổi danh mục giữa đường đua (S21), dùng ngày nộp thật.
+
+- (Chủ kênh chốt) **Chỉ làm 1 tập.** Không tease tập sau, không thêm Grok. Kết bằng câu hỏi comment.
