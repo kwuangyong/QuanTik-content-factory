@@ -4,7 +4,8 @@ import json, argparse
 from functools import lru_cache
 from pathlib import Path
 from PIL import Image
-from .plates import BG, PROPS, VIEW, blank, props, office, city, archive, industrial, NN
+from .plates import BG, PROPS, VIEW, blank, props, city, archive, industrial, NN
+from .loft import office, contact_shadow
 from .terrain import terrain, example
 from .interfaces import interfaces, UI
 from .compose import frame
@@ -51,6 +52,7 @@ def demo(name, i=0, scroll=0):
     if name.startswith("BG-04"):
         im.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
         for key, x, y in index(name)["cast"]:
+            contact_shadow(im, x, y)
             actor(im, key, "point" if key == "CH-01" else "idle", i, x, y)
     elif name == "BG-07":
         actor(im, "CH-03", "type4", i, 120, 232)

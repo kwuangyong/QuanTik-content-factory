@@ -9,21 +9,21 @@
     {
       "name": "sky",
       "file": "BG-04-dim-sky.png",
-      "scroll": 0.12,
+      "scroll": 0.14,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "district",
       "file": "BG-04-dim-district.png",
-      "scroll": 0.36,
+      "scroll": 0.58,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "loft",
       "file": "BG-04-dim-loft.png",
-      "scroll": 0.84,
+      "scroll": 1,
       "frames": 1,
       "hold": 3
     },
@@ -38,7 +38,7 @@
       "name": "motion",
       "file": "BG-04-dim-motion.png",
       "scroll": 1,
-      "frames": 6,
+      "frames": 12,
       "hold": 3
     }
   ],
@@ -52,32 +52,32 @@
   },
   "fps": 30,
   "scale": 4,
+  "variant": "dim",
   "cast": [
     [
       "CH-01",
-      86,
+      90,
       232
     ],
     [
       "CH-02",
-      149,
-      202
+      147,
+      212
     ],
     [
       "CH-03",
-      232,
+      238,
       232
     ],
     [
       "CH-04",
-      310,
-      203
+      335,
+      212
     ],
     [
       "CH-15",
-      401,
+      402,
       232
     ]
-  ],
-  "variant": "dim"
+  ]
 }
