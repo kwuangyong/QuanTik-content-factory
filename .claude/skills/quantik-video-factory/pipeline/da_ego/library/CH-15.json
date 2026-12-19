@@ -58,16 +58,16 @@
         0
       ]
     },
-    "receive": {
+    "shutdown": {
       "row": 5,
-      "frames": 6,
+      "frames": 4,
       "fps": 10,
       "advance": [
         0,
         0
       ]
     },
-    "execute": {
+    "receive": {
       "row": 6,
       "frames": 6,
       "fps": 10,
@@ -76,8 +76,17 @@
         0
       ]
     },
-    "hold": {
+    "execute": {
       "row": 7,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "hold": {
+      "row": 8,
       "frames": 4,
       "fps": 10,
       "advance": [
@@ -86,7 +95,61 @@
       ]
     },
     "fill": {
-      "row": 8,
+      "row": 9,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "wrist": {
+      "row": 10,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "signal": {
+      "row": 11,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "key": {
+      "row": 12,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "unplug": {
+      "row": 13,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "profit": {
+      "row": 14,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "row": 15,
       "frames": 4,
       "fps": 10,
       "advance": [

@@ -370,6 +370,13 @@ def human(a, i, variant=0, kind=1):
         out.im.alpha_composite(
             p.im.resize((size, size), NN), (32 - size // 2, 56 - round(size * 56 / 64))
         )
+        if kind == 5:
+            if a in ("walk", "run"):
+                # The reduced torso must still advance two native pixels per exposure.
+                out.im.paste((0, 0, 0, 0), (18, 48, 47, 56))
+                feet(out, a, i, 0, 9)
+            else:
+                out.im = out.im.crop((0, -1, 64, 63))
         return out.im
     return p.im
 
@@ -551,6 +558,10 @@ def mini(k, a, i, extra=None, color=0):
     z = h + 7
     if extra:
         t = (Y, N, O)[color]
+        if extra == "watch":
+            p.plate(-10, h - 2, 7, 6, H2, S1, W)
+            p.disk(-7, h + 1, 2, t, I)
+            p.line(-7, h + 1, -6, h + 2, I)
         if extra == "cap":
             p.box(-6, z + 9, 13, 6, t, I, 2)
             p.box(-6, z + 9, 17, 2, t, I)
@@ -587,6 +598,20 @@ def mini(k, a, i, extra=None, color=0):
         p.box(-8, z + 2, 3, 7, S1, I)
         p.line(-7, z + 2, -3, z, S3)
         p.line(2, z + 9, 4, z + 11, W)
+        if a == "pass":
+            u = -11 + i * 6
+            p.plate(u - 3, h - 1, 8, 9, W, S2, S3, 1)
+            p.line(u - 1, h + 3, u + 2, h + 3, G0)
+        if a == "type":
+            p.plate(-9, h - 2, 19, 5, S1, S0, S3)
+            for j in range(7):
+                p.dot(-6 + j * 2, h, N if (j + i) % 3 else W)
+            p.hand(-4 + i, h + 3, S3)
+            p.hand(5 - i, h + 4 - i % 2, S3)
+        if a == "call":
+            for j in range(i + 1):
+                p.line(8, z + 4, 11 + i, z + 3 + j * 3, Y)
+            p.box(-1, z + 1, 3, 1 + i, W)
         if a == "work":
             p.plate(3, h - 1 + i % 3, 8, 9, W, S2, S3, 1)
             p.line(5, h + 3 + i % 3, 8, h + 3 + i % 3, G0)
@@ -655,7 +680,9 @@ def race(k, a, i, shadow=False):
         p.line(x, z + 11, x, z + 13, S2)
         p.dot(x, z + 14, G2)
         p.box(x - 4, h + 3, 9, 7, G0, I)
-        for j, row in enumerate(("010011", "101100", "111100", "101011")):
+        for j, row in enumerate(
+            ("1100111", "1010100", "1010111", "1010100", "1100111")
+        ):
             for m, b in enumerate(row):
                 if b == "1":
                     p.dot(x - 3 + m, h + 8 - j, W)
@@ -668,6 +695,15 @@ def race(k, a, i, shadow=False):
         p.line(x - 1, z + 6, x + 4, z + 6, t)
         if shadow:
             p.box(x - 6, h, 12, 12, H0)
+        if not shadow:
+            silhouette = p.im.getchannel("A")
+            for yy in range(1, 63):
+                for xx in range(1, 63):
+                    if silhouette.getpixel((xx, yy)) and (
+                        not silhouette.getpixel((xx - 1, yy))
+                        or not silhouette.getpixel((xx, yy - 1))
+                    ):
+                        p.dot(xx - 32, 55 - yy, W)
         for b in range(64):
             for m in range(b % 2, 64, 2):
                 p.im.putpixel((m, b), (0, 0, 0, 0))
@@ -736,6 +772,10 @@ def trader(a, i):
     feet(p, a, i, 0, h, H2, S1, W)
     p.plate(-8, h - 1, 17, 17, H1, H0, S2, 3)
     p.box(-7, h, 15, 15, I, None, 2)
+    for sign in (-1, 1):
+        for j in range(4):
+            p.line(sign * 7, h + j * 3, sign * 9, h + j * 3 + 2, S3)
+            p.line(sign * 6, h + j * 3, sign * 8, h + j * 3 + 2, S1)
     p.im.alpha_composite(badge(15, 13), (26, 42 - h))
     for side in [-1, 1]:
         x = side * 13
@@ -751,11 +791,39 @@ def trader(a, i):
                 y -= [0, 1, 3, 5, 3, 0][i]
             if a == "hold":
                 y += i
+        if a == "signal":
+            x = side * [13, 16, 18, 16, 14, 13][i]
+            y = h + [8, 15, 20, 16, 11, 6][i] + side * 2
+        if a == "unplug":
+            x = side * (13 + i)
+            y = h + [4, 5, 12, 10][i]
+        if a == "key" and side == 1:
+            x = 17 - i * 2
+            y = h + 9
+        if a == "wrist":
+            x = side * 9
+            y = h + 3
         p.rod(side * 7, h + 12, side * 11, h + 8, S2, H1)
         p.rod(side * 11, h + 8, x, y, H2, H1)
         p.disk(side * 10, h + 11, 3, S2, H0)
         p.line(side * 10 - 1, h + 12, side * 10 + 1, h + 12, W)
         p.hand(x, y, S3)
+        u = x - side * 2
+        p.plate(u - 3, y + 1, 7, 5, S0, I, S2, 1)
+        p.line(u - 2, y + 2, u + 1, y + 3, G2 if side == 1 else Y)
+    if a == "wrist":
+        p.rod(-9, h + 4, 4, h + 7, S2, S1)
+        p.hand(5, h + 8 - (0, 1, 2, 0)[i], W)
+    if a == "unplug":
+        u = -10 - i * 5
+        p.line(-30, h + 1, u, h + 4, S2)
+        p.box(u - 3, h + 3, 5, 4, O, I)
+    if a == "key":
+        u = 21 - i * 4
+        p.disk(u, h + 14, 3, Y, I)
+        p.disk(u, h + 14, 1, H0)
+        p.box(u - 1, h + 6, 2, 6, Y)
+        p.box(u, h + 6, 4, 2, Y)
     z = h + 15
     p.plate(-10, z, 21, 15, H1, H0, S3, 5)
     p.box(-8, z + 3, 17, 8, I, S1, 2)
@@ -763,8 +831,8 @@ def trader(a, i):
     p.line(3, z + 11, 6, z + 14, W)
     if a != "boot" or i > 0:
         n = 6 if a != "boot" else 2 * i
-        p.line(-n, z + 7, n, z + 7, W)
-        p.line(-5 + i % 4, z + 6, -2 + i % 4, z + 6, G2)
+        p.line(-n, z + 7, n, z + 7, {"profit": G2, "loss": R1}.get(a, W))
+        p.line(-5 + i % 4, z + 6, -2 + i % 4, z + 6, R2 if a == "loss" else G2)
     p.plate(-12, z + 3, 5, 9, H2, H0, S3)
     p.box(-11, z + 5, 2, 4, G2)
     p.line(-10, z + 3, -5, z, S3)
@@ -791,3 +859,9 @@ def trader(a, i):
     if a == "react":
         mood(p, 9, z + 8, a, i)
     return p.im
+
+
+def lead(k, action, i):
+    if action == "shutdown":
+        action, i = "boot", 3 - i
+    return trader(action, i) if k == 15 else bot(k, action, i)

@@ -4,7 +4,7 @@ import json
 from PIL import Image, ImageDraw, ImageFont
 from .sprites import (
     badge,
-    trader,
+    lead,
     ROOT,
     SKILL,
     RAMPS,
@@ -37,17 +37,21 @@ OUT = SKILL.parents[2] / "social-output/da-ego-capital-ep01/art"
 LIB = ROOT / "library"
 FONTS = SKILL / "brand/assets/fonts"
 HOST = "idle4 talk4 back4 scroll6 dump3 stamp4 point3 pass3 glance3 doubt4 tilt3 frown4 surprise3 sigh4 shrug4 idea3 helmet4 camera4 dial6 close3 cross3 look3 cold3 binoculars3 flag3 type4 press5 window4 signs3 rubber3"
-LEAD = "idle4 walk6 talk4 react3 boot4 "
+LEAD = "idle4 walk6 talk4 react3 boot4 shutdown4 "
 WORK = "idle4 work6 walk6 react3"
 RUN = "idle4 start3 run6 climb8 fall4 tired3 podium4 "
 GROUPS = {
-    "CH-15": (LEAD + "receive6 execute6 hold4 fill4", trader),
-    "CH-16": (WORK, lambda a, i: mini(16, a, i)),
+    "CH-15": (
+        LEAD
+        + "receive6 execute6 hold4 fill4 wrist4 signal6 key3 unplug4 profit4 loss4",
+        lambda a, i: lead(15, a, i),
+    ),
+    "CH-16": (WORK + " pass4 type4 call3", lambda a, i: mini(16, a, i)),
     "CH-01": (HOST, lambda a, i: human(a, i)),
     "CH-01-close": ("glance3 doubt4 surprise3 tilt3 signs3 sigh4 shrug4", closeup),
-    "CH-02": (LEAD + "bulb6 book4 hide3", lambda a, i: bot(2, a, i)),
-    "CH-03": (LEAD + "type46 data4 cheer3 bow3", lambda a, i: bot(3, a, i)),
-    "CH-04": (LEAD + "scan6 point3 stop4", lambda a, i: bot(4, a, i)),
+    "CH-02": (LEAD + "bulb6 book4 hide3", lambda a, i: lead(2, a, i)),
+    "CH-03": (LEAD + "type46 data4 cheer3 bow3", lambda a, i: lead(3, a, i)),
+    "CH-04": (LEAD + "scan6 point3 stop4", lambda a, i: lead(4, a, i)),
     "CH-06": (RUN, lambda a, i: race(6, a, i)),
     "CH-13": (RUN + "cheer4", lambda a, i: race(13, a, i)),
     "CH-14": ("idle4 raise3 look3", lambda a, i: human(a, i, 0, 14)),
@@ -187,7 +191,7 @@ def cast(db, i):
         d.ellipse((x - 24, 128, x + 24, 135), I)
         seq = db[f"CH-{id:02}"][a]
         place(im, seq[i % len(seq)], x - (5 if id in (1, 15) else 0), 133, 2)
-        label(im, (x, 140), title, tint, 10, "ma")
+        label(im, (x, 140), title, tint, 13, "ma")
     for j, (start, end, title) in enumerate(
         [
             (7, 10, "MINI"),
@@ -199,7 +203,7 @@ def cast(db, i):
     ):
         left = [24, 176, 326, 370, 414][j]
         right = [168, 318, 362, 406, 455][j]
-        label(im, (left, 168), title, M, 8, mono=True)
+        label(im, (left, 168), title, M, 11, mono=True)
         d.line((left, 181, right, 181), L)
         members = [7, 8, 9, 16] if start == 7 else list(range(start, end))
         for idx, k in enumerate(members):
@@ -299,7 +303,7 @@ def build():
     db = {n: export(n, *v) for n, v in GROUPS.items()}
     extras = export(
         "mini-gear",
-        " ".join(f"{e}_{j}4" for e in EXTRAS for j in range(3)),
+        " ".join(f"{e}_{j}4" for e in EXTRAS for j in range(3)) + " watch_04",
         lambda a, i: mini(7, "idle", i, *[a[:-2], int(a[-1])]),
     )
     proof(cast(db, 2), "contact-sheet")
@@ -320,14 +324,15 @@ def build():
         (4, "RISK MANAGER"),
         (15, "GROK  /  QUANT TRADING"),
     ]:
-        gallery(title, f"ch-0{n}", list(db[f"CH-{n:02}"].items()), 5, 2)
+        gallery(title, f"ch-{n:02}", list(db[f"CH-{n:02}"].items()), 5, 2)
     for k in (7, 8, 9, 16):
         base = db[f"CH-{k:02}"]
         items = [
             (a, [Image.alpha_composite(base["work"][i], seq[i % 4]) for i in range(6)])
             for a, seq in extras.items()
+            if k == 16 or not a.startswith("watch")
         ]
-        gallery(f"MINI    /    CH-{k:02}", f"kit-{k}", items, 6, 3)
+        gallery(f"MINI    /    CH-{k:02}", f"kit-{k}", items, 7 if k == 16 else 6, 3)
     for name, ids in [
         ("crew", ["05-1", "05-2", "05-3", "14"]),
         ("race", ["06", "10", "11", "12", "13"]),

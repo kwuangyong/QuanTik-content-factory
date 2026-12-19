@@ -48,6 +48,33 @@
         0,
         0
       ]
+    },
+    "pass": {
+      "row": 4,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "type": {
+      "row": 5,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "call": {
+      "row": 6,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
     }
   }
 }
