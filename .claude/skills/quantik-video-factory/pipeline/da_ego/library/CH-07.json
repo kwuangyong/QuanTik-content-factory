@@ -1,0 +1,53 @@
+{
+  "name": "CH-07",
+  "image": "CH-07.png",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    56
+  ],
+  "fps": 10,
+  "video_fps": 30,
+  "hold": 3,
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "work": {
+      "row": 1,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "walk": {
+      "row": 2,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        2,
+        0
+      ]
+    },
+    "react": {
+      "row": 3,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    }
+  }
+}

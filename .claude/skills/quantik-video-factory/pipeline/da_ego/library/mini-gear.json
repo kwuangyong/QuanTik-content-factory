@@ -1,0 +1,179 @@
+{
+  "name": "mini-gear",
+  "image": "mini-gear.png",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    56
+  ],
+  "fps": 10,
+  "video_fps": 30,
+  "hold": 3,
+  "clips": {
+    "cap_0": {
+      "row": 0,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "cap_1": {
+      "row": 1,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "cap_2": {
+      "row": 2,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "glasses_0": {
+      "row": 3,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "glasses_1": {
+      "row": 4,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "glasses_2": {
+      "row": 5,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "scarf_0": {
+      "row": 6,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "scarf_1": {
+      "row": 7,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "scarf_2": {
+      "row": 8,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "pack_0": {
+      "row": 9,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "pack_1": {
+      "row": 10,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "pack_2": {
+      "row": 11,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "phones_0": {
+      "row": 12,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "phones_1": {
+      "row": 13,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "phones_2": {
+      "row": 14,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "flag_0": {
+      "row": 15,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "flag_1": {
+      "row": 16,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "flag_2": {
+      "row": 17,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    }
+  }
+}

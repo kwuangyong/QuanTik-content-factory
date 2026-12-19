@@ -1,0 +1,287 @@
+{
+  "name": "CH-01",
+  "image": "CH-01.png",
+  "cell": [
+    64,
+    64
+  ],
+  "pivot": [
+    32,
+    56
+  ],
+  "fps": 10,
+  "video_fps": 30,
+  "hold": 3,
+  "clips": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "talk": {
+      "row": 1,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "back": {
+      "row": 2,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "scroll": {
+      "row": 3,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        2,
+        0
+      ]
+    },
+    "dump": {
+      "row": 4,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "stamp": {
+      "row": 5,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "point": {
+      "row": 6,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "pass": {
+      "row": 7,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "glance": {
+      "row": 8,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "doubt": {
+      "row": 9,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "tilt": {
+      "row": 10,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "frown": {
+      "row": 11,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "surprise": {
+      "row": 12,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "sigh": {
+      "row": 13,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "shrug": {
+      "row": 14,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "idea": {
+      "row": 15,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "helmet": {
+      "row": 16,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "camera": {
+      "row": 17,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "dial": {
+      "row": 18,
+      "frames": 6,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "close": {
+      "row": 19,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "cross": {
+      "row": 20,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "look": {
+      "row": 21,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "cold": {
+      "row": 22,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "binoculars": {
+      "row": 23,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "flag": {
+      "row": 24,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "type": {
+      "row": 25,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "press": {
+      "row": 26,
+      "frames": 5,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "window": {
+      "row": 27,
+      "frames": 4,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "signs": {
+      "row": 28,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    },
+    "rubber": {
+      "row": 29,
+      "frames": 3,
+      "fps": 10,
+      "advance": [
+        0,
+        0
+      ]
+    }
+  }
+}

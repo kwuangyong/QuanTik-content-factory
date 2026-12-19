@@ -1,0 +1,88 @@
+{
+  "grid": [
+    480,
+    270
+  ],
+  "scale": 4,
+  "fps": 30,
+  "ramps": {
+    "BASE": [
+      "#080d0b",
+      "#0d1913",
+      "#294337",
+      "#a6b9ad",
+      "#edf4ef"
+    ],
+    "UI": [
+      "#ff914d",
+      "#e3c16c",
+      "#67d6a5",
+      "#f08088"
+    ],
+    "DA EGO": [
+      "#006B3C",
+      "#00B862",
+      "#00FF88"
+    ],
+    "S&P": [
+      "#5c5c58",
+      "#8A8A84",
+      "#b9b9b2"
+    ],
+    "ALERT": [
+      "#a31f1f",
+      "#FF3B3B",
+      "#ff8a8a"
+    ],
+    "STEEL": [
+      "#233840",
+      "#44616e",
+      "#6f8f99",
+      "#b3cdd0"
+    ],
+    "AI": [
+      "#d97757",
+      "#3186ff",
+      "#f94543"
+    ],
+    "INK": [
+      "#17151e",
+      "#2f2b39",
+      "#544c60"
+    ],
+    "COAT": [
+      "#816555",
+      "#b79a81",
+      "#ddc6ab",
+      "#f8ebd8"
+    ],
+    "SKIN": [
+      "#55372D",
+      "#a55e44",
+      "#F3BA99",
+      "#ffdabc"
+    ],
+    "TBD_REN": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "TBD_CIT": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "TBD_TS": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "reserved": 12,
+  "active": 36,
+  "dither": "Bayer 2x2",
+  "source": "REF-01..03 pending"
+}
