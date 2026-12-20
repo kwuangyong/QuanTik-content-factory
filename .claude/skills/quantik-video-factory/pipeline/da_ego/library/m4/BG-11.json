@@ -1,0 +1,79 @@
+{
+  "id": "BG-11",
+  "size": [
+    1440,
+    270
+  ],
+  "floor_y": 232,
+  "fps": 30,
+  "scale": 4,
+  "layers": [
+    {
+      "name": "alpine",
+      "file": "BG-11-alpine.png",
+      "scroll": 0.32,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "peaks",
+      "file": "BG-11-peaks.png",
+      "scroll": 0.48,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "forest",
+      "file": "BG-11-forest.png",
+      "scroll": 0.63,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "lanes",
+      "file": "BG-11-lanes.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "course",
+      "file": "BG-11-course.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "glints",
+      "file": "BG-11-glints.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3
+    }
+  ],
+  "sample": false,
+  "heightmap": "BG-11-heightmap.json",
+  "colors": {
+    "CH-13": "#00ff88",
+    "CH-10": "#e79843",
+    "CH-11": "#72afff",
+    "CH-12": "#ff91cc",
+    "CH-06": "#bfc5bf"
+  },
+  "lanes": {
+    "CH-13": "DE",
+    "CH-10": "REN",
+    "CH-11": "CIT",
+    "CH-12": "TS",
+    "CH-06": "SP500"
+  },
+  "slots": {
+    "month": [
+      22,
+      15,
+      86,
+      19
+    ]
+  },
+  "month_width": 480
+}

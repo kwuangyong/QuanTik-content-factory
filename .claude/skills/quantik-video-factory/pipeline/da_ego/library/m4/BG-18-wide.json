@@ -1,0 +1,49 @@
+{
+  "id": "BG-18-wide",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "fps": 30,
+  "scale": 4,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-18-wide-far.png",
+      "scroll": 0.31,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "mid",
+      "file": "BG-18-wide-mid.png",
+      "scroll": 0.68,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-18-wide-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-18-wide-motion.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3
+    }
+  ],
+  "slots": {},
+  "window": [
+    331,
+    136,
+    147,
+    86
+  ],
+  "window_floor_y": 222,
+  "cast": []
+}

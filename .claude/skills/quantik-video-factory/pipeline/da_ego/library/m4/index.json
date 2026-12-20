@@ -1,0 +1,1005 @@
+{
+  "BG-04-district": {
+    "image": "BG-04-district.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-04-loft": {
+    "image": "BG-04-loft.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-04-furniture": {
+    "image": "BG-04-furniture.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-04-cat": {
+    "image": "BG-04-cat.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-04": {
+    "image": "BG-04.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-09-far": {
+    "image": "BG-09-far.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-09-hall": {
+    "image": "BG-09-hall.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-09-door": {
+    "image": "BG-09-door.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-09-wheel": {
+    "image": "BG-09-wheel.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 6,
+    "hold": 3
+  },
+  "BG-09": {
+    "image": "BG-09.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-alpine": {
+    "image": "BG-11-alpine.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-peaks": {
+    "image": "BG-11-peaks.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-forest": {
+    "image": "BG-11-forest.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-lanes": {
+    "image": "BG-11-lanes.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-course": {
+    "image": "BG-11-course.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-glints": {
+    "image": "BG-11-glints.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-11": {
+    "image": "BG-11.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-overlay-alpine": {
+    "image": "BG-11-overlay-alpine.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-overlay-peaks": {
+    "image": "BG-11-overlay-peaks.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-overlay-forest": {
+    "image": "BG-11-overlay-forest.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-overlay-course": {
+    "image": "BG-11-overlay-course.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-overlay-glints": {
+    "image": "BG-11-overlay-glints.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-11-overlay": {
+    "image": "BG-11-overlay.png",
+    "cell": [
+      1440,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "CH-01": {
+    "image": "CH-01.png",
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 1,
+    "hold": 3,
+    "pivot": [
+      65,
+      123
+    ]
+  },
+  "camera": {
+    "image": "camera.png",
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 4,
+    "hold": 3,
+    "pivot": [
+      65,
+      123
+    ]
+  },
+  "face-surprise": {
+    "image": "face-surprise.png",
+    "cell": [
+      192,
+      192
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "face-doubt": {
+    "image": "face-doubt.png",
+    "cell": [
+      192,
+      192
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "face-grimace": {
+    "image": "face-grimace.png",
+    "cell": [
+      192,
+      192
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "face-smile": {
+    "image": "face-smile.png",
+    "cell": [
+      192,
+      192
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "face-vault": {
+    "image": "face-vault.png",
+    "cell": [
+      192,
+      192
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "CH-02": {
+    "image": "CH-02.png",
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 1,
+    "hold": 3,
+    "pivot": [
+      48,
+      90
+    ]
+  },
+  "CH-03": {
+    "image": "CH-03.png",
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 1,
+    "hold": 3,
+    "pivot": [
+      48,
+      90
+    ]
+  },
+  "CH-04": {
+    "image": "CH-04.png",
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 1,
+    "hold": 3,
+    "pivot": [
+      48,
+      90
+    ]
+  },
+  "CH-15": {
+    "image": "CH-15.png",
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 1,
+    "hold": 3,
+    "pivot": [
+      48,
+      90
+    ]
+  },
+  "door": {
+    "image": "door.png",
+    "cell": [
+      192,
+      192
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "key": {
+    "image": "key.png",
+    "cell": [
+      96,
+      40
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "hold-key": {
+    "image": "hold-key.png",
+    "cell": [
+      192,
+      128
+    ],
+    "frames": 6,
+    "hold": 3
+  },
+  "turn-key": {
+    "image": "turn-key.png",
+    "cell": [
+      192,
+      128
+    ],
+    "frames": 8,
+    "hold": 3
+  },
+  "lock-away": {
+    "image": "lock-away.png",
+    "cell": [
+      288,
+      192
+    ],
+    "frames": 10,
+    "hold": 3
+  },
+  "13F": {
+    "image": "13F.png",
+    "cell": [
+      118,
+      144
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "lens": {
+    "image": "lens.png",
+    "cell": [
+      84,
+      84
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "vote-1": {
+    "image": "vote-1.png",
+    "cell": [
+      123,
+      64
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      31,
+      33,
+      80,
+      22
+    ]
+  },
+  "vote-2": {
+    "image": "vote-2.png",
+    "cell": [
+      123,
+      64
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      31,
+      33,
+      80,
+      22
+    ]
+  },
+  "ballot-box": {
+    "image": "ballot-box.png",
+    "cell": [
+      124,
+      96
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "coin": {
+    "image": "coin.png",
+    "cell": [
+      52,
+      52
+    ],
+    "frames": 8,
+    "hold": 3
+  },
+  "coin-still": {
+    "image": "coin-still.png",
+    "cell": [
+      52,
+      52
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "ticker-AMZN": {
+    "image": "ticker-AMZN.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "AMZN"
+  },
+  "ticker-NVDA": {
+    "image": "ticker-NVDA.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "NVDA"
+  },
+  "ticker-INTC": {
+    "image": "ticker-INTC.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "INTC"
+  },
+  "ticker-AMD": {
+    "image": "ticker-AMD.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "AMD"
+  },
+  "ticker-UTHR": {
+    "image": "ticker-UTHR.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "UTHR"
+  },
+  "ticker-AAPL": {
+    "image": "ticker-AAPL.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "AAPL"
+  },
+  "ticker-MSFT": {
+    "image": "ticker-MSFT.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "MSFT"
+  },
+  "ticker-META": {
+    "image": "ticker-META.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "META"
+  },
+  "ticker-TSLA": {
+    "image": "ticker-TSLA.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "TSLA"
+  },
+  "ticker-MU": {
+    "image": "ticker-MU.png",
+    "cell": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      17,
+      6,
+      104,
+      44
+    ],
+    "ticker": "MU"
+  },
+  "calendar": {
+    "image": "calendar.png",
+    "cell": [
+      108,
+      108
+    ],
+    "frames": 6,
+    "hold": 3,
+    "slot": [
+      10,
+      35,
+      87,
+      53
+    ]
+  },
+  "sessions": {
+    "image": "sessions.png",
+    "cell": [
+      154,
+      83
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      16,
+      20,
+      121,
+      30
+    ]
+  },
+  "fees": {
+    "image": "fees.png",
+    "cell": [
+      154,
+      83
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      16,
+      20,
+      121,
+      30
+    ]
+  },
+  "flag-CH-10": {
+    "image": "flag-CH-10.png",
+    "cell": [
+      104,
+      96
+    ],
+    "frames": 4,
+    "hold": 3,
+    "slot": [
+      12,
+      17,
+      79,
+      33
+    ],
+    "logo": null
+  },
+  "flag-CH-11": {
+    "image": "flag-CH-11.png",
+    "cell": [
+      104,
+      96
+    ],
+    "frames": 4,
+    "hold": 3,
+    "slot": [
+      12,
+      17,
+      79,
+      33
+    ],
+    "logo": null
+  },
+  "flag-CH-12": {
+    "image": "flag-CH-12.png",
+    "cell": [
+      104,
+      96
+    ],
+    "frames": 4,
+    "hold": 3,
+    "slot": [
+      12,
+      17,
+      79,
+      33
+    ],
+    "logo": null
+  },
+  "BG-13-far": {
+    "image": "BG-13-far.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-13-mid": {
+    "image": "BG-13-mid.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-13-front": {
+    "image": "BG-13-front.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-13-motion": {
+    "image": "BG-13-motion.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-13": {
+    "image": "BG-13.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-18-wide-far": {
+    "image": "BG-18-wide-far.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-18-wide-mid": {
+    "image": "BG-18-wide-mid.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-18-wide-front": {
+    "image": "BG-18-wide-front.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-18-wide-motion": {
+    "image": "BG-18-wide-motion.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-18-wide": {
+    "image": "BG-18-wide.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "cut-founder": {
+    "image": "cut-founder.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      146,
+      27,
+      198,
+      212
+    ]
+  },
+  "cut-audit": {
+    "image": "cut-audit.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      55,
+      54,
+      321,
+      154
+    ]
+  },
+  "cut-trading": {
+    "image": "cut-trading.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      36,
+      37,
+      190,
+      68
+    ]
+  },
+  "cut-crt": {
+    "image": "cut-crt.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      48,
+      36,
+      334,
+      181
+    ]
+  },
+  "cut-vault": {
+    "image": "cut-vault.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3,
+    "slot": [
+      230,
+      125,
+      20,
+      20
+    ]
+  },
+  "BG-15-far": {
+    "image": "BG-15-far.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-15-mid": {
+    "image": "BG-15-mid.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-15-front": {
+    "image": "BG-15-front.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-15-motion": {
+    "image": "BG-15-motion.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-15": {
+    "image": "BG-15.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-07-far": {
+    "image": "BG-07-far.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-07-mid": {
+    "image": "BG-07-mid.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-07-front": {
+    "image": "BG-07-front.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-07-motion": {
+    "image": "BG-07-motion.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-07": {
+    "image": "BG-07.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-08-far": {
+    "image": "BG-08-far.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-08-mid": {
+    "image": "BG-08-mid.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-08-front": {
+    "image": "BG-08-front.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  },
+  "BG-08-motion": {
+    "image": "BG-08-motion.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 4,
+    "hold": 3
+  },
+  "BG-08": {
+    "image": "BG-08.png",
+    "cell": [
+      480,
+      270
+    ],
+    "frames": 1,
+    "hold": 3
+  }
+}

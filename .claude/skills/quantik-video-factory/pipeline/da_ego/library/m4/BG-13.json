@@ -1,0 +1,59 @@
+{
+  "id": "BG-13",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "fps": 30,
+  "scale": 4,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-13-far.png",
+      "scroll": 0.31,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "mid",
+      "file": "BG-13-mid.png",
+      "scroll": 0.68,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-13-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-13-motion.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "question": [
+      76,
+      32,
+      328,
+      34
+    ]
+  },
+  "cast": [],
+  "ambient": [
+    "walk-0",
+    "walk-1",
+    "walk-2",
+    "walk-3",
+    "crowd",
+    "peck",
+    "fly",
+    "car"
+  ]
+}

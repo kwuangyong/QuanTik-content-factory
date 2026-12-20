@@ -1,0 +1,54 @@
+{
+  "id": "BG-07",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "fps": 30,
+  "scale": 4,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-07-far.png",
+      "scroll": 0.31,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "mid",
+      "file": "BG-07-mid.png",
+      "scroll": 0.68,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-07-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "motion",
+      "file": "BG-07-motion.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "CHART-01": [
+      44,
+      37,
+      213,
+      83
+    ],
+    "code": [
+      286,
+      37,
+      149,
+      83
+    ]
+  }
+}

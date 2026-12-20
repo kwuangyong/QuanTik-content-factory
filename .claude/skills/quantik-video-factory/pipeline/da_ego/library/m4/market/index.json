@@ -1,0 +1,28 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "frames": 150,
+  "layers": [
+    "base",
+    "art",
+    "text"
+  ],
+  "shots": [
+    "S08-floors",
+    "S18-cash",
+    "S07-chain",
+    "S16-ballot",
+    "S20-amzn",
+    "S21-filings",
+    "S22-decline",
+    "S22-drawdown",
+    "S23-rebound",
+    "S23-gap",
+    "S24-turn",
+    "S24-race",
+    "S25-rerun"
+  ]
+}

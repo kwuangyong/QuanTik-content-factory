@@ -1,0 +1,55 @@
+{
+  "id": "BG-09",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "fps": 30,
+  "scale": 4,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-09-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "hall",
+      "file": "BG-09-hall.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "door",
+      "file": "BG-09-door.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "wheel",
+      "file": "BG-09-wheel.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "hash": [
+      174,
+      172,
+      135,
+      16
+    ],
+    "runs": [
+      367,
+      95,
+      78,
+      31
+    ]
+  },
+  "cast": []
+}

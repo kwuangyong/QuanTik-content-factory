@@ -1,0 +1,32 @@
+[
+  {
+    "file": "filings-knowledge_year=2026-part-0000.parquet",
+    "sha256": "136abdbef0e23bfbb9080f218e8c6efdd5c32586a3347ebc9cb7799f6ac3bbd1",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/part-0000.parquet"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261113T090057Z.parquet",
+    "sha256": "dca99cdc1ecba5b4be484f2d1f6142dbc0b61b2a7d5ec118e3293171a7c276dd",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261113T090057Z.parquet"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261118T104712Z.parquet",
+    "sha256": "69cfec65136741b60c0b8202d67ff3d9d3a06d0a9e987ff9d17a30e2f31628aa",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261118T104712Z.parquet"
+  },
+  {
+    "file": "holdings-knowledge_year=2026-part-0000.parquet",
+    "sha256": "7928d9c87e002020144a51283d1930afa923fb54b9bc079c384648ce9e98c936",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/holdings/knowledge_year=2026/part-0000.parquet"
+  },
+  {
+    "file": "holdings-knowledge_year=2026-update-20261113T090057Z.parquet",
+    "sha256": "190d3f472d1b643fd6294f36f0a03541e575f903543722fe06691a0d725a2fa7",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/holdings/knowledge_year=2026/update-20261113T090057Z.parquet"
+  },
+  {
+    "file": "holdings-knowledge_year=2026-update-20261118T104712Z.parquet",
+    "sha256": "70f93a5747ed72a1f6a363434dabb7dc9712525cd9a49351bc733da75fa6db47",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/holdings/knowledge_year=2026/update-20261118T104712Z.parquet"
+  }
+]

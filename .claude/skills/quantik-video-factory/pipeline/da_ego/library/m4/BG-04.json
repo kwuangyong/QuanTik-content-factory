@@ -1,0 +1,76 @@
+{
+  "id": "BG-04",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "fps": 30,
+  "scale": 4,
+  "layers": [
+    {
+      "name": "district",
+      "file": "BG-04-district.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "loft",
+      "file": "BG-04-loft.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "furniture",
+      "file": "BG-04-furniture.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "cat",
+      "file": "BG-04-cat.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3
+    }
+  ],
+  "slots": {
+    "capital": [
+      182,
+      82,
+      116,
+      56
+    ]
+  },
+  "cast": [
+    [
+      "CH-01",
+      90,
+      232
+    ],
+    [
+      "CH-02",
+      147,
+      212
+    ],
+    [
+      "CH-03",
+      238,
+      232
+    ],
+    [
+      "CH-04",
+      335,
+      212
+    ],
+    [
+      "CH-15",
+      402,
+      232
+    ]
+  ],
+  "ambient": []
+}
