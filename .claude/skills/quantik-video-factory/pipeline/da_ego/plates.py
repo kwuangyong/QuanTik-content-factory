@@ -321,6 +321,13 @@ class Scene:
         return Ink(images[0]) if frames == 1 else list(map(Ink, images))
 
     def export(self):
+        from .daylight_detail import paint
+
+        replacements = paint(self.name)
+        for i, entry in enumerate(self.entries):
+            if entry["name"] in replacements:
+                self.ims[i] = replacements[entry["name"]][: entry["frames"]]
+                assert len(self.ims[i]) == entry["frames"]
         composite = blank(*self.size)
         for entry, frames in zip(self.entries, self.ims):
             w, h = self.size

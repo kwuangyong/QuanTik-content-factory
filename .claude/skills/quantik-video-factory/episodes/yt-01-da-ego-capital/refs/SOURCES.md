@@ -27,3 +27,15 @@ Không dùng ảnh stock có watermark. Quảng trường S19 là bối cảnh h
 
 ## Logo ba quỹ · 20/12/2026
 Chủ kênh gửi trực tiếp trong chat 20/12/2026 ba file logo: `renaissance-logo.png`, `citadel-logo.png`, `two-sigma-logo.png` (bản cắt viền trắng: `*-logo-crop.png`). Dùng nguyên hình, không đổi màu, chỉ để nhận diện; thẻ cuối có câu không liên kết. Chủ kênh chịu trách nhiệm nguồn file; nên ghi trang gốc của từng quỹ vào đây trước khi xuất bản.
+
+## Cờ 13F · 20/12/2026
+
+Chủ kênh cung cấp ba ảnh tham chiếu trong chat. Không có URL công khai hay file nguồn đính kèm trong workspace. Ba bản PNG sau được dựng lại bằng nét hình học và chữ tương ứng với mẫu hiển thị. Đây là bản dùng trên cờ pixel, có thể khác kiểu chữ và màu gốc. Ưu tiên tệp chính hãng của chủ kênh nếu đã có trong bản dựng riêng.
+
+| Tệp | Dùng cho | Dấu hiệu giữ trên cờ nhỏ |
+|---|---|---|
+| ren-logo-crop.png | CH-10 · Renaissance | Dải xiên đỏ đô |
+| citadel-logo-crop.png | CH-11 · Citadel | Thành trắng trên nền xanh navy |
+| two-sigma-logo-crop.png | CH-12 · Two Sigma | Hình thoi xanh ngọc và 2σ |
+
+Chỉ dùng nhận diện những danh mục 13F mô phỏng, không hàm ý liên kết. Quyết định dùng cờ thay thế hướng dẫn giữ trống trước đây cho ba nhân vật này.
