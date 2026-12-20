@@ -44,17 +44,7 @@ IDS = [f"BG-{j:02}" for group in GROUPS.values() for j in group] + [
 ]
 
 
-@lru_cache(None)
-def art(n):
-    key = next(k for k, v in GROUPS.items() if n in v)
-    j = GROUPS[key].index(n)
-    x = 480 * (j % 2)
-    y = 270 * (j // 2)
-    with Image.open(ROOT / "masters" / (key + ".png")) as a:
-        return indexed(
-            a.crop((x + 2, y + 2, x + 478, y + 268)).resize((480, 270), NN),
-            night=n in (12, 13, 17),
-        )
+from .sun import tile as art
 
 
 def scene(n, h=270, floor=232):
@@ -74,6 +64,10 @@ def anim(s, name, n, once=False, delay=0, factor=1):
 def box(s, name, rect, p):
     s.info["slots"][name] = rect
     x, y, w, h = rect
+    if name.startswith(("logo_", "door_")):
+        p.box(x - 2, y - 2, w + 4, h + 4, "#E9E2D0", S1)
+        p.box(x, y, w, h, "#FFF8E8", S3)
+        return
     p.block(x - 3, y - 3, w + 6, h + 6, H0, S2)
     p.box(x, y, w, h, I)
 
@@ -96,10 +90,10 @@ def cast(s, keys, xs):
 def skyline():
     s = scene(12)
     original = art(12)
-    sky = s.layer("stars", 0.18)
+    sky = s.layer("sky", 0.18)
     sky.im.paste(original)
     # Fill behind the independent buildings using neighbouring sky.
-    towers = [(92, 16, 47, "ren"), (240, 0, 36, "cit"), (391, 34, 44, "ts")]
+    towers = [(105, 8, 44, "ren"), (240, 0, 24, "cit"), (383, 9, 43, "ts")]
     for x, y, w, k in towers:
         sky.im.paste(
             original.crop((133, 0, 180, 210)).resize((w * 2, 210), NN), (x - w, 0)
@@ -116,34 +110,32 @@ def skyline():
         s.entries[-1]["file"] = tag + ".png"
         for i, p in enumerate(frames):
             p.im.paste(patch, (x - w, y))
-            end = round(210 - (210 - y) * i / 5)
-            for u in range(x - w, x + w):
-                for v in range(y, end):
-                    if max(original.getpixel((u, v))[:3]) > 83:
-                        p.dot(u, v, S0 if v % 4 else H0)
+            centre = 199 - i * 36
+            for v in range(max(y, centre - 13), min(211, centre + 14)):
+                for u in range(x - w, x + w):
+                    r, g, b, _ = original.getpixel((u, v))
+                    if (
+                        b > r + 18
+                        and abs(v - centre + (u - x) // 3) < 6
+                        and abs(u - x) < min(w - 2, 7 + v // 5)
+                    ):
+                        p.dot(u, v, W if abs(v - centre + (u - x) // 3) < 2 else S3)
+            p.line(x - 3, centre, x + 3, centre, W)
+            p.line(x, centre - 4, x, centre + 4, W)
             box(s, name, [x - 20, 108, 40, 16], p)
-    for i, p in enumerate(anim(s, "mist", 12)):
+    for i, p in enumerate(anim(s, "harbor", 12)):
         for j in range(24):
             x = (j * 43 + i * 4) % 480
-            y = 205 + j % 5 * 3
+            y = 228 + j % 5 * 8
             for u in range(0, 43, 3):
-                p.dot((x + u) % 480, y + u % 2, S1)
+                p.dot((x + u) % 480, y + u % 2, W)
     s.export()
 
 
 def street():
-    s, p = room(13, 54, 196)
-    s.info.update(
-        ambient=["walk-0", "walk-1", "walk-2", "walk-3", "crowd", "peck", "fly", "car"],
-        pigeon_trigger_x=202,
-    )
-    s.info["slots"]["question"] = [76, 32, 328, 34]
-    for i, f in enumerate(anim(s, "fog", 12)):
-        for j in range(40):
-            x = (j * 37 + 4 * i) % 480
-            for a in range(0, 32, 3):
-                f.dot((x + a) % 480, 188 + j % 13, S2)
-    s.export()
+    from .daylight import street as day_street
+
+    day_street()
     s, p = room(14, 22, 220)
     s.info.update(ambient=["guard"], slots={"door_gap": [222, 214, 36, 5]})
     p.put("lock", 220, 119)
@@ -155,24 +147,24 @@ def street():
         f.box(x - 2, 53, 5, 8, I, S2)
         f.dot(x, 57, R1)
     for i, f in enumerate(anim(s, "curtains", 6, True)):
-        for x in [8, 400]:
-            f.box(x, 42, 72, i * 29, H1)
-            for u in range(x, x + 72, 6):
-                f.box(u, 42, 2, i * 29, F0)
-            f.box(x, 42 + i * 29, 72, 2, Y)
+        for x in [13, 411]:
+            f.box(x, 42, 56, i * 29, "#E9E2D0")
+            for u in range(x, x + 56, 6):
+                f.box(u, 42, 2, i * 29, "#CFC5AE")
+            f.box(x, 42 + i * 29, 56, 2, Y)
     s.export()
     s, p = room(3, 44, 154)
-    s.info["slots"]["rules"] = [133, 54, 120, 160]
+    s.info["slots"]["rules"] = [47, 32, 120, 160]
     cast(
         s,
         ["CH-01", "CH-10-shadow", "CH-11-shadow", "CH-12-shadow", "CH-06"],
-        [86, 285, 336, 385, 441],
+        [211, 266, 315, 363, 418],
     )
     for i, f in enumerate(anim(s, "coffee", 4)):
-        f.line(45, 92, 106, 85, [C2, Y, W, C2][i], 2)
+        f.line(68, 110, 94, 101, [C2, Y, W, C2][i], 2)
         for k in range(22):
             if (i + k) % 4:
-                f.dot(108 + round(2 * math.sin(i * 1.57 + k * 0.35)), 182 - k, C2)
+                f.dot(124 + round(2 * math.sin(i * 1.57 + k * 0.35)), 142 - k, C2)
     s.export()
 
 
@@ -185,15 +177,16 @@ def floors(n):
     back = s.layer("rooms", 1)
     beams = s.layer("structure", 1)
     detail = s.layer("equipment", 1)
-    cuts = [0, 59, 119, 183, 270]
+    cuts = [0, 59, 119, 173, 233]
+    order = [3, 2, 1, 0]
     for j, y in enumerate(ys):
         top = j * h
-        a = art(n) if lab else art(n).crop((0, cuts[j], 480, cuts[j + 1]))
+        a = art(n) if lab else art(n).crop((0, cuts[order[j]], 480, cuts[order[j] + 1]))
         if lab and j % 2:
             a = ImageOps.mirror(a)
         # Rear plane scrolls behind the pillars. Tall interiors need continuous floors.
         back.im.paste(a.resize((480, h), NN), (0, top))
-        beams.block(0, y, 480, 5)
+        beams.box(0, y, 480, 5, "#E9E2D0", S2)
         for x in (0, 472):
             beams.block(x, top, 8, h)
         if lab:
@@ -242,12 +235,12 @@ def floors(n):
 
 def industry():
     for n, x, key in [(16, 391, "ts"), (17, 240, "cit")]:
-        a = art(12).crop((x - 80, 29, x + 80, 211)).resize((480, 270), NN)
+        a = art(12).crop((x - 78, 0, x + 78, 216)).resize((480, 270), NN)
         s, p = room("BG-%d-facade" % n, 44, 215, source=a)
         box(s, "logo_" + key, [180, 83, 120, 40], p)
         s.info.update(ramp="TBD_" + key.upper(), ambient=["birds"])
         for i, f in enumerate(anim(s, "lights", 4)):
-            f.box(236, 33, 5, 3, R1 if i == 1 else S1)
+            f.box(236, 33, 5, 3, W if i == 1 else S3)
         s.export()
         s, p = room(n, 42, 142 if n == 17 else 113)
         s.info["slots"].update(idea=[76, 12, 328, 82], intuition=[76, 100, 328, 82])
@@ -255,20 +248,20 @@ def industry():
             for i, f in enumerate(anim(s, "belt", 6)):
                 for u in range(-1, 11):
                     x = u * 48 + i * 8
-                    f.put("cube", x, 92, i)
-                    f.line(x, 121, x + 12, 121, N)
+                    f.put("cube", x, 132, i)
+                    f.line(x, 156, x + 12, 156, N)
         else:
             cast(s, ["CH-14"], [240])
             for i, f in enumerate(anim(s, "teams", 4)):
-                for j, x in enumerate((48, 75, 102, 369, 396, 423)):
-                    f.box(x, 154, 19, 13, B)
+                for j, x in enumerate((53, 89, 124, 337, 370, 404)):
+                    f.box(x, 145, 19, 13, "#E2F7FF")
                     for k in range(5):
                         h = 2 + (i + j * k + k) % 10
-                        f.box(x + 2 + k * 3, 166 - h, 2, h, G1 if j % 2 else N)
+                        f.box(x + 2 + k * 3, 157 - h, 2, h, S1 if j % 2 else G0)
             for i, f in enumerate(anim(s, "scan", 6)):
                 x = 156 + 33 * i
-                f.box(x, 179, 13, 2, R1)
-                f.line(x, 180, 240, 199, R0)
+                f.box(x, 179, 13, 2, N)
+                f.line(x, 180, 240, 199, S3)
         s.export()
     s, p = room(9, 26, 202)
     box(s, "hash", [174, 172, 135, 16], p)
@@ -282,7 +275,7 @@ def industry():
     box(s, "ticker", [114, 71, 252, 26], p)
     box(s, "cost", [330, 110, 113, 18], p)
     box(s, "offline", [30, 109, 74, 18], p)
-    p.wire(32, 155, 95, 138, 28, R1)
+    p.wire(32, 155, 95, 138, 28, O)
     p.block(93, 134, 11, 8)
     p.box(103, 135, 5, 5, Y)
     p.box(120, 132, 13, 12, I, S2)
@@ -291,7 +284,7 @@ def industry():
         for j in range(21):
             x = 115 + (j * 12 - i * 2) % 252
             h = 3 + (j * 7) % 14
-            f.box(x, 93 - h, 5, h, G1 if j % 3 else R1)
+            f.box(x, 93 - h, 5, h, G1 if j % 3 else O)
         f.put("ticket", 76 + i * 48, 22)
     s.export()
 
@@ -306,6 +299,7 @@ def peaks():
             label=[7, 248, 248, 18],
         ),
     )
+    s.info["min_date_px"] = 7
     p.block(167, 42, 146, 60, H0, S3)
     p.box(174, 47, 132, 14, F0)
     for x in [185, 285]:
@@ -326,9 +320,9 @@ def peaks():
     ys = [147, 165, 183, 201, 219]
     s.info.update(ambient=["birds"], podium_y=ys, podium_x=xs)
     for j, (x, y) in enumerate(zip(xs, ys)):
-        p.block(x - 38, y, 76, 242 - y, H1, S2)
+        p.block(x - 38, y, 76, 242 - y, "#FFF8E8", S2)
         p.box(x - 37, y, 74, 4, [Y, S3, C1, S1, S1][j])
-        p.grate(x - 34, y + 8, 68, 241 - y - 8, H0, 5)
+        p.grate(x - 34, y + 8, 68, 241 - y - 8, "#E9E2D0", 5)
         box(s, "rank_" + str(j + 1), [x - 27, y + 9, 54, 11], p)
     s.info["cast"] = [[key, x, y] for key, x, y in zip(ACTORS, xs, ys)] + [
         ["CH-01", 450, 232]
@@ -355,7 +349,11 @@ def overlay():
     s.info.update(
         {k: v for k, v in base.items() if k not in ("layers", "id", "foot_rule")}
     )
-    colors = dict(zip(ACTORS, [G2, O, W, R1, Y]))
+    from .daylight import RACES, icons
+
+    icons(ACTORS)
+    colors = dict(zip(ACTORS, RACES))
+    s.info["ramps"] = ["DE", "TBD_REN", "TBD_CIT", "TBD_TS", "SP500"]
     s.info.update(foot_rule="chart_y[actor][world_x]", colors=colors, cast=[])
     for layer in base["layers"]:
         if layer["name"] == "lanes":
@@ -407,12 +405,12 @@ def ambient(im, name, t, mascot_x=None, crowd=False):
     if name == "BG-12":
         put("plane", 330 - t * 3 % 380, 28)
     if name == "BG-13":
-        put("car", t * 14 % 560 - 70, 252)
+        put("car", t * 12 % 672 - 70, 262)
         for j in range(4):
-            put("walk-" + str(j), (t * 2 + 128 * j) % 528 - 40, 213 + j % 2 * 4)
+            put("walk-" + str(j % 3), (t * 2 + 78 * j) % 330 + 50, 225 + j % 2 * 7)
         if crowd:
-            for j in range(4):
-                put("crowd", j * 196 + t * 6 % 196 - 196, 231)
+            for j in range(2):
+                put("crowd", j * 196 + t * 6 % 196 - 96, 231)
         d = max(0, (mascot_x or 0) - 202)
         for j in range(3):
             put("fly" if d else "peck", 212 + 29 * j + d, 231 - d * (2 + j) // 2)

@@ -23,14 +23,14 @@
     {
       "name": "towers",
       "file": "BG-18-wide-towers.png",
-      "scroll": 0.55,
+      "scroll": 0.42,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "water",
       "file": "BG-18-wide-water.png",
-      "scroll": 0.73,
+      "scroll": 0.66,
       "frames": 1,
       "hold": 3
     },
@@ -44,7 +44,7 @@
     {
       "name": "motion",
       "file": "BG-18-wide-motion.png",
-      "scroll": 0.73,
+      "scroll": 0.66,
       "frames": 12,
       "hold": 3
     }

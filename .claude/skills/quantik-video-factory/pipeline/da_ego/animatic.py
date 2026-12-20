@@ -56,7 +56,10 @@ def cell(name, clip, t, mirror=False):
     cw, ch = meta["cell"]
     fr = img.crop((i * cw, c["row"] * ch, i * cw + cw, c["row"] * ch + ch))
     if mirror:
-        fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
+        from .sprites import BRAND, MINI_BRAND
+        # Front-facing robot assemblies keep their lettering and chirality.
+        if name not in {f"CH-{k:02}" for k in (*BRAND,*MINI_BRAND)}:
+            fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
     return fr, meta["pivot"], c.get("advance", [0, 0]), hold
 
 
@@ -139,7 +142,7 @@ SCENES = [
     L("S02", 4, 8, "BG-19", "Mặt cắt trong tháp, tầng đầy tiến sĩ", None,
       [("CH-05-1", "write", 120, 140, 0, 0), ("CH-05-2", "type", 240, 140, 0, 0), ("CH-05-3", "write", 360, 140, 1, 0),
        ("CH-05-2", "write", 180, FLOOR, 0, 0), ("CH-05-1", "type", 300, FLOOR, 1, 0)], "Cần bảng đen công thức, bàn, màn hình"),
-    L("S03", 8, 12, "BG-04", "Phòng nhỏ DA EGO ban đêm, màn CRT $1,000,000", None,
+    L("S03", 8, 12, "BG-04", "Phòng nhỏ DA EGO ban ngày, màn CRT $1,000,000", None,
       [("CH-01", "idle", 90, FLOOR, 0, 0), ("CH-02", "boot", 180, FLOOR, 0, 0), ("CH-03", "boot", 260, FLOOR, 0, 0),
        ("CH-04", "boot", 340, FLOOR, 0, 0), ("CH-15", "boot", 420, FLOOR, 0, 0)], "Thêm Trader vì giờ có 4 khối"),
     L("S04", 12, 30, "BG-13/14", "Chân tháp, cửa đóng, giấy 13F bay (FX-03)", "towers",
@@ -160,7 +163,7 @@ SCENES = [
       [("CH-02", "bulb", 200, FLOOR, 0, 0), ("CH-01", "idea", 300, FLOOR, 1, 0)], "FX-04 chờ chiến lược thật"),
     L("S11", 125, 140, "BG-13", "Cái bóng mờ: chụp ảnh quỹ đang chạy", None,
       [("CH-01", "camera", 140, FLOOR, 0, 0), ("CH-10-shadow", "run", 260, FLOOR, 0, 1)], "Cần đám đông chạy"),
-    L("S12", 140, 162, "BG-16", "Mỏ dữ liệu trong tháp Two Sigma", None,
+    L("S12", 140, 162, "BG-16", "Trung tâm dữ liệu trong tháp Two Sigma", None,
       [("CH-03", "data", 240, FLOOR, 0, 0)], "Cần băng chuyền khối dữ liệu"),
     L("S13", 162, 185, "BG-07", "Nhà máy 5 trạm", "factory",
       [("CH-03", "type4", 120, FLOOR, 0, 0), ("CH-08", "work", 250, FLOOR, 0, 0), ("CH-08", "work", 300, FLOOR, 0, 0),
@@ -169,7 +172,7 @@ SCENES = [
       [("CH-03", "cheer", 180, FLOOR, 0, 0), ("CH-01", "frown", 300, FLOOR, 1, 0)], "CHART-01 từ CSV thật"),
     L("S15", 195, 218, "BG-17", "Phòng điều khiển Citadel, người gác", None,
       [("CH-14", "raise", 240, FLOOR, 0, 0)], "Logo Citadel chờ refs/"),
-    L("S16", 218, 237, "BG-08", "Phòng kiểm toán đèn đỏ", None,
+    L("S16", 218, 237, "BG-08", "Phòng kiểm toán ban ngày", None,
       [("CH-04", "scan", 200, FLOOR, 0, 0), ("CH-09", "work", 300, FLOOR, 0, 0), ("CH-09", "work", 350, FLOOR, 1, 0)], "UI-04 khung diff"),
     L("S17", 237, 247, "BG-08", "Rủi ro chỉ vào Nghiên cứu", None,
       [("CH-04", "point", 170, FLOOR, 0, 0), ("CH-02", "hide", 310, FLOOR, 1, 0)], "Chỉ dùng nếu log có"),
@@ -185,13 +188,13 @@ SCENES = [
     L("S21", 330, 355, "BG-11", "Tháng 2 · phong bì 13F rơi, bóng biến hình (FX-06)", "mountain",
       [("CH-10", "fall", 180, 210, 0, 0), ("CH-11", "fade", 220, 210, 0, 0), ("CH-12", "fall", 260, 210, 0, 0),
        ("CH-13", "run", 140, 210, 0, 0), ("CH-06", "run", 300, 210, 0, 0)], "Chèn 2s BG-25 tầng giao dịch"),
-    L("S22", 355, 375, "BG-11", "Tháng 3 · về đích trong sương", "mountain",
+    L("S22", 355, 375, "BG-11", "Tháng 3 · về đích", "mountain",
       [("CH-13", "run", 100, 212, 0, 1), ("CH-10", "run", 80, 214, 0, 1), ("CH-06", "tired", 300, 214, 0, 0)], ""),
     L("S23", 375, 390, "BG-21", "Đỉnh núi + bục xếp hạng 5 bậc", "podium",
       [("CH-13", "podium", 260, 152, 0, 0), ("CH-10", "podium", 215, 172, 0, 0), ("CH-11", "podium", 305, 182, 0, 0),
        ("CH-12", "podium", 170, 192, 0, 0), ("CH-06", "podium", 350, 202, 0, 0), ("CH-01", "binoculars", 440, FLOOR, 1, 0)],
       "Thứ hạng minh họa, chờ kết quả"),
-    L("S24", 390, 415, "BG-04", "Văn phòng tối, bảng metrics + biểu cảm theo nhánh", None,
+    L("S24", 390, 415, "BG-04", "Văn phòng sáng đèn bàn, bảng metrics + biểu cảm theo nhánh", None,
       [("CH-01-close", "shrug", 330, 200, 0, 0)], "UI-05 bảng metrics"),
     L("S25", 415, 435, "BG-18", "Toàn cảnh: 3 tháp lớn và phòng nhỏ DA EGO", "towers",
       [("CH-01", "window", 420, 222, 1, 0)], ""),
@@ -226,7 +229,7 @@ PLATES = {
     "S22": [(OV, None, (640, 960), None)],
     "S23": [("BG-21", None, (0, 0), "index")],
     "S24": [("BG-04-lamp", None, (-8, 8), None)],
-    "S25": [("BG-18", None, (0, 0), None)], "S26": [("BG-18", None, (0, 0), None)],
+    "S25": [("BG-18", None, (0, 0), None)], "S26": [("BG-18", 9, (0, 0), None), ("BG-18-wide", None, (0, 0), "none")],
 }
 CAST_CLIP = {
     "BG-03": {"CH-01": "stamp"},
@@ -236,19 +239,6 @@ CAST_CLIP = {
     "BG-25": {"CH-15": "unplug", "CH-16": "pass"},
     "BG-10": {"CH-01": "flag"},
 }
-RACE = {"CH-13", "CH-10", "CH-11", "CH-12", "CH-06"}
-RACE_X = 240  # điểm neo chung = ngày đang xét
-_hm = None
-
-
-def chart_y():
-    global _hm
-    if _hm is None:
-        from .scenery import index
-        _hm = index("BG-11-heightmap")["chart_y"]
-    return _hm
-
-
 def default_clip(name, key, j):
     c = _default_clip(name, key, j)
     return c if c in atlas(key)[0]["clips"] else ("binoculars" if key == "CH-01" and name == "BG-21" else "idle")
@@ -277,19 +267,6 @@ def segment(sid, lt, dur):
             u = lt - start
             return name, u, length, round(c0 + (c1 - c0) * min(1, u / length)), mode
         start += length
-
-
-def race_marker(img, actor, x, y):
-    from .scenery import index
-    spec = index(OV)
-    col = spec["colors"][actor]
-    tag = {"SP500": "S&P"}.get(spec["lanes"][actor], spec["lanes"][actor])
-    d = ImageDraw.Draw(img)
-    d.rectangle((x - 2, y - 2, x + 2, y + 2), fill=col, outline=BG0)
-    order = ["CH-10", "CH-11", "CH-12", "CH-06"].index(actor)
-    tx = x + 10 + order * 26
-    d.line((x + 3, y, tx - 2, y), fill=col)
-    d.text((tx, y - 5), tag, font=font(7, True), fill=col)
 
 
 def mascot_walk_x(x0, u, adv=2, hold=3):
@@ -329,7 +306,7 @@ PlayResY: 1080
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: Sub,Be Vietnam Pro,46,&H00EFF4ED,&H000B0D08,&H99000000,1,3,2,0,2,160,160,70
+Style: Sub,Be Vietnam Pro,58,&H00EFF4ED,&H000B0D08,&H99000000,1,3,2,0,2,160,160,70
 Style: Tag,IBM Plex Mono,30,&H004D91FF,&H000B0D08,&H00000000,1,1,2,0,9,40,40,30
 
 [Events]
@@ -337,7 +314,7 @@ Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     for sid, a, b, bg, *_ in SCENES:
-        ev.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Tag,0,0,0,,{sid} · {bg}")
+
         words = vo.get(sid, "").split()
         if not words:
             continue
@@ -357,7 +334,22 @@ Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Effect, Text
 
 
 # --------------------------------------------------------------- render
-def frame_at(t, bgs):
+def layers_at(t, bgs):
+    """Return the 480×270 art plate and independent 1920x1080 RGBA foreground."""
+    from .foreground import Foreground
+    fg = Foreground()
+    base = frame_at(t, bgs, foreground=fg)
+    return base, fg.im
+
+
+def frame_hd(t, bgs):
+    base, overlay = layers_at(t, bgs)
+    result = base.resize(overlay.size, Image.Resampling.NEAREST)
+    result.alpha_composite(overlay)
+    return result
+
+
+def frame_at(t, bgs, *, foreground=None):
     sc = next(s for s in SCENES if s[1] <= t < s[2])
     sid, a, b, bg, title, prop, actors, note = sc
     lt = t - a
@@ -371,7 +363,27 @@ def frame_at(t, bgs):
     from .second import ambient
     name, u, length, cam, mode = segment(sid, lt, b - a)
     tall = index(name)["size"][1] > 270
-    img = plate(name, tick=int(u * FPS), scroll=cam)
+    img = plate(name, tick=int(u * FPS), scroll=cam, native_ui=foreground is not None)
+    if name == OV:
+        from .daylight import callouts
+        # Traverse the full date domain, including the two edges of the viewport.
+        start, end = {"S20": (0, 479), "S21": (480, 959), "S22": (960, 1439)}[sid]
+        world = round(start + (end - start) * lt / (b - a))
+        if foreground is not None:
+            foreground.race(cam, world)
+            return img
+        return callouts(img, cam, world - cam)
+    if foreground is not None:
+        foreground.scene(img, name, cam)
+    else:
+        if name == "BG-04":
+            from .scenery import sheet, UI
+            img.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
+        from .sun import overlays
+        overlays(img, name, cam, u)
+    if sid == "S26" and name == "BG-18":
+        from .sun import terrace
+        terrace(img)
     # ai đứng trong khung
     if mode == "index":
         cast = [(k, default_clip(name, k, n), x, y - (cam if tall else 0), 0, 0)
@@ -390,23 +402,35 @@ def frame_at(t, bgs):
         mascot_x = mascot_walk_x(40, u)
     ambient(img, name, int(u * 10), mascot_x=mascot_x, crowd=(sid == "S11"))
     for actor, clip, x, y, mirror, walk in cast:
-        if name == OV and actor in RACE:
-            # cùng một ngày cho cả năm chuỗi: chung x, y theo đường equity của mình.
-            # Bóng 13F và S&P hiện bằng chấm + nhãn để không chồng hình; chỉ Da Ego là sprite.
-            x = RACE_X
-            ys = chart_y()[actor]
-            y = ys[min(len(ys) - 1, cam + x)]
-            if actor != "CH-13":
-                race_marker(img, actor, x, y)
-                continue
-        elif actor != "CH-01-close" and int(y) in (212, 222, 232):
-            contact_shadow(img, int(x), int(y))
+        if foreground is not None and name == "BG-20":
+            x = {82: 164, 152: 199}.get(x, x)
         if sid == "S04" and actor == "CH-01":
             if name == "BG-14":
                 continue
-            place(img, actor, clip, mascot_walk_x(40, u), y, 0, bool(mirror), False)
+            contact_shadow(img, mascot_x, int(y))
+            if foreground is not None:
+                foreground.host(sid, *cell(actor, clip, u, bool(mirror))[:2], mascot_x, y)
+            else:
+                place(img, actor, clip, mascot_x, y, 0, bool(mirror), False)
             continue
-        place(img, actor, clip, x, y, u, bool(mirror), bool(walk))
+        if foreground is not None and actor in ("CH-01", "CH-01-close"):
+            close = actor == "CH-01-close"
+            if not close:
+                contact_shadow(img, int(x), int(y))
+            foreground.host(sid, *cell(actor, clip, u, bool(mirror))[:2], x, y, close)
+            continue
+        if actor == "CH-01-close":
+            portrait, (px, py), _, _ = cell(actor, clip, u, False)
+            portrait = portrait.resize((2 * portrait.width, 2 * portrait.height), Image.Resampling.NEAREST)
+            img.alpha_composite(portrait, (x - 2 * px, H + 6 - 2 * py))
+            continue
+        if actor != "CH-01-close" and int(y) in (212, 222, 232) and not walk:
+            contact_shadow(img, int(x), int(y))
+        exposure=u
+        if clip=="shutdown":
+            order=("CH-02","CH-03","CH-04","CH-15").index(actor)
+            exposure=min(.32,max(0,u-1.5-order*1.55))
+        place(img, actor, clip, x, y, exposure, bool(mirror), bool(walk))
     return img
 
 
@@ -433,22 +457,30 @@ def main():
     if args.stills:
         for s in SCENES:
             t = (s[1] + s[2]) / 2
-            frame_at(t, bgs).convert("RGB").resize((W * 2, H * 2), Image.NEAREST).save(OUT / f"{s[0]}.png")
+            base, fg = layers_at(t, bgs)
+            layers = OUT / "layers"
+            layers.mkdir(exist_ok=True)
+            base.save(layers / f"{s[0]}-base.png")
+            fg.save(layers / f"{s[0]}-fg.png")
+            art = base.resize(fg.size, Image.Resampling.NEAREST)
+            art.alpha_composite(fg)
+            art.convert("RGB").save(OUT / f"{s[0]}.png")
         print(f"{len(SCENES)} stills → {OUT}")
         return
     ass = OUT / "animatic.ass"
     write_ass(ass, vo_by_scene())
     mp4 = OUT / "animatic.mp4"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*SCALE}x{H*SCALE}",
            "-r", str(FPS), "-i", "-", "-vf",
-           f"scale={W * SCALE}:{H * SCALE}:flags=neighbor,ass={ass}:fontsdir={FONT_DIR}",
+           f"ass={ass}:fontsdir={FONT_DIR}",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(mp4)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n0, n1 = int(args.start * FPS), int(args.end * FPS)
     for n in range(n0, n1):
-        p.stdin.write(frame_at(n / FPS, bgs).convert("RGB").tobytes())
+        p.stdin.write(frame_hd(n / FPS, bgs).convert("RGB").tobytes())
     p.stdin.close()
-    p.wait()
+    if p.wait():
+        raise RuntimeError("video export failed")
     print(f"{(n1 - n0) / FPS:.1f}s → {mp4}")
 
 

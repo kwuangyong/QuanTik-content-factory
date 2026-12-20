@@ -363,16 +363,9 @@ def indexed(raw, audit=False, night=False):
 
 
 def source(col, row):
-    from .sprites import ROOT
+    from .sun import tile
 
-    with Image.open(ROOT / "masters/sets.png") as atlas:
-        return indexed(
-            atlas.crop(
-                (col * 480 + 1, row * 270 + 1, col * 480 + 479, row * 270 + 269)
-            ).resize((480, 270), NN),
-            row == 1 and col == 0,
-            row == 1 and col == 1,
-        )
+    return tile([15, 7, 8, 18][row * 2 + col])
 
 
 def cut(s, art, name, speed, poly):
@@ -446,12 +439,16 @@ def industrial(audit):
     cut(s, art, "conduits", 0.78, [(0, 0), (479, 0), (479, 16), (0, 16)])
     p = cut(s, art, "machines", 1, [(0, 16), (479, 16), (479, 211), (0, 211)])
     if audit:
-        p.screen(118, 42, 244, 105)
+        p.block(113, 37, 254, 115, S3, W)
+        p.box(118, 42, 244, 105, "#E2F7FF")
         s.info["slots"] = {"UI-04": [118, 42, 244, 105]}
     else:
         s.info["slots"] = {"CHART-01": [44, 37, 213, 83], "code": [286, 37, 149, 83]}
         for rect in s.info["slots"].values():
-            p.screen(*rect)
+            x, y, w, h = rect
+            p.block(x - 4, y - 4, w + 8, h + 8, S3, W)
+            p.box(x, y, w, h, "#E2F7FF")
+            p.grate(x, y, w - 1, h, "#CFEFFF", 10)
         for x, label_text in zip(
             [95, 171, 244, 319, 395], ["DATA", "CLEAN", "SIGNAL", "PORTFOLIO", "REPORT"]
         ):
@@ -460,21 +457,11 @@ def industrial(audit):
     cut(s, art, "runway", 1, [(0, 211), (479, 211), (479, 269), (0, 269)])
     for i, p in enumerate(s.layer("motion", 1, 12)):
         if audit:
-            for x in (106, 375):
-                u = round(math.sin(i * math.pi / 6) * 23)
-                p.box(x - 5 + u // 6, 19, 4, 6, W if i < 6 else R2)
-                for y in range(29, 90):
-                    k = x + u * (y - 25) // 66
-                    for a in range(k - 2, k + 3):
-                        if (a + y) % 3 == 0:
-                            p.dot(a, y, R1 if y < 50 else R0)
+            for x in (121, 359):
+                p.box(x - 4 + i % 6, 20, 3, 8, R1 if i < 6 else R2)
                 for k in range(8):
-                    p.dot(
-                        x + (-58 if x < 200 else 57),
-                        97 + k * 9,
-                        N if (i + k) % 4 else R1,
-                    )
-            p.line(158 + i * 14, 170, 158 + i * 14, 180, N)
+                    p.dot(29 if x < 200 else 442, 85 + k * 15, N if (i + k) % 4 else S1)
+            p.line(158 + i * 14, 156, 158 + i * 14, 165, N)
         else:
             for x in range(12, 465, 24):
                 p.line(x + 2 * i, 175, x + 2 * i + 5, 175, S3)
@@ -489,63 +476,31 @@ def industrial(audit):
 def city(wide):
     s = Scene("BG-18-wide" if wide else "BG-18", floor=222)
     art = source(1, 1)
-    # The window and river share the same view in both cuts.
-    left, top = (0, 0) if wide else (148, 71)
-
-    def pt(x, y):
-        return round((x - left) * 479 / (479 - left)), round(
-            (y - top) * 269 / (269 - top)
-        )
-
     if not wide:
-        art = art.crop((left, top, 480, 270)).resize((480, 270), NN)
-    sky = s.layer("midnight", 0.12)
-    sky.im.paste(art)
-    # Erase the silhouettes behind the nearer planes to avoid double spires in pans.
-    if wide:
-        for x0, x1 in [(34, 116), (116, 182), (182, 243)]:
-            sky.im.paste(art.crop((246, 0, 246 + x1 - x0, 106)), (x0, 0))
-
-    def region(name, speed, points):
-        return cut(s, art, name, speed, [pt(*q) for q in points])
-
-    bank = region("riverbank", 0.28, [(0, 106), (479, 106), (479, 269), (0, 269)])
-    if wide:
-        bank.im.paste(art.crop((245, 106, 305, 177)).resize((240, 71), NN), (0, 106))
-    region(
-        "towers", 0.55, [(0, 178), (0, 106), (34, 106), (34, 0), (243, 0), (245, 178)]
-    )
-    region("water", 0.73, [(0, 239), (313, 155), (479, 178), (479, 269), (0, 269)])
-    p = region(
+        art = art.crop((137, 53, 480, 245)).resize((480, 270), NN)
+    s.layer("midnight", 0.12).im.paste(art)
+    cut(s, art, "riverbank", 0.28, [(0, 90), (479, 90), (479, 224), (0, 224)])
+    cut(s, art, "towers", 0.42, [(156, 36), (304, 36), (304, 204), (156, 204)])
+    cut(s, art, "water", 0.66, [(0, 139), (120, 139), (120, 211), (0, 211)])
+    wall = 337 if wide else 289
+    p = cut(
+        s,
+        art,
         "roof",
         1,
-        [
-            (173, 269),
-            (173, 227),
-            (284, 177),
-            (392, 69),
-            (438, 65),
-            (445, 27),
-            (479, 27),
-            (479, 269),
-        ],
+        [(0, 211), (wall, 211), (wall, 57), (479, 20), (479, 269), (0, 269)],
     )
     if wide:
-        p.box(408, 179, 45, 12, I, S1)
-        p.text(430, 180, "DA EGO", N, 8, "ma")
+        p.box(377, 67, 77, 15, I, S1)
+        p.text(415, 69, "DA EGO", N, 10, "ma")
     else:
-        p.box(340, 114, 126, 18, I, S1)
-        p.text(403, 116, "DA EGO CAPITAL", N, 12, "ma")
-    for i, p in enumerate(s.layer("motion", 0.73, 12)):
-        for x, y in [(76, 21), (149, 8), (211, 42)]:
-            if i < 4:
-                p.dot(*pt(x, y), R1)
-        for j in range(32):
-            x = 165 + j % 6 * 6
-            y = 213 + (i + j * 7) % 53
-            if x < 189 or y < 220:
-                u, v = pt(x, y)
-                p.line(u, v, u + 3, v, [S2, Y, S3][j % 3])
+        p.box(337, 68, 130, 19, I, S1)
+        p.text(402, 70, "DA EGO CAPITAL", N, 12, "ma")
+    for i, p in enumerate(s.layer("motion", 0.66, 12)):
+        for j in range(13):
+            x = (j * 17 + i * 2) % 94
+            y = 154 + (j * 9) % 44
+            p.line(x, y, x + 4, y, W)
     s.info.update(
         window=[326, 132, 151, 90] if not wide else [331, 136, 147, 86],
         window_floor_y=222,

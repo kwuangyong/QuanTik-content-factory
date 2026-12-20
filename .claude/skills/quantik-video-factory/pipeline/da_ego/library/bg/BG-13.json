@@ -9,14 +9,14 @@
     {
       "name": "far",
       "file": "BG-13-far.png",
-      "scroll": 0.3,
+      "scroll": 0.32,
       "frames": 1,
       "hold": 3
     },
     {
       "name": "middle",
       "file": "BG-13-middle.png",
-      "scroll": 0.7,
+      "scroll": 0.76,
       "frames": 1,
       "hold": 3
     },
@@ -28,13 +28,11 @@
       "hold": 3
     },
     {
-      "name": "fog",
-      "file": "BG-13-fog.png",
+      "name": "sunlight",
+      "file": "BG-13-sunlight.png",
       "scroll": 1,
       "frames": 12,
-      "hold": 3,
-      "once": false,
-      "delay": 0
+      "hold": 3
     }
   ],
   "slots": {
@@ -58,5 +56,6 @@
     "fly",
     "car"
   ],
-  "pigeon_trigger_x": 202
+  "pigeon_trigger_x": 202,
+  "variant": "day"
 }

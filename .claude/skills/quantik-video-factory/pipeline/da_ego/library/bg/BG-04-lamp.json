@@ -52,7 +52,10 @@
   },
   "fps": 30,
   "scale": 4,
-  "variant": "lamp",
+  "variant": "desk-lamp",
+  "ambient": [
+    "cat"
+  ],
   "cast": [
     [
       "CH-01",

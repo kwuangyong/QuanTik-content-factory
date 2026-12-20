@@ -93,5 +93,6 @@
   ],
   "ambient": [
     "birds"
-  ]
+  ],
+  "min_date_px": 7
 }

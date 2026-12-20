@@ -35,8 +35,8 @@
       "hold": 3
     },
     {
-      "name": "mist",
-      "file": "BG-11-overlay-mist.png",
+      "name": "glints",
+      "file": "BG-11-overlay-glints.png",
       "scroll": 1,
       "frames": 6,
       "hold": 3
@@ -49,7 +49,14 @@
       "hold": 3
     }
   ],
-  "slots": {},
+  "slots": {
+    "month": [
+      22,
+      15,
+      86,
+      19
+    ]
+  },
   "fps": 30,
   "scale": 4,
   "heightmap": "BG-11-heightmap.json",
@@ -64,13 +71,20 @@
     "CH-06": "SP500"
   },
   "month_width": 480,
+  "ramps": [
+    "DE",
+    "TBD_REN",
+    "TBD_CIT",
+    "TBD_TS",
+    "SP500"
+  ],
   "foot_rule": "chart_y[actor][world_x]",
   "colors": {
     "CH-13": "#00FF88",
     "CH-10": "#ff914d",
-    "CH-11": "#edf4ef",
-    "CH-12": "#FF3B3B",
-    "CH-06": "#e3c16c"
+    "CH-11": "#A797FF",
+    "CH-12": "#47D4ED",
+    "CH-06": "#8A8A84"
   },
   "cast": []
 }

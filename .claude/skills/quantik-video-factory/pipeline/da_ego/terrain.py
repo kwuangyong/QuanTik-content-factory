@@ -103,48 +103,30 @@ def paths(path):
     return equity, bool(flags.pop()), dict(zip([d.isoformat() for d in days], xs))
 
 
-def mountains(p):
-    from PIL import Image, ImageOps
-    from .sprites import ROOT
-    from .plates import indexed
-
-    with Image.open(ROOT / "masters/range.png") as raw:
-        ridge = indexed(raw)
-    p.im.paste(ridge, (0, 0))
-    p.im.paste(ImageOps.mirror(ridge), (ridge.width, 0))
+from .daylight import ridge, RACES
 
 
 def terrain(path):
     curves, sample, dates = paths(path)
     s = Scene("BG-11", WIDTH)
-    p = s.layer("alpine", 0.32)
-    mountains(p)
+    ridge(s.layer("alpine", 0.32))
     p = s.layer("forest", 0.63)
     rng = random.Random(310)
-    for x in range(0, WIDTH, 4):
-        y = 239 + round(9 * math.sin(x / 69)) + rng.randint(-21, 18)
-        p.box(x, y, 5, 270 - y, H0)
-        for h in (5, 10, 16):
-            w = h // 2
-            p.poly([(x, y + h - 25), (x - w, y + h - 11), (x + w, y + h - 11)], H0)
-    for x in range(1, WIDTH, 8):
-        b = 241 + round(6 * math.sin(x / 32))
-        p.box(x, b, 9, 270 - b, S0)
-        for dy in range(4, 22, 6):
-            p.poly([(x, b - dy - 10), (x - 6, b - dy + 5), (x + 6, b - dy + 5)], I)
-    for x in range(0, WIDTH, 31):
-        p.poly([(x - 6, 270), (x, 247 + rng.randrange(14)), (x + 31, 269)], B)
+    for x in range(0, WIDTH, 6):
+        y = 257 + rng.randrange(12)
+        p.poly([(x - 8, 270), (x, y), (x + 9, 270)], "#5DBB63")
+        p.dot(x, y + 4, "#FFFFFF")
     p = s.layer("lanes", 1)
     peak = max(max(abs(n) for n in v) for v in curves) or 1
     lanes = {}
     chart = {}
     bases = [76, 112, 148, 184, 220]
-    for j, (values, actor, col) in enumerate(zip(curves, ACTORS, [G2, C1, S3, M, A1])):
+    for j, (values, actor, col) in enumerate(zip(curves, ACTORS, RACES)):
         lanes[actor] = ys = [bases[j] - round(v * 14 / peak) for v in values]
         chart[actor] = [135 - round(v * 88 / peak) for v in values]
         for x, y in enumerate(ys):
-            p.box(x, y - 1, 1, 11, I)
-            p.box(x, y + 2, 1, 5, H1 if j % 2 else S0)
+            p.box(x, y - 1, 1, 4, I)
+            p.box(x, y + 3, 1, 3, "#BCD3E3")
             if x % 11 < 5:
                 p.dot(x, y + 5, S1)
             if j in (0, 4) or x % (j * 3 + 4) > 1:
@@ -154,22 +136,15 @@ def terrain(path):
                 p.line(x, y + 16, x + 9, ys[min(WIDTH - 1, x + 9)] + 8, H0, 2)
         p.d.line(list(enumerate(ys)), col)
     p = s.layer("course", 1)
-    for j in range(3):
-        x = 480 * j + 24
-        p.block(x, 15, 81, 21, H0, S3)
-        p.text(x + 40, 18, "THÁNG " + str(j + 1), W, 11, "ma")
+    s.info["slots"]["month"] = [22, 15, 86, 19]
     for x in (1390, 1427):
         p.block(x, 30, 4, 211, S0, S3)
     for n in range(10):
         for m in range(3):
             p.box(1391 + n * 4, 30 + m * 4, 4, 4, W if (n + m) % 2 else I)
-    for i, p in enumerate(s.layer("mist", 1, 6)):
-        for x in range(1260, 1440):
-            for y in range(48, 242):
-                if (x + 2 * y + i) % 7 == 0 and 5 * math.sin(
-                    x / 13 + i * math.pi / 3
-                ) + y % 40 < (x - 1260) / 8:
-                    p.dot(x, y, S3)
+    for i, p in enumerate(s.layer("glints", 1, 6)):
+        for x in range(12, WIDTH, 36):
+            p.line(x + i, 256 + x % 11, x + i + 3, 256 + x % 11, W)
     if sample:
         p = s.layer("sample-hud", 0)
         for u in range(320, WIDTH, 480):

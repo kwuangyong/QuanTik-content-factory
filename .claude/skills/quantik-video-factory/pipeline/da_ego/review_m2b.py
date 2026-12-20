@@ -19,14 +19,14 @@ def preview(name, t):
     im = plate(name, 3 * t, scroll)
     ambient(im, name, t, t * 14, 12 <= t < 30)
     p = Ink(im)
-    if name == "BG-03":
-        im.alpha_composite(sheet(UI / "UI-02.png"), (133, 54))
-    if name == "BG-25":
-        p.text(67, 111, "OFFLINE", size=10, anchor="ma")
+    from .sun import overlays
+
+    overlays(im, name, scroll, t / 10)
+
     if name == "BG-11-overlay":
-        for j, (key, ys) in enumerate(index("BG-11-heightmap")["chart_y"].items()):
-            x = 90 + 61 * j
-            actor(im, key, "run", t, x, ys[scroll + x])
+        from .daylight import callouts
+
+        callouts(im, scroll)
     if name == "BG-13":
         actor(im, "CH-01", "point", t, t * 14, 232)
     if name == "BG-14":
