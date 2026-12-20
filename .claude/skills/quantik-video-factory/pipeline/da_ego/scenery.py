@@ -46,6 +46,10 @@ def plate(name, tick=0, scroll=0, controls=None):
 
                 layer_im = ImageChops.offset(layer_im, -offset, 0)
         im.alpha_composite(layer_im)
+    if "month" in spec["slots"]:
+        from .daylight import month
+
+        month(im, scroll + 240)
     return im
 
 

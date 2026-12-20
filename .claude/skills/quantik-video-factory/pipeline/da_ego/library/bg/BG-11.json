@@ -35,8 +35,8 @@
       "hold": 3
     },
     {
-      "name": "mist",
-      "file": "BG-11-mist.png",
+      "name": "glints",
+      "file": "BG-11-glints.png",
       "scroll": 1,
       "frames": 6,
       "hold": 3
@@ -49,7 +49,14 @@
       "hold": 3
     }
   ],
-  "slots": {},
+  "slots": {
+    "month": [
+      22,
+      15,
+      86,
+      19
+    ]
+  },
   "fps": 30,
   "scale": 4,
   "heightmap": "BG-11-heightmap.json",

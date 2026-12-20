@@ -152,7 +152,9 @@ def main():
     check_second()
     test_cast()
     test_data()
-    allowed = {ImageColor.getrgb(h) for h in COLORS}
+    from .daylight import day_colors
+
+    allowed = {ImageColor.getrgb(h) for h in COLORS + day_colors()}
     for folder in (PROPS, UI, BG):
         for path in folder.glob("*.png"):
             with Image.open(path) as im:
@@ -174,7 +176,12 @@ def main():
                 assert im.size == (w, h * item["frames"])
         im = Image.open(path.with_suffix(".png"))
         assert im.size == (w, h) and im.getchannel("A").getextrema() == (255, 255)
-        assert im.crop((0, 0, 480, 270)).tobytes() == plate(path.stem).tobytes()
+        first = im.crop((0, 0, 480, 270))
+        if "month" in meta["slots"]:
+            from .daylight import month
+
+            month(first, 0)
+        assert first.tobytes() == plate(path.stem).tobytes()
         assert (
             plate(path.stem, 3, w - 480).tobytes()
             != plate(path.stem, 0, w - 480).tobytes()

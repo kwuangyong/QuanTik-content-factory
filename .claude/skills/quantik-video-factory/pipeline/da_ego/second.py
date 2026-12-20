@@ -132,18 +132,9 @@ def skyline():
 
 
 def street():
-    s, p = room(13, 54, 196)
-    s.info.update(
-        ambient=["walk-0", "walk-1", "walk-2", "walk-3", "crowd", "peck", "fly", "car"],
-        pigeon_trigger_x=202,
-    )
-    s.info["slots"]["question"] = [76, 32, 328, 34]
-    for i, f in enumerate(anim(s, "fog", 12)):
-        for j in range(40):
-            x = (j * 37 + 4 * i) % 480
-            for a in range(0, 32, 3):
-                f.dot((x + a) % 480, 188 + j % 13, S2)
-    s.export()
+    from .daylight import street as day_street
+
+    day_street()
     s, p = room(14, 22, 220)
     s.info.update(ambient=["guard"], slots={"door_gap": [222, 214, 36, 5]})
     p.put("lock", 220, 119)
@@ -355,7 +346,11 @@ def overlay():
     s.info.update(
         {k: v for k, v in base.items() if k not in ("layers", "id", "foot_rule")}
     )
-    colors = dict(zip(ACTORS, [G2, O, W, R1, Y]))
+    from .daylight import RACES, icons
+
+    icons(ACTORS)
+    colors = dict(zip(ACTORS, RACES))
+    s.info["ramps"] = ["DE", "TBD_REN", "TBD_CIT", "TBD_TS", "SP500"]
     s.info.update(foot_rule="chart_y[actor][world_x]", colors=colors, cast=[])
     for layer in base["layers"]:
         if layer["name"] == "lanes":
@@ -407,12 +402,12 @@ def ambient(im, name, t, mascot_x=None, crowd=False):
     if name == "BG-12":
         put("plane", 330 - t * 3 % 380, 28)
     if name == "BG-13":
-        put("car", t * 14 % 560 - 70, 252)
+        put("car", t * 12 % 672 - 70, 262)
         for j in range(4):
-            put("walk-" + str(j), (t * 2 + 128 * j) % 528 - 40, 213 + j % 2 * 4)
+            put("walk-" + str(j % 3), (t * 2 + 78 * j) % 330 + 50, 225 + j % 2 * 7)
         if crowd:
-            for j in range(4):
-                put("crowd", j * 196 + t * 6 % 196 - 196, 231)
+            for j in range(2):
+                put("crowd", j * 196 + t * 6 % 196 - 96, 231)
         d = max(0, (mascot_x or 0) - 202)
         for j in range(3):
             put("fly" if d else "peck", 212 + 29 * j + d, 231 - d * (2 + j) // 2)

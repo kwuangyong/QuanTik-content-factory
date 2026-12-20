@@ -71,6 +71,10 @@ def mask(poly):
 
 
 def office(variant):
+    if variant == 0:
+        from .daylight import office as day_office
+
+        return day_office()
     scene = Scene(["BG-04", "BG-04-dim", "BG-04-lamp"][variant])
     raw = Image.open(ROOT / "masters/loft.png").convert("RGB")
     assert raw.size == (480, 270)

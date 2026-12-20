@@ -139,7 +139,7 @@ SCENES = [
     L("S02", 4, 8, "BG-19", "Mặt cắt trong tháp, tầng đầy tiến sĩ", None,
       [("CH-05-1", "write", 120, 140, 0, 0), ("CH-05-2", "type", 240, 140, 0, 0), ("CH-05-3", "write", 360, 140, 1, 0),
        ("CH-05-2", "write", 180, FLOOR, 0, 0), ("CH-05-1", "type", 300, FLOOR, 1, 0)], "Cần bảng đen công thức, bàn, màn hình"),
-    L("S03", 8, 12, "BG-04", "Phòng nhỏ DA EGO ban đêm, màn CRT $1,000,000", None,
+    L("S03", 8, 12, "BG-04", "Phòng nhỏ DA EGO ban ngày, màn CRT $1,000,000", None,
       [("CH-01", "idle", 90, FLOOR, 0, 0), ("CH-02", "boot", 180, FLOOR, 0, 0), ("CH-03", "boot", 260, FLOOR, 0, 0),
        ("CH-04", "boot", 340, FLOOR, 0, 0), ("CH-15", "boot", 420, FLOOR, 0, 0)], "Thêm Trader vì giờ có 4 khối"),
     L("S04", 12, 30, "BG-13/14", "Chân tháp, cửa đóng, giấy 13F bay (FX-03)", "towers",
@@ -236,19 +236,6 @@ CAST_CLIP = {
     "BG-25": {"CH-15": "unplug", "CH-16": "pass"},
     "BG-10": {"CH-01": "flag"},
 }
-RACE = {"CH-13", "CH-10", "CH-11", "CH-12", "CH-06"}
-RACE_X = 240  # điểm neo chung = ngày đang xét
-_hm = None
-
-
-def chart_y():
-    global _hm
-    if _hm is None:
-        from .scenery import index
-        _hm = index("BG-11-heightmap")["chart_y"]
-    return _hm
-
-
 def default_clip(name, key, j):
     c = _default_clip(name, key, j)
     return c if c in atlas(key)[0]["clips"] else ("binoculars" if key == "CH-01" and name == "BG-21" else "idle")
@@ -277,19 +264,6 @@ def segment(sid, lt, dur):
             u = lt - start
             return name, u, length, round(c0 + (c1 - c0) * min(1, u / length)), mode
         start += length
-
-
-def race_marker(img, actor, x, y):
-    from .scenery import index
-    spec = index(OV)
-    col = spec["colors"][actor]
-    tag = {"SP500": "S&P"}.get(spec["lanes"][actor], spec["lanes"][actor])
-    d = ImageDraw.Draw(img)
-    d.rectangle((x - 2, y - 2, x + 2, y + 2), fill=col, outline=BG0)
-    order = ["CH-10", "CH-11", "CH-12", "CH-06"].index(actor)
-    tx = x + 10 + order * 26
-    d.line((x + 3, y, tx - 2, y), fill=col)
-    d.text((tx, y - 5), tag, font=font(7, True), fill=col)
 
 
 def mascot_walk_x(x0, u, adv=2, hold=3):
@@ -372,6 +346,15 @@ def frame_at(t, bgs):
     name, u, length, cam, mode = segment(sid, lt, b - a)
     tall = index(name)["size"][1] > 270
     img = plate(name, tick=int(u * FPS), scroll=cam)
+    if name == OV:
+        from .daylight import callouts
+        # Traverse the full date domain, including the two edges of the viewport.
+        start, end = {"S20": (0, 479), "S21": (480, 959), "S22": (960, 1439)}[sid]
+        world = round(start + (end - start) * lt / (b - a))
+        return callouts(img, cam, world - cam)
+    if name == "BG-04":
+        from .scenery import sheet, UI
+        img.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
     # ai đứng trong khung
     if mode == "index":
         cast = [(k, default_clip(name, k, n), x, y - (cam if tall else 0), 0, 0)
@@ -390,22 +373,14 @@ def frame_at(t, bgs):
         mascot_x = mascot_walk_x(40, u)
     ambient(img, name, int(u * 10), mascot_x=mascot_x, crowd=(sid == "S11"))
     for actor, clip, x, y, mirror, walk in cast:
-        if name == OV and actor in RACE:
-            # cùng một ngày cho cả năm chuỗi: chung x, y theo đường equity của mình.
-            # Bóng 13F và S&P hiện bằng chấm + nhãn để không chồng hình; chỉ Da Ego là sprite.
-            x = RACE_X
-            ys = chart_y()[actor]
-            y = ys[min(len(ys) - 1, cam + x)]
-            if actor != "CH-13":
-                race_marker(img, actor, x, y)
-                continue
-        elif actor != "CH-01-close" and int(y) in (212, 222, 232):
-            contact_shadow(img, int(x), int(y))
         if sid == "S04" and actor == "CH-01":
             if name == "BG-14":
                 continue
-            place(img, actor, clip, mascot_walk_x(40, u), y, 0, bool(mirror), False)
+            contact_shadow(img, mascot_x, int(y))
+            place(img, actor, clip, mascot_x, y, 0, bool(mirror), False)
             continue
+        if actor != "CH-01-close" and int(y) in (212, 222, 232) and not walk:
+            contact_shadow(img, int(x), int(y))
         place(img, actor, clip, x, y, u, bool(mirror), bool(walk))
     return img
 
