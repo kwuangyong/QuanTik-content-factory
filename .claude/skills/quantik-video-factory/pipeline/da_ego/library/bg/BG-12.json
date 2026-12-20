@@ -1,0 +1,92 @@
+{
+  "id": "BG-12",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "stars",
+      "file": "BG-12-stars.png",
+      "scroll": 0.18,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "skyline",
+      "file": "BG-12-skyline.png",
+      "scroll": 0.55,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "BG-22",
+      "file": "BG-22.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": true,
+      "delay": 0
+    },
+    {
+      "name": "BG-23",
+      "file": "BG-23.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": true,
+      "delay": 30
+    },
+    {
+      "name": "BG-24",
+      "file": "BG-24.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": true,
+      "delay": 60
+    },
+    {
+      "name": "mist",
+      "file": "BG-12-mist.png",
+      "scroll": 1,
+      "frames": 12,
+      "hold": 3,
+      "once": false,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "logo_ren": [
+      72,
+      108,
+      40,
+      16
+    ],
+    "logo_cit": [
+      220,
+      108,
+      40,
+      16
+    ],
+    "logo_ts": [
+      371,
+      108,
+      40,
+      16
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [],
+  "ambient": [
+    "plane",
+    "birds"
+  ],
+  "ramps": {
+    "BG-22": "TBD_REN",
+    "BG-23": "TBD_CIT",
+    "BG-24": "TBD_TS"
+  }
+}

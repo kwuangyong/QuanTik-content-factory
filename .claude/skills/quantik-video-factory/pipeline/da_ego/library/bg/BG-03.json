@@ -1,0 +1,78 @@
+{
+  "id": "BG-03",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-03-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "middle",
+      "file": "BG-03-middle.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-03-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "coffee",
+      "file": "BG-03-coffee.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3,
+      "once": false,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "rules": [
+      133,
+      54,
+      120,
+      160
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [
+    [
+      "CH-01",
+      86,
+      232
+    ],
+    [
+      "CH-10-shadow",
+      285,
+      232
+    ],
+    [
+      "CH-11-shadow",
+      336,
+      232
+    ],
+    [
+      "CH-12-shadow",
+      385,
+      232
+    ],
+    [
+      "CH-06",
+      441,
+      232
+    ]
+  ],
+  "ambient": []
+}

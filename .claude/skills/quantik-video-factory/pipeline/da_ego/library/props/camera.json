@@ -1,0 +1,14 @@
+{
+  "name": "camera",
+  "cell": [
+    40,
+    40
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "fps": 10,
+  "image": "camera.png"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "BG-21",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-21-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "middle",
+      "file": "BG-21-middle.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-21-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "clouds",
+      "file": "BG-21-clouds.png",
+      "scroll": 1,
+      "frames": 12,
+      "hold": 3,
+      "once": true,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "rank_1": [
+      201,
+      156,
+      54,
+      11
+    ],
+    "rank_2": [
+      124,
+      174,
+      54,
+      11
+    ],
+    "rank_3": [
+      278,
+      192,
+      54,
+      11
+    ],
+    "rank_4": [
+      47,
+      210,
+      54,
+      11
+    ],
+    "rank_5": [
+      355,
+      228,
+      54,
+      11
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [
+    [
+      "CH-13",
+      228,
+      147
+    ],
+    [
+      "CH-10",
+      151,
+      165
+    ],
+    [
+      "CH-11",
+      305,
+      183
+    ],
+    [
+      "CH-12",
+      74,
+      201
+    ],
+    [
+      "CH-06",
+      382,
+      219
+    ],
+    [
+      "CH-01",
+      450,
+      232
+    ]
+  ],
+  "ambient": [
+    "birds"
+  ],
+  "podium_y": [
+    147,
+    165,
+    183,
+    201,
+    219
+  ],
+  "podium_x": [
+    228,
+    151,
+    305,
+    74,
+    382
+  ]
+}

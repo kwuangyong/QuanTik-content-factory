@@ -23,16 +23,22 @@ def sheet(path):
         return im.convert("RGBA")
 
 
-def plate(name, tick=0, scroll=0):
+def plate(name, tick=0, scroll=0, controls=None):
     spec = index(name)
     w, h = spec["size"]
     im = blank()
     for layer in spec["layers"]:
         x = max(0, min(w - 480, round(scroll * layer["scroll"])))
-        y = h * ((tick // layer["hold"]) % layer["frames"])
+        n = layer["frames"]
+        k = (controls or {}).get(
+            layer["name"], max(0, tick - layer.get("delay", 0)) // layer["hold"]
+        )
+        y = h * (min(n - 1, max(0, k)) if layer.get("once") else k % n)
+        if h > 270:
+            y += max(0, min(h - 270, round(scroll * layer["scroll"])))
         layer_im = sheet(BG / layer["file"]).crop((x, y, x + 480, y + 270))
         # The near floor stays fixed. Small ambient pans wrap the distant plates.
-        if w == 480 and scroll and layer["scroll"] < 1:
+        if h == 270 and w == 480 and scroll and layer["scroll"] < 1:
             drift = round(min(16, abs(scroll)) * (1 - layer["scroll"]))
             offset = drift if scroll > 0 else -drift
             if offset:
@@ -103,6 +109,9 @@ def build(csv=None):
         city(v)
         industrial(v)
     archive()
+    from .second import build_sets
+
+    build_sets()
     sheet.cache_clear()
     index.cache_clear()
     names = ["BG-11", "BG-04-lamp", "BG-15", "BG-07", "BG-08", "BG-18"]

@@ -1,0 +1,14 @@
+{
+  "name": "car",
+  "cell": [
+    68,
+    24
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 4,
+  "fps": 10,
+  "image": "car.png"
+}

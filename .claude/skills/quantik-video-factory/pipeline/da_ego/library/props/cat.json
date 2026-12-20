@@ -1,0 +1,14 @@
+{
+  "name": "cat",
+  "cell": [
+    40,
+    18
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 4,
+  "fps": 10,
+  "image": "cat.png"
+}

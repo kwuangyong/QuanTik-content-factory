@@ -1,0 +1,14 @@
+{
+  "name": "peck",
+  "cell": [
+    40,
+    24
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 4,
+  "fps": 10,
+  "image": "peck.png"
+}

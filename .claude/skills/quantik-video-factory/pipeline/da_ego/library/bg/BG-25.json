@@ -1,0 +1,90 @@
+{
+  "id": "BG-25",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-25-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "middle",
+      "file": "BG-25-middle.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-25-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "orders",
+      "file": "BG-25-orders.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": false,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "ticker": [
+      114,
+      71,
+      252,
+      26
+    ],
+    "cost": [
+      330,
+      110,
+      113,
+      18
+    ],
+    "offline": [
+      30,
+      109,
+      74,
+      18
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [
+    [
+      "CH-15",
+      240,
+      232
+    ],
+    [
+      "CH-16",
+      74,
+      232
+    ],
+    [
+      "CH-16",
+      149,
+      232
+    ],
+    [
+      "CH-16",
+      315,
+      232
+    ],
+    [
+      "CH-16",
+      397,
+      232
+    ]
+  ],
+  "ambient": []
+}

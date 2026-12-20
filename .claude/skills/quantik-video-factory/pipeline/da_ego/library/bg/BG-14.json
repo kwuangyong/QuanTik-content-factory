@@ -1,0 +1,63 @@
+{
+  "id": "BG-14",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-14-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "middle",
+      "file": "BG-14-middle.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-14-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "camera",
+      "file": "BG-14-camera.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": false,
+      "delay": 0
+    },
+    {
+      "name": "curtains",
+      "file": "BG-14-curtains.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": true,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "door_gap": [
+      222,
+      214,
+      36,
+      5
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [],
+  "ambient": [
+    "guard"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "plane",
+  "cell": [
+    26,
+    14
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 4,
+  "fps": 10,
+  "image": "plane.png"
+}

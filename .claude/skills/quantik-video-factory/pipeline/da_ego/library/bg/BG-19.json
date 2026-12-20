@@ -1,0 +1,123 @@
+{
+  "id": "BG-19",
+  "size": [
+    480,
+    540
+  ],
+  "floor_y": 85,
+  "layers": [
+    {
+      "name": "rooms",
+      "file": "BG-19-rooms.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "structure",
+      "file": "BG-19-structure.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "equipment",
+      "file": "BG-19-equipment.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "shafts",
+      "file": "BG-19-shafts.png",
+      "scroll": 0.73,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "lights",
+      "file": "BG-19-lights.png",
+      "scroll": 1,
+      "frames": 4,
+      "hold": 3,
+      "once": false,
+      "delay": 0
+    }
+  ],
+  "slots": {},
+  "fps": 30,
+  "scale": 4,
+  "cast": [
+    [
+      "CH-05-1",
+      111,
+      85
+    ],
+    [
+      "CH-05-2",
+      338,
+      85
+    ],
+    [
+      "CH-05-2",
+      111,
+      175
+    ],
+    [
+      "CH-05-3",
+      338,
+      175
+    ],
+    [
+      "CH-05-3",
+      111,
+      265
+    ],
+    [
+      "CH-05-1",
+      338,
+      265
+    ],
+    [
+      "CH-05-1",
+      111,
+      355
+    ],
+    [
+      "CH-05-2",
+      338,
+      355
+    ],
+    [
+      "CH-05-2",
+      111,
+      445
+    ],
+    [
+      "CH-05-3",
+      338,
+      445
+    ],
+    [
+      "CH-05-3",
+      111,
+      535
+    ],
+    [
+      "CH-05-1",
+      338,
+      535
+    ]
+  ],
+  "ambient": [],
+  "floors": [
+    85,
+    175,
+    265,
+    355,
+    445,
+    535
+  ],
+  "scroll_axis": "y",
+  "floor_height": 90
+}

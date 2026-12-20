@@ -1,0 +1,14 @@
+{
+  "name": "walk-2",
+  "cell": [
+    40,
+    44
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 6,
+  "fps": 10,
+  "image": "walk-2.png"
+}

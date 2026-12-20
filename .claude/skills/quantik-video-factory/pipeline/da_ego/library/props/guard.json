@@ -1,0 +1,14 @@
+{
+  "name": "guard",
+  "cell": [
+    26,
+    48
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 4,
+  "fps": 10,
+  "image": "guard.png"
+}

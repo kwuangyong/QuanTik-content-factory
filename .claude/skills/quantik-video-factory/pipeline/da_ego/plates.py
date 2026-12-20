@@ -290,9 +290,10 @@ def props():
 
 
 class Scene:
-    def __init__(self, name, w=480, floor=232):
+    def __init__(self, name, w=480, floor=232, height=270, view=VIEW):
         self.name = name
-        self.size = (w, 270)
+        self.size = (w, height)
+        self.view = view
         self.entries = []
         self.ims = []
         self.info = dict(
@@ -330,7 +331,7 @@ class Scene:
             composite.alpha_composite(frames[0])
         save(BG / (self.name + ".json"), self.info)
         composite.save(BG / (self.name + ".png"))
-        composite.resize((w * 4, h * 4), NN).save(VIEW / (self.name + ".png"))
+        composite.resize((w * 4, h * 4), NN).save(self.view / (self.name + ".png"))
         return composite
 
 

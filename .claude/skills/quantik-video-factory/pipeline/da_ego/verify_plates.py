@@ -9,6 +9,7 @@ from .plates import BG, LIB, PROPS, VIEW
 from .interfaces import UI
 from .scenery import plate, index
 from .terrain import paths, ACTORS
+from .second import IDS, OUT
 
 
 def test_cast():
@@ -104,13 +105,58 @@ def test_data():
             )
 
 
+def check_second():
+    for name in IDS:
+        meta = index(name)
+        w, h = meta["size"]
+        assert meta["floor_y"] in range(h)
+        assert len({p["scroll"] for p in meta["layers"]}) >= 2
+        for x, y, a, b in meta["slots"].values():
+            assert 0 <= x < x + a <= w and 0 <= y < y + b <= h
+        for j, (key, x, y) in enumerate(meta["cast"]):
+            assert (LIB / (key + ".json")).exists() and 0 < x < w
+            if name == "BG-21" and j < 5:
+                assert (x, y) == (meta["podium_x"][j], meta["podium_y"][j])
+            elif h > 270:
+                assert y in meta["floors"] and y >= 64
+            else:
+                assert y == meta["floor_y"]
+        if h > 270:
+            assert h == {"BG-19": 540, "BG-20": 300}[name]
+            assert meta["floor_height"] >= 66
+            assert len(meta["cast"]) == (12 if h == 540 else 20)
+            assert {y for _, _, y in meta["cast"]} == set(meta["floors"])
+            assert (
+                plate(name, 0, h - 270).crop((10, 0, w - 10, 270)).tobytes()
+                == Image.open(BG / (name + ".png"))
+                .crop((10, h - 270, w - 10, h))
+                .tobytes()
+            )
+    podium = index("BG-21")
+    assert len(set(podium["podium_y"])) == 5
+    for x, y in zip(podium["podium_x"], podium["podium_y"]):
+        assert Image.open(BG / "BG-21-front.png").getpixel((x, y))[3] == 255
+    for n in range(22, 25):
+        tag = "BG-" + str(n)
+        assert len({plate("BG-12", controls={tag: k}).tobytes() for k in range(6)}) == 6
+    shared = index("BG-11-heightmap")["chart_y"]
+    chart = Image.open(BG / "BG-11-overlay-chart.png")
+    for key, ys in shared.items():
+        assert len(ys) == 1440 and all(
+            chart.getpixel((x, y))[3] == 255 for x, y in enumerate(ys)
+        )
+    assert index("BG-11-overlay")["sample"] == index("BG-11")["sample"]
+
+
 def main():
+    check_second()
     test_cast()
     test_data()
     allowed = {ImageColor.getrgb(h) for h in COLORS}
     for folder in (PROPS, UI, BG):
         for path in folder.glob("*.png"):
             with Image.open(path) as im:
+                assert im.mode == "RGBA", path
                 for _, c in im.getcolors(256):
                     assert c[3] == 0 or (c[3] == 255 and c[:3] in allowed), (path, c)
                 if folder == PROPS:
@@ -136,7 +182,9 @@ def main():
         assert plate(path.stem, 0, 12).tobytes() != plate(path.stem).tobytes()
         assert (
             im.resize((w * 4, h * 4), NN).tobytes()
-            == Image.open(VIEW / (path.stem + ".png")).tobytes()
+            == Image.open(
+                (OUT if path.stem in IDS else VIEW) / (path.stem + ".png")
+            ).tobytes()
         )
     print(
         "OK: cast, planted feet, 19 kits, CSV, heightmaps, RGBA, parallax, native and x4"

@@ -1,0 +1,14 @@
+{
+  "name": "crowd",
+  "cell": [
+    196,
+    34
+  ],
+  "pivot": [
+    0,
+    0
+  ],
+  "frames": 6,
+  "fps": 10,
+  "image": "crowd.png"
+}

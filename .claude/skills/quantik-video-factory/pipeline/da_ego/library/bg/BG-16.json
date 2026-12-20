@@ -1,0 +1,58 @@
+{
+  "id": "BG-16",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-16-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "middle",
+      "file": "BG-16-middle.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-16-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "belt",
+      "file": "BG-16-belt.png",
+      "scroll": 1,
+      "frames": 6,
+      "hold": 3,
+      "once": false,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "idea": [
+      76,
+      12,
+      328,
+      82
+    ],
+    "intuition": [
+      76,
+      100,
+      328,
+      82
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [],
+  "ambient": []
+}

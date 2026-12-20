@@ -1,0 +1,97 @@
+{
+  "id": "BG-10",
+  "size": [
+    480,
+    270
+  ],
+  "floor_y": 232,
+  "layers": [
+    {
+      "name": "far",
+      "file": "BG-10-far.png",
+      "scroll": 0.3,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "middle",
+      "file": "BG-10-middle.png",
+      "scroll": 0.7,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "front",
+      "file": "BG-10-front.png",
+      "scroll": 1,
+      "frames": 1,
+      "hold": 3
+    },
+    {
+      "name": "calendar",
+      "file": "BG-10-calendar.png",
+      "scroll": 1,
+      "frames": 8,
+      "hold": 3,
+      "once": true,
+      "delay": 0
+    }
+  ],
+  "slots": {
+    "date": [
+      177,
+      66,
+      126,
+      27
+    ],
+    "countdown": [
+      154,
+      107,
+      172,
+      56
+    ],
+    "label": [
+      7,
+      248,
+      248,
+      18
+    ]
+  },
+  "fps": 30,
+  "scale": 4,
+  "cast": [
+    [
+      "CH-13",
+      55,
+      232
+    ],
+    [
+      "CH-10",
+      128,
+      232
+    ],
+    [
+      "CH-11",
+      201,
+      232
+    ],
+    [
+      "CH-12",
+      274,
+      232
+    ],
+    [
+      "CH-06",
+      347,
+      232
+    ],
+    [
+      "CH-01",
+      436,
+      232
+    ]
+  ],
+  "ambient": [
+    "birds"
+  ]
+}
