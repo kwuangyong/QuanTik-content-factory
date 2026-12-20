@@ -275,7 +275,7 @@ def mascot_walk_x(x0, u, adv=2, hold=3):
 
 # ------------------------------------------------------------- captions
 def vo_by_scene():
-    text = (EP / "script-v3.md").read_text()
+    text = (EP / "script-v4.md").read_text()
     out = {}
     for m in re.finditer(r"### \[(S[\w–]+)\][^\n]*\n((?:>.*\n?)+)", text):
         key = m.group(1)
@@ -286,6 +286,7 @@ def vo_by_scene():
         body = re.sub(r"\[(IS\+|A)[^\]]*\]\s*", "", body)
         body = re.sub(r"\[TRÍCH LOG:[^\]]*\]", "[trích log]", body)
         body = re.sub(r"\[SỰ KIỆN[^\]]*\]", "[sự kiện thật]", body)
+        body = re.sub(r"\[QUAN SÁT[^\]]*\]", "[quan sát từ log]", body)
         out[key] = body.replace("(beat)", "…")
     hook = out.pop("S01–S03", "")
     parts = re.split(r"(?<=Two Sigma) |(?<=vận hành,) ", hook)
@@ -473,7 +474,7 @@ def main():
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*SCALE}x{H*SCALE}",
            "-r", str(FPS), "-i", "-", "-vf",
            f"ass={ass}:fontsdir={FONT_DIR}",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(mp4)]
+           "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation", "-crf", "14", "-pix_fmt", "yuv420p", str(mp4)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n0, n1 = int(args.start * FPS), int(args.end * FPS)
     for n in range(n0, n1):

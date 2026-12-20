@@ -1,6 +1,6 @@
 """Giọng nháp Xuân Vĩnh (VieNeu-TTS, nam miền Bắc) cho animatic DA EGO CAPITAL.
 
-Đọc lời từng cảnh trong script-v3, thay placeholder bằng cụm đọc được,
+Đọc lời từng cảnh trong script-v4, thay placeholder bằng cụm đọc được,
 khớp vào thời lượng cảnh (tăng tốc tối đa 1,25 lần nếu dài), rồi ghép
 một track WAV và mux vào animatic.mp4.
 
@@ -32,7 +32,7 @@ SAY = [
 
 def speakable(text):
     text = re.sub(r"\{[A-Z0-9_]+\}", "một con số", text)
-    text = text.replace("[trích log]", "trích nhật ký").replace("[sự kiện thật]", "sự kiện của tháng")
+    text = text.replace("[trích log]", "trích nhật ký").replace("[sự kiện thật]", "sự kiện của tháng").replace("[quan sát từ log]", "một điều trong nhật ký")
     for a, b in SAY:
         text = text.replace(a, b)
     return re.sub(r"\s+", " ", text).strip()

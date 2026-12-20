@@ -334,7 +334,8 @@ def main():
     )
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / "animatic.mp4"), "-i", str(voice),
                     "-i", str(OUT / "music.wav"), "-i", str(OUT / "sfx.wav"), "-filter_complex", graph,
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-map", "0:v", "-map", "[a]", "-vf", "scale=3840:2160:flags=neighbor", "-c:v", "libx264",
+                    "-preset", "veryfast", "-tune", "animation", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-shortest", str(final)], check=True)
     print(f"→ {final}")
 
