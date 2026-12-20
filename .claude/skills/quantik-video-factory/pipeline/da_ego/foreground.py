@@ -30,6 +30,16 @@ def ui(key):
     return json.loads((UI / (key + ".json")).read_text())
 
 
+RESULTS = __import__("pathlib").Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "v5" / "results.json"
+LANE_LOGO = {"REN": "renaissance", "CIT": "citadel", "TS": "two-sigma"}
+LANE_NAME = {"DE": "DA EGO", "SP500": "SPY", "REN": "Renaissance", "CIT": "Citadel", "TS": "Two Sigma"}
+
+
+def ranks():
+    """Thứ hạng 64 phiên từ v5/results.json (số do code tính)."""
+    return sorted(json.loads(RESULTS.read_text())["ranks"], key=lambda r: r["rank"]) if RESULTS.exists() else []
+
+
 class Foreground:
     def __init__(self):
         self.im = Image.new("RGBA", SIZE)
@@ -59,6 +69,22 @@ class Foreground:
         scaled = sprite.resize((sprite.width * scale, sprite.height * scale), NN)
         self.im.alpha_composite(scaled, (4 * x - scale * px, 4 * y - scale * py))
 
+    def logo(self, key, rect, pad=1.5, panel="#FFFFFF", grow=0):
+        """Đặt logo thật của quỹ (refs/*-logo-crop.png) vừa khít ô, giữ tỉ lệ, nét ở 1080p."""
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "refs" / f"{key}-logo-crop.png"
+        x, y, w, h = rect
+        x, y, w, h = x - grow, y - grow / 2, w + 2 * grow, h + grow
+        if panel:
+            self.box(x, y, w, h, panel, "#294337")
+        if not path.exists():
+            return
+        im = Image.open(path).convert("RGBA")
+        bw, bh = int(4 * (w - 2 * pad)), int(4 * (h - 2 * pad))
+        k = min(bw / im.width, bh / im.height)
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.Resampling.LANCZOS)
+        self.im.alpha_composite(im, (int(4 * x + (4 * w - im.width) / 2), int(4 * y + (4 * h - im.height) / 2)))
+
     def scene(self, base, name, cam):
         # Blank the engraved low-res copy in the legacy art before compositing.
         def clear(x, y, w, h, color):
@@ -84,6 +110,39 @@ class Foreground:
                 self.box(x, 130, 85, 22, DARK, MINT)
                 self.text(x + 42, 141, stage, 52, MINT, mono=True)
         slots = index(name)["slots"]
+        LOGO = {"logo_ren": "renaissance", "logo_cit": "citadel", "logo_ts": "two-sigma"}
+        for slot, key in LOGO.items():
+            if slot in slots:
+                rect = slots[slot]
+                self.logo(key, rect, grow=6 if name == "BG-12" else 0,
+                          panel=None if key == "citadel" and name != "BG-12" else "#FFFFFF")
+        def label(rect, t, size=44, c=MINT, mono=True):
+            x0, y0, w0, h0 = rect
+            self.box(x0, y0, w0, h0, DARK, MINT)
+            self.text(x0 + w0 / 2, y0 + h0 / 2, t, size, c, mono=mono)
+
+        if name == "BG-20":
+            up = lambda r: (r[0], r[1] - cam, r[2], r[3])  # nền cuộn dọc: slot theo tọa độ thế giới
+            label(up(slots["agents_online"]), "THIẾT KẾ 80 VAI TRÒ", 40)
+            label(up(slots["api_cost"]), "CHI PHÍ AI: CHƯA ĐO", 40, GOLD)
+        elif name == "BG-15":
+            self.logo("renaissance", slots["medallion"], pad=3)
+        elif name == "BG-10":
+            label(slots["date"], "21/09/2026", 70, WHITE)
+            label(slots["countdown"], "64 PHIÊN", 110, GOLD)
+            label(slots["label"], "GIÁ LỊCH SỬ · VỐN GIẢ LẬP", 40)
+        elif name == "BG-25":
+            label(slots["cost"], "PHÍ 0,05% / CHIỀU", 38, GOLD)
+        elif name == "BG-21":
+            for r in ranks():
+                rect = slots[f"rank_{r['rank']}"]
+                if r["lane"] in LANE_LOGO:
+                    self.logo(LANE_LOGO[r["lane"]], rect, pad=0.8, grow=4)
+                else:
+                    label(rect, LANE_NAME[r["lane"]], 40, GREEN if r["lane"] == "DE" else WHITE)
+        elif name == "BG-03":
+            for key, x0 in (("renaissance", 266), ("citadel", 315), ("two-sigma", 363)):
+                self.logo(key, (x0 - 20, 168, 40, 12), pad=0.8)
         if name == "BG-09":
             # Hai ô khắc trên két: nhãn trung tính, không khẳng định mã khóa hay số lần chạy.
             self.box(174, 172, 135, 16, DARK, MINT)
@@ -136,6 +195,14 @@ class Foreground:
                 left, top, width, height = ui("UI-04")["slots"][key]
                 self.text(x + left + width // 2, 74, t, 50, c)
                 self.box(x + left, y + top, width, height, BLUE, c)
+                # Đoạn code thật trong v5/replay.py (luật trần một phần ba mỗi mã).
+                code = {
+                    "before": ["weak = min(perf)", "target[weak] += 1/3", "", "# AMZN 2 phiếu", "# ≈ 2/3 vốn"],
+                    "after": ["limited = weak in target", "if not limited:", "  target[weak] += 1/3", "# phiếu trùng", "# → giữ tiền mặt"],
+                }[key]
+                for n, line in enumerate(code):
+                    col = "#8AA9BB" if line.startswith("#") else WHITE
+                    self.text(x + left + 3, y + top + 6 + n * 8, line, 25, col, "l", mono=True)
         elif name == "BG-25":
             x, y, w, h = slots["offline"]
             self.box(x, y, w, h)

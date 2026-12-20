@@ -408,6 +408,13 @@ def frame_at(t, bgs, *, foreground=None):
     if mode == "index":
         cast = [(k, default_clip(name, k, n), x, y - (cam if tall else 0), 0, 0)
                 for n, (k, x, y) in enumerate(index(name)["cast"])]
+        if name == "BG-21":
+            # Đặt tay đua lên bục theo thứ hạng thật của v5.
+            from .foreground import ranks
+            spec = index(name)
+            actor_of = {"DE": "CH-13", "SP500": "CH-06", "REN": "CH-10", "CIT": "CH-11", "TS": "CH-12"}
+            pos = {actor_of[r["lane"]]: (spec["podium_x"][r["rank"] - 1], spec["podium_y"][r["rank"] - 1]) for r in ranks()}
+            cast = [(k, c, *pos.get(k, (x, y)), m, w) for k, c, x, y, m, w in cast]
     elif mode == "bg04":
         pos = {k: (x, y) for k, x, y in index("BG-04")["cast"]}
         cast = [(k, c, *pos.get(k, (x, y)), m, w) for k, c, x, y, m, w in actors]

@@ -24,3 +24,6 @@ OpenAI ImageGen tạo bốn bảng tranh gốc cho tập, cùng hướng mỹ th
 - sun-sets.png — thư viện, nhà máy, kiểm toán, thành phố hoàng hôn.
 
 Không dùng ảnh stock có watermark. Quảng trường S19 là bối cảnh hư cấu, không xác nhận đó là NYSE hay Federal Hall. Các tháp không mô tả trụ sở thật. Giữ trống ô logo quỹ. Logo nhận diện bốn nhóm AI lấy từ SVG trong pipeline/da_ego/marks, xem README.md ở đó để biết nguồn và giấy phép mã biểu tượng. Không ngụ ý tài trợ hay hợp tác.
+
+## Logo ba quỹ · 20/12/2026
+Chủ kênh gửi trực tiếp trong chat 20/12/2026 ba file logo: `renaissance-logo.png`, `citadel-logo.png`, `two-sigma-logo.png` (bản cắt viền trắng: `*-logo-crop.png`). Dùng nguyên hình, không đổi màu, chỉ để nhận diện; thẻ cuối có câu không liên kết. Chủ kênh chịu trách nhiệm nguồn file; nên ghi trang gốc của từng quỹ vào đây trước khi xuất bản.
