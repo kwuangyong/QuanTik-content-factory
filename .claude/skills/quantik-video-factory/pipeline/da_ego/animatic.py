@@ -138,8 +138,8 @@ def props(d, kind):
 # (id, start, end, BG, tiêu đề nền, props, [(actor, clip, x, y, mirror, walk)], ghi chú)
 L = lambda *a: a  # noqa: E731
 SCENES = [
-    L("S01", 0, 4, "BG-12", "Thành phố tài chính đêm, 3 tháp quỹ", "towers", [], "Logo 3 quỹ chờ refs/"),
-    L("S02", 4, 8, "BG-19", "Mặt cắt trong tháp, tầng đầy tiến sĩ", None,
+    L("S01", 0, 3.4, "BG-12", "Thành phố tài chính đêm, 3 tháp quỹ", "towers", [], "Logo 3 quỹ chờ refs/"),
+    L("S02", 3.4, 8, "BG-19", "Mặt cắt trong tháp, tầng đầy tiến sĩ", None,
       [("CH-05-1", "write", 120, 140, 0, 0), ("CH-05-2", "type", 240, 140, 0, 0), ("CH-05-3", "write", 360, 140, 1, 0),
        ("CH-05-2", "write", 180, FLOOR, 0, 0), ("CH-05-1", "type", 300, FLOOR, 1, 0)], "Cần bảng đen công thức, bàn, màn hình"),
     L("S03", 8, 12, "BG-04", "Phòng nhỏ DA EGO ban ngày, màn CRT $1,000,000", None,
@@ -182,23 +182,23 @@ SCENES = [
     L("S19", 270, 290, "BG-10", "Cổng thời gian, vạch xuất phát 5 làn", "gate",
       [("CH-13", "start", 120, FLOOR, 0, 0), ("CH-10", "start", 190, FLOOR, 0, 0), ("CH-11", "start", 250, FLOOR, 0, 0),
        ("CH-12", "start", 310, FLOOR, 0, 0), ("CH-06", "start", 380, FLOOR, 0, 0), ("CH-01", "flag", 440, FLOOR, 1, 0)], "UI-09 nhãn DỮ LIỆU THẬT"),
-    L("S20", 290, 330, "BG-11", "Dãy núi equity · tháng 1 (thời tiết theo dữ liệu)", "mountain",
+    L("S20", 290, 312, "BG-11", "Dãy núi equity · tháng 1 (thời tiết theo dữ liệu)", "mountain",
       [("CH-13", "climb", 120, 200, 0, 0), ("CH-10", "climb", 160, 205, 0, 0), ("CH-11", "run", 200, 210, 0, 0),
        ("CH-12", "climb", 240, 205, 0, 0), ("CH-06", "climb", 280, 212, 0, 0)], "CHART-02 làm địa hình, FX-05"),
-    L("S21", 330, 355, "BG-11", "Tháng 2 · phong bì 13F rơi, bóng biến hình (FX-06)", "mountain",
+    L("S21", 312, 332, "BG-11", "Tháng 2 · phong bì 13F rơi, bóng biến hình (FX-06)", "mountain",
       [("CH-10", "fall", 180, 210, 0, 0), ("CH-11", "fade", 220, 210, 0, 0), ("CH-12", "fall", 260, 210, 0, 0),
        ("CH-13", "run", 140, 210, 0, 0), ("CH-06", "run", 300, 210, 0, 0)], "Chèn 2s BG-25 tầng giao dịch"),
-    L("S22", 355, 375, "BG-11", "Tháng 3 · về đích", "mountain",
+    L("S22", 332, 347, "BG-11", "Tháng 3 · về đích", "mountain",
       [("CH-13", "run", 100, 212, 0, 1), ("CH-10", "run", 80, 214, 0, 1), ("CH-06", "tired", 300, 214, 0, 0)], ""),
-    L("S23", 375, 390, "BG-21", "Đỉnh núi + bục xếp hạng 5 bậc", "podium",
+    L("S23", 347, 360, "BG-21", "Đỉnh núi + bục xếp hạng 5 bậc", "podium",
       [("CH-13", "podium", 260, 152, 0, 0), ("CH-10", "podium", 215, 172, 0, 0), ("CH-11", "podium", 305, 182, 0, 0),
        ("CH-12", "podium", 170, 192, 0, 0), ("CH-06", "podium", 350, 202, 0, 0), ("CH-01", "binoculars", 440, FLOOR, 1, 0)],
       "Thứ hạng minh họa, chờ kết quả"),
-    L("S24", 390, 415, "BG-04", "Văn phòng sáng đèn bàn, bảng metrics + biểu cảm theo nhánh", None,
+    L("S24", 360, 390, "BG-04", "Văn phòng sáng đèn bàn, bảng metrics + biểu cảm theo nhánh", None,
       [("CH-01-close", "shrug", 330, 200, 0, 0)], "UI-05 bảng metrics"),
-    L("S25", 415, 450, "BG-09", "Két sắt: có dám giao tiền thật? Chạy lại đến khi đẹp", None,
+    L("S25", 390, 440, "BG-09", "Két sắt: có dám giao tiền thật? Chạy lại đến khi đẹp", None,
       [("CH-01", "look", 150, FLOOR, 0, 0)], ""),
-    L("S26", 450, 495, "BG-09 → BG-18-wide", "Khóa két, kéo lùi, thẻ chữ cuối", None,
+    L("S26", 440, 479, "BG-09 → BG-18-wide", "Khóa két, kéo lùi, thẻ chữ cuối", None,
       [("CH-01", "dial", 150, FLOOR, 0, 0)], ""),
 ]
 
@@ -224,7 +224,7 @@ PLATES = {
     "S18": [("BG-09", 8, (0, 0), "mascot"), ("BG-25", None, (0, 0), "index")],
     "S19": [("BG-10", None, (0, 0), "index")],
     "S20": [(OV, None, (0, 320), None)],
-    "S21": [(OV, 11, (320, 470), None), ("BG-25", 2, (0, 0), "index"), (OV, None, (497, 640), None)],
+    "S21": [(OV, 9, (320, 470), None), ("BG-25", 2, (0, 0), "index"), (OV, None, (497, 640), None)],
     "S22": [(OV, None, (640, 960), None)],
     "S23": [("BG-21", None, (0, 0), "index")],
     "S24": [("BG-04-lamp", None, (-8, 8), None)],
@@ -274,7 +274,7 @@ def mascot_walk_x(x0, u, adv=2, hold=3):
 
 
 # ------------------------------------------------------------- captions
-SCRIPT = "script-v5-final.md"
+SCRIPT = "v6/script-filled.md"  # lời đọc V6 của Codex, đoạn kết nguyên văn chủ kênh
 
 
 def vo_by_scene():

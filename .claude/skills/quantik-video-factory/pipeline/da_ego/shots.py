@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve()
 EP = HERE.parents[2] / "episodes" / "yt-01-da-ego-capital"
-V5 = EP / "v5"
+V5 = EP / "v6"  # V6 cùng số liệu với v5, có thêm dữ liệu cho cảnh chèn
 REFS = EP / "refs"
 FONTS = HERE.parents[2] / "brand" / "assets" / "fonts"
 W, H = 1920, 1080
@@ -422,6 +422,47 @@ def cost_meter(c, u, day):
     c.text(1480, 128, dmy(day), 34, MUTED, "ld", mono=True)
 
 
+# ------------------------------------------------- cảnh chèn chuyển động của Codex (M4)
+CODEX = object()  # đánh dấu: vẽ bằng m4_market.render, không qua Canvas
+
+
+def m4(key, h=None):
+    d = json.loads((HERE.parent / "library" / "m4" / "index.json").read_text())[key]
+    im = Image.open(HERE.parent / "library" / "m4" / d["image"]).convert("RGBA")
+    return d, im
+
+
+def vault(c, u, seq=("hold-key", "turn-key", "lock-away")):
+    """Đoạn khóa két: nền cut-vault ×4, rồi lần lượt các clip cầm, quay, cất chìa (M4)."""
+    d, bg = m4("cut-vault")
+    c.layer.alpha_composite(bg.crop((0, 0, 480, 270)).resize((W, H), Image.Resampling.NEAREST))
+    lens = [m4(k)[0]["frames"] for k in seq]
+    total = sum(lens)
+    f = min(total - 1, int(u * 1.25 * total))
+    for k, n in zip(seq, lens):
+        if f < n:
+            meta, sheet = m4(k)
+            cw, ch = meta["cell"]
+            cell = sheet.crop((f * cw, 0, f * cw + cw, ch))
+            sc = max(1, min(W // cw, H // ch) - 1)
+            cell = cell.resize((cw * sc, ch * sc), Image.Resampling.NEAREST)
+            c.layer.alpha_composite(cell, ((W - cell.width) // 2, (H - cell.height) // 2 + 60))
+            return
+        f -= n
+
+
+def face(c, u, key="face-vault"):
+    meta, sheet = m4(key)
+    cw, ch = meta["cell"]
+    cell = sheet.crop((0, 0, cw, ch)).resize((cw * 4, ch * 4), Image.Resampling.NEAREST)
+    c.layer.alpha_composite(cell, ((W - cell.width) // 2, H - cell.height))
+
+
+def no_cap(c, u):
+    v = next(r for r in rows("variants.csv") if r["test"] == "no_cap")
+    big(c, u, usd(float(v["final"]) - 1e6, True) + " USD", "nếu mua theo cả hai phiếu (bỏ trần)", DOWN)
+
+
 # ------------------------------------------------------------ shot list
 # (sid, cụm từ trong lời đọc, kiểu, tham số, thời lượng giây)
 INSERTS = [
@@ -431,6 +472,8 @@ INSERTS = [
                                          "vẫn thiếu so với đỉnh", GOLD), (), 3.4),
     ("S05", "1.000.000 đô", big, ("1.000.000 USD", "vốn giả lập · giá thị trường Mỹ", GREEN), 3.0),
     ("S05", "Python", chips, ([("PYTHON", "chạy lại lịch sử"), ("64 PHIÊN", "21/09 – 18/12/2026"), ("80 VAI", "mới là thiết kế")],), 4.5),
+    ("S07", "chia đều 80", CODEX, ("S07-chain",), 6.0),
+    ("S08", "Mỗi phòng 20", CODEX, ("S08-floors",), 4.0),
     ("S08", "người chia lệnh", chips, ([("T06", "chia lệnh"), ("T08", "tính phí"), ("T12", "kiểm tiền")], "Một lệnh · ba ghế"), 4.0),
     ("S09", "hồ sơ 13F", filing, ("REN",), 6.0),
     ("S10", "45 ngày", lag, ("REN",), 5.5),
@@ -438,19 +481,27 @@ INSERTS = [
     ("S11", "4 vị thế", baskets, ("2026-09-21", False), 6.0),
     ("S13", "Mỗi rổ chọn", baskets, ("2026-09-21", True), 6.5),
     ("S15", "bàn theo rổ Citadel", ballots, (), 6.5),
-    ("S16", "Amazon, Apple", overlap, (), 6.0),
+    ("S16", "Amazon, Apple", overlap, (), 5.0),
+    ("S16", "cộng lại xem", CODEX, ("S16-ballot",), 6.0),
     ("S17", "Gần hai phần ba", cap_bar, (), 6.0),
+    ("S18", "Kiểm tiền", CODEX, ("S18-cash",), 6.0),
     ("S18b", "Bạn đoán", quiz, (), 6.0),
     ("S19", "Năm bên", lanes, (), 6.0),
-    ("S20", "Amazon giảm", stock, ("AMZN", "2026-09-21", "đứng cuối cả rổ Citadel và Two Sigma"), 4.5),
-    ("S20", "lỗ khoảng", first_lot, (), 4.0),
-    ("S20", "đứng thứ 4", board, ("2026-10-16",), 5.0),
-    ("S21", "Tháng Mười Một", calendar_strip, (), 6.5),
-    ("S21", "193 đô", lead_loss, (), 5.0),
-    ("S22", "Nhớ hai con số", equity_chart, ("2026-11-23", True), 12.0),
-    ("S23", "97%", waterfall, (), 7.0),
-    ("S24", "36 trên 64", sessions, (), 5.5),
-    ("S25", "Chạy lại", reruns, (), 9.0),
+    ("S20", "Amazon đứng cuối", CODEX, ("S20-amzn",), 8.5),
+    ("S20", "đứng thứ 4", board, ("2026-10-16",), 4.5),
+    ("S21", "Tháng Mười Một", CODEX, ("S21-filings",), 7.0),
+    ("S21", "193 đô", lead_loss, (), 4.5),
+    ("S22", "Hai phiên sau", CODEX, ("S22-decline",), 3.5),
+    ("S22", "Rơi 15,31%", CODEX, ("S22-drawdown",), 8.0),
+    ("S23", "Vẫn thiếu", CODEX, ("S23-rebound",), 4.0),
+    ("S23", "Nhờ giữ Intel", CODEX, ("S23-gap",), 7.0),
+    ("S24", "AMD và Nvidia", CODEX, ("S24-turn",), 5.0),
+    ("S24", "36 trên 64", sessions, (), 5.0),
+    ("S24", "Đáp án A", CODEX, ("S24-race",), 6.5),
+    ("S24", "cả hai phiếu", no_cap, (), 3.5),
+    ("S25", "mở két", face, ("face-vault",), 1.8),
+    ("S25", "Chạy lại", CODEX, ("S25-rerun",), 10.0),
+    ("S26", "cần bị khóa lại", vault, (), 5.0),
 ]
 
 
@@ -476,6 +527,11 @@ def _timing():
             length = float(r.stdout.strip() or length)
         t0 = a + 0.15 + frac * length
         out.append((t0, min(t0 + dur, b - 0.1), fn, args))
+    out.sort(key=lambda x: x[0])
+    # Không cho hai cảnh chèn chồng nhau: cắt cảnh trước tại lúc cảnh sau bắt đầu.
+    for i in range(len(out) - 1):
+        if out[i][1] > out[i + 1][0]:
+            out[i] = (out[i][0], out[i + 1][0], out[i][2], out[i][3])
     return out
 
 
@@ -520,12 +576,22 @@ def apply(frame, t):
         if t0 <= t < t1:
             u = (t - t0) / (t1 - t0)
             fade = min(1.0, (t - t0) / 0.25, (t1 - t) / 0.25)
+            if fn is CODEX:
+                from .m4_market import render
+                total = max(2, int((t1 - t0) * 30))
+                layer = render(args[0], min(total - 1, int(u * total)), total)
+                if fade < 1:
+                    layer.putalpha(layer.getchannel("A").point(lambda v: int(v * fade)))
+                frame.alpha_composite(layer)
+                continue
             c = Canvas(frame, fade)
-            c.dim()
+            if fn not in (vault, face):
+                c.dim()
             fn(c, u, *args)
             c.done()
     day = race_day(t)
-    if day:
+    busy = any(t0 <= t < t1 for t0, t1, _, _ in _timing())
+    if day and not busy:
         c = Canvas(frame)
         cost_meter(c, 0, day)
         c.done()

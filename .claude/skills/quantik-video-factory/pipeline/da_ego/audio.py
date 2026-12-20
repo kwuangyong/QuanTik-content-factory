@@ -293,17 +293,15 @@ def build():
     for k in range(6):
         put(sfx, 270 + k * 0.85, heartbeat(), 0.8)
     put(sfx, 275.5, whistle(), 0.8)
-    put(mus, 276, bar_pattern(276, 384, 128, [A, F, C, G], lead=MOTIF, hat=True, v=0.75))
-    put(sfx, 290, wind(38), 0.5)
-    put(sfx, 340, whoosh(0.6), 0.8)
+    put(mus, 276, bar_pattern(276, [x[1] for x in SCENES if x[0] == "S24"][0], 128, [A, F, C, G], lead=MOTIF, hat=True, v=0.75))
+    put(sfx, 290, wind(20), 0.5)
+    put(sfx, 316, whoosh(0.6), 0.8)
     for k in range(3):
-        put(sfx, 340.6 + k * 0.3, pop(), 0.8)
-    for k in range(5):
-        put(sfx, 378 + k * 1.4, plunk(64 + k * 3), 0.8)
-    put(mus, 385, tri(note(81), 2.5, 0.2))  # một nốt sau khi nhạc tắt
+        put(sfx, 316.6 + k * 0.3, pop(), 0.8)
+
     # ACT 6 — kết quả rồi đoạn kết "người cầm chìa khóa"
     s25, s26 = [x[1] for x in SCENES if x[0] in ("S25", "S26")]
-    put(mus, 390, bar_pattern(390, s26, 70, [A, F, C, E], arp=True, bass=True, v=0.6))
+    put(mus, [x[1] for x in SCENES if x[0] == "S24"][0], bar_pattern([x[1] for x in SCENES if x[0] == "S24"][0], s26, 70, [A, F, C, E], arp=True, bass=True, v=0.6))
     put(sfx, s25 + 13, dial(), 0.5)            # "Chỉ cần mở két… chạy lại"
     put(sfx, s25 + 17, dial(), 0.4)
     put(mus, s26 + 0.5, tri(note(45), 14, 0.08))  # nhạc tắt, chỉ còn drone rất mỏng

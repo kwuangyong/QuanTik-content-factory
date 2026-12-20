@@ -30,7 +30,7 @@ def ui(key):
     return json.loads((UI / (key + ".json")).read_text())
 
 
-RESULTS = __import__("pathlib").Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "v5" / "results.json"
+RESULTS = __import__("pathlib").Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "v6" / "results.json"
 LANE_LOGO = {"REN": "renaissance", "CIT": "citadel", "TS": "two-sigma"}
 LANE_NAME = {"DE": "DA EGO", "SP500": "SPY", "REN": "Renaissance", "CIT": "Citadel", "TS": "Two Sigma"}
 
@@ -255,7 +255,7 @@ class Foreground:
         """Bảng kết quả S24 đọc từ v5/results.json (số do code tính, không gõ tay)."""
         import json
         from pathlib import Path
-        res = Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "v5" / "results.json"
+        res = Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "v6" / "results.json"
         names = {"DE": "DA EGO", "SP500": "SPY", "REN": "Bóng Renaissance", "CIT": "Bóng Citadel", "TS": "Bóng Two Sigma"}
         ranks = sorted(json.loads(res.read_text())["ranks"], key=lambda r: r["rank"]) if res.exists() else []
         pct = lambda v: ("+" if v > 0 else "") + f"{100 * v:.2f}".replace(".", ",") + "%"
