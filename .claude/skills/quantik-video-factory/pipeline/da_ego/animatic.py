@@ -200,6 +200,7 @@ SCENES = [
       [("CH-01", "look", 150, FLOOR, 0, 0)], ""),
     L("S26", 440, 479, "BG-09 → BG-18-wide", "Khóa két, kéo lùi, thẻ chữ cuối", None,
       [("CH-01", "dial", 150, FLOOR, 0, 0)], ""),
+    L("S27", 479, 491, "OUTRO", "Giới thiệu QuanTik + miễn trừ", None, [], ""),
 ]
 
 
@@ -293,6 +294,8 @@ def vo_by_scene():
         body = re.sub(r"\[SỰ KIỆN[^\]]*\]", "[sự kiện thật]", body)
         body = re.sub(r"\[QUAN SÁT[^\]]*\]", "[quan sát từ log]", body)
         out[key] = body.replace("(beat)", "…")
+    from .outro import cta  # CTA thẻ cuối mặc định của repo (FOLLOW_CTA, pipeline/batch.py)
+    out["S27"] = cta() + ". quantik.io.vn"
     hook = out.pop("S01–S03", "")
     parts = re.split(r"(?<=Two Sigma) |(?<=vận hành,) ", hook)
     for k, p in zip(["S01", "S02", "S03"], parts + [""] * 3):
@@ -352,12 +355,17 @@ END_CARD = 6.0  # giây cuối: màn tối dần + câu hỏi chốt
 
 
 def frame_hd(t, bgs):
+    s26_end = next(x[2] for x in SCENES if x[0] == "S26")
+    if t >= s26_end:  # outro QuanTik
+        from .outro import draw
+        return draw(t - s26_end)
     base, overlay = layers_at(t, bgs)
     result = base.resize(overlay.size, Image.Resampling.NEAREST)
     result.alpha_composite(overlay)
     from .shots import apply
     result = apply(result, t)
-    left = SCENES[-1][2] - t
+    s26_end = next(x[2] for x in SCENES if x[0] == "S26")
+    left = s26_end - t
     if left <= END_CARD:
         k = min(1.0, (END_CARD - left) / 2.0)
         result = Image.blend(result.convert("RGB"), Image.new("RGB", result.size, (0, 0, 0)), k).convert("RGBA")

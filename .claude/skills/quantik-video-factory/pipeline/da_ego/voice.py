@@ -23,7 +23,7 @@ VOICE = vieneu_voice.VOICE  # Xuân Vĩnh, mặc định repo
 # Cách đọc từ tiếng Anh cho giọng Việt (VieNeu đọc chữ Latin theo âm Việt nên dễ lệch).
 # Viết theo cách người Việt hay nói; thứ tự: cụm dài trước. So khớp nguyên từ, phân biệt hoa thường.
 SAY = [
-    ("Da Ego Capital", "Đa I gô Ca pi tồ"), ("Da Ego", "Đa I gô"), ("S&P 500", "ét en pi năm trăm"),
+    ("quantik.io.vn", "quan tích chấm i o chấm v n"), ("QuanTik", "Quan Tích"), ("Da Ego Capital", "Đa I gô Ca pi tồ"), ("Da Ego", "Đa I gô"), ("S&P 500", "ét en pi năm trăm"),
     ("Two Sigma", "Tu Xích ma"), ("Ken Griffin", "Ken Grí phin"), ("phố Wall", "phố Uôn"), ("Wall Street", "Uôn Xtrít"),
     ("Renaissance", "Rơ nây xần"), ("Citadel", "Xí ta đồ"), ("Medallion", "Mơ đen li ần"),
     ("Amazon", "A ma dôn"), ("Apple", "Ép pồ"), ("Intel", "In teo"), ("Nvidia", "En vi đi a"),
