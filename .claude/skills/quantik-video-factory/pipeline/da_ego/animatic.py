@@ -237,6 +237,7 @@ CAST_CLIP = {
     "BG-10": {"CH-01": "flag"},
 }
 RACE = {"CH-13", "CH-10", "CH-11", "CH-12", "CH-06"}
+RACE_X = 240  # điểm neo chung = ngày đang xét
 _hm = None
 
 
@@ -276,6 +277,19 @@ def segment(sid, lt, dur):
             u = lt - start
             return name, u, length, round(c0 + (c1 - c0) * min(1, u / length)), mode
         start += length
+
+
+def race_marker(img, actor, x, y):
+    from .scenery import index
+    spec = index(OV)
+    col = spec["colors"][actor]
+    tag = {"SP500": "S&P"}.get(spec["lanes"][actor], spec["lanes"][actor])
+    d = ImageDraw.Draw(img)
+    d.rectangle((x - 2, y - 2, x + 2, y + 2), fill=col, outline=BG0)
+    order = ["CH-10", "CH-11", "CH-12", "CH-06"].index(actor)
+    tx = x + 10 + order * 26
+    d.line((x + 3, y, tx - 2, y), fill=col)
+    d.text((tx, y - 5), tag, font=font(7, True), fill=col)
 
 
 def mascot_walk_x(x0, u, adv=2, hold=3):
@@ -377,8 +391,14 @@ def frame_at(t, bgs):
     ambient(img, name, int(u * 10), mascot_x=mascot_x, crowd=(sid == "S11"))
     for actor, clip, x, y, mirror, walk in cast:
         if name == OV and actor in RACE:
+            # cùng một ngày cho cả năm chuỗi: chung x, y theo đường equity của mình.
+            # Bóng 13F và S&P hiện bằng chấm + nhãn để không chồng hình; chỉ Da Ego là sprite.
+            x = RACE_X
             ys = chart_y()[actor]
-            y = ys[min(len(ys) - 1, cam + int(x))]
+            y = ys[min(len(ys) - 1, cam + x)]
+            if actor != "CH-13":
+                race_marker(img, actor, x, y)
+                continue
         elif actor != "CH-01-close" and int(y) in (212, 222, 232):
             contact_shadow(img, int(x), int(y))
         if sid == "S04" and actor == "CH-01":
