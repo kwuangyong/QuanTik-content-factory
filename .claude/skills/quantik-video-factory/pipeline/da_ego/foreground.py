@@ -125,6 +125,12 @@ class Foreground:
             up = lambda r: (r[0], r[1] - cam, r[2], r[3])  # nền cuộn dọc: slot theo tọa độ thế giới
             label(up(slots["agents_online"]), "THIẾT KẾ 80 VAI TRÒ", 40)
             label(up(slots["api_cost"]), "CHI PHÍ AI: CHƯA ĐO", 40, GOLD)
+        elif name == "BG-07":
+            # Bảng nhỏ dưới mỗi trạm: thông số có trong v5 (protocol, kiểm tra giá, số phiên).
+            for x0, t in zip((95, 171, 244, 319, 395), ("12 MÃ · 6 RỔ", "840 CẶP GIÁ", "r5 · MÃ YẾU", "TRẦN 1/3", "64 PHIÊN")):
+                self.text(x0, 186, t, 30, MINT, mono=True)
+            self.signal_screen(slots["CHART-01"])
+            self.rule_screen(slots["code"])
         elif name == "BG-15":
             self.logo("renaissance", slots["medallion"], pad=3)
         elif name == "BG-10":
@@ -213,6 +219,37 @@ class Foreground:
         elif name == "BG-18-wide":
             self.box(377, 67, 77, 15)
             self.text(415, 74, "DA EGO", 50, MINT, mono=True)
+
+    def signal_screen(self, rect):
+        """Màn trái nhà máy: tín hiệu phiên đầu 21/09 từ v5/votes.csv (lợi suất 5 phiên, mã yếu nhất được chọn)."""
+        import csv
+        x, y, w, h = rect
+        self.box(x, y, w, h, DARK, MINT)
+        self.text(x + 4, y + 7, "21/09 · LỢI SUẤT 5 PHIÊN · CHỌN MÃ YẾU NHẤT", 30, MINT, "l", mono=True)
+        path = RESULTS.parent / "votes.csv"
+        rows = [r for r in csv.DictReader(open(path)) if r["date"] == "2026-09-21"] if path.exists() else []
+        for n, src in enumerate(("REN", "CIT", "TS")):
+            yy = y + 22 + n * 21
+            self.logo(LANE_LOGO[src], (x + 3, yy - 6, 34, 12), pad=0.6)
+            for k, r in enumerate([r for r in rows if r["source"] == src]):
+                xx = x + 42 + k * 43
+                v = float(r["r5"])
+                pick = r["selected"] == "1"
+                if pick:
+                    self.box(xx - 1, yy - 7, 42, 14, "#123A2A", GREEN)
+                self.text(xx + 20, yy - 2, r["symbol"], 30, GREEN if pick else WHITE, mono=True)
+                pct = ("+" if v > 0 else "") + f"{100 * v:.1f}".replace(".", ",") + "%"
+                self.text(xx + 20, yy + 4, pct, 26, "#67d6a5" if v > 0 else "#f08088", mono=True)
+
+    def rule_screen(self, rect):
+        """Màn phải: luật Da Ego đúng theo v5/protocol.md."""
+        x, y, w, h = rect
+        self.box(x, y, w, h, DARK, MINT)
+        lines = [("# luật Da Ego", "#8AA9BB"), ("r5 = lợi suất 5 phiên", WHITE), ("weak = min(r5)  # cược hồi", WHITE),
+                 ("tín hiệu: đóng cửa t", GOLD), ("khớp lệnh: mở cửa t+1", GREEN), ("chọn lại: đầu tuần", WHITE),
+                 ("         hoặc có 13F mới", WHITE), ("trần: 1/3 vốn mỗi mã", WHITE)]
+        for n, (t, c) in enumerate(lines):
+            self.text(x + 4, y + 8 + n * 9.6, t, 28, c, "l", mono=True)
 
     def metrics(self):
         """Bảng kết quả S24 đọc từ v5/results.json (số do code tính, không gõ tay)."""
