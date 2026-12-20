@@ -21,8 +21,15 @@ def check():
         assert meta["image"] == path.name
         im = Image.open(path)
         assert meta["cell"] == [64, 64] and im.height == 64 * len(meta["clips"])
+        permitted = palette
+        if path.stem in ("CH-10", "CH-11", "CH-12"):
+            from .fund_flags import mark
+
+            permitted = palette | {
+                c[:3] for _, c in mark(int(path.stem[-2:])).getcolors()
+            }
         for count, c in im.getcolors(65536):
-            assert c[3] == 0 or (c[3] == 255 and c[:3] in palette)
+            assert c[3] == 0 or (c[3] == 255 and c[:3] in permitted)
         for act, clip in meta["clips"].items():
             assert clip["fps"] * meta["hold"] == meta["video_fps"] == 30
             total += clip["frames"]

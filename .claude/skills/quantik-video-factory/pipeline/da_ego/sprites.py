@@ -699,7 +699,14 @@ def race(k, a, i, shadow=False):
             for m in range(i * 2, 64, 5):
                 p.d.line((m, 0, m, 63), (0, 0, 0, 0))
         if not shadow:
-            p.flag(9, h + 3, A2, i)
+            from .fund_flags import mark
+
+            p.line(9, h + 1, 9, h + 18, I)
+            p.line(10, h + 1, 10, h + 18, A2)
+            p.dot(10, h + 19, Y)
+            top = 38 - h + (0, -1, 0, 1)[i % 4]
+            p.d.rectangle((42, top - 1, 59, top + 12), fill=S1)
+            p.im.alpha_composite(mark(k), (43, top))
             p.rod(x + 5, h + 9, 9, h + 4, c, s)
             p.disk(9, h + 4, 2, t, I)
     else:

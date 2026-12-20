@@ -866,28 +866,32 @@ def props():
 
 
 def flags():
-    for k, pattern in zip((10, 11, 12), ("ren", "cit", "two")):
+    from .fund_flags import FILES, NAVY, WHITE, large, refresh
+
+    refresh()
+    for k, name in FILES.items():
+        logo = large(k)
         fs = []
-        matches = [
-            q
-            for q in (EP / "refs").glob("*-logo-crop.png")
-            if pattern in q.name.lower()
-        ]
         for i in (0, 1, 2, 1):
             fs.append(new(104, 96))
             box(4, 8, 5, 85, G)
             disk(6, 6, (5, D), (4, Y))
-            p(W, 8, 12, 100, 12 + i, 95, 32, 100, 54 - i, 8, 54, e=D)
-            if len(matches) == 1:
-                logo = Image.open(matches[0]).convert("RGBA")
-                logo.thumbnail((79, 33), Image.Resampling.NEAREST)
-                im.alpha_composite(logo, (51 - logo.width // 2, 33 - logo.height // 2))
-        sheet(
-            f"flag-CH-{k}",
-            fs,
-            slot=[12, 17, 79, 33],
-            logo=matches[0].name if len(matches) == 1 else None,
-        )
+            p(
+                NAVY if k == 11 else WHITE,
+                8,
+                12,
+                100,
+                12 + i,
+                95,
+                32,
+                100,
+                54 - i,
+                8,
+                54,
+                e=D,
+            )
+            im.alpha_composite(logo, (51 - logo.width // 2, 33 - logo.height // 2))
+        sheet(f"flag-CH-{k}", fs, slot=[12, 17, 79, 33], logo=name)
 
 
 def extra(tag, far, mid, front, motion):
@@ -1241,6 +1245,9 @@ def build():
     cuts()
     for tag in ("15", "07", "08"):
         room(tag)
+    from .daylight_detail import redraw
+
+    redraw(OUT)
     (OUT / "index.json").write_text(json.dumps(assets, indent=2))
 
 

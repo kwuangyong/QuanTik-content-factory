@@ -24,3 +24,15 @@ OpenAI ImageGen tạo bốn bảng tranh gốc cho tập, cùng hướng mỹ th
 - sun-sets.png — thư viện, nhà máy, kiểm toán, thành phố hoàng hôn.
 
 Không dùng ảnh stock có watermark. Quảng trường S19 là bối cảnh hư cấu, không xác nhận đó là NYSE hay Federal Hall. Các tháp không mô tả trụ sở thật. Giữ trống ô logo quỹ. Logo nhận diện bốn nhóm AI lấy từ SVG trong pipeline/da_ego/marks, xem README.md ở đó để biết nguồn và giấy phép mã biểu tượng. Không ngụ ý tài trợ hay hợp tác.
+
+## Cờ 13F · 20/12/2026
+
+Chủ kênh cung cấp ba ảnh tham chiếu trong chat. Không có URL công khai hay file nguồn đính kèm trong workspace. Ba bản PNG sau được dựng lại bằng nét hình học và chữ tương ứng với mẫu hiển thị. Đây là bản dùng trên cờ pixel, có thể khác kiểu chữ và màu gốc. Ưu tiên tệp chính hãng của chủ kênh nếu đã có trong bản dựng riêng.
+
+| Tệp | Dùng cho | Dấu hiệu giữ trên cờ nhỏ |
+|---|---|---|
+| ren-logo-crop.png | CH-10 · Renaissance | Dải xiên đỏ đô |
+| citadel-logo-crop.png | CH-11 · Citadel | Thành trắng trên nền xanh navy |
+| two-sigma-logo-crop.png | CH-12 · Two Sigma | Hình thoi xanh ngọc và 2σ |
+
+Chỉ dùng nhận diện những danh mục 13F mô phỏng, không hàm ý liên kết. Quyết định dùng cờ thay thế hướng dẫn giữ trống trước đây cho ba nhân vật này.
