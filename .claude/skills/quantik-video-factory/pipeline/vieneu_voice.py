@@ -11,19 +11,24 @@ LABEL = f"VieNeu-TTS · {VOICE} (nam miền Bắc)"
 
 
 @lru_cache(maxsize=1)
-def _model():
+def _engine():
     try:
         from vieneu import Vieneu
     except ModuleNotFoundError as exc:
         if exc.name != "vieneu":
             raise
         raise RuntimeError("Cài VieNeu-TTS bằng: python -m pip install vieneu==3.8.5") from exc
-    model = Vieneu(mode="v3turbo", device="cpu", backend="onnx")
-    return model, model.get_preset_voice(VOICE)
+    return Vieneu(mode="v3turbo", device="cpu", backend="onnx")
 
 
-def speak(text, destination):
-    model, voice = _model()
+@lru_cache(maxsize=4)
+def _model(name=VOICE):
+    model = _engine()
+    return model, model.get_preset_voice(name)
+
+
+def speak(text, destination, voice_name=VOICE):
+    model, voice = _model(voice_name)
     waveform = model.infer(text, voice=voice)
     if not waveform.size or not waveform.any():
         raise RuntimeError(f"{LABEL} không tạo được âm thanh")

@@ -1,4 +1,4 @@
-"""Giọng nháp Hải Đăng (VieNeu-TTS) cho animatic DA EGO CAPITAL.
+"""Giọng nháp Xuân Vĩnh (VieNeu-TTS, nam miền Bắc) cho animatic DA EGO CAPITAL.
 
 Đọc lời từng cảnh trong script-v3, thay placeholder bằng cụm đọc được,
 khớp vào thời lượng cảnh (tăng tốc tối đa 1,25 lần nếu dài), rồi ghép
@@ -16,6 +16,8 @@ from .animatic import OUT, SCENES, vo_by_scene
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import vieneu_voice  # noqa: E402
+
+VOICE = "Xuân Vĩnh"  # chủ kênh chọn cho tập này
 
 # Cách đọc tên riêng cho giọng tiếng Việt (chỉ dùng cho bản nháp).
 SAY = [
@@ -43,7 +45,7 @@ def dur(path):
 
 
 def main():
-    work = OUT / "voice"
+    work = OUT / "voice-xuan-vinh"
     work.mkdir(parents=True, exist_ok=True)
     vo = vo_by_scene()
     parts, report = [], []
@@ -53,7 +55,7 @@ def main():
             continue
         raw = work / f"{sid}.wav"
         if not raw.exists():
-            vieneu_voice.speak(text, raw)
+            vieneu_voice.speak(text, raw, VOICE)
         d, room = dur(raw), b - a - 0.3
         tempo = min(1.25, max(1.0, d / room))
         fit = work / f"{sid}-fit.wav"

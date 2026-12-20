@@ -2,7 +2,7 @@
 
 Định dạng: video độc lập, một tập (không có tập sau).
 Title: **Tôi Cho AI Tự Xây Dựng Một Quỹ Hedge Fund**
-Thời lượng đích: ~7:30 · 16:9 · giọng đọc chủ kênh (bản nháp: Hải Đăng, ghi "Giọng đọc tổng hợp" trong caption).
+Thời lượng đích: ~7:30 · 16:9 · giọng đọc chủ kênh (bản nháp: Xuân Vĩnh (VieNeu-TTS), ghi "Giọng đọc tổng hợp" trong caption).
 Ghi chú: câu hỏi A/B đã chuyển xuống S18b (~4:20) theo chủ kênh.
 Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sửa thứ tự câu ở S09).
 Độ dài lời đọc: **1.358 âm tiết** theo cách đếm ở mục Quy ước (940 từ chữ thuần + 42 `{KEY}` × 5 + 208 âm tiết ngân sách slot TRÍCH LOG; nhánh Act 6 tính nhánh dài nhất). Dải đích 1.300–1.450. Nhịp đọc khoảng 3 âm tiết/giây cộng ~10 nhịp (beat) cho ~7:30; nếu bản đọc thật ngắn hơn, nới slot TRÍCH LOG.
