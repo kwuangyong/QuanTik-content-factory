@@ -17,7 +17,7 @@ from .animatic import OUT, SCENES, vo_by_scene
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import vieneu_voice  # noqa: E402
 
-VOICE = "Xuân Vĩnh"  # chủ kênh chọn cho tập này
+VOICE = vieneu_voice.VOICE  # Xuân Vĩnh, mặc định repo
 
 # Cách đọc tên riêng cho giọng tiếng Việt (chỉ dùng cho bản nháp).
 SAY = [
