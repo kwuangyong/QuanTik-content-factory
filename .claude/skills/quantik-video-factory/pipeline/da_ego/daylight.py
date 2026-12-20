@@ -84,9 +84,12 @@ EXTRA.extend(
 
 
 def day_colors():
+    from .sun import colors
+
     return sorted(
         set(
             DAY
+            + colors()
             + EXTRA
             + ["#FFC322"]
             + ["#%02X%02X%02X" % rgb[:3] for _, rgb in avenue().getcolors(256)]
@@ -94,15 +97,40 @@ def day_colors():
     )
 
 
-def office():
+def office(variant=0):
     save(LIB / "palette-day.json", dict(base="palette-v3.json", extra=day_colors()))
-    scene = Scene("BG-04")
+    scene = Scene(["BG-04", "BG-04-dim", "BG-04-lamp"][variant])
     a = native("day-office.png")
+    from .sun import tile, grade
+
+    if variant:
+        raw = Image.open(ROOT / "masters/day-office.png").convert("RGB")
+        if variant == 1:
+            raw = raw.point(
+                [min(255, i + 27) for i in range(256)]
+                + [min(255, i + 6) for i in range(256)]
+                + [int(i * 0.81) for i in range(256)]
+            )
+        else:
+            d = ImageDraw.Draw(raw)
+            for y in range(115, 160):
+                for x in range(122 - (y - 115), 141 + (y - 115) // 2):
+                    r, g, b = raw.getpixel((x, y))
+                    raw.putpixel(
+                        (x, y), (min(255, r + 40), min(255, g + 20), int(b * 0.76))
+                    )
+            d.line((124, 118, 142, 112), "#ffbf38", 3)
+        a = grade(raw, 0.32)
     sky = scene.layer("sky", 0.14)
-    sky.box(0, 0, 480, 270, DAY[0])
+    sky.box(0, 0, 480, 270, DAY[9] if variant == 1 else DAY[0])
     district = scene.layer("district", 0.58)
     district.im.paste(
-        avenue().crop((117, 0, 422, 180)).resize((324, 101), NN), (79, 63)
+        (
+            avenue().crop((117, 0, 422, 180))
+            if variant != 1
+            else tile(18).crop((0, 0, 345, 190))
+        ).resize((324, 101), NN),
+        (79, 63),
     )
     p = scene.layer("loft", 1)
     p.im.paste(a.crop((0, 0, 480, 159)))
@@ -141,7 +169,7 @@ def office():
                 q.dot(314 + (k + t) % 3, 146 - k, DAY[6])
     scene.info.update(
         slots={"capital": [182, 82, 116, 56]},
-        variant="day",
+        variant=["day", "golden-hour", "desk-lamp"][variant],
         ambient=["cat"],
         cast=[
             ["CH-01", 90, 232],

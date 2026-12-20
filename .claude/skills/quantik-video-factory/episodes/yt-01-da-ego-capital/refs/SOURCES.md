@@ -13,3 +13,14 @@ Gợi ý ghi trong mô tả video
 > Phong cảnh Phố Wall và văn phòng trong video là tranh pixel minh họa có sử dụng AI. Cảnh thành phố và vị trí các tòa nhà đã được hư cấu phục vụ kể chuyện.
 
 Khi bổ sung ảnh thực địa, ghi URL trang ảnh, tác giả, tên và liên kết giấy phép, ngày lấy, thay đổi đã thực hiện và câu ghi công trong mô tả tại đây.
+
+## Bổ sung ngày 20/12/2026 · Toàn tập ban ngày
+
+OpenAI ImageGen tạo bốn bảng tranh gốc cho tập, cùng hướng mỹ thuật với mẫu ban ngày đã duyệt. Pipeline cắt ô và chuyển bảng màu tại da_ego/sun.py. Tệp trong pipeline/da_ego/masters/ gồm
+
+- sun-urban.png — cảng, tháp minh họa, cổng và bàn Founder.
+- sun-tech.png — trung tâm dữ liệu, phòng điều khiển, két, sàn giao dịch.
+- sun-alpine.png — quảng trường hư cấu, đỉnh núi và mặt cắt văn phòng.
+- sun-sets.png — thư viện, nhà máy, kiểm toán, thành phố hoàng hôn.
+
+Không dùng ảnh stock có watermark. Quảng trường S19 là bối cảnh hư cấu, không xác nhận đó là NYSE hay Federal Hall. Các tháp không mô tả trụ sở thật. Giữ trống ô logo quỹ. Logo nhận diện bốn nhóm AI lấy từ SVG trong pipeline/da_ego/marks, xem README.md ở đó để biết nguồn và giấy phép mã biểu tượng. Không ngụ ý tài trợ hay hợp tác.

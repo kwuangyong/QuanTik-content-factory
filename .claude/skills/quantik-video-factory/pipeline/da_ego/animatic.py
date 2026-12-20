@@ -56,7 +56,10 @@ def cell(name, clip, t, mirror=False):
     cw, ch = meta["cell"]
     fr = img.crop((i * cw, c["row"] * ch, i * cw + cw, c["row"] * ch + ch))
     if mirror:
-        fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
+        from .sprites import BRAND, MINI_BRAND
+        # Front-facing robot assemblies keep their lettering and chirality.
+        if name not in {f"CH-{k:02}" for k in (*BRAND,*MINI_BRAND)}:
+            fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
     return fr, meta["pivot"], c.get("advance", [0, 0]), hold
 
 
@@ -160,7 +163,7 @@ SCENES = [
       [("CH-02", "bulb", 200, FLOOR, 0, 0), ("CH-01", "idea", 300, FLOOR, 1, 0)], "FX-04 chờ chiến lược thật"),
     L("S11", 125, 140, "BG-13", "Cái bóng mờ: chụp ảnh quỹ đang chạy", None,
       [("CH-01", "camera", 140, FLOOR, 0, 0), ("CH-10-shadow", "run", 260, FLOOR, 0, 1)], "Cần đám đông chạy"),
-    L("S12", 140, 162, "BG-16", "Mỏ dữ liệu trong tháp Two Sigma", None,
+    L("S12", 140, 162, "BG-16", "Trung tâm dữ liệu trong tháp Two Sigma", None,
       [("CH-03", "data", 240, FLOOR, 0, 0)], "Cần băng chuyền khối dữ liệu"),
     L("S13", 162, 185, "BG-07", "Nhà máy 5 trạm", "factory",
       [("CH-03", "type4", 120, FLOOR, 0, 0), ("CH-08", "work", 250, FLOOR, 0, 0), ("CH-08", "work", 300, FLOOR, 0, 0),
@@ -169,7 +172,7 @@ SCENES = [
       [("CH-03", "cheer", 180, FLOOR, 0, 0), ("CH-01", "frown", 300, FLOOR, 1, 0)], "CHART-01 từ CSV thật"),
     L("S15", 195, 218, "BG-17", "Phòng điều khiển Citadel, người gác", None,
       [("CH-14", "raise", 240, FLOOR, 0, 0)], "Logo Citadel chờ refs/"),
-    L("S16", 218, 237, "BG-08", "Phòng kiểm toán đèn đỏ", None,
+    L("S16", 218, 237, "BG-08", "Phòng kiểm toán ban ngày", None,
       [("CH-04", "scan", 200, FLOOR, 0, 0), ("CH-09", "work", 300, FLOOR, 0, 0), ("CH-09", "work", 350, FLOOR, 1, 0)], "UI-04 khung diff"),
     L("S17", 237, 247, "BG-08", "Rủi ro chỉ vào Nghiên cứu", None,
       [("CH-04", "point", 170, FLOOR, 0, 0), ("CH-02", "hide", 310, FLOOR, 1, 0)], "Chỉ dùng nếu log có"),
@@ -185,13 +188,13 @@ SCENES = [
     L("S21", 330, 355, "BG-11", "Tháng 2 · phong bì 13F rơi, bóng biến hình (FX-06)", "mountain",
       [("CH-10", "fall", 180, 210, 0, 0), ("CH-11", "fade", 220, 210, 0, 0), ("CH-12", "fall", 260, 210, 0, 0),
        ("CH-13", "run", 140, 210, 0, 0), ("CH-06", "run", 300, 210, 0, 0)], "Chèn 2s BG-25 tầng giao dịch"),
-    L("S22", 355, 375, "BG-11", "Tháng 3 · về đích trong sương", "mountain",
+    L("S22", 355, 375, "BG-11", "Tháng 3 · về đích", "mountain",
       [("CH-13", "run", 100, 212, 0, 1), ("CH-10", "run", 80, 214, 0, 1), ("CH-06", "tired", 300, 214, 0, 0)], ""),
     L("S23", 375, 390, "BG-21", "Đỉnh núi + bục xếp hạng 5 bậc", "podium",
       [("CH-13", "podium", 260, 152, 0, 0), ("CH-10", "podium", 215, 172, 0, 0), ("CH-11", "podium", 305, 182, 0, 0),
        ("CH-12", "podium", 170, 192, 0, 0), ("CH-06", "podium", 350, 202, 0, 0), ("CH-01", "binoculars", 440, FLOOR, 1, 0)],
       "Thứ hạng minh họa, chờ kết quả"),
-    L("S24", 390, 415, "BG-04", "Văn phòng tối, bảng metrics + biểu cảm theo nhánh", None,
+    L("S24", 390, 415, "BG-04", "Văn phòng sáng đèn bàn, bảng metrics + biểu cảm theo nhánh", None,
       [("CH-01-close", "shrug", 330, 200, 0, 0)], "UI-05 bảng metrics"),
     L("S25", 415, 435, "BG-18", "Toàn cảnh: 3 tháp lớn và phòng nhỏ DA EGO", "towers",
       [("CH-01", "window", 420, 222, 1, 0)], ""),
@@ -226,7 +229,7 @@ PLATES = {
     "S22": [(OV, None, (640, 960), None)],
     "S23": [("BG-21", None, (0, 0), "index")],
     "S24": [("BG-04-lamp", None, (-8, 8), None)],
-    "S25": [("BG-18", None, (0, 0), None)], "S26": [("BG-18", None, (0, 0), None)],
+    "S25": [("BG-18", None, (0, 0), None)], "S26": [("BG-18", 9, (0, 0), None), ("BG-18-wide", None, (0, 0), "none")],
 }
 CAST_CLIP = {
     "BG-03": {"CH-01": "stamp"},
@@ -355,6 +358,11 @@ def frame_at(t, bgs):
     if name == "BG-04":
         from .scenery import sheet, UI
         img.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
+    from .sun import overlays
+    overlays(img,name,cam,u)
+    if sid == "S26" and name == "BG-18":
+        from .sun import terrace
+        terrace(img)
     # ai đứng trong khung
     if mode == "index":
         cast = [(k, default_clip(name, k, n), x, y - (cam if tall else 0), 0, 0)
@@ -379,9 +387,18 @@ def frame_at(t, bgs):
             contact_shadow(img, mascot_x, int(y))
             place(img, actor, clip, mascot_x, y, 0, bool(mirror), False)
             continue
+        if actor == "CH-01-close":
+            portrait, (px, py), _, _ = cell(actor, clip, u, False)
+            portrait = portrait.resize((2 * portrait.width, 2 * portrait.height), Image.Resampling.NEAREST)
+            img.alpha_composite(portrait, (x - 2 * px, H + 6 - 2 * py))
+            continue
         if actor != "CH-01-close" and int(y) in (212, 222, 232) and not walk:
             contact_shadow(img, int(x), int(y))
-        place(img, actor, clip, x, y, u, bool(mirror), bool(walk))
+        exposure=u
+        if clip=="shutdown":
+            order=("CH-02","CH-03","CH-04","CH-15").index(actor)
+            exposure=min(.32,max(0,u-1.5-order*1.55))
+        place(img, actor, clip, x, y, exposure, bool(mirror), bool(walk))
     return img
 
 

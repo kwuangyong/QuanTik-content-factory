@@ -65,7 +65,7 @@ F2 = F1
 
 
 @lru_cache(None)
-def badge(k, size=11):
+def badge(k, size=15):
     return Image.open(ROOT / "marks" / f"{k}-{size}.png").convert("RGBA")
 
 
@@ -381,48 +381,86 @@ def human(a, i, variant=0, kind=1):
     return p.im
 
 
+BRAND = {2: (W, S2, N), 3: (CLAY, F0, O), 4: (ORBIT, S0, S3), 15: (H1, H0, W)}
+MINI_BRAND = {7: 2, 8: 3, 9: 4, 16: 15}
+
+
+def emblem(p, k, y, size):
+    # y is the bottom of the logo in foot-relative space.
+    half = size // 2
+    p.box(-half - 1, y - 1, size + 2, size + 2, I, None, 2)
+    p.im.alpha_composite(badge(k, size), (32 - half, 56 - y - size))
+
+
+def shell(p, k, h):
+    c, s, light = BRAND[k]
+    p.plate(-10, h - 2, 21, 20, c, s, W, 4)
+    for side in (-1, 1):
+        p.plate(11 * side - 2, h + 8, 5, 8, c, s, W, 2)
+        p.line(side * 9, h + 2, side * 9, h + 11, light)
+        p.dot(side * 9, h + 13, I)
+        if k == 15:
+            for t in range(4):
+                p.line(side * 9, h + 3 * t, side * 11, h + 3 * t + 2, S3)
+    emblem(p, k, h, 15)
+
+
+def helmet(p, k, z, a, i):
+    c, s, light = BRAND[k]
+    lit = a != "boot" or i >= 2
+    p.plate(-13, z, 27, 18, c, s, W, 5)
+    p.box(-11, z + 2, 23, 13, I, S0, 4)
+    p.line(-7, z + 13, 3, z + 13, S1)
+    for side in (-1, 1):
+        p.plate(13 * side - 2, z + 4, 5, 9, c, s, W, 2)
+        p.line(13 * side, z + 6, 13 * side, z + 10, light)
+        x = side * 5
+        if k == 2:
+            p.disk(x, z + 8, 5, S0, N)
+            p.disk(x, z + 8, 4, I)
+            p.line(x - 3, z + 9, x - 1, z + 11, S2)
+        if k == 3:
+            p.line(8 * side, z + 17, 10 * side, z + 20, I)
+            p.box(10 * side - 1, z + 20, 3, 2, O, I)
+        if lit and k != 15:
+            p.box(x - 1, z + 6, 3, 5, light, None, 1)
+            p.dot(x - 1, z + 10, W)
+            if k == 3:
+                p.line(x - 2, z + 8, x + 2, z + 8, O)
+            if k == 4:
+                p.line(x - side * 2, z + 9, x + side * 2, z + 11, ORBIT)
+    if k == 2:
+        p.line(0, z + 17, 0, z + 21, I)
+        p.disk(0, z + 22, 3, Y if a != "bulb" or i in (2, 3, 4) else C0, I)
+        p.dot(-1, z + 23, W)
+        if a == "bulb" and i in (2, 3, 4):
+            for x, y in ((-5, 0), (5, 0), (-4, 4), (4, 4)):
+                p.dot(x, z + 22 + y, O)
+    elif k == 4:
+        p.plate(-10, z + 15, 21, 6, ORBIT, S0, S3, 3)
+        p.box(-13, z + 14, 27, 3, H0, I, 1)
+        p.line(-8, z + 16, 7, z + 16, S3)
+        p.dot(0, z + 18, Y)
+    elif k == 15:
+        p.line(4, z + 15, 10, z + 20, I)
+        p.line(5, z + 15, 10, z + 19, W)
+        p.rod(-13, z + 5, -6, z + 1, S2, S0, 0)
+        p.box(-7, z, 5, 3, W, I, 1)
+        if lit:
+            col = {"profit": G2, "loss": R1}.get(a, W)
+            p.line(-8, z + 8, 8, z + 8, col)
+            p.line(-6 + i % 4, z + 7, -2 + i % 4, z + 7, G2 if a != "loss" else R1)
+            p.line(3, z + 6, 6, z + 10, col)
+    if a == "talk":
+        p.box(-2, z + 3, 5, 1 + i % 2, light)
+
+
 def bot(k, a, i):
     p = Pen()
-    bob = [0, 1, 1, 0, 0, 1][i % 6]
-    y = bob - int(a == "bow") * i
-    c, s, t = [(W, S3, F5), (S2, S1, S3), (H2, H1, H3)][k - 2]
-    accent = [Y, N, O][k - 2]
-    feet(p, a, i, 0, 9, S1, S0, S3)
-    h = 9 + y
-    p.plate(-7, h, 15, 15, c, s, t)
-    p.box(-4, h + 11, 9, 4, S0, I, 1)
-    for sign in (-1, 1):
-        p.box(sign * 6 - 1, h + 1, 3, 2, t)
-    if k == 2:
-        p.box(-1, h, 3, 11, S1)
-        p.box(0, h + 6, 1, 4, Y)
-        for sign in (-1, 1):
-            p.line(5 * sign, h + 12, 2 * sign, h + 9, S2)
-            p.line(2 * sign, h + 9, 4 * sign, h + 8, S2)
-            p.line(4 * sign, h + 8, sign, h + 4, S2)
-        p.box(-6, h + 3, 4, 3, S3)
-        p.line(-6, h + 6, -3, h + 6, S1)
-    if k == 3:
-        p.plate(-9, h, 19, 15, S2, S1, S3)
-        p.box(-5, h + 4, 11, 6, S0, I)
-        for j in range(4):
-            p.box(-4 + j * 2, h + 5, 1, 2 + (j + i) % 3, N)
-    if k == 4:
-        p.disk(0, h + 6, 5, O, I)
-        p.disk(0, h + 6, 3, R1 if a == "stop" else F1, I)
-        p.dot(-1, h + 7, F5)
-    if k == 2:
-        p.box(-7, h - 1, 15, 15, I, H1, 3)
-        p.im.alpha_composite(badge(2, 13), (26, 43 - h))
-        for sign in (-1, 1):
-            p.box(sign * 8 - 1, h - 1, 3, 14, W, S3)
-            p.line(sign * 9, h + 11, sign * 7, h + 8, S2)
-            p.line(sign * 7, h + 8, sign * 9, h + 6, S2)
-    if k == 3:
-        p.box(-7, h, 15, 15, H0, I, 2)
-        p.im.alpha_composite(badge(3, 13), (26, 42 - h))
-        p.line(-8, h + 3, -8, h + 9, N)
-        p.line(8, h + 3, 8, h + 9, N)
+    h = 10 + [0, 1, 1, 0, 0, 1][i % 6] - int(a == "bow") * i
+    c, s, accent = BRAND[k]
+    feet(p, a, i, 0, 10, S1, S0, c)
+    shell(p, k, h)
     for sign in (-1, 1):
         for j in range(2 if k == 3 else 1):
             u, v = sign * 11, h + 3
@@ -486,64 +524,10 @@ def bot(k, a, i):
         p.book(1, h + 3, i)
     if a == "hide":
         p.plate(-19 + i * 4, h, 8, 10, C3, C1, W)
-    z = h + 14
-    if k == 4:
-        z -= 3
-    if k == 3:
-        p.box(-12, z + 2, 25, 19, S1, I, 7)
-        p.box(-9, z + 3, 19, 16, S0, None, 5)
-    p.plate(-10, z, 21, 14 if k != 4 else 11, c, s, t, 3)
-    p.box(-8, z + 2, 17, 10 if k != 4 else 7, S0, I, 2)
-    eye = z + (6 if k != 4 else 5)
-    lit = not (a == "boot" and i < 2)
-    for sign in (-1, 1):
-        x = sign * 4
-        if k == 2:
-            p.disk(x, eye, 4, S0, S1)
-            p.dot(x - 2, eye + 2, S3)
-            p.dot(x - 1, eye + 3, W)
-        if k == 3:
-            p.plate(sign * 11 - 2, z + 3, 5, 10, S2, S0, S3)
-            p.line(sign * 11, z + 6, sign * 11, z + 9, CLAY)
-            if lit:
-                p.line(x, eye - 2, x, eye + 2, accent)
-                p.dot(x + sign, eye, accent)
-                p.dot(x - sign, eye + 3, accent)
-                p.dot(x - sign, eye - 3, accent)
-        elif lit:
-            p.box(x - 1, eye - 1, 2, 3, accent)
-            p.dot(x - 1, eye + 1, W)
-            if k == 4:
-                p.line(x - sign * 2, eye + 1, x + sign * 2, eye + 2, O)
-    if a == "talk":
-        p.box(-1, z + 2, 3, 1 + i % 2, accent)
-    if k == 2:
-        p.line(0, z + 13, 0, z + 18, S2)
-        p.box(-2, z + 13, 5, 2, S1, I)
-        v = z + 18
-        if a == "bulb" and i in (2, 3, 4):
-            for m, n in [(0, 5), (5, 0), (-5, 0), (4, 4), (-4, 4)]:
-                p.dot(m, v + n, Y)
-        p.disk(0, v, 3, Y if a != "bulb" or i in (2, 3, 4) else C0, I)
-        p.line(-1, v, -1, v + 1, F5)
-    if k == 4:
-        p.box(-8, z + 10, 17, 8, H1, I, 4)
-        p.line(-6, z + 14, -4, z + 16, H2)
-        p.box(-8, z + 11, 17, 2, O)
-        p.box(-11, z + 9, 23, 2, H0, I)
-        p.plate(-17, h - 3, 13, 13, H1, S1, S3, 3)
-        p.im.alpha_composite(badge(4), (16, 46 - h))
-    if k == 3:
-        for sign in (-1, 1):
-            p.line(sign * 8, z + 12, sign * 5, z + 12, S3)
-            p.dot(sign * 8, z + 2, S2)
-            p.line(sign * 4, z + 16, sign * 7, z + 16, CLAY)
-    if k == 4:
-        p.line(-5, z + 16, -2, z + 16, H2)
-        p.line(-7, z + 11, -4, z + 11, Y)
-        p.dot(4, z + 13, H2)
+    z = h + 16
+    helmet(p, k, z, a, i)
     if a == "react":
-        mood(p, 10, z + 10, a, i)
+        mood(p, 12, z + 10, a, i)
     return p.im
 
 
@@ -552,10 +536,10 @@ EXTRAS = ("cap", "glasses", "scarf", "pack", "phones", "flag")
 
 def mini(k, a, i, extra=None, color=0):
     p = Pen()
-    accent = W if k == 16 else [Y, N, O][k - 7]
-    c, s = (H1, H0) if k == 16 else [(W, S3), (S2, S1), (H2, H1)][k - 7]
+    brand = MINI_BRAND[k]
+    c, s, accent = BRAND[brand]
     h = 7 + (i % 4 in (1, 2))
-    z = h + 7
+    z = h + 9
     if extra:
         t = (Y, N, O)[color]
         if extra == "watch":
@@ -581,14 +565,15 @@ def mini(k, a, i, extra=None, color=0):
             p.flag(9, h + 5, t, i)
         return p.im
     feet(p, a, i, 0, h, S1, S0, S3)
-    p.plate(-5, h - 1, 11, 10, c, s, W)
-    p.box(-2, h + 2, 5, 2, accent)
+    p.plate(-7, h - 2, 15, 12, c, s, W)
+    emblem(p, brand, h - 1, 9)
     for sign in (-1, 1):
         v = h + (i % 3 if a == "work" else 0) + i * 3 * (a == "react")
-        p.rod(sign * 5, h + 5, sign * 7, v, c, s)
-        p.disk(sign * 7, v, 2, S2, I)
-    p.plate(-7, z, 15, 11, c, s, S3)
-    p.box(-5, z + 2, 11, 7, S0, I, 1)
+        p.rod(sign * 7, h + 6, sign * 9, v, c, s)
+        p.disk(sign * 9, v, 2, accent, I)
+    p.plate(-8, z, 17, 12, c, s, W, 3)
+    p.box(-6, z + 2, 13, 8, I, S0, 2)
+    p.line(-4, z + 8, 2, z + 8, S1)
     for x in [-3, 3]:
         p.box(x, z + 4, 2, 3, accent)
     if k == 16:
@@ -616,13 +601,16 @@ def mini(k, a, i, extra=None, color=0):
             p.plate(3, h - 1 + i % 3, 8, 9, W, S2, S3, 1)
             p.line(5, h + 3 + i % 3, 8, h + 3 + i % 3, G0)
     if k == 7:
+        for x in (-3, 3):
+            p.disk(x, z + 5, 3, None, N)
         p.line(0, z + 10, 0, z + 12, S1)
         p.disk(0, z + 12, 1, Y)
     if k == 8:
         p.box(-4, z + 10, 9, 2, S2, I)
         p.line(-2, z + 11, 1, z + 11, N)
     if k == 9:
-        p.box(-6, z + 10, 13, 2, O)
+        p.box(-8, z + 10, 17, 2, ORBIT, I)
+        p.dot(0, z + 11, Y)
     if a == "work":
         if k == 7:
             p.book(0, h - 2, i)
@@ -770,13 +758,7 @@ def trader(a, i):
     p = Pen()
     h = 10 + (i % 4 in [1, 2])
     feet(p, a, i, 0, h, H2, S1, W)
-    p.plate(-8, h - 1, 17, 17, H1, H0, S2, 3)
-    p.box(-7, h, 15, 15, I, None, 2)
-    for sign in (-1, 1):
-        for j in range(4):
-            p.line(sign * 7, h + j * 3, sign * 9, h + j * 3 + 2, S3)
-            p.line(sign * 6, h + j * 3, sign * 8, h + j * 3 + 2, S1)
-    p.im.alpha_composite(badge(15, 13), (26, 42 - h))
+    shell(p, 15, h)
     for side in [-1, 1]:
         x = side * 13
         y = h + 4
@@ -824,23 +806,8 @@ def trader(a, i):
         p.disk(u, h + 14, 1, H0)
         p.box(u - 1, h + 6, 2, 6, Y)
         p.box(u, h + 6, 4, 2, Y)
-    z = h + 15
-    p.plate(-10, z, 21, 15, H1, H0, S3, 5)
-    p.box(-8, z + 3, 17, 8, I, S1, 2)
-    p.line(-5, z + 12, 4, z + 12, S2)
-    p.line(3, z + 11, 6, z + 14, W)
-    if a != "boot" or i > 0:
-        n = 6 if a != "boot" else 2 * i
-        p.line(-n, z + 7, n, z + 7, {"profit": G2, "loss": R1}.get(a, W))
-        p.line(-5 + i % 4, z + 6, -2 + i % 4, z + 6, R2 if a == "loss" else G2)
-    p.plate(-12, z + 3, 5, 9, H2, H0, S3)
-    p.box(-11, z + 5, 2, 4, G2)
-    p.line(-10, z + 3, -5, z, S3)
-    p.box(-6, z - 1, 5, 3, S1, I, 1)
-    if a == "talk":
-        p.line(-4, z, -3 + i % 2, z, G2)
-    p.line(-11, z + 12, -11, z + 8, S2)
-    p.dot(-11, z + 13, G2)
+    z = h + 16
+    helmet(p, 15, z, a, i)
     if a == "receive":
         p.plate(x - 2, y, 9, 11, W, S3, S1, 1)
         p.line(x, y + 6, x + 4, y + 6, S1)

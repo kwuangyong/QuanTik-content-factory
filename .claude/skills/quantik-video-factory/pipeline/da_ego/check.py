@@ -10,13 +10,18 @@ from .compose import compose
 def check():
     palette = {ImageColor.getrgb(c) for c in COLORS}
     assert len(palette) == 36
+    # Brand colours are limited to pixels sourced from the SVG rasterizer.
+    for file in (LIB.parent / "marks").glob("*.png"):
+        for _, c in Image.open(file).convert("RGBA").getcolors(65536):
+            if c[3] == 255:
+                palette.add(c[:3])
     total = 0
     for path in sorted(LIB.glob("*.png")):
         meta = json.loads(path.with_suffix(".json").read_text())
         assert meta["image"] == path.name
         im = Image.open(path)
         assert meta["cell"] == [64, 64] and im.height == 64 * len(meta["clips"])
-        for count, c in im.getcolors(256):
+        for count, c in im.getcolors(65536):
             assert c[3] == 0 or (c[3] == 255 and c[:3] in palette)
         for act, clip in meta["clips"].items():
             assert clip["fps"] * meta["hold"] == meta["video_fps"] == 30
@@ -52,7 +57,7 @@ def check():
         assert im.size == (1920, 1080)
         small = im.resize((480, 270), NN)
         assert small.resize(im.size, NN).tobytes() == im.tobytes()
-        assert all(c in palette for _, c in small.getcolors(256))
+        assert all(c in palette for _, c in small.getcolors(65536))
     for path in OUT.glob("*.gif"):
         im = Image.open(path)
         assert im.info["loop"] == 0 and im.n_frames >= 2

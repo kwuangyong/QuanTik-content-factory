@@ -52,7 +52,10 @@
   },
   "fps": 30,
   "scale": 4,
-  "variant": "dim",
+  "variant": "golden-hour",
+  "ambient": [
+    "cat"
+  ],
   "cast": [
     [
       "CH-01",
