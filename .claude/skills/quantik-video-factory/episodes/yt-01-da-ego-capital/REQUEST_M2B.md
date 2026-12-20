@@ -1,5 +1,8 @@
 # Mốc 2 · lượt 2 cho Codex: vẽ nốt 11 nền còn lại
 
+> **Gửi lại (20/12).** Commit `26f2551` mới làm chi tiết lượt 1 + FX-03/UI, **chưa có 11 nền dưới đây**. Claude đã gộp `26f2551` vào `claude/focused-hawking-fjbvt8` và dựng lại animatic: lượt 1 v2 đạt. File này nằm trên nhánh Claude; hãy `git merge origin/claude/focused-hawking-fjbvt8` vào `feat/da-ego-ep01` trước khi làm (không xung đột: Claude chỉ thêm `animatic.py` và file trong `episodes/`).
+> Khi ghép nhân vật dùng `scenery.actor` (đã có bóng chân), theo M2.md "Lượt 1 v2".
+
 Lượt 1 (BG-04, 07, 08, 11, 15, 18) đã ghép vào animatic, đạt. Claude đã gộp `a53c423` vào nhánh `claude/focused-hawking-fjbvt8` và nối nền vào `pipeline/da_ego/animatic.py` qua bảng `PLATES` (sid → tên nền, khoảng scroll). Lượt này vẽ **11 nền còn lại** theo đúng quy ước lượt 1:
 
 - 480×270 (nền cuộn ghi kích thước), palette-v3, lớp PNG RGBA xa → gần, atlas chuyển động xếp dọc, JSON cùng tên trong `library/bg/` có `floor_y`, `layers`, `slots` (x, y, rộng, cao), `cast` nếu cảnh có nhiều nhân vật.
