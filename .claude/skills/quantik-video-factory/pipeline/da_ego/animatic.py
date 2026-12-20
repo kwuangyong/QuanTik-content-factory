@@ -355,6 +355,8 @@ def frame_hd(t, bgs):
     base, overlay = layers_at(t, bgs)
     result = base.resize(overlay.size, Image.Resampling.NEAREST)
     result.alpha_composite(overlay)
+    from .shots import apply
+    result = apply(result, t)
     left = SCENES[-1][2] - t
     if left <= END_CARD:
         k = min(1.0, (END_CARD - left) / 2.0)
