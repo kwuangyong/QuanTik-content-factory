@@ -85,7 +85,7 @@ Tác giả: Writer (Sonnet) · **Boss (Opus) duyệt Gate 3: ĐẠT** (Boss sử
 > [TRÍCH LOG: tình huống đáng kể nhất giữa các khối sau kiểm toán, nếu log có; không có thì bỏ · ≤20 âm tiết]. Sửa xong, kết quả giai đoạn học còn {IS_CAGR_FIXED}.
 
 ### [S18] 4:07–4:20
-> Rồi tôi khóa chiến lược. Mã băm {GIT_COMMIT_HASH}: từ giây này, không ai được sửa một ký tự. Tổng cộng {TONG_SO_LAN_CHAY} lần chạy, và mỗi lần thêm là một lần tự lừa mình thêm chút. Chìa khóa giao cho khối giao dịch của Grok, với một luật: không lên mạng, không đọc tin, chỉ được biết những gì đã xảy ra tính đến ngày đặt lệnh.
+> Rồi tôi khóa chiến lược. Mã băm {GIT_COMMIT_HASH}: từ giây này, không ai được sửa một ký tự. Tổng cộng {TONG_SO_LAN_CHAY} lần chạy, và mỗi lần thêm là một lần tự lừa mình thêm chút. Chìa khóa giao cho khối giao dịch của Grok: không mạng, không tin tức, chỉ biết quá khứ.
 
 ### [S18b] 4:20–4:30 — RE-HOOK A/B (giữa video, trước cuộc đua)
 > Trước khi xuất phát, chốt đáp án đi. Bạn đoán AI thắng được mấy quỹ: không quỹ nào, hay cả ba? Giữ câu trả lời đó, tôi sẽ hỏi lại ở bảng xếp hạng.
