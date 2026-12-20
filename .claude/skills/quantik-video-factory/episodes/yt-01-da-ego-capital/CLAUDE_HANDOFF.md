@@ -1,5 +1,7 @@
 # DA EGO CAPITAL · Bản dựng V6
 
+**[Mốc 4 · Asset, 13 cảnh chèn thị trường và hướng dẫn ghép](../../pipeline/da_ego/M4.md)**
+
 **[Lời dẫn chính thức để ghép](v6/script-filled.md)** · [Sổ dựng và nguồn](v6/script-v6-notes.md) · [CSV cho đường đua](v6/equity-bg11.csv) · [Hạng từng phiên](v6/history.csv)
 
 Ưu tiên V6 cho lời đọc và chỉ dẫn hình. Từ S20 dùng mốc mới. S25–26 giữ nguyên đoạn kết của chủ kênh. Chỉ thu các dòng bắt đầu bằng dấu > trong cảnh. Dừng trước mục thẻ cuối. Bản V3 bên dưới chỉ tham khảo bố cục. Không ghi đè shots.py của Claude.
