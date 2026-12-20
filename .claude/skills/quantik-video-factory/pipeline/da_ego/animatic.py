@@ -306,7 +306,7 @@ PlayResY: 1080
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: Sub,Be Vietnam Pro,46,&H00EFF4ED,&H000B0D08,&H99000000,1,3,2,0,2,160,160,70
+Style: Sub,Be Vietnam Pro,58,&H00EFF4ED,&H000B0D08,&H99000000,1,3,2,0,2,160,160,70
 Style: Tag,IBM Plex Mono,30,&H004D91FF,&H000B0D08,&H00000000,1,1,2,0,9,40,40,30
 
 [Events]
@@ -314,7 +314,7 @@ Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     for sid, a, b, bg, *_ in SCENES:
-        ev.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Tag,0,0,0,,{sid} · {bg}")
+
         words = vo.get(sid, "").split()
         if not words:
             continue
@@ -334,7 +334,22 @@ Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Effect, Text
 
 
 # --------------------------------------------------------------- render
-def frame_at(t, bgs):
+def layers_at(t, bgs):
+    """Return the 480×270 art plate and independent 1920x1080 RGBA foreground."""
+    from .foreground import Foreground
+    fg = Foreground()
+    base = frame_at(t, bgs, foreground=fg)
+    return base, fg.im
+
+
+def frame_hd(t, bgs):
+    base, overlay = layers_at(t, bgs)
+    result = base.resize(overlay.size, Image.Resampling.NEAREST)
+    result.alpha_composite(overlay)
+    return result
+
+
+def frame_at(t, bgs, *, foreground=None):
     sc = next(s for s in SCENES if s[1] <= t < s[2])
     sid, a, b, bg, title, prop, actors, note = sc
     lt = t - a
@@ -348,18 +363,24 @@ def frame_at(t, bgs):
     from .second import ambient
     name, u, length, cam, mode = segment(sid, lt, b - a)
     tall = index(name)["size"][1] > 270
-    img = plate(name, tick=int(u * FPS), scroll=cam)
+    img = plate(name, tick=int(u * FPS), scroll=cam, native_ui=foreground is not None)
     if name == OV:
         from .daylight import callouts
         # Traverse the full date domain, including the two edges of the viewport.
         start, end = {"S20": (0, 479), "S21": (480, 959), "S22": (960, 1439)}[sid]
         world = round(start + (end - start) * lt / (b - a))
+        if foreground is not None:
+            foreground.race(cam, world)
+            return img
         return callouts(img, cam, world - cam)
-    if name == "BG-04":
-        from .scenery import sheet, UI
-        img.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
-    from .sun import overlays
-    overlays(img,name,cam,u)
+    if foreground is not None:
+        foreground.scene(img, name, cam)
+    else:
+        if name == "BG-04":
+            from .scenery import sheet, UI
+            img.alpha_composite(sheet(UI / "UI-01-capital.png"), (182, 82))
+        from .sun import overlays
+        overlays(img, name, cam, u)
     if sid == "S26" and name == "BG-18":
         from .sun import terrace
         terrace(img)
@@ -381,11 +402,22 @@ def frame_at(t, bgs):
         mascot_x = mascot_walk_x(40, u)
     ambient(img, name, int(u * 10), mascot_x=mascot_x, crowd=(sid == "S11"))
     for actor, clip, x, y, mirror, walk in cast:
+        if foreground is not None and name == "BG-20":
+            x = {82: 164, 152: 199}.get(x, x)
         if sid == "S04" and actor == "CH-01":
             if name == "BG-14":
                 continue
             contact_shadow(img, mascot_x, int(y))
-            place(img, actor, clip, mascot_x, y, 0, bool(mirror), False)
+            if foreground is not None:
+                foreground.host(sid, *cell(actor, clip, u, bool(mirror))[:2], mascot_x, y)
+            else:
+                place(img, actor, clip, mascot_x, y, 0, bool(mirror), False)
+            continue
+        if foreground is not None and actor in ("CH-01", "CH-01-close"):
+            close = actor == "CH-01-close"
+            if not close:
+                contact_shadow(img, int(x), int(y))
+            foreground.host(sid, *cell(actor, clip, u, bool(mirror))[:2], x, y, close)
             continue
         if actor == "CH-01-close":
             portrait, (px, py), _, _ = cell(actor, clip, u, False)
@@ -425,22 +457,30 @@ def main():
     if args.stills:
         for s in SCENES:
             t = (s[1] + s[2]) / 2
-            frame_at(t, bgs).convert("RGB").resize((W * 2, H * 2), Image.NEAREST).save(OUT / f"{s[0]}.png")
+            base, fg = layers_at(t, bgs)
+            layers = OUT / "layers"
+            layers.mkdir(exist_ok=True)
+            base.save(layers / f"{s[0]}-base.png")
+            fg.save(layers / f"{s[0]}-fg.png")
+            art = base.resize(fg.size, Image.Resampling.NEAREST)
+            art.alpha_composite(fg)
+            art.convert("RGB").save(OUT / f"{s[0]}.png")
         print(f"{len(SCENES)} stills → {OUT}")
         return
     ass = OUT / "animatic.ass"
     write_ass(ass, vo_by_scene())
     mp4 = OUT / "animatic.mp4"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W*SCALE}x{H*SCALE}",
            "-r", str(FPS), "-i", "-", "-vf",
-           f"scale={W * SCALE}:{H * SCALE}:flags=neighbor,ass={ass}:fontsdir={FONT_DIR}",
+           f"ass={ass}:fontsdir={FONT_DIR}",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(mp4)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n0, n1 = int(args.start * FPS), int(args.end * FPS)
     for n in range(n0, n1):
-        p.stdin.write(frame_at(n / FPS, bgs).convert("RGB").tobytes())
+        p.stdin.write(frame_hd(n / FPS, bgs).convert("RGB").tobytes())
     p.stdin.close()
-    p.wait()
+    if p.wait():
+        raise RuntimeError("video export failed")
     print(f"{(n1 - n0) / FPS:.1f}s → {mp4}")
 
 

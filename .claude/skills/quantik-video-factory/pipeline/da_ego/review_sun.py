@@ -2,7 +2,7 @@
 
 import subprocess
 from PIL import Image
-from .animatic import SCENES, PLATES, frame_at
+from .animatic import SCENES, PLATES, frame_hd
 from .plates import VIEW, Ink, save, NN, BG
 from .scenery import index, plate
 from .daylight import luminance
@@ -59,14 +59,14 @@ def review():
         t = (a + b) / 2
         if sid == "S04":
             t = 21.4
-        im = agents(2) if sid == "Agents" else frame_at(t, {})
-        im.convert("RGB").resize((1920, 1080), NN).save(OUT / (sid + ".png"))
+        im = agents(2).resize((1920, 1080), NN) if sid == "Agents" else frame_hd(t, {})
+        im.convert("RGB").save(OUT / (sid + ".png"))
         x, y = j % 3 * 480, j // 3 * 292
         Ink(board).text(x + 10, y + 3, sid, W, 12, mono=True)
-        board.paste(im, (x, y + 22))
+        board.paste(im.resize((480, 270), Image.Resampling.LANCZOS), (x, y + 22))
         if sid != "Agents":
             for time in [a, b - 1 / 30]:
-                assert frame_at(time, {}).size == (480, 270)
+                assert frame_hd(time, {}).size == (1920, 1080)
             for name, d, *_ in PLATES[sid]:
                 end = a + d if d else b
                 start = (
@@ -96,13 +96,11 @@ def review():
         "-pix_fmt",
         "rgb24",
         "-s",
-        "480x270",
+        "1920x1080",
         "-r",
         "30",
         "-i",
         "-",
-        "-vf",
-        "scale=1920:1080:flags=neighbor",
         "-c:v",
         "libx264",
         "-threads",
@@ -120,7 +118,7 @@ def review():
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as proc:
         for start, duration in ranges:
             for n in range(round(duration * 30)):
-                proc.stdin.write(frame_at(start + n / 30, {}).convert("RGB").tobytes())
+                proc.stdin.write(frame_hd(start + n / 30, {}).convert("RGB").tobytes())
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("video export failed")

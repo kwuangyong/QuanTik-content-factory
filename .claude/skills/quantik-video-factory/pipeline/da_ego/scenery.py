@@ -23,11 +23,13 @@ def sheet(path):
         return im.convert("RGBA")
 
 
-def plate(name, tick=0, scroll=0, controls=None):
+def plate(name, tick=0, scroll=0, controls=None, *, native_ui=False):
     spec = index(name)
     w, h = spec["size"]
     im = blank()
     for layer in spec["layers"]:
+        if native_ui and layer["name"] in ("sample-hud", "chart"):
+            continue
         x = max(0, min(w - 480, round(scroll * layer["scroll"])))
         n = layer["frames"]
         k = (controls or {}).get(
@@ -46,7 +48,7 @@ def plate(name, tick=0, scroll=0, controls=None):
 
                 layer_im = ImageChops.offset(layer_im, -offset, 0)
         im.alpha_composite(layer_im)
-    if "month" in spec["slots"]:
+    if not native_ui and "month" in spec["slots"]:
         from .daylight import month
 
         month(im, scroll + 240)
