@@ -202,35 +202,84 @@ SCENES = [
 
 
 # ------------------------------------------------------------ real plates
-# sid -> (tên nền, (scroll đầu, scroll cuối)). Nền chưa có vẫn dùng ô tạm.
+# sid -> danh sách đoạn: (tên nền, giây hoặc None = phần còn lại, (cam đầu, cam cuối), kiểu cast).
+# kiểu cast: None = actors của cảnh; "index" = vị trí cast trong JSON nền (clip theo CAST_CLIP).
+OV = "BG-11-overlay"
 PLATES = {
-    "S03": ("BG-04", (0, 0)), "S08": ("BG-04-dim", (0, 8)), "S18b": ("BG-04-dim", (8, 0)),
-    "S24": ("BG-04-lamp", (-8, 8)),
-    "S09": ("BG-15", (0, 0)), "S10": ("BG-15", (0, 0)),
-    "S13": ("BG-07", (0, 0)), "S14": ("BG-07", (0, 0)),
-    "S16": ("BG-08", (0, 0)), "S17": ("BG-08", (0, 0)),
-    "S20": ("BG-11", (0, 320)), "S21": ("BG-11", (320, 640)), "S22": ("BG-11", (640, 960)),
-    "S25": ("BG-18", (0, 0)), "S26": ("BG-18", (0, 0)),
+    "S01": [("BG-12", None, (0, 0), None)],
+    "S02": [("BG-19", None, (0, 270), "index")],
+    "S03": [("BG-04", None, (0, 0), "bg04")],
+    "S04": [("BG-14", 6, (0, 0), None), ("BG-13", None, (0, 0), None)],
+    "S05": [("BG-03", None, (0, 0), "index")],
+    "S07": [("BG-20", None, (0, 30), "index")],
+    "S08": [("BG-04-dim", None, (0, 8), None)], "S18b": [("BG-04-dim", None, (8, 0), None)],
+    "S09": [("BG-15", None, (0, 0), None)], "S10": [("BG-15", None, (0, 0), None)],
+    "S11": [("BG-13", None, (0, 0), None)],
+    "S12": [("BG-16-facade", 4, (0, 0), "none"), ("BG-16", None, (0, 0), None)],
+    "S13": [("BG-07", None, (0, 0), None)], "S14": [("BG-07", None, (0, 0), None)],
+    "S15": [("BG-17-facade", 4, (0, 0), "none"), ("BG-17", None, (0, 0), "index")],
+    "S16": [("BG-08", None, (0, 0), None)], "S17": [("BG-08", None, (0, 0), None)],
+    "S18": [("BG-09", 8, (0, 0), "mascot"), ("BG-25", None, (0, 0), "index")],
+    "S19": [("BG-10", None, (0, 0), "index")],
+    "S20": [(OV, None, (0, 320), None)],
+    "S21": [(OV, 11, (320, 470), None), ("BG-25", 2, (0, 0), "index"), (OV, None, (497, 640), None)],
+    "S22": [(OV, None, (640, 960), None)],
+    "S23": [("BG-21", None, (0, 0), "index")],
+    "S24": [("BG-04-lamp", None, (-8, 8), None)],
+    "S25": [("BG-18", None, (0, 0), None)], "S26": [("BG-18", None, (0, 0), None)],
+}
+CAST_CLIP = {
+    "BG-03": {"CH-01": "stamp"},
+    "BG-20": {"CH-02": "talk", "CH-03": "type4", "CH-04": "scan", "CH-15": "execute",
+              "CH-07": "work", "CH-08": "work", "CH-09": "work", "CH-16": "work"},
+    "BG-17": {"CH-14": "raise"},
+    "BG-25": {"CH-15": "unplug", "CH-16": "pass"},
+    "BG-10": {"CH-01": "flag"},
 }
 RACE = {"CH-13", "CH-10", "CH-11", "CH-12", "CH-06"}
-_lanes = None
+_hm = None
 
 
-def lanes():
-    global _lanes
-    if _lanes is None:
+def chart_y():
+    global _hm
+    if _hm is None:
         from .scenery import index
-        _lanes = index("BG-11-heightmap")["lanes"]
-    return _lanes
+        _hm = index("BG-11-heightmap")["chart_y"]
+    return _hm
 
 
-def cast_for(sid, actors):
-    """S03 dùng vị trí cast Codex đặt trong BG-04 (hai hàng)."""
-    if sid != "S03":
-        return actors
-    from .scenery import index
-    pos = {k: (x, y) for k, x, y in index("BG-04")["cast"]}
-    return [(a, c, *pos.get(a, (x, y)), m, w) for a, c, x, y, m, w in actors]
+def default_clip(name, key, j):
+    c = _default_clip(name, key, j)
+    return c if c in atlas(key)[0]["clips"] else ("binoculars" if key == "CH-01" and name == "BG-21" else "idle")
+
+
+def _default_clip(name, key, j):
+    if key in CAST_CLIP.get(name, {}):
+        return CAST_CLIP[name][key]
+    if name == "BG-19":
+        return "write" if j % 2 == 0 else "type"
+    if name == "BG-10":
+        return "start"
+    if name == "BG-21":
+        return "podium"
+    return "idle"
+
+
+def segment(sid, lt, dur):
+    """Trả (tên nền, giờ trong đoạn, độ dài đoạn, cam, kiểu cast)."""
+    segs = PLATES[sid]
+    fixed = sum(d for _, d, _, _ in segs if d)
+    start = 0
+    for name, d, (c0, c1), mode in segs:
+        length = d if d else dur - fixed
+        if lt < start + length or (name, d, (c0, c1), mode) == segs[-1]:
+            u = lt - start
+            return name, u, length, round(c0 + (c1 - c0) * min(1, u / length)), mode
+        start += length
+
+
+def mascot_walk_x(x0, u, adv=2, hold=3):
+    return x0 + (int(u * FPS) // hold) * adv
 
 
 # ------------------------------------------------------------- captions
@@ -298,21 +347,46 @@ def frame_at(t, bgs):
     sc = next(s for s in SCENES if s[1] <= t < s[2])
     sid, a, b, bg, title, prop, actors, note = sc
     lt = t - a
-    cam = 0
-    if sid in PLATES:
-        from .scenery import plate
-        from .loft import contact_shadow
-        name, (c0, c1) = PLATES[sid]
-        cam = round(c0 + (c1 - c0) * lt / (b - a))
-        img = plate(name, tick=int(lt * FPS), scroll=cam)
-    else:
+    if sid not in PLATES:
         img = bgs[sid].copy()
-    for actor, clip, x, y, mirror, walk in cast_for(sid, actors):
-        if sid in PLATES and PLATES[sid][0] == "BG-11" and actor in RACE:
-            y = lanes()[actor][min(len(lanes()[actor]) - 1, cam + x)]
-        elif sid in PLATES and PLATES[sid][0].startswith(("BG-04", "BG-18")) and actor != "CH-01-close":
+        for actor, clip, x, y, mirror, walk in actors:
+            place(img, actor, clip, x, y, lt, bool(mirror), bool(walk))
+        return img
+    from .scenery import plate, index
+    from .loft import contact_shadow
+    from .second import ambient
+    name, u, length, cam, mode = segment(sid, lt, b - a)
+    tall = index(name)["size"][1] > 270
+    img = plate(name, tick=int(u * FPS), scroll=cam)
+    # ai đứng trong khung
+    if mode == "index":
+        cast = [(k, default_clip(name, k, n), x, y - (cam if tall else 0), 0, 0)
+                for n, (k, x, y) in enumerate(index(name)["cast"])]
+    elif mode == "bg04":
+        pos = {k: (x, y) for k, x, y in index("BG-04")["cast"]}
+        cast = [(k, c, *pos.get(k, (x, y)), m, w) for k, c, x, y, m, w in actors]
+    elif mode == "none":
+        cast = []
+    elif mode == "mascot":
+        cast = [x for x in actors if x[0] == "CH-01"]
+    else:
+        cast = actors
+    mascot_x = None
+    if sid == "S04" and name == "BG-13":
+        mascot_x = mascot_walk_x(40, u)
+    ambient(img, name, int(u * 10), mascot_x=mascot_x, crowd=(sid == "S11"))
+    for actor, clip, x, y, mirror, walk in cast:
+        if name == OV and actor in RACE:
+            ys = chart_y()[actor]
+            y = ys[min(len(ys) - 1, cam + int(x))]
+        elif actor != "CH-01-close" and int(y) in (212, 222, 232):
             contact_shadow(img, int(x), int(y))
-        place(img, actor, clip, x, y, lt, bool(mirror), bool(walk))
+        if sid == "S04" and actor == "CH-01":
+            if name == "BG-14":
+                continue
+            place(img, actor, clip, mascot_walk_x(40, u), y, 0, bool(mirror), False)
+            continue
+        place(img, actor, clip, x, y, u, bool(mirror), bool(walk))
     return img
 
 
