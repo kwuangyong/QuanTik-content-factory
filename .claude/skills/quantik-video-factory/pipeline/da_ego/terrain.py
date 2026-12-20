@@ -89,6 +89,13 @@ def paths(path):
         )
     if len(set(xs)) != len(xs):
         raise ValueError("coincident samples")
+    # The first observation can be the first close, already after the opening trade.
+    opening = None
+    if "initial_nav" in rows[0]:
+        values = {float(row["initial_nav"]) for row in rows}
+        if len(values) != 1 or not all(math.isfinite(v) and v > 0 for v in values):
+            raise ValueError("expected a single positive initial_nav")
+        opening = values.pop()
     equity = []
     for key in NAMES:
         v = [float(row[key]) for row in rows]
@@ -98,7 +105,7 @@ def paths(path):
         for x in range(WIDTH):
             j = min(bisect_right(xs, x) - 1, len(xs) - 2)
             a = (x - xs[j]) / (xs[j + 1] - xs[j])
-            data.append((v[j] * (1 - a) + v[j + 1] * a) / v[0] - 1)
+            data.append((v[j] * (1 - a) + v[j + 1] * a) / (opening or v[0]) - 1)
         equity.append(data)
     return equity, bool(flags.pop()), dict(zip([d.isoformat() for d in days], xs))
 

@@ -1,0 +1,14 @@
+{
+  "stock_prices": {
+    "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/4f9078cf20fcbec475d9f8d7be1e9a226fce4f4e/data/US/stock_prices.parquet",
+    "sha256": "7354781d57f4762a8cbcb0a2efa3a417e1470b3c5eee489276610e3db6997875"
+  },
+  "stock_dividend_events": {
+    "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/4f9078cf20fcbec475d9f8d7be1e9a226fce4f4e/data/US/stock_dividend_events.parquet",
+    "sha256": "fe797ba29b0cd4cb04de97e454522016de1414d0ad7e9944eade8bc41d8312b9"
+  },
+  "stock_split_events": {
+    "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/4f9078cf20fcbec475d9f8d7be1e9a226fce4f4e/data/US/stock_split_events.parquet",
+    "sha256": "b94ba18ff77eaf05fee0bdecb402ca9dfafa82f3c2fd546c3f54fce1d7897ff1"
+  }
+}

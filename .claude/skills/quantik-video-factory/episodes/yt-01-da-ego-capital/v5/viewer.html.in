@@ -1,0 +1,62 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Da Ego Capital · 64 phiên</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f4ee;color:#112935;font:16px/1.47 system-ui,sans-serif;max-width:1220px;padding:24px}h1,h2,p{margin:.3em 0}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1.6px}header,.row,.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:2px solid #162e39;padding-bottom:12px}small,big,.chip{font:700 13px monospace;letter-spacing:.35px}.chip{background:#ffce97;padding:5px 10px}main{display:grid;grid-template-columns:2fr minmax(345px,1fr);gap:17px;margin:16px 0}article,aside,section{padding:20px;border:1px solid #ccdbd5;background:white;border-radius:14px}article{background:#0f2c3c;color:#f1f6ef;min-width:0}big{font-size:22px;color:#5af4b2}button{border:1px solid #c4d2cc;background:white;color:#123044;padding:8px 12px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}button.active{background:#123041;color:#fff}button:hover{border-color:#FF914D}svg{width:100%;display:block;overflow:visible;touch-action:pan-y}input{width:100%;accent-color:#00de93}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:12px 0;border-bottom:1px solid #dfebe5;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}th,summary{color:#385963}aside p,details{font-size:14px;margin-top:13px}.bar{justify-content:flex-start;margin:16px 0}.note{color:#405d65;font-size:14px}summary{cursor:pointer}a{color:#25615a}#story{min-height:3em}#compare{color:#aad9f5;font-size:14px}label{font-size:14px}#story{max-width:74ch}h2{font-size:21px}#insight{font-weight:600}section{border-left:5px solid #ff914d} @media(max-width:850px){main{grid-template-columns:1fr}body{padding:12px}article,aside,section{padding:12px}}
+</style>
+<header><small>QUANTIK &nbsp; / &nbsp; DA EGO CAPITAL &nbsp; 01</small><span class=chip>MÔ PHỎNG HỒI CỨU</span></header>
+<h1>Một triệu đô sau 64 phiên</h1>
+<p>21/09 – 18/12/2026 · Mỹ · So sánh năm danh mục sau phí, trượt giá và cổ tức.</p>
+<nav class=bar id=nav></nav>
+<main><article>
+<div class=row><span>Da Ego &nbsp; <b id=day></b></span><big id=value></big></div>
+<svg viewBox="0 0 670 318" id=chart role=img aria-label="Đường vốn theo phiên của năm danh mục"></svg>
+<input id=idx aria-label="Phiên giao dịch" type=range min=0 step=1>
+<div class=row><label><input style="width:auto" id=alt type=checkbox> Nét đứt · Cộng dồn phiếu trùng</label><span id=fall></span></div>
+<div id=compare></div>
+</article>
+<aside><h2>Thứ hạng cuối phiên</h2><table><thead><tr><th>Danh mục</th><th>USD</th><th>Từ đầu kỳ</th></tr></thead><tbody id=board></tbody></table>
+<p id=insight></p><p id=detail></p><p class=note>Kéo thanh thời gian hoặc chọn mốc để xem bảng đổi hạng. Các “bóng” chỉ chứa bốn cổ phiếu trong mỗi hồ sơ 13F.</p></aside></main>
+<section><h2 id=head></h2><p id=story></p><p id=impact></p></section>
+<h2 style="margin-top:1em">Nếu đổi luật phân bổ</h2>
+<p class=note>So tại ngày đang chọn. Các chiến lược dưới đây cùng tái cân bằng vào những ngày Da Ego ra quyết định.</p>
+<table><thead><tr><th>Quy tắc</th><th>USD</th><th>Từ đầu kỳ</th></tr></thead><tbody id=controls></tbody></table>
+<details open><summary>Đọc kết quả thế nào?</summary>
+<p>Đường liền là giá trị tài khoản cuối phiên theo thời gian giao dịch. Mỗi rổ 13F chỉ lấy bốn vị thế cổ phiếu thường lớn nhất và giữ theo tỷ trọng giá trị công bố. Dùng hồ sơ mới từ phiên sau ngày nộp. Quỹ thật có thể nắm nhiều tài sản khác.</p>
+<p>Da Ego chọn mã có tổng lợi suất thấp nhất năm phiên trước trong mỗi rổ. Đầu tuần hoặc khi có hồ sơ mới, phân bổ lại tại mở cửa. Mỗi mã tối đa một phần ba vốn lúc phân bổ. Phần trùng giữ tiền mặt. Biến thể nét đứt cho phép cộng dồn các phiếu, nên thay đổi cả mức đầu tư và chi phí. Mỗi chiều trừ 0,05% trên giá trị giao dịch ròng. SPY mua và giữ. Không tính thuế, phí quản lý hoặc chi phí AI.</p>
+<p>Đây là phép tính Python trên lịch sử đã biết. 80 vai trò là thiết kế. Bảng không đo hiệu quả quỹ thật hoặc năng lực từng AI. Giá từ <a href="https://huggingface.co/datasets/defeatbeta/yahoo-finance-data">DefeatBeta</a>, hồ sơ từ <a href="https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f">ZipLime</a> và <a href="https://huggingface.co/datasets/XOOMAR/sec-13f-holdings">XOOMAR</a>. Kết quả tùy giả định. Nội dung giáo dục, không phải khuyến nghị đầu tư.</p></details>
+<script>
+const rows=/*DATA*/,cap=/*CAP*/,names=['Da Ego','Bóng Ren.','Bóng Citadel','Bóng Two Sigma','SPY'],colors=['#22ea9a','#f8b460','#6eb7ff','#ff94cf','#d3d9d7','#a4c6ed'],el=s=>document.getElementById(s),q=el('idx'),chart=el('chart'),toggle=el('alt');
+const usd=x=>Math.round(x).toLocaleString('vi-VN'),pct=x=>(x>0?'+':'')+(100*x).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})+'%',date=d=>d.slice(8)+'/'+d.slice(5,7),x=i=>56+i*592/(rows.length-1),y=v=>282-(v-650000)/450000*258;
+const ev={
+'09-21':['Xuất phát','Hai phiếu dành cho Amazon, một phiếu dành cho United Therapeutics. Trần tỷ trọng giữ lại một phần ba tiền mặt. Da Ego xếp cuối sau phiên đầu.'],
+'10-05':['Lô Amazon đầu tiên','Đóng lô mua ngày 21/09. Theo cách tính nhập trước xuất trước, lô này lỗ khoảng 8.400 USD sau chi phí.'],
+'10-16':['Hết chặng đầu','Da Ego đứng thứ tư. Lợi suất âm dù đầu tháng từng có phiên dẫn đầu.'],
+'11-13':['Bóng Renaissance đổi rổ','Hồ sơ chốt 30/09 được nộp ngày 12/11. Tới sáng nay mô phỏng mới dùng danh mục mới.'],
+'11-17':['Hai hồ sơ còn lại','Citadel và Two Sigma đổi rổ. Hai bàn theo Citadel và Two Sigma cùng chọn Nvidia. Bàn còn lại chọn Intel.'],
+'11-18':['Đứng đầu mà vẫn lỗ','Hơn SPY khoảng 193 USD, tài khoản vẫn thấp hơn vốn gốc hơn 47 nghìn USD.'],
+'11-20':['Đáy của Da Ego','Từ đỉnh 01/10, Da Ego mất 15,31%. Riêng phiên này Intel và Nvidia cùng kéo tài khoản xuống.'],
+'11-23':['Mất và hồi cùng 15,31%','Sau khi làm tròn, hai tỷ lệ giống nhau. Nền tính đã nhỏ hơn nên quỹ vẫn thiếu 24.330 USD so với đỉnh. Khoảng 97% phần tăng ròng trong phiên đến từ chênh lệch qua cuối tuần trên các vị thế đã giữ.'],
+'12-15':['Còn ba phiên','Da Ego còn đứng sau SPY khoảng 1.772 USD.'],
+'12-16':['Đổi ngôi','AMD và Nvidia cùng tăng. Da Ego vượt SPY dù tài khoản chưa trở về vốn gốc.'],
+'12-18':['Chốt sổ','Giữ trần theo mã thì Da Ego lãi 20.272 USD. Nếu cộng dồn các phiếu trùng, quỹ lỗ 28.962 USD. Chia đều hết vốn cho các mã riêng biệt cũng lỗ 1.437 USD. Bật nét đứt để so sánh. Không thể quy chênh lệch này cho riêng một AI.']};
+q.max=rows.length-1;q.value=q.max;
+for(let k in ev){let b=document.createElement('button');b.textContent=date('2026-'+k);b.dataset.k=k;b.onclick=()=>{q.value=rows.findIndex(r=>r[0].endsWith(k));show()};el('nav').appendChild(b)}
+function show(){
+let i=Number(q.value),r=rows[i],k=r[0].slice(5),s='';
+for(let v=700000;v<=1100000;v+=100000)s+='<path d="M56 '+y(v)+'H648" stroke="'+(v==cap?'#d9ece8':'#355265')+'"/><text x="48" text-anchor="end" y="'+(y(v)+5)+'" fill="#c9d8dc" font-size="14">'+v/1000+'k</text>';
+for(let j of [0,19,42,63])s+='<text x="'+x(j)+'" y="308" text-anchor="middle" font-size="15" fill="#ccdade">'+date(rows[j][0])+'</text>';
+for(let j of [1,2,3,4,5,0]){if(j===5&&!toggle.checked)continue;s+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="'+(j===0?4:2.4)+'" stroke-dasharray="'+(j===5?'6 5':'none')+'" points="'+rows.map((t,n)=>x(n)+','+y(t[j+1])).join(' ')+'"/>'}
+s+='<rect x="'+x(i)+'" y="10" width="'+(648-x(i))+'" height="278" fill="#0f2c3c" opacity=".76"/><path d="M'+x(i)+' 12 V284" stroke="white"/>';
+for(let j=0;j<5;j++)s+='<circle cx="'+x(i)+'" cy="'+y(r[j+1])+'" r="4" fill="'+colors[j]+'"/>';
+chart.innerHTML=s;
+el('day').textContent=date(r[0]);el('value').textContent=usd(r[1])+' USD';el('fall').textContent='Từ đỉnh '+pct(r[7]);el('compare').textContent=toggle.checked?'Bỏ trần còn '+usd(r[6])+' USD · Có trần '+(r[1]>r[6]?'hơn ':'kém ')+usd(Math.abs(r[1]-r[6]))+' USD':'';
+el('board').innerHTML=[0,1,2,3,4].sort((a,b)=>r[b+1]-r[a+1]).map((j,n)=>'<tr><td>'+(n+1)+' <i style="background:'+colors[j]+'"></i> '+names[j]+'</td><td>'+usd(r[j+1])+'</td><td>'+pct(r[j+1]/cap-1)+'</td></tr>').join('');
+el('detail').textContent=r[11]+' trong phiên. Da Ego '+pct(r[12])+', SPY '+pct(r[13])+'.';
+el('impact').textContent='Mã tác động mạnh nhất theo trị tuyệt đối trong phiên là '+r[14]+' ('+(r[15]>0?'+':'')+usd(r[15])+' USD trước chi phí).';
+el('controls').innerHTML=[['Đầu tư một phần ba vốn cho mỗi mã riêng biệt',1],['Chia đều hết vốn cho các mã được chọn',9],['Mua theo số phiếu, kể cả phiếu trùng',6],['Mua SPY với cùng tỷ lệ tiền mặt mục tiêu như Da Ego',10]].map(([label,j])=>'<tr><td>'+label+'</td><td>'+usd(r[j])+'</td><td>'+pct(r[j]/cap-1)+'</td></tr>').join('');
+el('insight').textContent='Da Ego giữ '+usd(r[8])+' USD tiền mặt.';
+let e=ev[k]||['Phiên '+date(r[0]),'Da Ego thay đổi '+pct(r[1]/rows[i-1][1]-1)+' so với phiên trước.'];el('head').textContent=e[0];el('story').textContent=e[1];for(let b of el('nav').children)b.classList.toggle('active',k===b.dataset.k)
+}
+q.oninput=toggle.onchange=show;
+chart.onpointerdown=chart.onpointermove=e=>{if(e.type==='pointermove'&&e.buttons===0)return;let p=chart.getBoundingClientRect();q.value=Math.max(0,Math.min(rows.length-1,Math.round(((e.clientX-p.left)*670/p.width-56)*(rows.length-1)/592)));show()};show()
+</script></html>

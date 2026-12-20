@@ -1,6 +1,6 @@
 """Giọng nháp Xuân Vĩnh (VieNeu-TTS, nam miền Bắc) cho animatic DA EGO CAPITAL.
 
-Đọc lời từng cảnh trong script-v4, thay placeholder bằng cụm đọc được,
+Đọc lời từng cảnh trong script-v5-final, thay placeholder bằng cụm đọc được,
 khớp vào thời lượng cảnh (tăng tốc tối đa 1,25 lần nếu dài), rồi ghép
 một track WAV và mux vào animatic.mp4.
 
@@ -21,7 +21,8 @@ VOICE = vieneu_voice.VOICE  # Xuân Vĩnh, mặc định repo
 
 # Cách đọc tên riêng cho giọng tiếng Việt (chỉ dùng cho bản nháp).
 SAY = [
-    ("Da Ego Capital", "Đa I-gô Ca-pi-tồ"), ("S&P 500", "ét en pi năm trăm"),
+    ("Da Ego Capital", "Đa I-gô Ca-pi-tồ"), ("Da Ego", "Đa I-gô"), ("SPY", "ét pi oai"), ("AMD", "ây em đi"),
+    ("Amazon", "A-ma-giôn"), ("Apple", "Áp-pồ"), ("Intel", "In-teo"), ("Nvidia", "En-vi-đi-a"), ("Python", "Pai-thơn"), ("S&P 500", "ét en pi năm trăm"),
     ("Renaissance", "Rơ-nê-xăng"), ("Citadel", "Xi-ta-đeo"), ("Two Sigma", "Tu Xích-ma"),
     ("Medallion", "Mê-đa-li-ơn"), ("Ken Griffin", "Ken Gờ-ri-phin"), ("Gemini", "Giê-mi-nai"),
     ("Claude", "Clốt"), ("Grok", "Gờ-róc"), ("GPT", "Gi-pi-ti"), ("backtest", "béc-tét"),

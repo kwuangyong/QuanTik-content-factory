@@ -84,6 +84,12 @@ class Foreground:
                 self.box(x, 130, 85, 22, DARK, MINT)
                 self.text(x + 42, 141, stage, 52, MINT, mono=True)
         slots = index(name)["slots"]
+        if name == "BG-09":
+            # Hai ô khắc trên két: nhãn trung tính, không khẳng định mã khóa hay số lần chạy.
+            self.box(174, 172, 135, 16, DARK, MINT)
+            self.text(241, 180, "LUẬT PHÂN BỔ", 44, MINT, mono=True)
+            self.box(367, 95, 78, 31, DARK, MINT)
+            self.text(406, 110, "KÉT", 60, WHITE, mono=True)
         if name.startswith("BG-04"):
             self.box(156, 25, 168, 19, "#00623E")
             self.text(240, 34, "DA EGO CAPITAL", 66, mono=True)
@@ -142,18 +148,27 @@ class Foreground:
             self.text(415, 74, "DA EGO", 50, MINT, mono=True)
 
     def metrics(self):
-        self.box(11, 55, 304, 151, DARK, MINT)
+        """Bảng kết quả S24 đọc từ v5/results.json (số do code tính, không gõ tay)."""
+        import json
+        from pathlib import Path
+        res = Path(__file__).resolve().parents[2] / "episodes" / "yt-01-da-ego-capital" / "v5" / "results.json"
+        names = {"DE": "DA EGO", "SP500": "SPY", "REN": "Bóng Renaissance", "CIT": "Bóng Citadel", "TS": "Bóng Two Sigma"}
+        ranks = sorted(json.loads(res.read_text())["ranks"], key=lambda r: r["rank"]) if res.exists() else []
+        pct = lambda v: ("+" if v > 0 else "") + f"{100 * v:.2f}".replace(".", ",") + "%"
+        self.box(11, 55, 304, 192, DARK, MINT)
         self.box(12, 56, 302, 28, BLUE)
         self.box(19, 63, 3, 14, GREEN)
-        self.text(29, 70, "KẾT QUẢ KIỂM TRA", 68, WHITE, "l")
-        for x, t in zip((161, 217, 278), ("CAGR", "Sharpe", "Max DD")):
+        self.text(29, 70, "KẾT QUẢ 64 PHIÊN", 68, WHITE, "l")
+        for x, t in zip((161, 217, 278), ("Hạng", "Lãi/lỗ", "Sụt sâu")):
             self.text(x, 95, t, 49, MINT)
-        for j, t in enumerate(ui("UI-05")["slots"]):
+        for j, r in enumerate(ranks):
             y = 106 + 24 * j
             self.box(19, y, 288, 1, "#426071")
-            self.text(19, y + 12, t, 48, GREEN if j == 0 else WHITE, "l")
-            for x in (161, 217, 278):
-                self.text(x, y + 12, "—", 48, "#8AA9BB")
+            self.text(19, y + 12, names.get(r["lane"], r["lane"]), 46, GREEN if r["lane"] == "DE" else WHITE, "l")
+            self.text(161, y + 12, str(r["rank"]), 48, WHITE)
+            self.text(217, y + 12, pct(r["net"]), 46, "#67d6a5" if r["net"] > 0 else "#f08088")
+            self.text(278, y + 12, pct(r["mdd"]), 46, "#f08088")
+        self.text(163, 236, "Giá lịch sử · Vốn giả lập · Mô phỏng hồi cứu", 34, "#8AA9BB")
 
     def race(self, cam, world):
         m = index("BG-11-overlay")

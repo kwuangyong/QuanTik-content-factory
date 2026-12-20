@@ -1,0 +1,101 @@
+0:00–0:12    S01–S03
+Quỹ đầu cơ như Renaissance, Citadel, Two Sigma là các tổ chức quyền lực nhất ở phố Wall với hàng ngàn tiến sĩ toán học vận hành, nhưng hôm nay tôi sẽ cho AI vận hành để xem nó có thể đánh bại được các quỹ không?
+
+0:12–0:30    S04
+Trong lần mô phỏng này, quỹ của tôi rơi 15,31% từ đỉnh. Ngay phiên sau nó bật lên 15,31%. Làm tròn thì hai số y hệt nhau.
+Vậy mà tài khoản vẫn thiếu hơn 24.000 đô so với đỉnh.
+Tiền đi đâu mất rồi?
+
+0:30–0:50    S05
+Quỹ tôi tên là Da Ego Capital. Vốn giả lập 1.000.000 đô, giá lấy từ thị trường Mỹ.
+Đây là cách tôi định tổ chức đội AI. Còn để kiểm tra chiến lược, tôi dùng Python chạy lại ba tháng gần nhất. Mình đang thử luật của quỹ trước khi tuyển đủ đội.
+
+0:50–1:03    S07
+Tôi không muốn cùng một AI vừa nghĩ ra chiến lược, vừa tự chấm bài, vừa cầm tiền.
+Tôi chia đều 80 agent cho bốn phòng. Đội bắt lỗi phải đông bằng đội nghĩ ý tưởng.
+
+1:03–1:15    S08
+Mỗi phòng 20 ghế. Một trưởng phòng và 19 chuyên viên. Riêng một lệnh, người chia lệnh, người tính phí và người kiểm tiền đã ngồi ba ghế khác nhau.
+Vì sao phải tách kỹ thế?
+
+1:15–1:37    S09
+Tôi giao GPT phụ trách nghiên cứu vì nó có thể tìm một dòng trong cả chồng hồ sơ rồi dẫn nguồn. Nhưng thử nghe câu này xem.
+Chẳng hạn, trong hồ sơ 13F của Renaissance có cổ phiếu Nvidia. Vậy là quỹ Medallion đang giữ Nvidia à?
+Khoan. Dòng nào nói thế?
+
+1:37–2:05    S10
+Hồ sơ đứng tên công ty quản lý. Tôi không biết cổ phiếu nào của riêng Medallion. Phần bán khống cũng chẳng hiện ở đây.
+Chưa kể, hạn nộp thông thường là 45 ngày sau cuối quý. Giả sử hôm chốt sổ tôi còn giữ Nvidia. Sáng hôm sau tôi bán sạch. Vài tuần sau, bạn đọc hồ sơ rồi mua theo tôi.
+Trong hai đứa mình, giờ chỉ có bạn cầm Nvidia.
+
+2:05–2:20    S11
+Thế nên tôi chỉ đua với ba cái bóng. Mỗi hãng, tôi lấy 4 vị thế cổ phiếu lớn nhất trong hồ sơ, chia tiền theo giá trị họ báo cáo. Hồ sơ mới công khai, tôi đợi sang phiên sau mới đổi rổ.
+
+2:20–2:42    S12
+Tới bàn dữ liệu lấy cảm hứng từ Two Sigma. Một quỹ cần tiền gấp có thể bán rẻ cả cổ phiếu tốt. Liệu giá có hồi lại?
+Nhưng nếu công ty vừa mất khách hàng lớn nhất thì sao? Chỉ nhìn đường giá, đội dữ liệu của tôi đâu biết ai bán, vì sao bán.
+
+2:42–3:05    S13
+Tôi giao Claude làm kỹ thuật vì nó viết được cả code lẫn bài kiểm tra. Nguy hiểm ở chỗ, nếu hiểu sai đề, nó có thể viết sai cả hai theo cùng một cách.
+Nên tôi ghi rõ luật. Mỗi rổ chọn mã sinh lời thấp nhất trong 5 phiên vừa qua. Tôi cược vào cú hồi. Đầu tuần chọn lại. Có rổ mới cũng chọn lại.
+
+3:05–3:15    S14
+Giả sử tín hiệu cần giá đóng cửa. Nếu cho mua đúng giá ấy thì tôi đã biết trước kết quả chốt phiên. Tôi đợi đến phiên kế tiếp.
+
+3:15–3:38    S15
+Lấy cảm hứng từ Citadel, tôi lập ba bàn. Mỗi bàn theo một rổ, giữ một phần ba vốn.
+Tôi chọn Gemini quản lý rủi ro vì nó đối chiếu được nhiều danh mục cùng lúc. Ngay lượt đầu, bàn theo rổ Citadel chọn Amazon. Bàn theo rổ Two Sigma cũng chọn Amazon.
+Thế có đáng tin gấp đôi không?
+
+3:38–3:57    S16
+Hai rổ ấy cùng có Amazon, Apple và Nvidia. Danh sách giống nhau đến thế, chọn trùng cũng dễ hiểu.
+Gemini có quyền dừng quỹ. Nhưng cứ trùng tên là báo động thì dễ oan. Tôi muốn nó cộng lại xem bao nhiêu tiền sắp đổ vào Amazon.
+
+3:57–4:07    S17
+Gần hai phần ba vốn. Tôi đặt trần mỗi mã một phần ba lúc chia tiền. Phiếu trùng thì giữ tiền mặt.
+Nhớ luật này nhé.
+
+4:07–4:20    S18
+Tôi chọn Grok cho phòng giao dịch vì nó gọi được nhiều công cụ nối tiếp nhau. Kiểm tiền, chia lệnh, đối chiếu giá khớp. Riêng X và web, tôi khóa cả hai.
+
+4:20–4:30    S18b
+Bạn đoán Da Ego vượt được ít nhất hai trong ba cái bóng không? A, có. B, không.
+Chốt nhé.
+
+4:30–4:50    S19
+Vì sao cấm? Đang chạy lại tháng Chín mà đọc được tin tháng Mười Hai thì khác gì xem trước đáp án?
+Đường xám là quỹ SPY bám theo S&P 500. Năm bên cùng vốn. Tính cả cổ tức, trừ phí và trượt giá. Ai còn nhiều tiền nhất thì thắng.
+
+4:50–5:30    S20
+Lệnh đầu tiên theo thứ tự mã là Amazon. Năm phiên trước đó, Amazon giảm 1,2%. Trong cả hai rổ vừa rồi, nó đứng cuối.
+Tôi đem một phần ba vốn ra mua. Đến lúc bán, riêng lô đầu tiên lỗ khoảng 8.400 đô.
+May mà tôi chặn bớt một phiếu. Nhưng nếu tuần sau giá bật lên thì sao? Cái luật vừa cứu tôi cũng có thể khiến tôi bỏ lỡ tiền lời.
+Hết chặng đầu, Da Ego đứng thứ 4. Tôi bắt đầu muốn biết, nếu cứ cho mua cả hai phần thì cuối cùng lệch nhau bao nhiêu tiền?
+
+5:30–5:55    S21
+Tháng Mười Một. Hồ sơ của Renaissance nộp ngày 12, nên ngày 13 tôi mới cho đổi rổ. Đến ngày 17, hai rổ còn lại mới đổi.
+Hôm sau, Da Ego vẫn dẫn đầu. Hơn đường xám vỏn vẹn 193 đô. Nhưng so với vốn ban đầu, tôi vẫn đang lỗ hơn 47.000 đô.
+Chỉ hai phiên sau, tài khoản chạm đáy.
+
+5:55–6:15    S22
+Nhớ hai con số đầu video chứ? Rơi 15,31% từ đỉnh hơn một triệu đô. Rồi bật lên 15,31% từ chưa đầy 881.000 đô.
+Tỷ lệ làm tròn giống nhau. Nhưng con số thứ hai lại nhân với một khoản tiền nhỏ hơn.
+
+6:15–6:30    S23
+Vẫn thiếu 24.330 đô so với đỉnh.
+Khoảng 97% khoản lãi phiên ấy đã có ngay lúc mở cửa. Tôi được hưởng vì đã giữ Intel và Nvidia từ phiên trước.
+
+6:30–6:55    S24
+Còn ba phiên, tôi vẫn sau SPY. Rồi AMD và Nvidia kéo tôi lên đầu.
+Cả kỳ, tôi thua SPY tới 36 trên 64 phiên. Nhưng cộng tiền thì sao?
+Đáp án A. Da Ego vượt cả ba cái bóng, lãi 2,03%. SPY mất 4,81%. Còn ba quỹ thật thì tôi chưa biết.
+Giờ thử bỏ đúng một dòng. Phiếu trùng cũng được mua.
+
+6:55–7:15    S25
+Từ lãi 20.272 đô thành lỗ 28.962 đô. Chênh nhau 49.234 đô.
+Khoan. Tôi vừa dồn thêm vào mã trùng, vừa giảm tiền mặt.
+Vậy thử chia đều hết vốn cho đúng những mã ấy.
+
+7:15–7:30    S26
+Vẫn lỗ 1.437 đô. Kỳ này, chính phần tiền tôi để yên giúp quỹ có lãi.
+Còn 80 agent có đáng tiền? Tôi chưa thử đủ đội. Nếu là bạn, bạn giữ hay bỏ luật này?

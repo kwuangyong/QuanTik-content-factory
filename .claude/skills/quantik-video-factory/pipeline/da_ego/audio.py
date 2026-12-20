@@ -301,12 +301,16 @@ def build():
     for k in range(5):
         put(sfx, 378 + k * 1.4, plunk(64 + k * 3), 0.8)
     put(mus, 385, tri(note(81), 2.5, 0.2))  # một nốt sau khi nhạc tắt
-    # ACT 6 — chậm, piano chiptune
-    put(mus, 390, bar_pattern(390, 435, 70, [A, F, C, E], arp=True, bass=True, v=0.6))
-    for k in range(4):
-        put(sfx, 440 + k * 0.9, blip_down(), 0.7)
-    put(mus, 436, theme(0.8))
-    put(mus, 439, bar_pattern(439, 450, 70, [A, F], arp=True, v=0.5))
+    # ACT 6 — kết quả rồi đoạn kết "người cầm chìa khóa"
+    s25, s26 = [x[1] for x in SCENES if x[0] in ("S25", "S26")]
+    put(mus, 390, bar_pattern(390, s26, 70, [A, F, C, E], arp=True, bass=True, v=0.6))
+    put(sfx, s25 + 13, dial(), 0.5)            # "Chỉ cần mở két… chạy lại"
+    put(sfx, s25 + 17, dial(), 0.4)
+    put(mus, s26 + 0.5, tri(note(45), 14, 0.08))  # nhạc tắt, chỉ còn drone rất mỏng
+    put(sfx, s26 + 13, dial(), 0.7)            # quay chìa khóa
+    put(sfx, s26 + 15.5, clank(), 0.9)         # đóng cửa két
+    put(mus, s26 + 18, bar_pattern(s26 + 18, TOTAL - 6, 64, [A, F, C, G], arp=True, bass=False, v=0.45))
+    put(mus, TOTAL - 5.5, theme(0.7))
     return mus[: int(TOTAL * SR)], sfx[: int(TOTAL * SR)]
 
 

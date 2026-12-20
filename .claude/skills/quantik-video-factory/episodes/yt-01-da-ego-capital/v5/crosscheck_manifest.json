@@ -1,0 +1,282 @@
+[
+  {
+    "file": "xoomar.csv",
+    "url": "https://huggingface.co/datasets/XOOMAR/sec-13f-holdings/resolve/8c954e685779927177f2b6ed346385720170757d/sec-13f-holdings.csv",
+    "sha256": "d2ac04b714da5d045f852913e899a21f783a77cd10f2f7492f854caef6a8ed13"
+  },
+  {
+    "file": "finzdata-managers.parquet",
+    "url": "https://huggingface.co/datasets/FinzData/sec-13f-institutional-ownership/resolve/177b6e3bb9279f954ed8ed7ab582dcd059fb17d7/data/managers.parquet",
+    "sha256": "d5c4f5535bc809f8a3e34d9a5837f0d519e7c46f8c96ffcb27e1e2ea1f5c4d18"
+  },
+  {
+    "file": "filings-knowledge_year=2026-part-0000.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/part-0000.parquet",
+    "sha256": "136abdbef0e23bfbb9080f218e8c6efdd5c32586a3347ebc9cb7799f6ac3bbd1"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261002T090027Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261002T090027Z.parquet",
+    "sha256": "c49e23230530c57baecd404334dfc329d807a4e8440befc6b1f52f228cdd37da"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261003T090025Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261003T090025Z.parquet",
+    "sha256": "61ed5e4fa847cf36ed98d205fe532af155e55b36484169df0679c7dfd2d78ad2"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261006T090030Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261006T090030Z.parquet",
+    "sha256": "baa455610f2b9758965a8f1e6ddfdb70b4744a9c67b113d97934630cdc3280f0"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261007T032608Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261007T032608Z.parquet",
+    "sha256": "ad085a552b8f61e507a8ce6407d4712dad8873989375d5af18e06f9982624c08"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261008T090047Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261008T090047Z.parquet",
+    "sha256": "0a8dddaf7b0fada2be9992277d360089b2e4481a11e4ba698ac1dd8a2be1ca23"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261009T090041Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261009T090041Z.parquet",
+    "sha256": "9b7510abb940285089b5a412eb35ebaa232b942cad451b70d8563a577296ba63"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261010T090037Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261010T090037Z.parquet",
+    "sha256": "e929e6abacf657a16c91bcc7b31bb3726e6927162fa5af6d87871c1bfdde6e55"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261014T090038Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261014T090038Z.parquet",
+    "sha256": "5c20bc086ec8ba5ca17d225cf69e942c4eeb03855775758a181514694ee1af32"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261015T090218Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261015T090218Z.parquet",
+    "sha256": "32de449c31b0c34fb8855e316a513d0596090828cafed404937d3f1100356bec"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261016T090041Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261016T090041Z.parquet",
+    "sha256": "8f4a591db0c0b078be1be4decbb3e44efd9ac5205043c416ce36ed003d406595"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261017T090027Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261017T090027Z.parquet",
+    "sha256": "c6c06ef0c646fbc3cea69c5089dc8ed9668e476501e6d141ad36315936d78657"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261020T090033Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261020T090033Z.parquet",
+    "sha256": "daeffcdca23c20948e278db204dbd2c0c7aedbdb9def3b2ed05dd13580e850f7"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261021T090028Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261021T090028Z.parquet",
+    "sha256": "1d7adc2f3546fd0e2e8468d5b261e211c50b43cf1ca2c4eb8e90fa7ba5de430f"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261022T090040Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261022T090040Z.parquet",
+    "sha256": "627328ed8a18f0c5015722fa9c889f2cc6e5a7f8263dd016568512bf5adf1891"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261023T090057Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261023T090057Z.parquet",
+    "sha256": "df282063ebe1356a884335452b354ce44b0fbfe9194d705af8c4d7b66e831078"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261024T090024Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261024T090024Z.parquet",
+    "sha256": "ecde4745ae6ecba136252a8d7ae3f190e5bdc1e8e994c08e595af5159fefa207"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261027T090033Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261027T090033Z.parquet",
+    "sha256": "817ac792a99417f7689e5c1541bf41c0e5084564befec5f0c5bc9eb0ff6b4f9a"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261028T090034Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261028T090034Z.parquet",
+    "sha256": "bd5ebedf1c53dd1800e8766fdb3f2a67488fbc958c57127a6534b5e5e54e194f"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261029T090030Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261029T090030Z.parquet",
+    "sha256": "5e0ff3110ad8f5bc897085f4b706e34d458cddea03eca3284ecffc5dd98caa85"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261030T090034Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261030T090034Z.parquet",
+    "sha256": "d1daf154a00f361b355ac91aa80571d1ee48f8bcfb61ecbb1f06c3ed5aa88714"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261031T090028Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261031T090028Z.parquet",
+    "sha256": "8bbfef4a862f977cb8cd49c6f160e128f0d692a6b43b321ae4d1602e8a06a8f1"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261103T090055Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261103T090055Z.parquet",
+    "sha256": "beddb9f7a5d7022a9ff93c177323b0393da38612c7c30c191ecf823c470acf93"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261104T090035Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261104T090035Z.parquet",
+    "sha256": "29d6e548222b27a6780a2040c077ede417654bc5861fbde072f09fbbe95e9fbe"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261105T090028Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261105T090028Z.parquet",
+    "sha256": "55a7793e2a1e21b8e14b454336c49346afb594ee7903f904a8623ac846c03eb8"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261106T090034Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261106T090034Z.parquet",
+    "sha256": "f7501975e13e80634a10601a35c24278f17231a381b23a7c05f5391d7e9b2859"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261107T090036Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261107T090036Z.parquet",
+    "sha256": "b5e8b9473a8fdce122ef4c783b55469e0fdcb01c304ca3fa888c7c9c200af172"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261110T090100Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261110T090100Z.parquet",
+    "sha256": "5d053a68caa886db0f0aa4f182451cd70c15c05fdd89f0d500907013d53e3d3b"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261111T090042Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261111T090042Z.parquet",
+    "sha256": "20f0be746667a42f69282c2eaf0d7b3c0814fb7a9267e291209d0fadd49c15a7"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261113T090057Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261113T090057Z.parquet",
+    "sha256": "dca99cdc1ecba5b4be484f2d1f6142dbc0b61b2a7d5ec118e3293171a7c276dd"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261114T090043Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261114T090043Z.parquet",
+    "sha256": "1710c411e76223953dc46d97c42e8e59bf787db07748f0d5653102fa660d6d8c"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261118T104712Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261118T104712Z.parquet",
+    "sha256": "69cfec65136741b60c0b8202d67ff3d9d3a06d0a9e987ff9d17a30e2f31628aa"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261119T090042Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261119T090042Z.parquet",
+    "sha256": "e8976c6a8adfba037b69aa00ecce0f81cbe09fdee11582f995685c1c7b2109cf"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261120T090033Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261120T090033Z.parquet",
+    "sha256": "58ba6605462be4153749c4d15e9e9eee4869baa8f80f4118a871741dc0b1ee04"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261121T090054Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261121T090054Z.parquet",
+    "sha256": "bae132c664ddf2cbdd41d24c55ec5217ce0d16baf2f254b7f9cc9fcec8e6278a"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261124T090035Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261124T090035Z.parquet",
+    "sha256": "6b2ae7db5f8d6b70f92401751eff7b19989b3346b7008d2f17c0233568522a43"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261125T090053Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261125T090053Z.parquet",
+    "sha256": "a7dd8f526ec7998f79d22b73b3c40e4cb89546d145cfefd9d0e6f20a0952b63d"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261126T090047Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261126T090047Z.parquet",
+    "sha256": "940206e6a18fdebb88793f8dfadaecc556b4e6349af87c4c00f7c470644ba6aa"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261128T090046Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261128T090046Z.parquet",
+    "sha256": "39ed050977e98807bf1efde06522af6b76eb4c5c79a9aa6d9ac4b9eeb41877b1"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261201T090056Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261201T090056Z.parquet",
+    "sha256": "eac6285e6137a0d4c4cdf1c21824d00a4e905f3084d9dd28d2c0281ea42f1b11"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261202T090058Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261202T090058Z.parquet",
+    "sha256": "bb4ee0144ced2b3fca189d756146fe6a9edf19f704b790a2260883bea01c20be"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261203T090050Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261203T090050Z.parquet",
+    "sha256": "5751db782454c44e3bdf8327367bad27240b7e6bbbf6d4f5d9c8bf719054d885"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261204T090059Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261204T090059Z.parquet",
+    "sha256": "10e381405e74b8e4b59423429556b5234c3536653c33dcd2a4c7e4df9e6916f2"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261205T090043Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261205T090043Z.parquet",
+    "sha256": "6f9080f886e21d643aaf680c4c37fe8db28523ecbcf1f6a017b6333c2245eba9"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261208T090100Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261208T090100Z.parquet",
+    "sha256": "0e205863e06bf865e5db44f3f98d2324cf0d74d2e5ab71a9b33b124af3f17732"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261209T090050Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261209T090050Z.parquet",
+    "sha256": "6bd72836f22be98c75f2dd76ba78061587cbe31b505e39aae0d8c8d17cb32c5e"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261210T090036Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261210T090036Z.parquet",
+    "sha256": "d7cfd01bdcfaac0c7f1f30a9a12e4fad4ac5e9867e96cfc7450e20b5f2bee239"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261211T090038Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261211T090038Z.parquet",
+    "sha256": "4ce2beebeb101bca94290998f0e6c03ac5bd18677a56f212354be84e3ae72b04"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261212T090112Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261212T090112Z.parquet",
+    "sha256": "526c287e8b7ee1ea1cb3bc4e71f2ffe40bd01fa00c412f01175414841ee8e426"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261215T090124Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261215T090124Z.parquet",
+    "sha256": "db1bae78583a568b9d14b05838a4c63481d71b07be7ca9787fd6be17c82d5835"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261216T090055Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261216T090055Z.parquet",
+    "sha256": "7f0d8d9fd00ef774e6627433d35f767ff9edb7de16ef44c0c6368c23fb98d84d"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261217T090052Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261217T090052Z.parquet",
+    "sha256": "496320fddf5c0bdd895b4590b2cf1e8645d9a1b8f232708858f7d1c59623b68c"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261218T090041Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261218T090041Z.parquet",
+    "sha256": "c77c56d71bc2a1b7af2073bf5990ebb78ac85b117ac6a7ecc1610b04fd222fe5"
+  },
+  {
+    "file": "filings-knowledge_year=2026-update-20261219T090046Z.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/institutional-portfolio-13f/resolve/507865d4146bd983d90999ab4bfcc9f6c0532a1e/data/filings/knowledge_year=2026/update-20261219T090046Z.parquet",
+    "sha256": "6326f09cdbd78da7b0fdaa58b6ee5d979b784ab80d13df2020362e6e0242b719"
+  }
+]

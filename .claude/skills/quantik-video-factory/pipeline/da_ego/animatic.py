@@ -196,11 +196,10 @@ SCENES = [
       "Thứ hạng minh họa, chờ kết quả"),
     L("S24", 390, 415, "BG-04", "Văn phòng sáng đèn bàn, bảng metrics + biểu cảm theo nhánh", None,
       [("CH-01-close", "shrug", 330, 200, 0, 0)], "UI-05 bảng metrics"),
-    L("S25", 415, 435, "BG-18", "Toàn cảnh: 3 tháp lớn và phòng nhỏ DA EGO", "towers",
-      [("CH-01", "window", 420, 222, 1, 0)], ""),
-    L("S26", 435, 450, "BG-18", "Kết: 4 robot tắt mắt → thẻ cuối UI-11", "towers",
-      [("CH-01", "look", 60, 222, 0, 0), ("CH-02", "shutdown", 125, 222, 0, 0), ("CH-03", "shutdown", 190, 222, 0, 0),
-       ("CH-04", "shutdown", 255, 222, 0, 0), ("CH-15", "shutdown", 320, 222, 0, 0)], ""),
+    L("S25", 415, 450, "BG-09", "Két sắt: có dám giao tiền thật? Chạy lại đến khi đẹp", None,
+      [("CH-01", "look", 150, FLOOR, 0, 0)], ""),
+    L("S26", 450, 495, "BG-09 → BG-18-wide", "Khóa két, kéo lùi, thẻ chữ cuối", None,
+      [("CH-01", "dial", 150, FLOOR, 0, 0)], ""),
 ]
 
 
@@ -229,7 +228,8 @@ PLATES = {
     "S22": [(OV, None, (640, 960), None)],
     "S23": [("BG-21", None, (0, 0), "index")],
     "S24": [("BG-04-lamp", None, (-8, 8), None)],
-    "S25": [("BG-18", None, (0, 0), None)], "S26": [("BG-18", 9, (0, 0), None), ("BG-18-wide", None, (0, 0), "none")],
+    "S25": [("BG-09", None, (0, 0), "mascot")],
+    "S26": [("BG-09", 18, (0, 0), "mascot"), ("BG-18-wide", None, (0, 0), "none")],
 }
 CAST_CLIP = {
     "BG-03": {"CH-01": "stamp"},
@@ -274,12 +274,17 @@ def mascot_walk_x(x0, u, adv=2, hold=3):
 
 
 # ------------------------------------------------------------- captions
+SCRIPT = "script-v5-final.md"
+
+
 def vo_by_scene():
-    text = (EP / "script-v4.md").read_text()
+    text = (EP / SCRIPT).read_text()
+    text = text[: text.find("## THẺ CUỐI")] if "## THẺ CUỐI" in text else text
     out = {}
-    for m in re.finditer(r"### \[(S[\w–]+)\][^\n]*\n((?:>.*\n?)+)", text):
+    # Gom mọi dòng "> " của một cảnh tới tiêu đề kế tiếp; bỏ dòng chỉ dẫn sân khấu.
+    for m in re.finditer(r"### \[(S[\w–]+)\][^\n]*\n(.*?)(?=\n###|\n## |\Z)", text, re.S):
         key = m.group(1)
-        lines = [l[1:].strip() for l in m.group(2).splitlines()]
+        lines = [l[1:].strip() for l in m.group(2).splitlines() if l.startswith(">")]
         lines = [l for l in lines if not l.startswith(("[IS-]", "[A2", "[B ", "[B—", "[C"))]
         body = " ".join(lines)
         body = re.sub(r"\[13F-\d\]\s*", "", body)
@@ -343,10 +348,24 @@ def layers_at(t, bgs):
     return base, fg.im
 
 
+END_CARD = 6.0  # giây cuối: màn tối dần + câu hỏi chốt
+
+
 def frame_hd(t, bgs):
     base, overlay = layers_at(t, bgs)
     result = base.resize(overlay.size, Image.Resampling.NEAREST)
     result.alpha_composite(overlay)
+    left = SCENES[-1][2] - t
+    if left <= END_CARD:
+        k = min(1.0, (END_CARD - left) / 2.0)
+        result = Image.blend(result.convert("RGB"), Image.new("RGB", result.size, (0, 0, 0)), k).convert("RGBA")
+        if k >= 0.6:
+            d = ImageDraw.Draw(result)
+            f = ImageFont.truetype(str(FONT_DIR / "BeVietnamPro-Bold.ttf"), 76)
+            msg = "Bạn có dám khóa két lại không?"
+            w = d.textlength(msg, font=f)
+            a = int(255 * min(1.0, (k - 0.6) / 0.4))
+            d.text(((result.width - w) / 2, result.height / 2 - 44), msg, font=f, fill=(255, 255, 255, a))
     return result
 
 

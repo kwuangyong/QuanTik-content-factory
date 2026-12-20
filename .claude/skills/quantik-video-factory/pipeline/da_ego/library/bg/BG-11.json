@@ -40,13 +40,6 @@
       "scroll": 1,
       "frames": 6,
       "hold": 3
-    },
-    {
-      "name": "sample-hud",
-      "file": "BG-11-sample-hud.png",
-      "scroll": 0,
-      "frames": 1,
-      "hold": 3
     }
   ],
   "slots": {
@@ -60,9 +53,9 @@
   "fps": 30,
   "scale": 4,
   "heightmap": "BG-11-heightmap.json",
-  "source": "example.csv",
-  "label": "DỮ LIỆU MẪU",
-  "sample": true,
+  "source": "equity-bg11.csv",
+  "label": null,
+  "sample": false,
   "lanes": {
     "CH-13": "DE",
     "CH-10": "REN",
