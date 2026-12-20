@@ -20,14 +20,18 @@ import vieneu_voice  # noqa: E402
 VOICE = vieneu_voice.VOICE  # Xuân Vĩnh, mặc định repo
 
 # Cách đọc tên riêng cho giọng tiếng Việt (chỉ dùng cho bản nháp).
+# Cách đọc từ tiếng Anh cho giọng Việt (VieNeu đọc chữ Latin theo âm Việt nên dễ lệch).
+# Viết theo cách người Việt hay nói; thứ tự: cụm dài trước. So khớp nguyên từ, phân biệt hoa thường.
 SAY = [
-    ("Da Ego Capital", "Đa I-gô Ca-pi-tồ"), ("Da Ego", "Đa I-gô"), ("SPY", "ét pi oai"), ("AMD", "ây em đi"),
-    ("Amazon", "A-ma-giôn"), ("Apple", "Áp-pồ"), ("Intel", "In-teo"), ("Nvidia", "En-vi-đi-a"), ("Python", "Pai-thơn"), ("S&P 500", "ét en pi năm trăm"),
-    ("Renaissance", "Rơ-nê-xăng"), ("Citadel", "Xi-ta-đeo"), ("Two Sigma", "Tu Xích-ma"),
-    ("Medallion", "Mê-đa-li-ơn"), ("Ken Griffin", "Ken Gờ-ri-phin"), ("Gemini", "Giê-mi-nai"),
-    ("Claude", "Clốt"), ("Grok", "Gờ-róc"), ("GPT", "Gi-pi-ti"), ("backtest", "béc-tét"),
-    ("13F", "mười ba ép"), ("AI", "ây-ai"), ("agent", "ê-giần"), ("alpha", "an-pha"), ("beta", "bê-ta"),
-    ("phố Wall", "phố Wôn"),
+    ("Da Ego Capital", "Đa I gô Ca pi tồ"), ("Da Ego", "Đa I gô"), ("S&P 500", "ét en pi năm trăm"),
+    ("Two Sigma", "Tu Xích ma"), ("Ken Griffin", "Ken Grí phin"), ("phố Wall", "phố Uôn"), ("Wall Street", "Uôn Xtrít"),
+    ("Renaissance", "Rơ nây xần"), ("Citadel", "Xí ta đồ"), ("Medallion", "Mơ đen li ần"),
+    ("Amazon", "A ma dôn"), ("Apple", "Ép pồ"), ("Intel", "In teo"), ("Nvidia", "En vi đi a"),
+    ("AMD", "ây em đi"), ("SPY", "ét pi oai"), ("GPT", "gi pi ti"), ("AI", "ây ai"),
+    ("Claude", "Clốt"), ("Gemini", "Giem mi nai"), ("Grok", "Gờ rốc"), ("Python", "Pai thần"),
+    ("backtest", "béc tét"), ("code", "cốt"), ("web", "oép"), ("agent", "ây giần"),
+    ("alpha", "an pha"), ("beta", "bê ta"), ("13F", "mười ba ép"), ("X", "ích"),
+    ("A", "a"), ("B", "bê"),
 ]
 
 
@@ -35,7 +39,7 @@ def speakable(text):
     text = re.sub(r"\{[A-Z0-9_]+\}", "một con số", text)
     text = text.replace("[trích log]", "trích nhật ký").replace("[sự kiện thật]", "sự kiện của tháng").replace("[quan sát từ log]", "một điều trong nhật ký")
     for a, b in SAY:
-        text = text.replace(a, b)
+        text = re.sub(r"(?<![\wÀ-ỹ])" + re.escape(a) + r"(?![\wÀ-ỹ])", b, text)
     return re.sub(r"\s+", " ", text).strip()
 
 
