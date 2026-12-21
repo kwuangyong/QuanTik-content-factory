@@ -37,7 +37,11 @@ Dán vào Codex: **"Đọc và làm theo `.claude/skills/quantik-video-factory/e
 
 ## 2. Ảnh thật cần chủ kênh cung cấp, nếu thiếu thì DỪNG VÀ HỎI
 
-> **Đã chốt 2026-12-21: không dùng ảnh thật trong tập này.** Chủ kênh chọn bản minh họa. Dùng S01b thay S01, thẻ chữ pixel thay R2, và nhân vật pixel cho Buffett. TH1 dùng S01b. Không dừng lại để hỏi R1–R4 nữa. Mọi nhân vật pixel đại diện người thật đều phải có nhãn "Minh họa".
+> **Đã chốt 2026-12-21:**
+> - **R1:** dùng `assets/real/simons.jpg` (ảnh Simons ngồi ghế trên sân khấu, 740×416) cho S01, thẻ lịch sử S04 và TH1. Ảnh nhỏ, nên chỉ đặt trong khung tranh hoặc ô thẻ, không kéo tràn 1920×1080. Được phép dither nhẹ, không biến dạng mặt. Giữ S01b làm bản dự phòng.
+> - **Giấy phép R1 chưa xác nhận** (xem `SOURCES.md`). Bản nháp vẫn dùng được, nhưng trong `art-index.json` ghi `license: "chưa xác nhận"` cho mọi ảnh có R1.
+> - **R2:** không dùng logo, dùng thẻ chữ pixel. **R3, R4:** không dùng, Buffett là nhân vật pixel có nhãn "Minh họa".
+> - Không dừng lại để hỏi R1–R4 nữa.
 
 Codex **không tự tải** ảnh thật từ mạng, và **không tự vẽ một logo giả** mô phỏng logo thật. Trước khi làm các mục R1–R4, kiểm tra thư mục `episodes/simons-buffett-longform/assets/real/`.
 
