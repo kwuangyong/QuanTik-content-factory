@@ -1,0 +1,17 @@
+{
+  "qi": 0.8,
+  "mid": 100.005,
+  "spread_tick": 0.01,
+  "spread_open": 16.0,
+  "spread_close": 10.0,
+  "z_open": 3.0,
+  "z_close": 0.0,
+  "pnl_short_a": -7.0,
+  "pnl_long_b": 13.0,
+  "pnl_pair": 6.0,
+  "ev_gross": 2.0,
+  "ev_net_cost_1.5": 0.5,
+  "ev_net_cost_2.5": -0.5,
+  "arith_mean": 0.25,
+  "geo_mean": 0.0
+}
