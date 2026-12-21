@@ -85,7 +85,7 @@ idle=sheet_src.convert('RGBA').crop((0,0,sheet_src.width//2,sheet_src.height//2)
 idle=idle.crop(idle.getchannel('A').point(lambda a: 255 if a>150 else 0).getbbox())
 def person(x,y,t):
     global sprite
-    h=idle.height if Wd==480 else 392
+    h=idle.height if Wd==480 else 432
     pose=idle if h==idle.height else idle.resize((round(idle.width*h/idle.height),h),Image.Resampling.NEAREST)
     draw.ellipse((x-28,y-3,x+26,y+3),ink)
     sprite=(pose,(4*x-pose.width//2,4*y-h))
@@ -290,13 +290,65 @@ def bridge(rng):
         line([(x,177),(x+6,185),(x+12,177)],cream)
         box(x,178,1,9,stone)
 
+def regional_view(rng, woodland=False):
+    box(0,0,Wd,H,sky)
+    for x,y in [(8,74),(148,97),(315,76),(408,64)]:
+        cloud(x,y,2)
+    for x in range(-10,500,16):
+        oval(x,137+rng.randrange(-7,8),21,U)
+    if woodland:
+        box(0,132,480,80,U)
+        for x in range(0,500,34):
+            tree(x,185,rng.randint(47,80))
+            foliage(x,129,15,rng)
+        box(0,183,480,18,G)
+        for x in range(0,480,5):
+            box(x,rng.randint(186,200),3,1,Y)
+        return
+    # Low brick commercial blocks and pitched roofs of the Midwest.
+    box(0,134,480,60,G)
+    for x in range(-12,480,54):
+        y=rng.randint(102,123)
+        box(x,y,51,50,rng.choice([brick,stone,L]),S)
+        box(x,y,51,3,cream)
+        for j in range(y+6,149,10):
+            for u in range(x+4,x+47,9):
+                box(u,j,6,8,navy,cream);box(u+1,j+1,2,4,sea)
+    for x in range(-15,480,70):
+        box(x,147,48,26,cream,S)
+        poly([(x-4,148),(x+21,129),(x+52,148)],S)
+        line([(x-4,147),(x+21,128),(x+52,147)],L,2)
+        box(x+20,151,9,20,brick)
+        for u in [x+6,x+34]:box(u,152,8,9,teal,W)
+        foliage(x+57,152,7,rng)
+
+def street_foreground():
+    # Reserve the lower Shorts controls area for decorative scenery only.
+    box(0,375,270,105,navy)
+    for x in range(-12,270,44):
+        box(x,375,42,15,stone);box(x,376,42,3,cream)
+        box(x,423,25,2,Y)
+    for x in range(12,140,18):box(x,396,9,18,W)
+    taxi(167,414)
+    box(0,436,270,44,stone)
+    for y in (436,451,466):
+        for x in range(-y%24-40,270,42):
+            box(x,y,41,14,L);box(x,y,41,2,cream)
+    for x in (14,255):
+        box(x-5,405,10,60,S)
+        for y in (406,423,446):foliage(x,y,14,random.Random(x+y))
+
 def backdrop(s):
     rng=random.Random(s)
-    skyline(rng,198 if H==270 else 315)
+    if s in ('S25','S25b','S31','S04'):
+        regional_view(rng,woodland=s=='S04')
+    else:
+        skyline(rng,198 if H==270 else 350)
+    if H>270:street_foreground()
     if s in ('S16','S19','S28'):park(rng)
     elif s in ('S25','S25b','S31','S01b'):office(rng)
     elif s=='S13':bridge(rng)
-    elif s in ('S01','TH1','S04','S07','S08','S27','S03','S06','S20','S22','S02','S10','S23','S18','S09','S21') and H==270:
+    elif s in ('S01','TH1','S07','S08','S27','S03','S06','S20','S22','S02','S10','S23','S18','S09','S21') and H==270:
         exchange(-26,147)
         tower(401,39,82,160,1,rng);flag(420,78)
         box(0,200,480,35,navy)
@@ -334,7 +386,7 @@ def backdrop(s):
 def scene(s,t):
     v=Wd==270
     if s in ('S01','TH1','S01b'):
-        if v:board(20,91,230,196)
+        if v:board(20,107,230,218)
         elif s=='S01b':board(93,64,294,137)
         elif s=='S01':board(243,81,203,104)
         if s=='S01b':
@@ -350,11 +402,11 @@ def scene(s,t):
                 for i in range(7):
                     box(128+i*27,213,16,14,cream)
             layers('bg')
-        photo('simons.jpg',42 if v else 40,117 if v else 76,180)
+        photo('simons.jpg',35 if v else 40,130 if v else 76,180)
         if s=='TH1':
             box(232,54,222,151,ink);lock(344,85,Y);txt(344,151,'66%/năm?',34,O,False,209);txt(344,190,'Medallion · trước phí',13);return
         layers('mid')
-        x,y=(125,251) if v else (346,113)
+        x,y=(125,266) if v else (346,113)
         box(x-100,y-23,201,44,B);txt(x,y,'JIM SIMONS',26,O,True,194)
         panel(x-92,y+30,184,42);txt(x,y+44,'MEDALLION FUND',14,Y,True);txt(x,y+61,'Minh họa',8,M)
     elif s=='S02':
@@ -401,11 +453,11 @@ def scene(s,t):
         txt(C,220,'Minh họa',10)
     elif s=='S06':
         for i,z in enumerate(['Bên trong một cây nến','Dấu chân lệnh lớn','Hai cổ phiếu, một sợi dây']):
-            y=(116+i*82) if v else 75+i*54;c=Y if i<=t else E
+            y=(117+i*79) if v else 75+i*54;c=Y if i<=t else E
             panel(19,y-25,Wd-(56 if v else 38),73 if v else 50,c)
             lock(49,y+8 if v else y-3,c);txt(85,y,i+1,13,c)
             if v:
-                words=z.split();txt(160,y-3,' '.join(words[:3]),12,W,False,125);txt(160,y+16,' '.join(words[3:]),12,W,False,125)
+                words=z.split();txt(160,y-4,' '.join(words[:3]),14,W,False,132);txt(160,y+16,' '.join(words[3:]),14,W,False,132)
             else:txt(268,y,z,16,W,False,325)
         if v:box(0,327,270,33,ink);txt(125,337,'Giả thuyết minh họa,',10,M);txt(125,350,'không phải mô hình của Medallion',10,M)
         else:box(0,211,480,24,ink);txt(C,223,'Giả thuyết minh họa, không phải mô hình của Medallion',11,M)
@@ -492,6 +544,7 @@ def scene(s,t):
             man(294+t,194,t%3);man(345+t*9,194,t%3,R)
             for j,z in enumerate(['Đồng liên kết','Tương quan']):box(39+227*j,55,166,31,ink);txt(122+227*j,70,z,16)
             box(239,48,2,151,E)
+            txt(C,217,"[NGHIÊN CỨU]  Gatev, Goetzmann & Rouwenhorst (2006) · Avellaneda & Lee (2010)",10,M)
     elif s=='S17':
         title('S = A − B');mu,sd=a['mu'],a['sd'];rng=random.Random(102)
         for h in (-1,0,1):
@@ -504,13 +557,13 @@ def scene(s,t):
         title('Hai cổ phiếu cùng tăng')
         rows([(f"Bán khống A   {a['a0']:g} → {a['a1']:g}   = {q['pnl_short_a']:g}".replace('-','−'),R),(f"Mua B         {a['b0']:g} → {a['b1']:g}   = +{q['pnl_long_b']:g}",G),(f"Tổng +{q['pnl_pair']:g} (trước chi phí)",Y)],t+1)
     elif s=='S20':
-        x,y=(126,117) if v else (173,85)
+        x,y=(126,119) if v else (173,85)
         panel(x-105,y-34,210,156)
         for i in range(3):
             u=x-67+i*67;line([(u,y),(u,y+36),(x,y+60)],U,4)
             oval(u,y,19,G if t!=i+1 else U,B);txt(u,y,i+1,14,B)
         box(x-29,y+56,58,31,B,M);line([(x,y+80),(x+10,y+62)],O,6);txt(x,y+102,'thị trường chung',13)
-        person(126 if v else 355,350 if v else 225,t)
+        person(126 if v else 355,354 if v else 225,t)
     elif s=='S21':
         for i,z in enumerate(['Gộp dự báo → α','Tương quan → Σ','Tối ưu'][:t+1]):
             panel(21+i*148,57,142,41);txt(92+i*148,77,f'{i+1}  '+z,12,G,False,132)
@@ -546,7 +599,7 @@ def scene(s,t):
             box(204,137,59,67,brick,S);box(209,140,49,61,S,L)
             man(234,201,0,M,True);box(230,158,7,5,sky,ink);box(238,158,6,5,sky,ink);box(198,180,74,33,W,B);box(234,181,1,31,M)
             for i in range(4):box(205,187+i*5,23,1,U)
-            box(107,207,195,11,S,Y);box(150,184,17,23,R,W);box(152,186,3,18,W);box(133,205,49,3,stone);box(191,219,88,16,ink);txt(235,227,'Minh họa',10)
+            box(107,207,195,11,S,Y);box(150,184,17,23,R,W);box(152,186,3,18,W);box(133,205,49,3,stone);box(22,217,153,17,ink);txt(98,225,'Bối cảnh minh họa',11)
         if s!='S25b':photo('buffett.jpg',311,95,118)
     elif s=='S26':
         title('2020 · Berkshire Hathaway')
@@ -618,7 +671,7 @@ index=[]
 sheet=Image.new('RGB',(1920,10*322),B)
 for j,code in enumerate(ids):
     s=code.split('_')[0];Wd,H=(270,480) if '_' in code else (480,270);C=Wd//2
-    tag='[LỊCH SỬ]' if s in 'S01 S01b S02 S03 S04 S05 S25 S25b S26 S27 S28 S29 S30 S31 S32 TH1'.split() else '[NGHIÊN CỨU]' if s in ['S11','S14','S15','S16'] else '[GIẢ ĐỊNH]'
+    tag='[LỊCH SỬ]' if s in 'S01 S01b S02 S03 S04 S05 S25 S25b S26 S27 S28 S29 S30 S31 S32 TH1'.split() else '[NGHIÊN CỨU]' if s in ['S11','S14','S15'] else '[GIẢ ĐỊNH]'
     sources=set();n=counts.get(s,1)
     for t in range(n):
         im=render(s,t).convert('RGB')
