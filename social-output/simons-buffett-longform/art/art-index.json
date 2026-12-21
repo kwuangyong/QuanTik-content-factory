@@ -1,0 +1,545 @@
+[
+  {
+    "code": "S01",
+    "scene": "S01",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [
+      "assets/real/simons.jpg"
+    ],
+    "layers": [
+      "S01_bg.png",
+      "S01_mid.png",
+      "S01_fg.png"
+    ],
+    "license": "chưa xác nhận",
+    "source_record": "assets/real/SOURCES.md"
+  },
+  {
+    "code": "S01b",
+    "scene": "S01b",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 8,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S02",
+    "scene": "S02",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 2,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S03",
+    "scene": "S03",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 6,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S03b",
+    "scene": "S03b",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S04",
+    "scene": "S04",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 10,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [
+      "assets/real/simons.jpg"
+    ],
+    "layers": [],
+    "license": "chưa xác nhận",
+    "source_record": "assets/real/SOURCES.md"
+  },
+  {
+    "code": "S05",
+    "scene": "S05",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S06",
+    "scene": "S06",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 3,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S07",
+    "scene": "S07",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 8,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S08",
+    "scene": "S08",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 12,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S09",
+    "scene": "S09",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 3,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S10",
+    "scene": "S10",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S11",
+    "scene": "S11",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[NGHIÊN CỨU]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S12",
+    "scene": "S12",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 6,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S13",
+    "scene": "S13",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 8,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S14",
+    "scene": "S14",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[NGHIÊN CỨU]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S15",
+    "scene": "S15",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[NGHIÊN CỨU]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S16",
+    "scene": "S16",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 8,
+    "fps": 30,
+    "tag": "[NGHIÊN CỨU]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S17",
+    "scene": "S17",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S18",
+    "scene": "S18",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 3,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S19",
+    "scene": "S19",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 6,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S20",
+    "scene": "S20",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 5,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S21",
+    "scene": "S21",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 3,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S22",
+    "scene": "S22",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S23",
+    "scene": "S23",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S24",
+    "scene": "S24",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 10,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S25",
+    "scene": "S25",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [
+      "assets/real/buffett.jpg"
+    ],
+    "layers": [],
+    "license": "chưa xác nhận",
+    "source_record": "assets/real/SOURCES.md"
+  },
+  {
+    "code": "S26",
+    "scene": "S26",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 8,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S27",
+    "scene": "S27",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S28",
+    "scene": "S28",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": [
+      "S28_bg.png",
+      "S28_mid.png",
+      "S28_fg.png"
+    ]
+  },
+  {
+    "code": "S29",
+    "scene": "S29",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 12,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S30",
+    "scene": "S30",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S31",
+    "scene": "S31",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [
+      "assets/real/buffett.jpg"
+    ],
+    "layers": [],
+    "license": "chưa xác nhận",
+    "source_record": "assets/real/SOURCES.md"
+  },
+  {
+    "code": "S32",
+    "scene": "S32",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S25b",
+    "scene": "S25b",
+    "size": [
+      1920,
+      1080
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "TH1",
+    "scene": "TH1",
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [
+      "assets/real/simons.jpg"
+    ],
+    "layers": [],
+    "license": "chưa xác nhận",
+    "source_record": "assets/real/SOURCES.md"
+  },
+  {
+    "code": "S01_9x16",
+    "scene": "S01",
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 1,
+    "fps": 30,
+    "tag": "[LỊCH SỬ]",
+    "sources": [
+      "assets/real/simons.jpg"
+    ],
+    "layers": [
+      "S01_9x16_bg.png",
+      "S01_9x16_mid.png",
+      "S01_9x16_fg.png"
+    ],
+    "license": "chưa xác nhận",
+    "source_record": "assets/real/SOURCES.md"
+  },
+  {
+    "code": "S06_9x16",
+    "scene": "S06",
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 3,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  },
+  {
+    "code": "S20_9x16",
+    "scene": "S20",
+    "size": [
+      1080,
+      1920
+    ],
+    "frames": 5,
+    "fps": 30,
+    "tag": "[GIẢ ĐỊNH]",
+    "sources": [],
+    "layers": []
+  }
+]
