@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 from math import sin,cos,pi,exp
 from functools import lru_cache
 from fontTools.ttLib import TTFont
-from pixel_host import PixelHost
+
 import json, random, tempfile, subprocess, sys, runpy, os, contextlib, io
 
 root=Path(__file__).resolve().parents[1]
@@ -12,7 +12,7 @@ ep=root/'episodes/simons-buffett-longform'
 out=root.parents[2]/'social-output'/ep.name/'art'
 out.mkdir(parents=True,exist_ok=True)
 assets=root/'brand/assets'
-host=PixelHost(root/'episodes/02-testable-hypothesis/host-pixel-sprites.png')
+sheet_src=Image.open(root/'episodes/02-testable-hypothesis/host-pixel-sprites.png')
 q=json.loads((ep/'examples_out.json').read_text())
 with tempfile.TemporaryDirectory() as tmp,contextlib.chdir(tmp),contextlib.redirect_stdout(io.StringIO()):
     a=runpy.run_path(str(ep/'examples.py'))
@@ -80,11 +80,16 @@ def board(x,y,w,h):
     frame(x,y,w,h);box(x,y,w,h,E)
     for i,s in enumerate(['Σ  x + y    α','P(x)   λ · t','a² + b² = c²','E(X)   σ   β']):
         txt(x+w/2,y+17+i*(h-30)/4,s,13,U,True,w-8)
-def person(x,y,t,tilt=False):
-    p=host.frames['idle',t==2,0][0]
-    p=p.resize((round(108*p.width/p.height),108),Image.Resampling.NEAREST)
-    if tilt:p=p.rotate(-6,expand=True)
-    canvas.paste(p,(x-p.width//2,y-p.height),p)
+# Composite the unmodified idle cell once at delivery resolution.
+idle=sheet_src.convert('RGBA').crop((0,0,sheet_src.width//2,sheet_src.height//2))
+idle=idle.crop(idle.getchannel('A').point(lambda a: 255 if a>150 else 0).getbbox())
+def person(x,y,t):
+    global sprite
+    h=idle.height if Wd==480 else 392
+    pose=idle if h==idle.height else idle.resize((round(idle.width*h/idle.height),h),Image.Resampling.NEAREST)
+    draw.ellipse((x-28,y-3,x+26,y+3),ink)
+    sprite=(pose,(4*x-pose.width//2,4*y-h))
+
 def arrow(x,y,c=G):
     box(x-20,y-2,32,5,c);poly([(x+9,y-10),(x+21,y),(x+9,y+10)],c)
 def coin(x,y):
@@ -128,13 +133,29 @@ def tower(x,y,w,depth,kind,rng):
     box(x,y,w,h,face);box(x+w*2//3,y,w//3+1,h,side)
     box(x,y,w,2,lit)
     box(x+3,y-5,w//2,5,side);box(x+4,y-5,w//2,1,face)
+    # Rooftop water tanks on the taller brick buildings.
+    if w>=27 and kind in (1,3) and y>70:
+        for dx in (6,15):box(x+dx,y-11,2,10,ink)
+        box(x+4,y-20,15,13,S,ink)
+        for dx in (6,8,10,12):box(x+dx,y-19,1,10,L)
+        for v in (y-17,y-11):box(x+4,v,15,1,ink)
+        poly([(x+2,y-20),(x+11,y-26),(x+20,y-20)],navy)
     if depth and rng.randrange(3)==0:
         box(x+w//2,y-19,1,17,ink);box(x+w//2,y-20,2,2,R)
     for j in range(y+5,min(H,y+depth),7):
         for u in range(x+3,x+w-2,5):
             box(u,j,3,4,rng.choice([glass,glass,lit]) if u<x+w*2//3 else navy)
             box(u,j,3,1,side)
+            if u<x+w*2//3 and kind:
+                box(u,j+1,1,2,W);box(u,j+4,4,1,side)
         if kind==1:box(x,j+5,w,1,W)
+    if w>50:
+        for v in range(y+19,y+depth-12,21):
+            box(x+17,v,28,2,ink)
+            for u in range(x+17,x+46,4):box(u,v-5,1,6,ink)
+            box(x+17,v-6,28,1,ink)
+            line([(x+20,v),(x+40,v+19)],ink,2)
+            line([(x+23,v),(x+43,v+19)],cream)
 
 def skyline(rng,h):
     box(0,0,Wd,H,sky)
@@ -182,27 +203,47 @@ def exchange(x,w):
         u=x+w//2+(i-3)*8;v=61+abs(i-3)*4
         oval(u,v,2,cream);box(u-2,v+3,5,79-v,cream)
     box(x-4,86,w+8,12,cream)
+    for j in range(x, x+w,4):box(j,86,2,3,S)
+    box(x,95,w,2,S)
+    for i in range(5):
+        u=x+17+i*((w-18)//5)
+        box(u,104,13,78,S)
+        for v in range(111,181,17):
+            box(u+1,v,10,15,ink)
+            box(u+2,v+1,4,12,teal);box(u+7,v+1,3,12,navy)
+            box(u+2,v+3,8,1,cream)
+            box(u+1,v+14,11,1,L)
     for i in range(6):
         u=x+5+i*((w-18)//5)
         box(u,99,11,88,cream);box(u+8,98,4,90,L)
-        for j in (2,5):box(u+j,105,1,72,W)
+        for j in (2,5):
+            box(u+j,105,1,72,W);box(u+j+1,105,1,72,L)
+        for z in (u,u+10):oval(z,102,3,S);oval(z,101,2,cream)
         for v in [98,102,179,184]:box(u-2,v,16,3,W)
     for i in range(3):box(x-i*3,188+i*4,w+i*6,3,cream)
     flag(x+5,106);flag(x+w-45,106)
 
 def taxi(x,y):
+    draw.ellipse((x-3,y-2,x+72,y+6),ink)
     box(x+3,y-9,65,11,O,ink);box(x,y-6,71,6,Y,ink)
     poly([(x+9,y-10),(x+20,y-21),(x+46,y-21),(x+56,y-10)],Y)
     for i in range(2):box(x+20+i*15,y-19,13,8,navy,W)
     box(x+26,y-25,13,4,W,ink);box(x+61,y-7,7,3,W)
     for i in range(10):box(x+25+i*2,y-7+i%2*2,2,2,B)
-    for i in (14,54):oval(x+i,y,6,ink);oval(x+i,y,3,M)
+    for i in (14,54):
+        oval(x+i,y,6,B);oval(x+i,y,4,stone);oval(x+i,y,3,W);oval(x+i,y,2,ink)
+    for i in (21,36):
+        line([(x+i,y-12),(x+i+6,y-18)],sky,2)
+        box(x+i,y-9,4,1,ink)
+    box(x+2,y-6,4,3,R);box(x+68,y-2,4,2,W)
 
 def foliage(x,y,r,rng):
     for j in range(36):
         u=x+rng.randint(-r,r);v=y+rng.randint(-r//2,r//2)
         oval(u,v,7,U);oval(u-1,v-3,6,G if j%3 else Y)
         box(u-3,v-7,4,2,cream)
+        for dx,dy in [(-6,-4),(-2,-8),(1,-6),(4,-3)]:
+            box(u+dx,v+dy,2,1,W);box(u+dx+1,v+dy+4,2,1,U)
 def park(rng):
     box(0,142,Wd,80,U);box(0,163,Wd,57,G)
     for i in range(17):foliage(i*32,150,13,rng)
@@ -245,6 +286,9 @@ def bridge(rng):
         box(x-19,79,40,9,cream,S);box(x-20,96,42,8,L,S)
         box(x-1,56,2,23,ink);box(x,56,17,9,brick);box(x,59,17,2,W)
     box(0,177,Wd,10,ink)
+    for x in range(0,Wd,12):
+        line([(x,177),(x+6,185),(x+12,177)],cream)
+        box(x,178,1,9,stone)
 
 def backdrop(s):
     rng=random.Random(s)
@@ -368,8 +412,7 @@ def scene(s,t):
     elif s=='S07':
         title('Hai cây nến giống hệt nhau?');
         for x in (106,374):box(x-2,90,5,109,G);box(x-21,110,43,64,G,ink);box(x+12,111,9,62,U);box(x-18,112,3,60,W)
-        person(239,210,t);oval(238,88,13,ink);txt(238,88,'?',18,Y)
-        line([(249,150),(262,158),(259+t%3,126)],M,8);oval(259+t%3,126,5,L,B)
+        person(239,226,t);oval(279,92-t%3,13,ink);txt(279,92-t%3,'?',18,Y)
     elif s=='S08':
 
         if t<6:
@@ -467,7 +510,7 @@ def scene(s,t):
             u=x-67+i*67;line([(u,y),(u,y+36),(x,y+60)],U,4)
             oval(u,y,19,G if t!=i+1 else U,B);txt(u,y,i+1,14,B)
         box(x-29,y+56,58,31,B,M);line([(x,y+80),(x+10,y+62)],O,6);txt(x,y+102,'thị trường chung',13)
-        person(126 if v else 366,351 if v else 210,t,True)
+        person(126 if v else 355,350 if v else 225,t)
     elif s=='S21':
         for i,z in enumerate(['Gộp dự báo → α','Tương quan → Σ','Tối ưu'][:t+1]):
             panel(21+i*148,57,142,41);txt(92+i*148,77,f'{i+1}  '+z,12,G,False,132)
@@ -548,7 +591,8 @@ def scene(s,t):
     elif s=='S32':txt(C,126,'Lợi thế của bạn là gì?',28)
 
 def render(s,t):
-    global canvas,draw,texts,pieces
+    global canvas,draw,texts,pieces,sprite
+    sprite=None
     canvas=Image.new('RGBA',(Wd,H),B);draw=ImageDraw.Draw(canvas);texts=[];pieces=[]
     if s!='S32':
         backdrop(s)
@@ -562,6 +606,7 @@ def render(s,t):
     if pieces:
         layers('fg');return Image.alpha_composite(Image.alpha_composite(*pieces[:2]),pieces[2])
     im=canvas.resize((Wd*4,H*4),Image.Resampling.NEAREST);overlay(im)
+    if sprite:im.alpha_composite(*sprite)
     return im
 
 logo=Image.open(assets/'logo.jpg').resize((21,21),Image.Resampling.NEAREST)
@@ -585,7 +630,7 @@ for j,code in enumerate(ids):
     row=dict(code=code,scene=s,size=im.size,frames=n,fps=30,tag=tag,sources=['assets/real/'+p for p in sources],layers=[code+'_'+p+'.png' for p in ['bg','mid','fg']] if pieces else [])
     if sources:row.update(license='chưa xác nhận',source_record='assets/real/SOURCES.md')
     index.append(row)
-    im.thumbnail((474,278));x=j%4*480;y=j//4*322
+    im.thumbnail((474,278),Image.Resampling.NEAREST);x=j%4*480;y=j//4*322
     sheet.paste(im,(x+(480-im.width)//2,y+33));ImageDraw.Draw(sheet).text((x+8,y+3),code,O,font(1,20))
 sheet.save(out/'contact-sheet.png')
 (out/'art-index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2))
