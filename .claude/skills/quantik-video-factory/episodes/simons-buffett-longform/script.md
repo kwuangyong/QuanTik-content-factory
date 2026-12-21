@@ -20,20 +20,29 @@ Video ngang hoặc dọc, 10–12 phút, giọng phim tài liệu điều tra. N
 
 **HÌNH:** Màn tối. Một bảng đen pixel hiện dần, phấn tự viết các ký hiệu toán. Một ông già pixel râu bạc, tay cầm điếu thuốc, quay lưng về phía người xem. Nền là ánh đèn của một tòa văn phòng thấp, giữa rừng cây Long Island.
 
-**LỜI ĐỌC:**
-> Đây là Jim Simons, một nhà toán học. Ông đứng sau một quỹ đầu tư có thành tích tốt đến mức người ta thường đặt tên ông cạnh Warren Buffett.
+**LỜI ĐỌC** (giữ nguyên văn theo chủ kênh):
+> Đây là một trong số rất ít những người đàn ông trên Phố Wall có thành tích đầu tư dài hạn vượt qua cả Warren Buffett.
 >
-> Theo nhà báo Gregory Zuckerman thuật lại trong cuốn *The Man Who Solved the Market*, quỹ Medallion giai đoạn 1988 đến 2018 đạt trung bình khoảng 66% mỗi năm trước phí, và khoảng 39% mỗi năm sau phí.
+> Tên ông là Jim Simons.
 >
-> Nhưng hãy cẩn thận với hai con số này. Thứ nhất, đó là mức trung bình qua từng năm, không phải tốc độ lãi kép. Nếu một năm bạn lãi 100% rồi năm sau lỗ 50%, trung bình cộng là 25%, nhưng tài khoản của bạn đứng yên. Thứ hai, phí của Medallion rất cao và không cố định suốt ba mươi năm, nên bạn không thể lấy 66 trừ phí là ra 39.
+> Một nhà toán học, một giáo sư đại học và cũng là người đứng sau một trong những quỹ đầu tư bí ẩn nhất lịch sử tài chính.
 >
-> Và quan trọng hơn: nếu bạn muốn biết hôm qua quỹ đã mua gì, vì sao mua, lúc nào bán, thì một con số lợi nhuận chẳng trả lời được câu nào.
+> Trong giai đoạn từ năm 1988 đến 2018, Medallion Fund đạt mức lợi nhuận trung bình lên tới 66% mỗi năm trước phí và khoảng 39% sau phí.
 >
-> Tôi sẽ thử đi tìm câu trả lời. Còn Buffett, tôi sẽ quay lại với ông ở cuối video.
+> Nhưng điều khiến tôi tò mò nhất là cách ông kiếm ra số tiền này.
+>
+> Bởi vì cho đến tận ngày hôm nay, gần như không ai bên ngoài Renaissance Technologies biết chính xác những thuật toán đang vận hành bên trong Medallion.
+>
+> Vậy điều gì sẽ xảy ra nếu chúng ta thử tái dựng một phần cách hoạt động của quỹ đầu tư này?
+>
+> Dựa trên những tài liệu lịch sử, các nghiên cứu khoa học về thị trường tài chính, dữ liệu sổ lệnh và những mô hình toán học...
+>
+> Trong video ngày hôm nay, tôi sẽ cùng các bạn xây dựng ba giả thuyết về cách Jim Simons và đội ngũ của mình có thể đã khai thác những quy luật ẩn bên trong thị trường.
 
 **MÀN HÌNH:**
 - `Medallion 1988–2018 · ~66%/năm trước phí · ~39%/năm sau phí` kèm nhãn `[LỊCH SỬ] Zuckerman (2019)`
-- `+100% rồi −50%: trung bình cộng = 25%, tài sản cuối = ban đầu` kèm nhãn `[GIẢ ĐỊNH]`
+- Chữ nhỏ dưới con số: `Trung bình theo từng năm, không phải lãi kép · Nguồn: Zuckerman (2019)`
+- Ở câu "dữ liệu sổ lệnh": hiện nhãn `Sổ lệnh minh họa`, không dùng hình sổ lệnh thật của mã nào
 
 ---
 
@@ -42,6 +51,8 @@ Video ngang hoặc dọc, 10–12 phút, giọng phim tài liệu điều tra. N
 **HÌNH:** Dòng thời gian pixel chạy ngang: một lớp học toán, một căn phòng giải mã mật, giảng đường Stony Brook, rồi tòa nhà Renaissance. Các mốc 1982 và 1988 sáng lên. Tiếp theo là một két sắt khóa kín, có ba ổ khóa đánh số 1, 2, 3.
 
 **LỜI ĐỌC:**
+> Nhưng trước khi đi tiếp, có hai điều về con số 66% mà bạn cần biết. Đó là mức trung bình qua từng năm, không phải tốc độ lãi kép. Nếu một năm bạn lãi 100% rồi năm sau lỗ 50%, trung bình cộng là 25%, nhưng tài khoản của bạn đứng yên. Và phí của Medallion rất cao, lại thay đổi qua ba mươi năm, nên bạn không thể lấy 66 trừ phí là ra 39.
+>
 > Trước khi bước vào tài chính, Simons từng làm giải mã cho một viện nghiên cứu phục vụ quốc phòng Mỹ, rồi làm trưởng khoa toán ở Đại học Stony Brook. Tên ông gắn với một công trình hình học viết cùng Shiing-Shen Chern, ngày nay được dùng cả trong vật lý lý thuyết.
 >
 > Năm 1982, ông đặt tên công ty là Renaissance Technologies. Năm 1988, quỹ Medallion ra đời.
@@ -51,6 +62,7 @@ Video ngang hoặc dọc, 10–12 phút, giọng phim tài liệu điều tra. N
 > Vì vậy, tôi phải nói thẳng ngay từ đầu. Ba cơ chế bạn sắp xem là ba giả thuyết về cách một quỹ định lượng có thể kiếm tiền. Chúng lấy từ các nghiên cứu được công bố công khai, phần lớn ra đời sau năm 1988. Không có bằng chứng nào cho thấy Medallion dùng đúng những mô hình này. Tôi dùng chúng để hiểu loại tư duy đó, không phải để tiết lộ bí mật của ai.
 
 **MÀN HÌNH:**
+- `+100% rồi −50%: trung bình cộng = 25%, tài sản cuối = ban đầu` kèm nhãn `[GIẢ ĐỊNH]`
 - `1982 Renaissance Technologies · 1988 Medallion` kèm nhãn `[LỊCH SỬ]`
 - Ba ổ khóa: `① Bên trong một cây nến` · `② Dấu chân lệnh lớn` · `③ Hai cổ phiếu, một sợi dây`
 - Dòng chữ nhỏ: `Giả thuyết minh họa, không phải mô hình của Medallion`
@@ -250,6 +262,7 @@ Mạng của phiên soạn kịch bản chặn arxiv.org, Wikipedia, ted.com, SS
 | # | Nội dung trong kịch bản | Nguồn | Tình trạng |
 | --- | --- | --- | --- |
 | 1 | Medallion 1988–2018: ~66%/năm trước phí, ~39%/năm sau phí | Gregory Zuckerman, *The Man Who Solved the Market* (Portfolio, 2019). Bradford Cornell, "Medallion Fund: The Ultimate Counterexample?" (SSRN, 2020) phân tích lại bộ số này | Số khá chắc. **Chưa xác minh:** đây là trung bình cộng hay trung bình nhân. Kịch bản đã viết theo hướng an toàn: "mức trung bình qua từng năm, không phải tốc độ lãi kép" |
+| 1b | Câu mở "một trong số rất ít … thành tích đầu tư dài hạn vượt qua cả Warren Buffett" | So sánh Medallion (Zuckerman 2019) với tăng trưởng giá trị thị trường cổ phiếu Berkshire (thư cổ đông) | Chủ kênh yêu cầu giữ nguyên văn. Câu này đúng nếu so riêng tỷ suất trung bình năm, nhưng hai con số khác kỳ đo, quy mô và cách tính phí. Đoạn kết đã nói rõ điều này. Cụm "rất ít" chưa có danh sách đối chiếu, nhưng đây là một nhận định nên rủi ro thấp |
 | 2 | Phí cao và thay đổi theo thời gian | Zuckerman (2019) | Mức thường được nhắc là 5% phí quản lý cộng 44% phí thành công trong giai đoạn sau. **Chưa xác minh** năm áp dụng, nên kịch bản không đọc con số |
 | 3 | Simons làm giải mã cho viện nghiên cứu quốc phòng (IDA), trưởng khoa toán Stony Brook, công trình Chern–Simons | Zuckerman (2019); Stony Brook University | Khá chắc |
 | 4 | Renaissance Technologies đặt tên năm 1982, Medallion ra đời năm 1988 | Zuckerman (2019) | Khá chắc. Công ty tiền thân là Monemetrics (1978) |
