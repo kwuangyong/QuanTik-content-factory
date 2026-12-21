@@ -1,8 +1,0 @@
-# Tôi tạo ra một thị trường mà ai cũng thông minh
-Nếu nhìn giá là biết hết, ai còn trả tiền để tìm tin?
-
-Fama (Đại học Chicago, Mỹ) tổng hợp các kiểm định theo tập thông tin, Journal of Finance, 1970, https://doi.org/10.2307/2325486. Grossman và Stiglitz xét động cơ mua tin khi giá tiết lộ thông tin, American Economic Review, 1980, https://www.jstor.org/stable/1805228. Tại Santa Fe Institute (Mỹ), thị trường nhân tạo cho phép nghiên cứu tương tác giữa những người học thích nghi, Arthur và cộng sự, 1997, Asset Pricing Under Endogenous Expectations in an Artificial Stock Market, The Economy as an Evolving Complex System II.
-
-Mô hình đồ chơi lấy cảm hứng từ nghịch lý. λ là tỷ lệ người trả phí c để biết giá trị θ. Giá công khai P = θ + (1−λ)ε, ε đều từ −8 tới 8 do khách vãng lai. Ai nhìn bảng chịu sai số tuyệt đối, ai đi biển chịu phí. Lợi thế gộp kỳ vọng là sai số tránh được, 4(1−λ) xu, không phải lãi đầu tư. Với λ = 1/2, lợi thế là 2 xu, trừ 1,6 còn 0,4. Hòa phí tại λ = 0,6. Mỗi vòng một mẫu ngẫu nhiên đổi theo chênh lệch, dừng đổi khi hòa. Chi phí tính O(NT). Tham số giả định, chưa ước lượng. D4 cộng cú sốc tạm thời có chủ đích, không dùng để ước lượng lợi thế.
-
-Giá hiệu quả theo một tập tin vẫn có thể lệch giá trị. Người thông minh vẫn phải trả phí. Điểm giao phụ thuộc luật đặt trước. Đây không phải nghiệm cân bằng gốc hay kiểm định EMH. Thực tế tín hiệu có sai số, chi phí khác nhau và giao dịch tác động giá. Khi nghiên cứu tín hiệu trước bước xếp hạng trong Quét toàn sàn, so sánh ngoài mẫu sau phí, chỉ dùng dữ kiện đã có lúc ra quyết định và giữ cả mã rời sàn. Thử thay biên nhiễu và phí để kiểm tra độ nhạy.
