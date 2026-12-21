@@ -240,10 +240,10 @@ def main():
                     "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(final)], check=True)
     silent.unlink()
     (OUT / "timing.json").write_text(json.dumps(
-        dict(engine=engine, total=round(total, 2),
+        dict(engine=engine, voice=__import__("vieneu_voice").VOICE if engine == "vieneu" else None, total=round(total, 2),
              segments=[dict(i=s["i"], scene=s["scene"], start=round(s["start"], 2), dur=round(s["dur"], 2)) for s in segs]),
         ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{final}  {total / 60:.0f}:{total % 60:04.1f}  giọng: {engine}")
+    print(f"{final}  {int(total // 60)}:{total % 60:04.1f}  giọng: {engine}")
 
 
 if __name__ == "__main__":

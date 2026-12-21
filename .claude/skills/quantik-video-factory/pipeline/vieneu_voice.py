@@ -1,13 +1,14 @@
 """Local VieNeu-TTS narration shared by the two video pipelines."""
+import os
 import subprocess
 import tempfile
 from functools import lru_cache
 from pathlib import Path
 
 
-VOICE = "Hải Đăng"
+VOICE = os.environ.get("QT_VIENEU_VOICE", "Hải Đăng")  # đổi giọng: QT_VIENEU_VOICE="Xuân Vĩnh"
 DEFAULT_VOICE = "male"
-LABEL = f"VieNeu-TTS · {VOICE} (nam miền Bắc)"
+LABEL = f"VieNeu-TTS · {VOICE}"
 
 
 @lru_cache(maxsize=1)
