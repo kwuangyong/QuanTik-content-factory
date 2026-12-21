@@ -37,6 +37,8 @@ Dán vào Codex: **"Đọc và làm theo `.claude/skills/quantik-video-factory/e
 
 ## 2. Ảnh thật cần chủ kênh cung cấp, nếu thiếu thì DỪNG VÀ HỎI
 
+> **Đã chốt 2026-12-21: không dùng ảnh thật trong tập này.** Chủ kênh chọn bản minh họa. Dùng S01b thay S01, thẻ chữ pixel thay R2, và nhân vật pixel cho Buffett. TH1 dùng S01b. Không dừng lại để hỏi R1–R4 nữa. Mọi nhân vật pixel đại diện người thật đều phải có nhãn "Minh họa".
+
 Codex **không tự tải** ảnh thật từ mạng, và **không tự vẽ một logo giả** mô phỏng logo thật. Trước khi làm các mục R1–R4, kiểm tra thư mục `episodes/simons-buffett-longform/assets/real/`.
 
 | Mã | Cần gì | Dùng ở | Nếu thiếu |
