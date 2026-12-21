@@ -48,7 +48,8 @@ def overlay(im):
             pen.text((left,y*4+size*.34),z,font=f,anchor='ls',fill=c)
             left+=f.getlength(z)
 def panel(x,y,w,h,col=E):
-    box(x+3,y+4,w,h,B);box(x,y,w,h,D,col);box(x+1,y+1,w-2,2,K)
+    box(x+3,y+4,w,h,ink);box(x,y,w,h,ink,cream);box(x+1,y+1,w-2,2,teal)
+    box(x+2,y+3,2,h-6,navy);box(x+3,y+h-4,w-6,2,B)
     for i in (x+4,x+w-6):
         for j in (y+5,y+h-6):box(i,j,2,2,col)
 def frame(x,y,w,h):
@@ -65,9 +66,9 @@ def man(x,y,t=0,col=G,old=False):
     for j in [-1,1]:
         u=x+j*(4+t);line([(x+j*4,y-16),(u,y-3),(u+3,y-3)],B,6)
         box(u-2,y-4,8,3,M)
-    box(x-9,y-34,19,20,col,B);box(x-6,y-33,3,17,K);box(x+6,y-29,6,11,L,B)
-    box(x-9,y-49,19,17,L,B);box(x-10,y-52,19,7,W if old else B)
-    box(x-10,y-48,5,11,M if old else B);box(x+4,y-43,2,3,B)
+    box(x-9,y-34,19,20,col,B);box(x-8,y-33,4,18,navy);box(x-3,y-33,6,3,W);box(x-6,y-33,3,17,K);box(x+6,y-29,6,11,L,B)
+    draw.ellipse((x-14,y-2,x+14,y+1),ink);box(x-9,y-49,19,17,L,B);box(x-10,y-52,19,7,W if old else B)
+    box(x-10,y-48,5,11,M if old else B);box(x-8,y-51,13,2,stone);box(x-6,y-44,3,6,O);box(x+4,y-43,2,3,B)
     if old:box(x-3,y-37,12,6,W)
 def tree(x,y,h):
     box(x-4,y-h,8,h,S)
@@ -75,13 +76,8 @@ def tree(x,y,h):
         v=y-h-12+i*13;r=16+i*5
         poly([(x,v-15),(x-r,v+16),(x+r,v+16)],U if i==0 else E)
         poly([(x,v-15),(x,v+16),(x+r,v+16)],K)
-def floor(y):
-    box(0,y,Wd,H-y,K);box(0,y,Wd,3,U)
-    for j in range(y+8,H,12):
-        box(0,j,Wd,1,D)
-        for x in range(j%79,Wd,79):box(x,j-11,1,11,D)
 def board(x,y,w,h):
-    frame(x,y,w,h);box(x,y,w,h,K)
+    frame(x,y,w,h);box(x,y,w,h,E)
     for i,s in enumerate(['Σ  x + y    α','P(x)   λ · t','a² + b² = c²','E(X)   σ   β']):
         txt(x+w/2,y+17+i*(h-30)/4,s,13,U,True,w-8)
 def person(x,y,t,tilt=False):
@@ -98,7 +94,10 @@ def chest(x,y):
     for i in [-34,29]:box(x+i,y-26,6,54,Y)
     txt(x,y,'FLOAT',14,Y,True,55)
 def fmt(v,k=2):return f'{v:.{k}f}'.replace('.',',').replace('-','−')
-def title(s):txt(C,59,s,17,W,False,432)
+def title(s):
+    w=min(430,len(s)*11+26)
+    box(C-w//2,44,w,30,ink);box(C-w//2,44,4,30,O)
+    txt(C,59,s,16,W,False,w-12)
 def rows(items,t=3):
     for i,(s,c) in enumerate(items[:t]):
         y=87+i*48;panel(54,y,372,40);box(54,y,4,40,c);txt(C,y+19,s,16,c,True,350)
@@ -107,20 +106,209 @@ def layers(name):
     p=canvas.resize((Wd*4,H*4),Image.Resampling.NEAREST);overlay(p)
     p.save(out/f'{code}_{name}.png')
     pieces.append(p);canvas=Image.new('RGBA',(Wd,H));draw=ImageDraw.Draw(canvas);texts=[]
+# Daylight tiles: Lower Manhattan, East River, the park and the exchange.
+ink='#18344b'
+sea='#52afd0'
+sky='#90d8ec'
+cream='#ffe6b5'
+stone='#ad8974'
+brick='#bc6549'
+navy='#285676'
+teal='#387f95'
+sun='#ffcf72'
+def cloud(x,y,k):
+    for i,r in enumerate([3,6,9,5,4]):
+        oval(x+i*6*k,y-r*k//2,r*k,W)
+    box(x-4*k,y,34*k,5*k,sky)
+    for dx in [-9,8,21]:box(x+dx*k,y+3*k,10*k,k,W)
+
+def tower(x,y,w,depth,kind,rng):
+    face,side,glass,lit=[(M,sea,W,sky),(cream,stone,teal,Y),(teal,navy,sky,W),(brick,S,L,cream)][kind]
+    h=H-y
+    box(x,y,w,h,face);box(x+w*2//3,y,w//3+1,h,side)
+    box(x,y,w,2,lit)
+    box(x+3,y-5,w//2,5,side);box(x+4,y-5,w//2,1,face)
+    if depth and rng.randrange(3)==0:
+        box(x+w//2,y-19,1,17,ink);box(x+w//2,y-20,2,2,R)
+    for j in range(y+5,min(H,y+depth),7):
+        for u in range(x+3,x+w-2,5):
+            box(u,j,3,4,rng.choice([glass,glass,lit]) if u<x+w*2//3 else navy)
+            box(u,j,3,1,side)
+        if kind==1:box(x,j+5,w,1,W)
+
+def skyline(rng,h):
+    box(0,0,Wd,H,sky)
+    oval(Wd-99,88,32,cream);oval(Wd-99,88,27,W)
+    for i in range(8):cloud(rng.randint(-30,Wd),rng.randint(33,105),rng.choice([1,2]))
+    for i in range(6):
+        x=rng.randrange(25,Wd-10);y=rng.randint(43,104)
+        line([(x-4,y),(x,y+2),(x+3,y-1)],navy)
+    for dep in range(2):
+        x=-9
+        while x<Wd:
+            w=rng.randint(16,36)
+            tower(x,h-rng.randint(32,90) + dep*23,w,102,0 if not dep else rng.choice([1,2,3]),rng)
+            x+=w+2
+    x=Wd-67
+    for i,w in enumerate([42,32,22,13,6]):
+        y=h-66-i*16
+        box(x-w//2,y,w,66 if not i else 17,cream)
+        box(x,y,w//2,66 if not i else 17,stone)
+        for u in range(x-w//2+2,x+w//2,4):box(u,y+3,2,57 if not i else 12,navy)
+        box(x-w//2,y,w,2,W)
+    box(x,h-151,2,21,ink)
+    box(0,h,Wd,H-h,sea)
+    for _ in range(280):
+        box(rng.randrange(Wd),rng.randrange(h,H),rng.randrange(2,23),1,rng.choice([sky,W,teal]))
+    for x in [38,Wd-140]:
+        box(x,h+14,38,4,ink);box(x+6,h+7,24,7,W);box(x+10,h+3,12,4,O)
+        for i in range(5):box(x+9+i*4,h+9,2,2,navy)
+
+def flag(x,y):
+    line([(x,y+30),(x+32,y-5)],ink,2);oval(x+32,y-5,2,Y)
+    for j in range(13):
+        for u in range(39):
+            box(x+32-u,y-3+j*2+u//6+round(2*sin(u/6)),1,2,brick if j%2==0 else W)
+    box(x+15,y-3,18,14,navy)
+    for i in range(4):
+        for j in range(3):box(x+17+i*4,y+j*4,1,1,W)
+
+def exchange(x,w):
+    box(x,83,w,118,stone)
+    poly([(x-6,86),(x+w//2,45),(x+w+6,86)],ink)
+    poly([(x-5,84),(x+w//2,46),(x+w+5,84)],cream)
+    poly([(x+8,80),(x+w//2,55),(x+w-8,80)],stone)
+    for i in range(7):
+        u=x+w//2+(i-3)*8;v=61+abs(i-3)*4
+        oval(u,v,2,cream);box(u-2,v+3,5,79-v,cream)
+    box(x-4,86,w+8,12,cream)
+    for i in range(6):
+        u=x+5+i*((w-18)//5)
+        box(u,99,11,88,cream);box(u+8,98,4,90,L)
+        for j in (2,5):box(u+j,105,1,72,W)
+        for v in [98,102,179,184]:box(u-2,v,16,3,W)
+    for i in range(3):box(x-i*3,188+i*4,w+i*6,3,cream)
+    flag(x+5,106);flag(x+w-45,106)
+
+def taxi(x,y):
+    box(x+3,y-9,65,11,O,ink);box(x,y-6,71,6,Y,ink)
+    poly([(x+9,y-10),(x+20,y-21),(x+46,y-21),(x+56,y-10)],Y)
+    for i in range(2):box(x+20+i*15,y-19,13,8,navy,W)
+    box(x+26,y-25,13,4,W,ink);box(x+61,y-7,7,3,W)
+    for i in range(10):box(x+25+i*2,y-7+i%2*2,2,2,B)
+    for i in (14,54):oval(x+i,y,6,ink);oval(x+i,y,3,M)
+
+def foliage(x,y,r,rng):
+    for j in range(36):
+        u=x+rng.randint(-r,r);v=y+rng.randint(-r//2,r//2)
+        oval(u,v,7,U);oval(u-1,v-3,6,G if j%3 else Y)
+        box(u-3,v-7,4,2,cream)
+def park(rng):
+    box(0,142,Wd,80,U);box(0,163,Wd,57,G)
+    for i in range(17):foliage(i*32,150,13,rng)
+    for x in (8,228,461):
+        box(x,89,11,103,S);box(x,105,3,80,L)
+        for i in [-1,1]:line([(x+4,128),(x+33*i,88)],S,5)
+        foliage(x,83,40,rng)
+    box(0,188,480,24,cream)
+    for i in range(240):box(rng.randrange(480),rng.randrange(189,211),rng.randrange(1,7),1,L)
+    for x in [27,382]:
+        for j in range(4):box(x,163+j*5,40,4,S);box(x,163+j*5,40,1,O)
+        for u in [x+4,x+34]:box(u,182,3,9,ink)
+    for i in range(27):oval(rng.randrange(480),rng.randrange(201,211),2,rng.choice([Y,W,R]))
+
+def office(rng):
+    for x in range(0,480,80):
+        box(x,31,6,150,ink);box(x+1,31,2,150,cream)
+        for j in range(5):line([(x+10+j*3,115),(x+40+j*3,46)],W)
+    box(0,85,480,5,navy);box(0,169,480,38,S)
+    for i in range(12):box(i*40+2,174,36,28,brick,L)
+    for i in range(8):box(0,33+i*3,480,2,stone)
+    box(0,199,480,36,S);box(0,200,480,4,Y)
+    for _ in range(80):box(rng.randrange(480),rng.randrange(205,236),rng.randrange(5,32),1,stone)
+    for x in [23,448]:
+        for j in range(11):
+            u=x+rng.randrange(-22,23);v=rng.randrange(120,180)
+            line([(x,186),(u,v)],U,2);oval(u,v,5,U);oval(u-2,v-3,3,G)
+        box(x-11,177,23,25,brick,ink);box(x-13,174,27,6,L,S)
+
+def bridge(rng):
+    for x in [56,409]:
+        for i in (-1,1):
+            for k in range(0,181,6):
+                y=int(88+75*(1-(1-k/180)**2))
+                box(x+i*k,y,1,177-y,navy)
+                line([(x+i*k,y),(x+i*(k+6),int(88+75*(1-(1-(k+6)/180)**2)))],ink,2)
+        for u in (x-18,x+9):
+            box(u,80,11,130,stone,ink);box(u+1,82,4,127,cream)
+            for y in range(84,209,7):box(u+1,y,9,1,S)
+        box(x-19,79,40,9,cream,S);box(x-20,96,42,8,L,S)
+        box(x-1,56,2,23,ink);box(x,56,17,9,brick);box(x,59,17,2,W)
+    box(0,177,Wd,10,ink)
+
+def backdrop(s):
+    rng=random.Random(s)
+    skyline(rng,198 if H==270 else 315)
+    if s in ('S16','S19','S28'):park(rng)
+    elif s in ('S25','S25b','S31','S01b'):office(rng)
+    elif s=='S13':bridge(rng)
+    elif s in ('S01','TH1','S04','S07','S08','S27','S03','S06','S20','S22','S02','S10','S23','S18','S09','S21') and H==270:
+        exchange(-26,147)
+        tower(401,39,82,160,1,rng);flag(420,78)
+        box(0,200,480,35,navy)
+        for i in range(15):box(i*36,222,18,2,cream)
+        taxi(394,218)
+        if s in ('S07','S20','S22'):
+            box(21,105,4,95,ink);box(6,105,63,14,U,W);txt(37,112,'WALL ST',8,W,False,58)
+    elif s=='S05':
+        box(0,36,480,200,navy)
+        for i in range(20):box(i*25,37,4,149,teal)
+        for x in (36,444):
+            for j in range(6):oval(x,60+j*24,6,Y,W)
+    elif s=='S30':
+        for i in range(110):
+            u=rng.randint(0,480);v=rng.randint(38,202);line([(u,v),(u-5,v+12)],W)
+    elif s=='S26':
+        box(0,186,480,48,navy)
+        for x in range(0,480,36):box(x,198,20,3,W)
+    if s in ('S11','S14','S17','S12','S21','S23','S18','S09','S15','S03b'):
+        panel(14,42,452,191,cream);box(18,46,444,183,navy)
+        for i in range(24,461,12):box(i,48,1,178,ink)
+        for i in range(48,228,12):box(20,i,441,1,ink)
+    if s in ('S13','S16','S19','S26','S30','S29','S24','S07','S04','S08'):
+        box(0,201,480,35,ink)
+    if s=='S24':
+        for x in (26,389):
+            for i in range(3):
+                box(x,87+i*35,65,26,ink,cream)
+                for k in range(15):box(x+3+k*4,103+i*35-k%7,3,6+k%7,G if k%3 else O)
+    box(0,0,Wd,76 if H>270 else 36,ink)
+    box(0,74 if H>270 else 34,Wd,2,O)
+    box(0,358 if H>270 else 235,Wd,19 if H>270 else 35,ink)
+    box(0,358 if H>270 else 235,Wd,1,Y)
+
 def scene(s,t):
     v=Wd==270
     if s in ('S01','TH1','S01b'):
-        board(20,91 if v else 46,Wd-40,196 if v else 175)
+        if v:board(20,91,230,196)
+        elif s=='S01b':board(93,64,294,137)
+        elif s=='S01':board(243,81,203,104)
         if s=='S01b':
-            floor(218);man(196,214,0,M,True);box(184,151,25,19,W,B);box(184,170,25,12,M)
+            man(196,214,0,M,True);box(184,151,25,19,W,B);box(184,170,25,12,M)
             box(182,181,29,32,U,B)
             line([(205,185),(226,173),(240+t*4,138+t%3*5)],L,7)
             line([(237+i*4,135+i%3*5) for i in range(t+1)],W,2)
             txt(333,188,'Minh họa',12,Y);return
-        if s=='S01':layers('bg')
+        if s=='S01':
+            if not v:
+                box(8,47,99,20,ink);box(9,48,96,17,U,W)
+                txt(57,56,'WALL ST',12,W,True)
+                for i in range(7):
+                    box(128+i*27,213,16,14,cream)
+            layers('bg')
         photo('simons.jpg',42 if v else 40,117 if v else 76,180)
         if s=='TH1':
-            box(232,54,222,161,K);lock(344,85,Y);txt(344,151,'66%/năm?',34,O,False,209);txt(344,190,'Medallion · trước phí',13);return
+            box(232,54,222,151,ink);lock(344,85,Y);txt(344,151,'66%/năm?',34,O,False,209);txt(344,190,'Medallion · trước phí',13);return
         layers('mid')
         x,y=(125,251) if v else (346,113)
         box(x-100,y-23,201,44,B);txt(x,y,'JIM SIMONS',26,O,True,194)
@@ -129,7 +317,7 @@ def scene(s,t):
         title('Medallion   /   1988–2018')
         for i,(p,z) in enumerate([('~66%','trước phí'),('~39%','sau phí')][:t+1]):
             x=132+216*i;panel(x-98,83,196,117);txt(x,128,p,41,[O,G][i],True);txt(x,176,'/năm  '+z,14)
-        txt(C,222,'Trung bình theo từng năm, không phải lãi kép · Zuckerman (2019)',10,M)
+        box(0,209,480,26,ink);txt(C,222,'Trung bình theo từng năm, không phải lãi kép · Zuckerman (2019)',10,M)
     elif s=='S03':
         title('Renaissance Technologies');panel(47,84,386,132,U);panel(59,94,157,111)
         for x,y,r,j in [(105,137,31,1),(166,166,24,-1)]:
@@ -144,12 +332,12 @@ def scene(s,t):
         line([(49,163),(430,163)],M,2)
         for i,z in enumerate(a['r']):
             h=round(z*64);x=116+i*220;box(x-39,min(163,163-h),78,abs(h),[G,R][i])
-            txt(x,84 if not i else 206,('+' if z>0 else '')+fmt(z*100,0)+'%',13)
+            txt(x,84 if not i else 204,('+' if z>0 else '')+fmt(z*100,0)+'%',13)
         line([(56,163),(230,95),(414,163)],Y,3)
         for x,y in [(56,163),(230,95),(414,163)]:oval(x,y,5,Y,B)
-        txt(C,228,f"Trung bình cộng {q['arith_mean']:.0%} · tài sản cuối = ban đầu",13)
+        txt(C,221,f"Trung bình cộng {q['arith_mean']:.0%} · tài sản cuối = ban đầu",13)
     elif s=='S04':
-        title('Từ toán học đến Medallion');floor(203)
+        title('Từ toán học đến Medallion');
         for i,label in enumerate(['IDA','Stony Brook','Long Island']):
             x=70+i*110-t*2
             if i==2:tree(x+40,201,82);tree(x-37,200,65)
@@ -158,7 +346,7 @@ def scene(s,t):
             for j in range(4):
                 box(x-34+j*19,141,11,46 if i==1 else 18,M if i==1 else G,B)
                 if i==0:box(x-34+j*19,166,11,19,K,Y)
-            txt(x,91,label,11,W,False,102)
+            box(x-46,80,92,22,ink);txt(x,91,label,11,W,False,102)
         photo('simons.jpg',344,113,108)
         txt(C,219,'1982   Renaissance Technologies     /     1988   Medallion',12,Y)
     elif s=='S05':
@@ -175,24 +363,28 @@ def scene(s,t):
             if v:
                 words=z.split();txt(160,y-3,' '.join(words[:3]),12,W,False,125);txt(160,y+16,' '.join(words[3:]),12,W,False,125)
             else:txt(268,y,z,16,W,False,325)
-        if v:txt(125,340,'Giả thuyết minh họa,',10,M);txt(125,354,'không phải mô hình của Medallion',10,M)
-        else:txt(C,229,'Giả thuyết minh họa, không phải mô hình của Medallion',11,M)
+        if v:box(0,327,270,33,ink);txt(125,337,'Giả thuyết minh họa,',10,M);txt(125,350,'không phải mô hình của Medallion',10,M)
+        else:box(0,211,480,24,ink);txt(C,223,'Giả thuyết minh họa, không phải mô hình của Medallion',11,M)
     elif s=='S07':
-        title('Hai cây nến giống hệt nhau?');floor(214)
-        for x in (106,374):box(x-2,90,5,109,G);box(x-21,110,43,64,G);box(x-18,112,3,60,W)
-        person(239,210,t);txt(238,84,'?',20,Y)
+        title('Hai cây nến giống hệt nhau?');
+        for x in (106,374):box(x-2,90,5,109,G);box(x-21,110,43,64,G,ink);box(x+12,111,9,62,U);box(x-18,112,3,60,W)
+        person(239,210,t);oval(238,88,13,ink);txt(238,88,'?',18,Y)
         line([(249,150),(262,158),(259+t%3,126)],M,8);oval(259+t%3,126,5,L,B)
     elif s=='S08':
-        floor(205)
+
         if t<6:
             r=14+t*t*9;box(236,48,8,174,G);box(240-r,76-2*t,2*r,112+t*9,G);return
         for j in range(2):
             x=42+j*275;w=164 if j==0 else 107
-            box(x,92,w,98,K);box(x,96,6,106,S);box(x+w-5,96,6,106,S)
+            box(x,92,w,98,K)
+            for shelf in range(3):
+                box(x+7,119+shelf*22,w-13,4,S);box(x+7,119+shelf*22,w-13,1,L)
+                for k in range(8,w-15,12):box(x+k,112+shelf*22,8,7,[O,Y,brick][k%5%3],S)
+            box(x,96,6,106,S);box(x+w-5,96,6,106,S)
             for k in range(0,w,14):box(x+k,83,14,23 if k%28 else 27,Y if k%28 else [G,R][j])
-            txt(x+w/2,62,fmt(a[['bid_px','ask_px'][j]]),18,[G,R][j],True)
+            box(x,46,w,32,ink);txt(x+w/2,62,fmt(a[['bid_px','ask_px'][j]]),18,[G,R][j],True)
         for i in range(a['bid_q']//a['ask_q']):
-            x=35+i*25-(11-t)*9;man(x,200,i%2);box(x-10,174,21,12,Y,S)
+            x=35+i*25-(11-t)*9;man(x,200,i%2);box(x-10,174,21,12,Y,S);box(x-2,175,4,10,S)
         man(377,200,0,R);txt(145,224,f"{a['ask_q']} cổ phiếu / người",11)
     elif s=='S09':
         title('Sổ lệnh');b,h=a['bid_q'],a['ask_q']
@@ -216,13 +408,14 @@ def scene(s,t):
     elif s=='S13':
         title('Từ lệnh mẹ đến lệnh con')
         for i in range(19):box(14+i*24,176,22,11,S,L)
-        for x in range(30,460,96):box(x,187,9,17,S)
+        for x in range(30,460,96):box(x,187,9,13,S)
         for i in range(7):txt(136+i*48,213,'−1' if i==3 else '+1',13,R if i==3 else G)
         def elephant(x,k):
             y=175-25*k
             for j in (3,20):box(x+j*k,y+14*k,6*k,(11-(t+j)%2)*k,M,B)
-            box(x,y,27*k,18*k,M,B);box(x+19*k,y-3*k,14*k,17*k,M,B)
-            box(x+16*k,y,9*k,12*k,U,B);box(x+28*k,y+2*k,2*k,2*k,B)
+            oval(x+12*k,y+7*k,12*k,ink);oval(x+12*k,y+7*k,11*k,M)
+            box(x,y,27*k,18*k,M,B);box(x+k,y+k,13*k,2*k,W);box(x+k,y+15*k,23*k,2*k,teal);box(x+19*k,y-3*k,14*k,17*k,M,B)
+            oval(x+20*k,y+5*k,7*k,teal,B);oval(x+19*k,y+5*k,5*k,sky);box(x+25*k,y+12*k,5*k,2*k,W);box(x+28*k,y+2*k,2*k,2*k,B)
             line([(x+31*k,y+10*k),(x+31*k,y+19*k),(x+36*k,y+17*k)],M,4*k)
         elephant(12,3)
         for j in range(6):elephant(116+j*54+t*3,1)
@@ -240,22 +433,22 @@ def scene(s,t):
         for i in range(6):man(278+i*29,214,1,R)
         txt(125,187,'Thanh khoản điều chỉnh',11,M)
     elif s in ('S16','S19'):
-        floor(195)
-        for x in (24,223,453):tree(x,194,76)
+
+
         cut=s=='S19';x=69+t*4;y=148+t*(22 if cut else 4)
         man(x,194,t%3,O)
         path=[(x+9,171),((x+y)//2,179+int(10*sin(t*pi/4))),(y,174)]
         line(path if not cut or t<2 else path[:2],Y,2)
         if cut and t>=2:line([(y-32,189),(y,174)],Y,2)
-        box(y-14,171,30,15,L,B);box(y+7,160,16,17,O,B);box(y+9,157,6,7,S);box(y+18,165,2,3,B)
+        draw.ellipse((y-18,191,y+18,196),stone);box(y-14,171,30,15,L,B);box(y+6,173,8,9,W);box(y+7,173,9,3,R);box(y+7,160,16,17,O,B);box(y+9,157,6,7,S);box(y+18,165,2,3,B)
         for j in (-1,1):box(y+j*(8+t%3),185,5,9,L)
         line([(y-12,174),(y-19,166+t%3)],O,3)
         if cut:
             title('Khi sợi dây đứt');txt(C,219,'Phân kỳ · Phí vay cổ phiếu · Phí giao dịch · Gọi ký quỹ',13,Y)
         else:
             man(294+t,194,t%3);man(345+t*9,194,t%3,R)
-            for j,z in enumerate(['Đồng liên kết','Tương quan']):txt(122+227*j,72,z,16)
-            box(239,48,2,173,E)
+            for j,z in enumerate(['Đồng liên kết','Tương quan']):box(39+227*j,55,166,31,ink);txt(122+227*j,70,z,16)
+            box(239,48,2,151,E)
     elif s=='S17':
         title('S = A − B');mu,sd=a['mu'],a['sd'];rng=random.Random(102)
         for h in (-1,0,1):
@@ -299,23 +492,26 @@ def scene(s,t):
         for j in range(4+t*3):coin(141+j%12*18,111-j//12*16)
         for j in range(3-t//4):coin(215+j*23,208+t*2)
     elif s in ('S25','S25b','S31'):
-        floor(202)
+
         if s=='S31':
             board(22,65,186,125);oval(240,132,25,B,E);txt(240,130,'≠',32,O)
-            txt(115,218,'Jim Simons',13);txt(365,218,'Warren Buffett',13)
+            box(0,201,480,34,ink);txt(115,218,'Jim Simons',13);txt(365,218,'Warren Buffett',13)
         else:
             title('Omaha  /  Berkshire Hathaway')
             for i in range(11):box(38+i*12,109-i%4*7,10,69+i%4*7,[E,U,S,Y][i%4],B)
             box(30,179,152,6,S)
-            man(234,201,0,M,True);box(198,180,74,33,W,B);box(234,181,1,31,M)
+            box(204,137,59,67,brick,S);box(209,140,49,61,S,L)
+            man(234,201,0,M,True);box(230,158,7,5,sky,ink);box(238,158,6,5,sky,ink);box(198,180,74,33,W,B);box(234,181,1,31,M)
             for i in range(4):box(205,187+i*5,23,1,U)
-            box(107,207,195,11,S,Y);box(150,184,17,23,R,W);txt(235,229,'Minh họa',10)
+            box(107,207,195,11,S,Y);box(150,184,17,23,R,W);box(152,186,3,18,W);box(133,205,49,3,stone);box(191,219,88,16,ink);txt(235,227,'Minh họa',10)
         if s!='S25b':photo('buffett.jpg',311,95,118)
     elif s=='S26':
         title('2020 · Berkshire Hathaway')
         box(32,165,119,39,S,Y);box(32,157,62,9,Y)
         for i in range(4):
-            x=87+i*84+t*6;y=129-i%2*24-t*3
+            x=87+i*84+t*6;y=143-i%2*28-t*3
+            line([(x-55,y+3),(x-28,y+3)],W,2)
+            draw.polygon([(x-31,y-16),(x-18,y-16),(x-10,y-6),(x+20,y-6),(x+33,y+4),(x+9,y+8),(x-8,y+20),(x-23,y+20),(x-13,y+7),(x-25,y+7)],ink)
             poly([(x-28,y-11),(x-20,y-11),(x-12,y-3),(x+20,y-3),(x+29,y+3),(x-23,y+5)],M)
             poly([(x+9,y),(x-8,y+16),(x-17,y+16),(x-4,y)],W)
             for j in range(4):box(x+j*5,y,2,2,B)
@@ -325,8 +521,8 @@ def scene(s,t):
             x=129+i*222;panel(x-106,60,212,154);txt(x,101,['✕','✓'][i],36,[R,G][i])
             txt(x,148,z,14,W,False,200);txt(x,181,b,16,[R,G][i])
     elif s=='S28':
-        floor(207)
-        for x in range(20,480,56):tree(x,205,55+x%48)
+
+
         layers('bg')
         box(228,115,24,94,S)
         for i in range(5):
@@ -339,7 +535,7 @@ def scene(s,t):
     elif s=='S29':
         man(65,129);arrow(137,100);chest(222,99);arrow(299,100)
         oval(388,97,27,K,Y);line([(388,77),(388,97),(388+19*sin(t*pi/6),97-19*cos(t*pi/6))],W,3)
-        txt(85,149,'Đóng phí hôm nay',12);txt(365,149,'Bồi thường nhiều năm sau',12)
+        box(0,134,480,101,ink);txt(85,149,'Đóng phí hôm nay',12);txt(365,149,'Bồi thường nhiều năm sau',12)
         txt(C,188,'Phí thu − (Bồi thường + Chi phí) > 0 → chi phí float < 0',13,Y)
         txt(C,218,'Chỉ đúng trong năm bảo hiểm có lãi',11,M)
     elif s=='S30':
@@ -355,8 +551,7 @@ def render(s,t):
     global canvas,draw,texts,pieces
     canvas=Image.new('RGBA',(Wd,H),B);draw=ImageDraw.Draw(canvas);texts=[];pieces=[]
     if s!='S32':
-        for y in range(0,H,5):
-            for x in range(y%10,Wd,10):box(x,y,1,1,D)
+        backdrop(s)
     scene(s,t)
     if s!='S32':
         y=49 if Wd==270 else 11
