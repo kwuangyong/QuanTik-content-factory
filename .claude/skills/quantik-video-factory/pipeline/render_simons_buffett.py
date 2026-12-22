@@ -294,6 +294,26 @@ def shot_cuts(start, dur, speak, text, n, snap=1.2):
     return cuts
 
 
+def split_shots(segs):
+    """Dùng cùng ranh giới cú máy cho hình và nhạc, giữ lời đọc theo đoạn."""
+    shots = []
+    for s in segs:
+        codes = s.get("shots") or [s["scene"]]
+        if len(codes) < 2:
+            shots.append(s)
+            continue
+        cuts = shot_cuts(s["start"], s["dur"], len(s["voice"]) / SR, s["text"], len(codes))
+        for k, code in enumerate(codes):
+            shots.append(dict(s, scene=code, start=cuts[k], dur=cuts[k + 1] - cuts[k]))
+    return shots
+
+
+def mark_music(gain, shots, math_scenes):
+    for s in shots:
+        g0, g1 = round(s["start"] * SR), round((s["start"] + s["dur"]) * SR)
+        gain[g0:g1] = 0.0 if s["scene"] in math_scenes or s["scene"] == "S32" else 1.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="vieneu", choices=["vieneu", "silent"])
@@ -333,6 +353,18 @@ def main():
         t += dur
     total = t
 
+    # trạng thái ổ khóa theo đoạn: đã mở các chương lock < chương hiện tại
+    done, active, hud_cfg = 0, 0, tl.get("hud", {})
+    for s in segs:
+        if s.get("card") and s["card"].get("lock"):
+            active = s["card"]["lock"]; done = active - 1
+        elif s.get("card"):
+            done, active = (3, 0) if active else (done, active)
+        s["locks"] = tuple(lock_states(done, active))
+        s["hud"] = s["i"] is not None and hud_cfg.get("from", 99) <= s["i"] <= hud_cfg.get("to", -1)
+
+    shots = split_shots(segs)
+
     # 2) Âm thanh: giọng + nhạc nền, tắt nhạc ở cảnh toán
     n = int(np.ceil(total * SR)) + SR
     voice = np.zeros(n, np.float32)
@@ -341,8 +373,7 @@ def main():
     for s in segs:
         a = int((s["start"] + LEAD) * SR)
         voice[a:a + len(s["voice"])] += s["voice"]
-        g0, g1 = int(s["start"] * SR), int((s["start"] + s["dur"]) * SR)
-        gain[g0:g1] = 0.0 if s["scene"] in math or s["scene"] == "S32" else 1.0
+    mark_music(gain, shots, math)
     k = int(0.6 * SR)  # crossfade 600 ms khi nhạc bật/tắt
     gain = np.convolve(gain, np.ones(k, np.float32) / k, mode="same")
     music = pad_music((n + 2) / SR)[:n] * gain * (10 ** (args.music_db / 20)) * 3
@@ -376,27 +407,6 @@ def main():
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
          "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
-    # trạng thái ổ khóa theo đoạn: đã mở các chương lock < chương hiện tại
-    done, active, hud_cfg = 0, 0, tl.get("hud", {})
-    for s in segs:
-        if s.get("card") and s["card"].get("lock"):
-            active = s["card"]["lock"]; done = active - 1
-        elif s.get("card"):
-            done, active = (3, 0) if active else (done, active)
-        s["locks"] = tuple(lock_states(done, active))
-        s["hud"] = s["i"] is not None and hud_cfg.get("from", 99) <= s["i"] <= hud_cfg.get("to", -1)
-
-    # Một đoạn lời đọc có thể có nhiều cảnh (timeline.json: danh sách mã ảnh).
-    # Cảnh đổi ở ranh giới câu phụ đề; các câu chia đều cho số cảnh.
-    shots = []
-    for s in segs:
-        codes = s.get("shots") or [s["scene"]]
-        if len(codes) < 2:
-            shots.append(s)
-            continue
-        cuts = shot_cuts(s["start"], s["dur"], len(s["voice"]) / SR, s["text"], len(codes))
-        for k, code in enumerate(codes):
-            shots.append(dict(s, scene=code, start=cuts[k], dur=cuts[k + 1] - cuts[k]))
     segs = shots
 
     def base_frame(si, tt):

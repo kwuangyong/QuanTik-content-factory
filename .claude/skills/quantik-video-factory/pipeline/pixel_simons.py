@@ -832,7 +832,9 @@ def render(s,t):
             box(0,0,480,270,ink);box(0,34,480,2,O);box(0,235,480,1,Y)
         elif s in counts or s in originals:backdrop(s)
         else:box(0,0,480,270,ink);box(0,34,480,2,O);box(0,235,480,1,Y)
-    if code=='S08c':
+    if code.startswith('P') or code in redrawn:
+        v4(code,kframe)
+    elif code=='S08c':
         exchange_desk()
         title('Khối lượng chờ mua')
         b,h=a['bid_q'],a['ask_q']
@@ -985,9 +987,9 @@ def insert(s,k):
             line(points,[Y,G,R,sky,O][i],3)
             oval(*points[-1],4,W)
         txt(C,219,'Minh họa định tính',11,M)
-    elif s in ('S01c','S04b'):
+    elif s=='S01c':
         frame(36,53,408,163);box(36,53,408,163,E)
-        capsule(240,75,330,'Stony Brook' if s=='S04b' else 'Hình học vi phân',Y,16)
+        capsule(240,75,330,'Hình học vi phân',Y,16)
         for i in range(6):
             line([(96+x,143+int(24*sin(x/37+i*.34))) for x in range(2,35+23*k)],W,1)
         box(131+23*k,138+int(24*sin((35+23*k)/37)),11,3,W)
@@ -1071,14 +1073,14 @@ def insert(s,k):
             pos=48+i*56-k*2
             txt(pos,130,'−1' if i%4==3 else '+1',19,S if i%4==3 else K,True,52)
         txt(C,195,'+1 mua chủ động     /     −1 bán chủ động',14)
-    elif s in ('S16a','S16b','S31b'):
+    elif s in ('S16a','S16b'):
         skyline(random.Random(44),190);park(random.Random(13))
         if s=='S16a':
             for x,z in [(129,'A'),(340,'B')]:
                 oval(x,123,47,ink);txt(x,123,z,26,Y)
                 scope(x+j,123,47)
         else:
-            for i,z in enumerate(['100 m','Marathon'] if s=='S31b' else ['Cùng hướng','Xa dần']):
+            for i,z in enumerate(['Cùng hướng','Xa dần']):
                 x=170+i*100+(2*i-1)*k*7
                 man(x,187-k*3,k%3,[R,G][i]);capsule(126+224*i,65,165,z)
     elif s in ('S16c','S16f','S16g','S16h'):
@@ -1091,14 +1093,10 @@ def insert(s,k):
             panel(46,64+i*90,388,53)
             txt(C,90+i*90,z,14,Y if (s=='S16f' or s=='S16c' and k<6)==(i==0) else W)
             box(61,106+i*90,45+23*k,2,O)
-    elif s in ('S20a','S20b'):
+    elif s=='S20a':
         console(k)
         for i in range(3):
-            if s=='S20a' and k<i*4:oval(65+86*i,89,18,E)
-        if s=='S20b':
-            for i in range(7):
-                r=21+k%4*4
-                line([(151+21*cos(i),163+21*sin(i)),(151+r*cos(i),163+r*sin(i))],Y,2)
+            if k<i*4:oval(65+86*i,89,18,E)
     elif s in ('S23b','S28a'):
         title('Tiền mặt' if s=='S28a' else f"Chi phí 1,50 → +{fmt(q['ev_net_cost_1.5'])}")
         for i in range(9):
@@ -1147,6 +1145,1034 @@ alternates={'S'+k:'S'+v for k,v in alternates.items()}
 originals=set(['S01b','S03b','S25b','TH1']+[f'S{i:02}' for i in range(1,33)])
 research=set('S11a S11 S11c S14 S14c S15 S15c S16c S16f S16g S16h'.split())
 history=set('S01 S01b S01c S01d S02 S03 S03a S03f S04 S04a S04b S05 S05a S24b S25 S25b S25c S26 S26a S26b S27 S28 S28b S28c S28d S29 S29b S29e S30 S30b S31 S31a S31c S31f TH1'.split())
+# V4. Props are drawn on the 480×270 stage, separately from the unmodified host.
+redrawn = {"S04b", "S15a", "S20b", "S31b"}
+history.update(
+    "P00a P05a P09a P09b P09c P10a P11a P12a P43c P46a P46b P46c P48a P49a P54a".split()
+)
+research.update("P19a P19b P19c P25a P25b P35b".split())
+once.update(
+    "P07a P08a P09c P11a P20b P20c P22a P24b P24c P26a P36a P37a P39a P46c P46b P50a P52b P53a".split()
+)
+fit.update("P09b P56a P19c P25b P26b P31a P33a P33b P35b P38b P43a P50b P51b P51c P54a".split())
+for act, keys in {
+    "think": "P05a P13a P21a P29b P36b P43b P48a",
+    "write": "P07a P19a P24a P25a P35a P50a P53a",
+    "surprise": "P20c P26a P27a P39a P52a",
+    "nod": "P11a P12a P15a P23a P46a P49a P54a",
+    "talk": "P09b P35b P46c P56b S04b",
+}.items():
+    gestures.update(dict.fromkeys(keys.split(), act))
+gestures["P20a"]="walk_in_left"
+
+
+def dial(x, y, r, t):
+    for d, c in [(r + 4, ink), (r + 2, sun), (r, cream)]:
+        oval(x, y, d, c)
+    for i in range(12):
+        b = i * pi / 6
+        box(
+            x + round((r - 5) * cos(b)) - 1, y + round((r - 5) * sin(b)) - 1, 3, 3, navy
+        )
+    for f, l, c in [(t, r - 9, brick), (t / 12 + 2, r // 2, ink)]:
+        line([(x, y), (x + round(l * sin(f)), y - round(l * cos(f)))], c, 4)
+    oval(x, y, 4, O, ink)
+
+
+def vault(x, y, r):
+    frame(x - r, y - r, 2 * r, 2 * r)
+    box(x - r, y - r, 2 * r, 2 * r, navy, sky)
+    for i in (-1, 1):
+        for h in (-1, 1):
+            oval(x + i * (r - 6), y + h * (r - 6), 3, cream, B)
+        box(x - r - 5, y + i * r // 2 - 6, 10, 14, M, B)
+    for d, c in [(r - 5, ink), (r - 9, teal), (r - 14, navy)]:
+        oval(x, y, d, c, ink)
+    lock(x, y - 4, Y)
+
+
+def cal(x, y, label, t):
+    box(x - 62, y - 44, 130, 102, ink)
+    box(x - 65, y - 48, 130, 102, cream, S)
+    box(x - 64, y - 47, 128, 23, brick)
+    for i in range(-2, 3):
+        box(x + 23 * i - 3, y - 54, 6, 15, W, ink)
+    for i in range(5):
+        box(x - 54 + i * 23, y + 30, 17, 12, stone)
+    txt(x, y + 4, label, 18, ink, False, 117)
+    h = int(95 * t)
+    if 0 < h < 95:
+        box(x - 65, y + 54 - h, 130, 5, W, stone)
+        poly([(x + 48, y + 58 - h), (x + 64, y + 58 - h), (x + 64, y + 44 - h)], Y)
+
+
+def sack(x, y):
+    poly([(x - 16, y - 26), (x + 16, y - 26), (x + 7, y - 13), (x - 7, y - 13)], O)
+    draw.ellipse((x - 23, y - 16, x + 23, y + 23), sun, ink, 2)
+    box(x - 11, y - 17, 22, 5, S)
+    oval(x - 13, y - 3, 4, cream)
+    txt(x, y + 4, "$", 20, S, True, 36)
+
+
+def cover(x, y):
+    line([(x, y), (x, y + 58), (x + 8, y + 63), (x + 15, y + 55)], ink, 7)
+    draw.pieslice((x - 87, y - 48, x + 87, y + 50), 180, 360, O, ink, 2)
+    for d in (60, 32):
+        draw.pieslice(
+            (x - d, y - 48, x + d, y + 50),
+            180,
+            360,
+            cream if d == 60 else brick,
+            ink,
+            2,
+        )
+    oval(x, y - 49, 4, ink)
+    capsule(x, y - 23, 108, "Bảo hiểm", W, 14)
+
+
+def gear(x, y, r, b):
+    for i in range(10):
+        f = b + i * pi / 5
+        line([(x, y), (x + round(r * cos(f)), y + round(r * sin(f)))], sun, 10)
+    oval(x, y, r - 6, O, ink)
+    oval(x, y, r - 11, Y, S)
+    oval(x, y, r // 3, ink)
+    oval(x, y, 5, sky)
+
+
+def v4(s, k):
+    u = (1 - cos(pi * k / 11)) / 2
+    angle = k * pi / 6
+    j = round(5 * sin(angle))
+    rng = random.Random(s)
+
+    def move(a, b):
+        return round(a + (b - a) * u)
+
+    def note(z):
+        capsule(240, 217, 400, z, cream, 13)
+
+    def spark(x, y, r):
+        for i in range(8):
+            f = i * pi / 4 + angle / 5
+            line(
+                [(x + int(l * cos(f)), y + int(l * sin(f))) for l in (r, r + 8)], sun, 3
+            )
+
+    def desk():
+        regional_view(rng)
+        office(rng)
+        box(0, 0, 480, 36, ink)
+        box(0, 34, 480, 2, O)
+        box(0, 235, 480, 35, ink)
+        box(0, 235, 480, 1, Y)
+
+    exchange_desk()
+    if s == "S04b":
+        desk()
+        frame(95, 52, 290, 83)
+        box(95, 52, 290, 83, E)
+        txt(240, 72, "Stony Brook", 19, cream)
+        txt(216, 105, "∫   α ∧ β     Σ    λ", 17, G)
+        man(296, 157, 0, navy)
+        line([(289, 132), (246, 106 + j)], cream, 2)
+        box(272, 135, 52, 26, S, ink)
+        box(268, 132, 60, 6, L, ink)
+        for i in range(3):
+            for x in range(18, 485, 38):
+                if abs(x - 240) < 23 + i * 6:
+                    continue
+                y = 162 + i * 27
+                box(x - 17, y + 5, 35, 16, rng.choice([teal, brick, navy]), ink)
+                oval(x, y, 10 + i, rng.choice([S, ink, stone]), B)
+                box(x - 18, y + 12, 37, 9, S, ink)
+                box(x - 17, y + 13, 35, 2, L)
+        capsule(240, 218, 92, "Minh họa")
+    elif s == "S15a":
+        backdrop("S07")
+        box(0, 152, 480, 83, navy)
+        for x in range(-240, 760, 60):
+            line([(240, 152), (x, 235)], teal, 2)
+        for y in [158, 171, 193, 227]:
+            box(0, y, 480, 2, teal)
+        poly(
+            [
+                (12, 176),
+                (340, 176),
+                (340, 158),
+                (455, 191),
+                (340, 224),
+                (340, 206),
+                (12, 206),
+            ],
+            G,
+        )
+        txt(235, 190, "Dòng mua", 19, ink)
+        for x in range(20, 145, 36):
+            line([(x + k * 3, 182), (x + k * 3 + 9, 191), (x + k * 3, 200)], ink, 4)
+        box(365, 182, 29, 21, brick, ink)
+        box(366, 182, 27, 4, Y)
+        if k >= 7:
+            spark(378, 166, 12 + k)
+    elif s == "S20b":
+        title("Thị trường chung")
+        for i, c in enumerate([G, sun, R]):
+            p = [(25, 95 + i * 50), (118, 95 + i * 50), (171, 145), (232, 145)]
+            line(p, B, 14)
+            line(p, c, 8)
+            oval(25, 95 + i * 50, 9, c, W)
+        panel(224, 82, 177, 125)
+        box(248, 98, 132, 92, teal, B)
+        for y in (116, 171):
+            oval(282, y, 10, Y, B)
+        line([(282, 171), (282 + move(0, 48), 116)], cream, 9)
+        box(258 + move(0, 48), 107, 51, 17, brick, B)
+        spark(220, 144, 14 + j)
+        line([(226, 145), (211, 122 + j), (217, 123 + j), (198, 98 + j)], W, 3)
+    elif s == "S31b":
+        box(0, 36, 480, 199, sky)
+        cloud(310, 53, 2)
+        for i in range(4):
+            y = 84 + i * 10
+            box(0, y, 480, 11, navy)
+            for x in range(0, 480, 7):
+                oval(x, y, 3, rng.choice([cream, O, teal, W]))
+        box(0, 124, 480, 111, brick)
+        for y in range(130, 236, 32):
+            box(0, y, 480, 2, cream)
+        for x in range(315, 335, 5):
+            for y in range(125, 235, 5):
+                box(x, y, 5, 5, W if (x + y) % 10 else ink)
+        for x, z in [(325, "100 m"), (90, "km 42")]:
+            box(x, 77, 4, 56, ink)
+            capsule(x, 70, 105, z, Y, 16)
+        man(200 + k * 12, 192, k % 3, G)
+        man(93 + k * 6, 221, 2 - k % 3, sky)
+    elif s == "P00a":
+        backdrop("S07")
+        taxi(35 + 25 * k, 216)
+        panel(115, 65, 260, 97)
+        txt(245, 93, "Phố Wall", 22, Y)
+        txt(245, 132, "Ai vượt qua Buffett?", 17)
+    elif s == "P05a":
+        for r, c in [
+            (142, teal),
+            (128, ink),
+            (121, navy),
+            (113, stone),
+            (107, cream),
+            (102, S),
+            (96, Y),
+            (91, ink),
+        ]:
+            oval(240, 135, r, c)
+        for i in range(16):
+            f = i * pi / 8
+            oval(240 + round(116 * cos(f)), 135 + round(116 * sin(f)), 4, ink)
+        oval(240, 110, 49, sun)
+        poly([(223, 130), (257, 130), (279, 207), (201, 207)], sun)
+        oval(240, 110, 44, B)
+        poly([(226, 130), (254, 130), (273, 202), (207, 202)], B)
+        for i in range(9):
+            y = 80 + (i * 12 + k * 2) % 108
+            txt(
+                240,
+                y,
+                ["x(t)", "λ + α", "{ β }"][i % 3],
+                10,
+                G,
+                True,
+                31 if y > 142 else 48,
+            )
+    elif s in ("P07a", "P08a"):
+        box(24, 45, 432, 180, S, cream)
+        box(32, 53, 416, 164, stone, S)
+        for i in range(600):
+            box(rng.randrange(34, 445), rng.randrange(55, 215), 2, 1, L)
+        if s == "P07a":
+            for i, x in enumerate([110, 240, 370]):
+                h = int(91 * min(1, max(0, (k - 2 * i) / 7)))
+                box(x - 51, 152, 102, 58, S, B)
+                box(x - 51, 144, 45, 10, Y)
+                paper(x - 35, 155 - h, 71, 73, [teal, brick, G][i])
+                box(x - 52, 161 + h // 5, 104, 55 - h // 5, Y, S)
+                if h == 91:
+                    oval(x, 68, 5, brick, ink)
+        else:
+            vault(354, 122, 48)
+            capsule(354, 195, 140, "Medallion", Y, 16)
+            for i, (x, y) in enumerate([(93, 91), (189, 129), (104, 172)]):
+                if k >= i * 3:
+                    line([(x, y - 22), (min(300, x + (k - 3 * i) * 50), 119)], brick, 4)
+                    box(x - 32, y - 23, 64, 49, cream, S)
+                    oval(x, y, 18, ink)
+                    txt(x, y, str(i + 1), 18, Y)
+                    oval(x, y - 22, 5, R, S)
+    elif s == "P09a":
+        desk()
+        panel(74, 81 - j, 332, 115)
+        txt(240, 111 - j, "2 điều về con số", 19)
+        txt(240, 156 - j, "66%", 35, sun, True)
+    elif s in ("P09b", "P56a"):
+        times = s == "P56a"
+        title("Kỳ đo khác nhau" if times else "Hai cách tính")
+        for i, z in enumerate(
+            ["Medallion", "Berkshire"]
+            if times
+            else ["Trung bình theo năm", "Tốc độ lãi kép"]
+        ):
+            y = 110 + 70 * i
+            w = move(65, [220, 375][i] if times else [370, 213][i])
+            txt(240, y - 16, z, 15)
+            box(43, y, w, 30, [sun, G][i], B)
+            for x in range(50, 43 + w - 2, 8):
+                box(x, y + 1, 2, 14 if (x - 50) % 40 == 0 else 8, ink)
+    elif s == "P09c":
+        desk()
+        box(110, 57, 260, 139, teal, ink)
+        panel(119, 67, 240, 53)
+        txt(240, 93, "66 − phí" if k < 7 else "66 − phí   ≠ 39?", 21, sun)
+        for i in range(24):
+            box(
+                128 + i % 8 * 29,
+                128 + i // 8 * 19,
+                25,
+                16,
+                O if i == k * 2 else cream,
+                ink,
+            )
+        note("Phí thay đổi qua 30 năm")
+    elif s == "P10a":
+        title("Hình học Chern – Simons")
+        for i in range(29):
+            line(
+                [
+                    (
+                        x,
+                        round(
+                            145
+                            + (i - 14) * 3 * cos(x / 96)
+                            + 28 * sin(x / 48 + angle / 3 + i / 18)
+                        ),
+                    )
+                    for x in range(44, 440, 3)
+                ],
+                G if i % 4 else sun,
+                2,
+            )
+        note("Minh họa")
+    elif s == "P11a":
+        regional_view(rng, True)
+        box(96, 52, 288, 183, brick, ink)
+        for y in range(58, 235, 9):
+            box(96, y, 288, 2, S)
+        box(85, 46, 310, 12, ink)
+        box(142, 65, 196, 169, cream, S)
+        for x in [149, 244]:
+            box(x, 70, 88, 165, navy, ink)
+            box(x + 6, 76, 76, 119, teal, sky)
+            line([(x + 8, 161), (x + 52, 77)], sky, 4)
+            box(x + 40, 175, 6, 29, Y)
+        y = move(86, 134)
+        line([(139, y), (240, 70), (341, y)], ink, 3)
+        panel(75, y - 17, 330, 36)
+        txt(240, y, "Renaissance Technologies · 1982", 16, Y)
+        note("Minh họa")
+    elif s in ("P12a", "P13a"):
+        desk()
+        vault(343, 130, 63)
+        if s == "P12a":
+            man(154, 175, 0, navy)
+            line([(164, 151), (170, 143), (162, 132)], L, 5)
+            for r in [23, 28]:
+                draw.arc((154 - r, 134 - r, 154 + r, 134 + r), 320, 385 + j, cream, 2)
+            capsule(154, 101, 110, "Minh họa")
+            note("Mô hình không công bố")
+        else:
+            panel(28, 60, 203, 128)
+            gear(101, 121, 43, angle / 10)
+            gear(166, 145, 32, -angle / 10)
+            scope(105 + 4 * j, 115, 41)
+            capsule(131, 204, 165, "Cách tư duy", Y, 15)
+    elif s in ("P15a", "P24b", "P24c"):
+        buyer = s == "P24b"
+        seller = s == "P24c"
+        backdrop("S07")
+        x = 156 if seller else 322
+        box(x - 93, 86, 186, 113, cream, ink)
+        for i in range(10):
+            box(
+                x - 95 + 19 * i,
+                79,
+                19,
+                24,
+                cream if i % 2 else teal if seller else brick,
+                ink,
+            )
+        man(x, 166, 0, navy)
+        box(x - 96, 149, 192, 53, S, ink)
+        capsule(
+            x,
+            172,
+            178,
+            "Giá mua" if seller else "Giá chào" if buyer else f"{a['ask_q']} cổ phiếu",
+            Y,
+            17,
+        )
+        if buyer or seller:
+            man(
+                move(426, 269) if seller else move(42, 209),
+                206,
+                k % 3,
+                R if seller else G,
+            )
+            if k >= 6:
+                cx = 339 if seller else 131
+                oval(cx, 107, 36, ink, G if buyer else R)
+                txt(cx, 107, "+1" if buyer else "−1", 29, G if buyer else R)
+        else:
+            panel(34, 111 - j, 158, 68)
+            txt(113, 145 - j, fmt(a["ask_px"]), 26, Y, True)
+    elif s == "P19a":
+        title("Dữ liệu sổ lệnh lịch sử")
+        panel(28, 83, 126, 133)
+        for y in range(91, 203, 30):
+            box(36, y, 109, 26, teal, sky)
+            box(68, y + 7, 40, 9, cream, S)
+        box(328, 89, 119, 108, stone, ink)
+        panel(338, 99, 98, 88)
+        for i in range(7):
+            box(349, 110 + i * 10, rng.randint(26, 76), 3, G)
+        for x in range(150, 350, 12):
+            oval(x, 178, 6, M, B)
+        for i in range(3):
+            x = 151 + i * 59 + 5 * k
+            oval(x, 151, 21, cream, B)
+            oval(x, 151, 9, navy)
+            for m in range(3):
+                oval(
+                    x + int(14 * cos(angle + m * 2)),
+                    151 + int(14 * sin(angle + m * 2)),
+                    3,
+                    S,
+                )
+    elif s == "P19b":
+        title("Giá giữa")
+        line([(47, 139), (431, 139)], cream, 4)
+        for x, z in [
+            (75, fmt(a["bid_px"])),
+            (240, fmt(q["mid"], 3)),
+            (405, fmt(a["ask_px"])),
+        ]:
+            oval(x, 139, 10 + j if x == 240 else 7, O if x == 240 else G, ink)
+            txt(x, 103 if x == 240 else 175, z, 22, Y if x == 240 else W, True)
+    elif s in ("P19c", "P26b"):
+        title("Bậc giá và dự báo" if s == "P19c" else "Tác động của mỗi lệnh mua")
+        for x, steps, w in (
+            [(33, [26] * 4, 43), (268, [10] * 4, 43)]
+            if s == "P19c"
+            else [(34, [37, 27, 20, 14, 10, 7, 4], 59)]
+        ):
+            y = 203
+            for i, h in enumerate(steps):
+                if i > int(u * len(steps)):
+                    break
+                y -= h
+                box(x, y, w, 205 - y, teal, ink)
+                box(x, y, w, 3, G)
+                if s == "P26b":
+                    txt(x + w // 2, y - 13, "+1", 12, Y)
+                x += w
+            if s == "P19c":
+                line(
+                    [(x - 40, y - 4), (x - 10, y - 22)],
+                    sun if h > 10 else M,
+                    5 if h > 10 else 2,
+                )
+                poly(
+                    [(x - 8, y - 26), (x - 21, y - 24), (x - 10, y - 14)],
+                    sun if h > 10 else M,
+                )
+        note("Minh họa định tính")
+    elif s == "P20a":
+        backdrop("S07")
+        box(0, 146, 480, 89, navy)
+        for i, x in enumerate([145, 341]):
+            draw.ellipse((x - 75, 159, x + 75, 203), B, cream, 3)
+            for z in range(x - 58, x + 55, 19):
+                poly([(z, 191), (z + 9, 151 + j), (z + 18, 191)], M)
+            capsule(x, 113, 170, ["Lệnh bị hủy", "Chênh giá"][i], Y, 16)
+    elif s == "P20b":
+        title("Lệnh chờ có thể biến mất")
+        for i in range(9):
+            if i >= 9 - k:
+                x = 51 + i * 47
+                box(x - 18, 100, 37, 68, navy, teal)
+                line([(x-9,122),(x+9,141)], R, 3)
+                line([(x+9,122),(x-9,141)], R, 3)
+                continue
+            man(51 + i * 47, 165, k % 2, G)
+        txt(240, 198, f"{a['bid_q']} → 0", 24, sun)
+    elif s == "P20c":
+        for i, (z, c) in enumerate(
+            [(fmt(q["mid"], 3) + "  ×", R), (fmt(a["ask_px"]) + "  ✓", G)]
+        ):
+            panel(32, 77 + 67 * i, 216, 58)
+            txt(140, 106 + i * 67, z, 23, c)
+        box(306, 72, 111, 68, S, cream)
+        box(364, 90, 60, 25, brick, ink)
+        oval(377, 102, 5, Y)
+        coin(351, move(134, 194))
+        note("Mất nửa bậc giá")
+    elif s == "P21a":
+        backdrop("S07")
+        dial(240, 128, 71, angle)
+        note("Nếu lệnh mua kéo dài cả ngày?")
+    elif s == "P22a":
+        box(29, 156, 190, 30, stone, ink)
+        box(41, 113 + min(k, 4) * 3, 165, 47, G, B)
+        txt(123, 137 + min(k, 4) * 3, "MUA 10.000.000", 15, ink)
+        for i in range(5):
+            y = 190 - i * 30
+            box(243 + i * 27, y, 82, 25, R if k >= 4 + i else teal, B)
+            txt(
+                284 + i * 27,
+                y + 12,
+                fmt(a["ask_px"] + q["spread_tick"] * i),
+                13,
+                ink if k >= 4 + i else W,
+                True,
+            )
+        title("Quét các mức giá chào")
+    elif s == "P23a":
+        cal(137, 103, "Ngày", k % 4 / 4)
+        dial(334, 101, 48, angle)
+        box(0, 204, 480, 30, teal)
+        for i in range(7):
+            x = i * 65 + 5 * k
+            for dx in (0, 27):
+                box(x + dx, 185, 10, 18 - (k + dx) % 3, M, ink)
+            box(x, 165, 39, 27, M, B)
+            oval(x + 34, 171, 15, M, ink)
+            oval(x + 23, 174, 12, teal, ink)
+            oval(x + 41, 167, 2, B)
+            line([(x + 46, 173), (x + 46, 190), (x + 55, 185 + j)], M, 6)
+    elif s == "P24a":
+        desk()
+        draw.arc((123, 65, 274, 209), 80, 300, ink, 17)
+        line([(211, 122 + j), (279, 63 + j)], navy, 28)
+        line([(216, 120 + j), (273, 69 + j)], sky, 12)
+        line([(264, 51 + j), (289, 81 + j)], ink, 9)
+        box(118, 195, 180, 13, navy, ink)
+        box(141, 159, 146, 8, ink)
+        box(186, 154, 73, 5, G)
+        line([(245, 153), (365, 125)], teal, 3)
+        oval(365, 124, 57, ink, cream)
+        txt(365, 124, "Giao dịch", 15, G, False, 103)
+    elif s == "P25a":
+        desk()
+        panel(84, 57, 312, 133)
+        txt(240, 83, "Lillo & Farmer · 2003", 18, Y)
+        for i in range(15):
+            box(
+                117 + i * 17, 107, 9, round(38 + 18 * sin(i + angle)), G if i % 4 else R
+            )
+        man(68, 196, k % 2, navy)
+        man(393, 197, k % 2, teal)
+        note("Minh họa định tính")
+    elif s == "P25b":
+        title("Vẫn hơi dễ là lệnh mua hơn")
+        n = round(180 * u)
+        draw.arc((47, 91, 433, 202), 180, 180 + n, Y, 4)
+        for i in range(11):
+            if i > int(u * 10):
+                break
+            txt(50 + 38 * i, 155, "+1", 17, G)
+        txt(74, 186, "Hiện tại", 13)
+        txt(396, 186, "Lệnh thứ 100", 13)
+        note("Minh họa định tính")
+    elif s == "P26a":
+        backdrop("S07")
+        box(0, 155, 480, 80, navy)
+        coin(240, 178)
+        spark(240, 178, 16 + j)
+        for i in range(6):
+            x = 240 + (1 if i % 2 else -1) * (move(142, 30) + i // 2 * 41)
+            y = 143 + i // 2 * 17
+            box(x - 16, y - 17, 32, 24, M, B)
+            box(x - 13, y - 12, 26, 9, ink)
+            for z in [-8, 5]:
+                box(x + z, y - 10, 4, 5, Y)
+                box(x + z, y + 23, 7, 13 - (k + z) % 5, ink)
+            box(x - 11, y + 7, 22, 19, teal, B)
+            box(x - 2, y - 25, 4, 8, ink)
+            oval(x, y - 25, 4, R)
+    elif s == "P27a":
+        title("Đúng hướng, có lời?")
+        for i in range(6):
+            box(55 + i * 26, 183 - i * 15, 21, 22 + i * 15, G)
+        arrow(242, 138, Y)
+        sack(339, 141)
+        txt(397, 140, "?", 38 + j, Y)
+        note("Minh họa định tính")
+    elif s == "P28a":
+        for i, c in enumerate([G, O]):
+            points = [
+                (x, round(85 + 81 * i + 13 * sin(x / 37) + 8 * cos(x / 16 + i)))
+                for x in range(66, 440)
+            ]
+            txt(38, 91 + i * 81, "AB"[i], 20, c)
+            line(points, c, 4)
+            scope(*points[90 + i * 133 + 8 * j], 31)
+        note("Minh họa định tính")
+    elif s == "P29b":
+        backdrop("S16")
+        for x, y, r in [(29, 185, 8), (55, 166, 13), (89, 152, 17)]:
+            oval(x, y + j, r, cream, ink)
+        draw.ellipse((69, 58 + j, 456, 183 + j), cream, ink, 3)
+        txt(262, 100 + j, "Tương quan cao", 21, ink)
+        txt(262, 138 + j, "= đi cùng nhau?", 21, ink)
+    elif s == "P29a":
+        title("Tương quan • Lợi suất từng ngày")
+        box(44, 136, 392, 2, M)
+        for i, h in enumerate([42, -35, 27, 49, -30, -46, 23, 38]):
+            for b, c in enumerate([G, sun]):
+                v = h + b * round(9 * sin(i + angle))
+                box(54 + 48 * i + 18 * b, 136 - max(v, 0), 16, abs(v), c)
+        note("Minh họa định tính")
+    elif s == "P30a":
+        backdrop("S16")
+        y = round(110 + 32 * (1 - cos(angle)))
+        path = [
+            (x, round(110 + (y - 110) * sin((x - 68) * pi / 320)))
+            for x in range(68, 389)
+        ]
+        line(path, ink, 9)
+        line(path, O, 5)
+        oval(50, 110, 23, L, S)
+        oval(62, 95, 11, L, S)
+        oval(420, 115, 40, S, ink)
+        oval(393, 115, 23, stone, ink)
+        oval(438, 109, 5, B)
+        box(380, 141, 78, 12, brick, ink)
+        line([(365, 83), (290 + j, 83)], ink, 6)
+        poly([(272 + j, 83), (296 + j, 70), (296 + j, 96)], ink)
+        note("Lực kéo về")
+    elif s == "P31a":
+        title("S = A − β·B")
+        box(50, 96, 380, 26, sun, S)
+        for x in range(54, 430, 8):
+            box(x, 97, 2, 15 if (x - 54) % 40 == 0 else 8, ink)
+        for y, c in [(137, G), (142, W)]:
+            box(54, y, 375, 3, c)
+        x = move(63, 276)
+        box(x - 7, 86, 15, 71, O, B)
+        oval(x, 151, 11, cream, ink)
+        txt(240, 193, f"β = {a['beta']:g}" if k >= 8 else "β", 22, Y)
+    elif s == "P33a":
+        for i, z in enumerate("AB"):
+            x = 112 + i * 240
+            y = move(119, 84) if not i else move(199, 134)
+            box(x - 50, 42, 100, 193, teal, cream)
+            for w in [-35, 35]:
+                box(x + w, 44, 4, 190, navy)
+            box(x - 37, y - 28, 74, 56, cream, B)
+            box(x, y - 26, 2, 52, S)
+            oval(x, y, 19, ink)
+            txt(x, y, z, 20, G)
+        line(
+            [
+                (166, move(119, 84)),
+                (186, move(119, 84)),
+                (186, move(199, 134)),
+                (166, move(199, 134)),
+            ],
+            sun,
+            4,
+        )
+        txt(248, move(159, 109), f"{q['spread_open']:g} → {q['spread_close']:g}", 19, Y, True, 106)
+    elif s == "P33b":
+        title("Trước chi phí")
+        for i, key in enumerate(["pnl_short_a", "pnl_long_b", "pnl_pair"]):
+            if i * 3 <= k:
+                x = 94 + i * 146
+                panel(x - 62, 88, 124, 102)
+                txt(x, 116, ["Bán A", "Mua B", "Tổng"][i], 15)
+                txt(x, 155, f"{q[key]:+g} USD", 20, R if i == 0 else G, True)
+    elif s == "P35a":
+        desk()
+        for i in range(7):
+            x = 255 + (i % 3) * 4
+            y = 186 - 18 * i
+            box(x, y, 155, 18, [navy, brick, U][i % 3], B)
+            box(x + 17, y + 3, 129, 11, cream, S)
+        paper(63, 78 + j, 127, 118, Y)
+        capsule(124, 128 + j, 148, "Ví dụ giản lược")
+        capsule(332, 136, 207, "Phương pháp trong bài báo", Y)
+    elif s == "P35b":
+        title("Phần lệch so với nhân tố chung")
+        pts = [(x, round(136 + 16 * sin(x / 47))) for x in range(38, 438)]
+        line(pts, sky, 3)
+        curve = [
+            (x, round(y - 39 * exp(-(((x - 275) / 45) ** 2)) + 6 * sin(x / 11)))
+            for x, y in pts
+        ]
+        line(curve[: 2 + round(398 * u)], sun, 3)
+        if k >= 6:
+            line([pts[237], curve[237]], R, 5)
+        note("Minh họa định tính")
+    elif s == "P36a":
+        for i, z in enumerate(
+            ["Hàng chờ nghiêng mua", "Dòng lệnh đang mua", "Cặp A–B lệch"]
+        ):
+            x = 240 - int(400 * max(0, 1 - (k - i * 2) / 7) ** 2)
+            y = 75 + 60 * i
+            panel(x - 171, y - 23, 342, 46)
+            oval(x - 143, y, 9, [G, O, sky][i])
+            txt(x + 14, y, z, 17, W, False, 284)
+    elif s == "P36b":
+        title("1 lý do × 3?")
+        for x in [101, 240, 379]:
+            frame(x - 43, 88, 86, 85)
+            box(x - 43, 88, 86, 85, teal)
+            line([(x - 41, 141), (x + 7, 90)], sky, 5)
+            coin(x + j, 128)
+            line([(x, 172), (240 + j, 208)], Y, 2)
+        oval(240 + j, 208, 18, sun, S)
+        coin(240 + j, 208)
+    elif s == "P37a":
+        box(17, 45, 446, 181, U, Y)
+        for x in [23, 93, 389]:
+            box(x, 51, 68, 167, E, cream)
+        box(102, 53, 276, 165, E, sun)
+        for i in range(3):
+            x = 166 + i * 74
+            y = move(75, 126) + round(14 * sin(angle + i) * sin(pi * u))
+            box(x - 29, y - 28, 58, 58, cream, ink)
+            for dx, dy in [(-15, -15), (15, 15), (0, 0), (-15, 15), (15, -15)][: 3 + i]:
+                oval(x + dx, y + dy, 5, ink)
+        capsule(240, 193, 240, "Thị trường chung", Y, 17)
+    elif s == "P38a":
+        for i, c in enumerate([G, O, sky]):
+            x = 115 + i * 125
+            for m in range(3):
+                f = ((k + 4 * m) % 12) / 12
+                oval(round(x + (240 - x) * f), 53 + int(f * 88), 7, c)
+        poly(
+            [(75, 104), (405, 104), (260, 162), (260, 181), (220, 181), (220, 162)],
+            teal,
+        )
+        box(75, 103, 330, 6, cream)
+        txt(240, 201, "α", 32, sun)
+    elif s == "P38b":
+        title("Ma trận tương quan")
+        for i in range(5):
+            for h in range(5):
+                hot = {i, h} in ({1, 2}, {3, 4})
+                c = (
+                    R
+                    if hot and k > 4
+                    else cream if i == h else [navy, teal, sky][(i + h) % 3]
+                )
+                box(128 + 45 * i, 79 + 25 * h, 42, 23, c)
+        note("Minh họa định tính")
+    elif s == "P39a":
+        poly([(180, 213), (300, 213), (240, 84)], teal)
+        box(155, 209, 170, 8, Y)
+        d = move(-5, 24)
+        line([(88, 98 - d), (392, 98 + d)], Y, 6)
+        oval(240, 98, 9, O, ink)
+        for i, z in enumerate(["Lợi thế dự kiến", "Chi phí vào/ra"]):
+            x = 88 + i * 304
+            y = 98 + (-d if i == 0 else d)
+            line([(x - 60, y + 60), (x, y), (x + 60, y + 60)], cream, 2)
+            box(x - 64, y + 58, 128, 7, Y)
+            for m in range(1 + 5 * i):
+                coin(x + (m % 3 - 1) * 20 * i, y + 49 - 17 * (m // 3))
+            capsule(x, y - 13, 151, z, W, 14)
+    elif s == "P43b":
+        desk()
+        box(114, 58, 107, 24, Y, S)
+        box(114, 73, 252, 125, Y, S)
+        paper(128, 65, 224, 126, brick)
+        box(114, 94, 252, 108, sun, S)
+        txt(240, 118, "Medallion", 21, ink)
+        txt(240, 163, "?", 37 + j, brick)
+    elif s == "P43c":
+        title("Giới hạn quy mô")
+        for i in range(6):
+            sack(54 + 47 * (i % 3), 138 + 49 * (i // 3))
+        box(260, 80, 12, 140, stone, ink)
+        for i in range(6):
+            box(261, 87 + i * 21, 10, 10, brick)
+        lock(266, 139 + j, Y)
+        vault(378, 146, 51)
+    elif s == "P43a":
+        title("Thêm vốn, lợi thế mỏng đi")
+        panel(160, 90, 163, 122)
+        gear(223, 143, 45, angle / 5)
+        gear(279, 174, 29, -angle / 5)
+        for i in range(3):
+            sack(44 + round((k + i * 4) % 12 * 9), 111 + i * 34)
+        box(318, 128, 60, 24, teal, ink)
+        for i in range(3 - int(2 * u)):
+            coin(387 + i * 24, 155 + round(32 * u))
+    elif s == "P46a":
+        box(0, 36, 480, 199, navy)
+        for x in range(4, 480, 21):
+            box(x, 36, 4, 199, teal)
+        title("Đại hội cổ đông Berkshire · 2020")
+        man(240, 150, 0, ink)
+        box(154, 143, 172, 87, S, ink)
+        box(145, 140, 190, 10, L, ink)
+        line([(190, 139), (190, 114), (216, 108)], B, 4)
+        oval(216, 108, 6, M, B)
+        for i in range(3):
+            draw.arc(
+                (207 - 7 * i, 99 - 7 * i, 225 + 7 * i, 117 + 7 * i),
+                115,
+                234 + j * 3,
+                sun,
+                2,
+            )
+        capsule(240, 187, 129, "Minh họa", cream, 15)
+    elif s == "P46b":
+        title("Ngành thay đổi sau đại dịch")
+        poly(
+            [
+                (55, 80),
+                (170, 94),
+                (234, 85),
+                (291, 110),
+                (337, 99),
+                (422, 75),
+                (434, 93),
+                (376, 135),
+                (349, 167),
+                (372, 202),
+                (349, 199),
+                (315, 172),
+                (255, 183),
+                (229, 209),
+                (189, 179),
+                (129, 172),
+                (69, 138),
+            ],
+            teal,
+        )
+        for i, (x, y) in enumerate(
+            [(86, 118), (153, 140), (214, 160), (287, 127), (345, 170)]
+        ):
+            pts = [
+                (
+                    round(x + (397 - x) * h / 100),
+                    round(y + (108 - y) * h / 100 - 38 * sin(h * pi / 100)),
+                )
+                for h in range(101)
+            ]
+            line(pts, [W, sun, stone, navy, teal][min(4, (k + i) // 3)], 2)
+            oval(x, y, 5, Y, ink)
+        oval(397, 108, 6, O, B)
+    elif s == "P46c":
+        regional_view(rng)
+        box(0, 152, 480, 83, navy)
+        for x in range(0, 480, 38):
+            box(x, 204, 21, 3, cream)
+        for x in [92, 369]:
+            box(x, 91, 10, 66, stone)
+            box(x - 13, 85, 36, 18, ink)
+            box(x - 10, 87, 30, 6, sky)
+        x = move(69, 294)
+        poly(
+            [
+                (x, 147),
+                (x - 22, 97),
+                (x, 97),
+                (x + 29, 134),
+                (x + 136, 134),
+                (x + 161, 149),
+                (x + 135, 160),
+                (x + 12, 160),
+            ],
+            cream,
+        )
+        poly([(x + 75, 147), (x + 11, 184), (x + 39, 184), (x + 105, 147)], M)
+        for m in range(10):
+            box(x + 36 + 10 * m, 139, 6, 5, navy)
+        note("Triển vọng ngành hàng không")
+    elif s == "P47a":
+        desk()
+        paper(108, 46, 260, 174, brick)
+        capsule(238, 83, 250, "Triển vọng doanh nghiệp", Y, 16)
+        for i, z in enumerate(["Doanh thu", "Chi phí", "Dòng tiền"]):
+            y = 118 + 34 * i
+            box(132, y - 14, 212, 28, cream)
+            txt(209, y, z, 14, ink)
+            box(283, y - 8, 18, 18, cream, S)
+            if k >= 3*i:
+                line([(285,y),(292,y+6),(306,y-10)],U,4)
+        scope(251 + 6*j, 153, 35)
+    elif s == "P48a":
+        desk()
+        vault(180, 132, 73)
+        for i in range(5):
+            for m in range(3 + i):
+                coin(267 + 27 * i, 192 - 10 * m)
+        txt(357, 88, "?", 36 + j, ink)
+    elif s in ("P49a", "P54a"):
+        regional_view(rng)
+        if s == "P49a":
+            for x in [80, 240, 400]:
+                line([(240, 61), (x, 61), (x, 148)], O if x == 240 else navy, 6)
+                if x != 240:
+                    oval(x, 147, 22, navy, cream)
+            cover(240, 123)
+            sack(240, 174 + j)
+        else:
+            cover(113, 116)
+            for i, z in enumerate(["Đường sắt", "Năng lượng", "Sản xuất"]):
+                y = 76 + i * 52
+                line([(116, 175), (216, 175), (278, y), (318, y)], ink, 5)
+                capsule(380, y, 133, z, Y, 14)
+            sack(move(116, 296), 175 - round(47 * max(0, (u - 0.55) / 0.45)))
+            note("Cung cấp vốn")
+    elif s == "P53a":
+        paper(45, 51, 264, 165, brick)
+        box(55, 69, 244, 61, cream)
+        txt(177, 84, "Phải trả lại", 18, ink)
+        txt(177, 110, "người được bảo hiểm", 17, ink)
+        chest(391, 149)
+        lock(172, 167, Y)
+        for i in range(3):
+            coin(move(386, 224)+i*19, 169-round(63*sin(pi*u)))
+    elif s == "P50a":
+        desk()
+        paper(87, 46, 306, 175, teal)
+        box(96, 61, 286, 55, cream)
+        txt(240, 81, "Bảo hiểm xe", 20, ink)
+        box(135, 116, 68, 23, brick, ink)
+        box(147, 103, 40, 17, sky, ink)
+        for x in [149, 189]:
+            oval(x, 140, 8, ink)
+        txt(282, 104, "Hôm nay", 14, S)
+        box(225, 152, 156, 56, cream)
+        box(235, 192, 129, 2, stone)
+        pts = [
+            (240 + x, round(179 + 9 * sin(x / 5) - x / 12))
+            for x in range(2 + round(105 * u))
+        ]
+        line(pts, navy, 3)
+        x, y = pts[-1]
+        line([(x, y), (x + 38, y - 42)], ink, 7)
+        line([(x, y), (x + 37, y - 40)], O, 3)
+    elif s == "P50b":
+        desk()
+        cal(126, 134, "Tháng" if k < 6 else "Năm", k % 4 / 4)
+        for i in range(k + 1):
+            coin(286 + i % 4 * 24, 146 - 20 * (i // 4))
+        chest(322, 175)
+    elif s == "P51b":
+        title("Chi phí vốn có thể âm")
+        box(316, 106, 122, 96, teal, cream)
+        poly([(298, 107), (377, 76), (452, 107)], cream)
+        for i in range(4):
+            box(325 + i * 29, 115, 16, 79, cream)
+        box(308, 194, 138, 10, stone)
+        arrow(285, 150, G)
+        sack(70, 151)
+        for i in range(6):
+            coin(107 + (i * 27 + k * 9) % 156, 151)
+        note("Khi nghiệp vụ bảo hiểm có lãi")
+    elif s == "P51c":
+        title("Không phải năm nào cũng vậy")
+        for i, z in enumerate(["Lãi", "Lỗ"]):
+            x = 136 + 208 * i
+            cal(x, 149, z, 0)
+            if k >= i * 5:
+                oval(x + 55, 181, 27, G if not i else R, B)
+                txt(x + 55, 181, "✓" if not i else "×", 26, ink)
+    elif s == "P52a":
+        title("Điều kiện đi kèm")
+        box(107, 91, 266, 119, S, cream)
+        box(108, 101, 264, 12, L)
+        txt(240, 139, "FLOAT", 27, Y, True)
+        for i in range(22):
+            x = 98 + 13 * i
+            y = 116 + int((64 + j) * sin(i * pi / 21))
+            draw.ellipse((x - 11, y - 8, x + 11, y + 8), outline=ink, width=6)
+            draw.ellipse((x - 10, y - 7, x + 10, y + 7), outline=M, width=4)
+        lock(240, 177 + j, Y)
+    elif s == "P52b":
+        desk()
+        for i, z in enumerate(["Tiền mặt", "Trái phiếu kho bạc ngắn hạn"]):
+            y = 62 + 82 * i
+            h = round(29 * min(1, max(0, (k - i * 5) / 6)))
+            box(69, y, 342, 75, ink, cream)
+            for x in range(85, 389, 45):
+                box(x, y + 3, 39, 36, G if i == 0 else cream, S)
+                oval(x + 20, y + 14, 7, teal)
+            box(74, y + h + 2, 332, 43, navy, sky)
+            txt(240, y + h + 23, z, 16)
+    elif s == "P53b":
+        for i, z in enumerate(
+            ["Công ty con gửi về", "Dự phòng nghĩa vụ", "Chưa có thương vụ đủ lớn"]
+        ):
+            x = 84 + i * 156
+            capsule(x, 63, 154, z, Y, 13)
+            box(x - 16, 81, 32, 36, teal, sky)
+            box(x - 22, 108, 44, 12, M, B)
+            coin(x, 130 + (k * 5 + i * 12) % 48)
+        for i in range(21):
+            for m in range(2 + int(5 * sin(i * pi / 20))):
+                coin(40 + i * 20, 220 - m * 10)
+    elif s == "P56b":
+        box(0, 36, 480, 199, sky)
+        cloud(185, 53, 2)
+        cloud(403, 95, 1)
+        box(0, 179, 480, 56, sea)
+        for i in range(51):
+            box(rng.randrange(465) + j, rng.randrange(185, 231), 12, 2, cream)
+        for x, r, z in [
+            (96, 1, "Quỹ nhỏ có chủ ý"),
+            (328, 3, "Tập đoàn hàng trăm tỷ đô"),
+        ]:
+            y = 180 + j // r
+            poly(
+                [
+                    (x - 42 * r, y - 10 * r),
+                    (x + 43 * r, y - 10 * r),
+                    (x + 31 * r, y + 4 * r),
+                    (x - 33 * r, y + 4 * r),
+                ],
+                ink,
+            )
+            box(x - 25 * r, y - 21 * r, 38 * r, 11 * r, cream, ink)
+            box(x - 21 * r, y - 28 * r, 9 * r, 8 * r, brick, ink)
+            for i in range(5):
+                box(x + (i * 7 - 21) * r, y - 18 * r, 4 * r, 4 * r, navy)
+            capsule(x, 80 if r == 3 else 116, 234 if r == 3 else 163, z, Y, 14)
+    elif s == "P56c":
+        desk()
+        for i, z in enumerate(["Sau phí rất cao", "Giá trị cả tập đoàn"]):
+            x = 126 + 228 * i
+            y = 67 + (1 - i * 2) * j
+            paper(x - 88, y, 176, 143, brick if i == 0 else teal)
+            capsule(x, y + 53, 170, z, Y, 15)
+            for m in range(33):
+                box(x - 71 + 4 * m, y + 111, rng.randrange(1, 4), 21, ink)
+    elif s == "P56d":
+        dial(125, 126, 62, angle)
+        cal(348, 121, "Năm", k % 6 / 6)
+        txt(125, 213, "Vài ngày", 16, Y)
+        txt(348, 213, "Vài chục năm", 16, G)
+    else:
+        raise ValueError(s)
+    # Exterior backgrounds may paint beyond the stage.
+    box(0, 0, 480, 36, ink)
+    box(0, 34, 480, 2, O)
+    box(0, 235, 480, 35, ink)
+    box(0, 235, 480, 1, Y)
+
 ids=sorted(set(sum(timeline['scenes'].values(),[]))|originals)
 Wd,H,C=480,270,240
 index=[]
@@ -1155,7 +2181,7 @@ def composite(im,action,k):
     # Separate stage and investigator so the sprite cannot cover equations.
     if code in ('S32','TH1'):return im
     image=im.copy()
-    side=code in alternates or code in ('S01b','S08','S14a','S23b')
+    side=(code in alternates and code!='S15a') or code in ('S01b','S08','S14a','S23b')
     gutter=280
     left=0 if side else gutter
     image.paste(ink,(0,144,1920,940))
@@ -1174,6 +2200,34 @@ def composite(im,action,k):
         pen.rectangle((x,908,x+27,911),teal)
     if action.startswith('walk'):action='walk_in_right' if side else 'walk_in_left'
     pose=poses[action,k%12]
+    # Draw props only on a copy of the side sprite. Keep the single host in frame.
+    if code in ('P09a','P24a','P35a','P43a','P13a','P22a'):
+        pose=pose.copy()
+        brush=ImageDraw.Draw(pose)
+        if code=='P09a' and 2<=k<=10:
+            for dx in (-15,15):
+                for color,w in [('#55372d',19),('#f3ba99',10)]:
+                    brush.line([(265,251),(265+dx,207)],color,w)
+        if code=='P24a':
+            for x in (119,169):
+                brush.line([(x,221),(x,383)],W,17)
+            brush.rectangle((98,287,143,311),W,ink,3)
+            brush.line([(113,294),(113,269)],teal,6)
+        if code=='P35a':
+            y=277-k%4*2
+            brush.rectangle((123,y,246,y+122),cream,S,5)
+            brush.line([(132,y+96),(161,y+64),(182,y+77),(232,y+28)],teal,7)
+        if code=='P43a' and 2<=k<=10:
+            brush.polygon([(229,236),(315,236),(284,277),(260,277)],fill=O)
+            brush.ellipse((218,263,325,355),sun,ink,5)
+            brush.text((272,309),'$',fill=S,font=font(1,60),anchor='mm')
+        if code=='P13a':
+            brush.line([(207,275),(263,179)],ink,20)
+            brush.ellipse((206,94,324,212),outline=cream,width=10)
+        if code=='P22a' and 2<=k<=10:
+            y=269+min(4,k)*4
+            brush.rectangle((225,y,344,y+32),G,ink,5)
+            brush.rectangle((215,y+32,354,y+51),stone,ink,4)
     if side and not action.startswith('walk'):
         pose=pose.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         if action=='think':
@@ -1185,8 +2239,17 @@ def composite(im,action,k):
     if code=='S14a':
         coat=ImageDraw.Draw(pose)
         coat.line([(int(pose.width*.33),int(height*.36)),(int(pose.width*.31),int(height*.54))],W,9)
-    if code=='S15a':pose=pose.rotate(-round(66*phase),expand=True);height=pose.height
+    if code=='S15a':
+        pose=pose.rotate(-round(69*max(0,(k-6)/5)),expand=True)
+        # After the stumble, anchor the visible silhouette to the floor.
+        pose=pose.crop(pose.getbbox())
+        height=pose.height
+        dx=-round(160*max(0,1-k/6))
+    if code=='P20a':
+        height+=round(42*abs(sin(k*pi/6)))
     x=right+140-pose.width//2+dx
+    if code=='S15a' and k>=6:
+        x=max(12,x)
     image.alpha_composite(pose,(x,841-height))
     return image
 
@@ -1197,7 +2260,7 @@ for j,code in enumerate(ids):
     mode='fit' if code in fit else 'once' if code in once else 'loop'
     action=gestures.get(code,'point' if not code in alternates else 'talk')
     if action.startswith('walk'):mode='once'
-    n=1 if code in ('S32','TH1') else 3 if code in ('S18','S23') else 12 if code not in alternates else 8
+    n=1 if code in ('S32','TH1') else 3 if code in ('S18','S23') else 12 if code not in alternates or code in redrawn else 8
     folder=out/'frames'/code
     if n>1:folder.mkdir(exist_ok=True,parents=True)
     # Older exports can contain more frames. The renderer enumerates all PNGs.
