@@ -131,7 +131,7 @@ def art_frame(segs, si, tt, n):
     if meta.get("mode") == "once":      # diễn một lần rồi giữ khung cuối
         return min(n - 1, k)
     if meta.get("mode") == "fit":       # trải hết số khung theo độ dài cảnh (hiện dần theo lời đọc)
-        return min(n - 1, int(progress * n))
+        return min(n - 1, int(min(1, progress * 1.4) * n))  # xong ở ~70% cảnh để kịp đọc
     return k % n
 
 
