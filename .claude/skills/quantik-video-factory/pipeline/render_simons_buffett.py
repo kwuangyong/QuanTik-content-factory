@@ -34,9 +34,13 @@ REPO = SKILL.parents[2]
 OUT = REPO / "social-output/simons-buffett-longform"
 ART = OUT / "art"
 W, H, FPS, SR = 1920, 1080, 30, 44100
-ANIM_FPS = 6          # tốc độ lật khung của ảnh động
-LEAD = 0.25           # nghỉ trước mỗi đoạn
-TAIL = 0.35           # nghỉ sau mỗi đoạn
+ANIM_FPS = 8          # tốc độ lật khung của ảnh động
+LEAD = 0.10           # nghỉ trước mỗi đoạn
+TAIL = 0.18           # nghỉ sau mỗi đoạn
+TEMPO = 1.12          # đọc nhanh hơn 12%, giữ cao độ (ffmpeg atempo)
+PAUSE_SCALE = 0.5     # rút ngắn các khoảng nghỉ cuối chương trong timeline.json
+ART_TOP, ART_BOT = 140, 945   # vùng ảnh có chuyển động máy quay
+ZOOM = 0.045          # đẩy máy quay vào 4,5% trong mỗi cảnh
 # Ảnh giữ nguyên 1920×1080, không co giãn để logo, chữ và ảnh thật không bị nhòe.
 # Dải dưới của ảnh (y 945–1080) chuyển thành dải phụ đề; câu miễn trừ dời lên giữa thanh tiêu đề.
 BAND_Y = 945
@@ -143,14 +147,18 @@ def read_wav(p):
 
 def voice_clip(i, text, engine, cache):
     if engine == "silent":
-        return np.zeros(int((0.6 + len(text.split()) / 3.8) * SR), np.float32), "silent"
+        return np.zeros(int((0.6 + len(text.split()) / 3.8) / TEMPO * SR), np.float32), "silent"
     dst = cache / f"{i:03}.wav"
     meta = cache / f"{i:03}.txt"
     if not (dst.exists() and meta.exists() and meta.read_text(encoding="utf-8") == text):
         from voiceover import synth
         synth(text, dst, engine="vieneu")
         meta.write_text(text, encoding="utf-8")
-    return read_wav(dst), "vieneu"
+    fast = cache / f"{i:03}_t{TEMPO:.2f}.wav"
+    if not fast.exists() or fast.stat().st_mtime < dst.stat().st_mtime:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(dst), "-af", f"atempo={TEMPO}",
+                        "-ar", str(SR), "-ac", "1", str(fast)], check=True)
+    return read_wav(fast), "vieneu"
 
 
 def pad_music(seconds):
@@ -170,6 +178,84 @@ def pad_music(seconds):
 def srt_time(s):
     ms = int(round(s * 1000))
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
+
+
+CARD_DUR = 2.0
+XFADE = 0.4
+ORANGE, GREEN, GREY, TEXT = (255, 145, 77), (103, 214, 165), (166, 185, 173), (237, 244, 239)
+
+
+def draw_lock(d, cx, cy, s, state, label=""):
+    """Ổ khóa vẽ khối: state = 'open' (xanh, càng khóa bật lên), 'active' (cam), 'closed' (xám)."""
+    col = {"open": GREEN, "active": ORANGE, "closed": GREY}[state]
+    bw, bh = int(30 * s), int(24 * s)
+    lw = max(3, int(5 * s))
+    lift = int(10 * s) if state == "open" else 0
+    sx0, sx1 = cx - int(10 * s), cx + int(10 * s)
+    top = cy - int(26 * s) - lift
+    d.arc((sx0, top, sx1, top + int(24 * s)), 180, 360, fill=col, width=lw)
+    d.line((sx0 + lw // 2 - 1, top + int(12 * s), sx0 + lw // 2 - 1, cy - int(4 * s) - lift), fill=col, width=lw)
+    if state != "open":
+        d.line((sx1 - lw // 2, top + int(12 * s), sx1 - lw // 2, cy - int(4 * s)), fill=col, width=lw)
+    d.rectangle((cx - bw // 2, cy - int(6 * s), cx + bw // 2, cy - int(6 * s) + bh), fill=col)
+    if label:
+        f = font("mono-bold", int(16 * s))
+        tw = d.textlength(label, font=f)
+        d.text((cx - tw / 2, cy - int(6 * s) + bh / 2 - int(10 * s)), label, font=f, fill=(24, 52, 75))
+
+
+def lock_states(done, active):
+    return ["open" if k <= done else "active" if k == active else "closed" for k in (1, 2, 3)]
+
+
+def hud(img, states):
+    img = img.copy()
+    d = ImageDraw.Draw(img)
+    d.rectangle((1736, 14, 1906, 122), fill=(24, 52, 75))
+    for j, st in enumerate(states):
+        draw_lock(d, 1765 + j * 56, 76, 1.0, st, str(j + 1))
+    return img
+
+
+def chapter_card(ch, states):
+    img = Image.new("RGB", (W, H), (24, 52, 75))
+    d = ImageDraw.Draw(img)
+    for x in range(0, W, 60):
+        d.line((x, 0, x, H), fill=(30, 62, 88))
+    for y in range(0, H, 60):
+        d.line((0, y, W, y), fill=(30, 62, 88))
+    d.rectangle((0, 0, W, 8), fill=ORANGE)
+    f1, f2, f3 = font("mono-bold", 34), font("sans-black", 96), font("sans-bold", 40)
+    y = 330 if ch.get("lock") else 380
+    for txt, f, c, gap in [(ch["no"], f1, ORANGE, 70), (ch["title"], f2, TEXT, 140), (ch.get("sub", ""), f3, GREY, 0)]:
+        if txt:
+            tw = d.textlength(txt, font=f)
+            d.text(((W - tw) / 2, y), txt, font=f, fill=c)
+        y += gap
+    if ch.get("lock"):
+        for j, st in enumerate(states):
+            draw_lock(d, W // 2 - 140 + j * 140, 820, 2.4, st, str(j + 1))
+    f4 = font("sans-bold", 20)
+    for i, s in enumerate(DISCLAIMER):
+        tw = d.textlength(s, font=f4)
+        d.text(((W - tw) / 2, 1010 + i * 28), s, font=f4, fill=GREY)
+    return img
+
+
+def ken_burns(frame, p, direction):
+    """Đẩy máy quay chậm vào vùng ảnh (giữ nguyên thanh tiêu đề và dải phụ đề), mỗi khung một vị trí mới."""
+    a = np.frombuffer(frame, np.uint8).reshape(H, W, 3)
+    region = Image.fromarray(a[ART_TOP:ART_BOT])
+    rh = ART_BOT - ART_TOP
+    e = p * p * (3 - 2 * p)  # ease in-out
+    z = 1 + ZOOM * e
+    cw, ch = W / z, rh / z
+    fx = (0.5 + 0.25 * direction) * (W - cw)
+    fy = 0.5 * (rh - ch)
+    out = region.resize((W, rh), Image.Resampling.BILINEAR, box=(fx, fy, fx + cw, fy + ch))
+    b = a.copy()
+    b[ART_TOP:ART_BOT] = np.asarray(out)
+    return b.tobytes()
 
 
 def main():
@@ -197,9 +283,14 @@ def main():
     # 1) Giọng và thời gian
     segs, t = [], 0.0
     engine = args.voice
+    chapters = {c["before"]: c for c in tl.get("chapters", [])}
     for i in idx:
+        if i in chapters:
+            segs.append(dict(i=None, scene=f"CARD{i}", start=t, dur=CARD_DUR, voice=np.zeros(0, np.float32), text="",
+                             card=chapters[i]))
+            t += CARD_DUR
         clip, engine = voice_clip(i, paras[i], args.voice, cache)
-        dur = LEAD + len(clip) / SR + TAIL + float(tl.get("pause_after", {}).get(str(i), 0))
+        dur = LEAD + len(clip) / SR + TAIL + PAUSE_SCALE * float(tl.get("pause_after", {}).get(str(i), 0))
         segs.append(dict(i=i, scene=tl["scenes"][str(i)], start=t, dur=dur, voice=clip, text=paras[i]))
         t += dur
     total = t
@@ -216,7 +307,7 @@ def main():
         gain[g0:g1] = 0.0 if s["scene"] in math or s["scene"] == "S32" else 1.0
     k = int(0.6 * SR)  # crossfade 600 ms khi nhạc bật/tắt
     gain = np.convolve(gain, np.ones(k, np.float32) / k, mode="same")
-    music = pad_music(n / SR) * gain * (10 ** (args.music_db / 20)) * 3
+    music = pad_music((n + 2) / SR)[:n] * gain * (10 ** (args.music_db / 20)) * 3
     mix = np.clip(voice + music, -1, 1)
     wav = OUT / "mix.wav"
     with wave.open(str(wav), "wb") as w:
@@ -226,8 +317,8 @@ def main():
     # 3) Phụ đề theo câu, chia thời gian theo số ký tự
     subs = []
     for s in segs:
-        if s["scene"] == "S32":
-            continue  # câu cuối đã nằm trên màn hình đen
+        if s["scene"] == "S32" or not s["text"]:
+            continue  # câu cuối đã nằm trên màn hình đen; thẻ chương không có lời
         parts = chunks(s["text"])
         speak0, speak = s["start"] + LEAD, len(s["voice"]) / SR
         tot = sum(len(p) for p in parts)
@@ -247,6 +338,56 @@ def main():
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
          "-pix_fmt", "yuv420p", str(silent)], stdin=subprocess.PIPE)
+    # trạng thái ổ khóa theo đoạn: đã mở các chương lock < chương hiện tại
+    done, active, hud_cfg = 0, 0, tl.get("hud", {})
+    for s in segs:
+        if s.get("card") and s["card"].get("lock"):
+            active = s["card"]["lock"]; done = active - 1
+        elif s.get("card"):
+            done, active = (3, 0) if active else (done, active)
+        s["locks"] = tuple(lock_states(done, active))
+        s["hud"] = s["i"] is not None and hud_cfg.get("from", 99) <= s["i"] <= hud_cfg.get("to", -1)
+
+    def base_frame(si, tt):
+        s = segs[si]
+        if s.get("card"):
+            key = ("card", s["scene"])
+            if key not in frames_cache:
+                frames_cache[key] = chapter_card(s["card"], s["locks"])
+            return key, frames_cache[key]
+        code = s["scene"]
+        if code not in frames_cache:
+            frames_cache[code] = scene_frames(code)
+        fr = frames_cache[code]
+        k = art_frame(segs, si, tt, len(fr))
+        img = fr[k]
+        if s["hud"]:
+            img = hud(img, s["locks"])
+        return (code, k, s["hud"], s["locks"]), img
+
+    # mỗi chuỗi đoạn liền nhau cùng một ảnh là một "cú máy": tính điểm đầu, điểm cuối và hướng lia
+    shot = 0
+    for j, s in enumerate(segs):
+        if j and segs[j - 1]["scene"] == s["scene"]:
+            s["run"] = segs[j - 1]["run"]
+        else:
+            shot += 1
+            s["run"] = [s["start"], s["start"] + s["dur"], (-1, 0, 1)[shot % 3]]
+        s["run"][1] = s["start"] + s["dur"]
+
+    def frame_at(si, tt, sub):
+        bkey, img = base_frame(si, tt)
+        key = (bkey, sub)
+        if key not in comp_cache:
+            if len(comp_cache) > 400:
+                comp_cache.clear()
+            comp_cache[key] = subtitle(img, sub).tobytes()
+        s = segs[si]
+        if s.get("card") or s["scene"] == "S32":
+            return comp_cache[key]
+        r0, r1, direction = s["run"]
+        return ken_burns(comp_cache[key], min(1, max(0, (tt - r0) / max(r1 - r0, 0.1))), direction)
+
     nframes = int(round(total * FPS))
     si, ui = 0, 0
     for fi in range(nframes):
@@ -256,17 +397,15 @@ def main():
         while ui < len(subs) and tt >= subs[ui][1]:
             ui += 1
         sub = subs[ui][2] if ui < len(subs) and subs[ui][0] <= tt < subs[ui][1] else ""
-        code = segs[si]["scene"]
-        if code not in frames_cache:
-            frames_cache[code] = scene_frames(code)
-        fr = frames_cache[code]
-        k = art_frame(segs, si, tt, len(fr))
-        key = (code, k, sub)
-        if key not in comp_cache:
-            if len(comp_cache) > 400:
-                comp_cache.clear()
-            comp_cache[key] = subtitle(fr[k], sub).tobytes()
-        enc.stdin.write(comp_cache[key])
+        frame = frame_at(si, tt, sub)
+        # chuyển cảnh mờ dần khi đổi ảnh
+        el = tt - segs[si]["start"]
+        if si and el < XFADE and segs[si - 1]["scene"] != segs[si]["scene"]:
+            a = np.frombuffer(frame, np.uint8).astype(np.float32)
+            b = np.frombuffer(frame_at(si - 1, segs[si]["start"] - 1 / FPS, ""), np.uint8).astype(np.float32)
+            w = el / XFADE
+            frame = (a * w + b * (1 - w)).astype(np.uint8).tobytes()
+        enc.stdin.write(frame)
     enc.stdin.close()
     if enc.wait():
         raise SystemExit("ffmpeg lỗi khi mã hoá hình")
@@ -274,7 +413,7 @@ def main():
     # 5) Ghép tiếng, chuẩn âm lượng -14 LUFS
     final = OUT / "video.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(wav),
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-af", "acompressor=threshold=-20dB:ratio=3:attack=10:release=200:makeup=4dB,loudnorm=I=-13:TP=-1.0:LRA=7", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-ar", str(SR), "-shortest", "-movflags", "+faststart", str(final)], check=True)
     silent.unlink()
     (OUT / "timing.json").write_text(json.dumps(

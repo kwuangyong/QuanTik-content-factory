@@ -84,5 +84,57 @@
   "54": 0.8,
   "57": 2.0,
   "58": 3.0
+ },
+ "chapters": [
+  {
+   "before": 9,
+   "no": "PHẦN 1",
+   "title": "Bí ẩn Medallion",
+   "sub": "Một nhà toán học và một quỹ không công bố thuật toán"
+  },
+  {
+   "before": 14,
+   "no": "GIẢ THUYẾT 1",
+   "title": "Bên trong một cây nến",
+   "sub": "Sổ lệnh và độ lệch hàng chờ",
+   "lock": 1
+  },
+  {
+   "before": 22,
+   "no": "GIẢ THUYẾT 2",
+   "title": "Dấu chân của lệnh lớn",
+   "sub": "Dòng lệnh dễ đoán, giá vẫn khó đoán",
+   "lock": 2
+  },
+  {
+   "before": 29,
+   "no": "GIẢ THUYẾT 3",
+   "title": "Hai cổ phiếu, một sợi dây",
+   "sub": "Đồng liên kết và giao dịch theo cặp",
+   "lock": 3
+  },
+  {
+   "before": 36,
+   "no": "PHẦN 5",
+   "title": "Từ tín hiệu đến tiền",
+   "sub": "Chi phí, rủi ro chung và giới hạn quy mô"
+  },
+  {
+   "before": 44,
+   "no": "PHẦN 6",
+   "title": "Quay lại Buffett",
+   "sub": "Bán hàng không 2020 và tiền float"
+  },
+  {
+   "before": 55,
+   "no": "KẾT",
+   "title": "Ai giỏi hơn?",
+   "sub": ""
+  }
+ ],
+ "hud": {
+  "from": 13,
+  "to": 43,
+  "_note": "Ba ổ khóa ở góc phải thanh tiêu đề; ổ k mở khi đã qua chương có lock=k"
  }
 }
