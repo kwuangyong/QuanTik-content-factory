@@ -5,7 +5,7 @@ from math import sin,cos,pi,exp
 from functools import lru_cache
 from fontTools.ttLib import TTFont
 
-import json, random, tempfile, subprocess, sys, runpy, os, contextlib, io
+import json, random, tempfile, runpy, contextlib, io
 
 root=Path(__file__).resolve().parents[1]
 ep=root/'episodes/simons-buffett-longform'
@@ -29,6 +29,9 @@ def oval(x,y,r,c,b=None):draw.ellipse((x-r,y-r,x+r,y+r),c,b)
 def poly(p,c):draw.polygon(p,c)
 def txt(x,y,s,n=14,c=W,m=False,width=None):
     texts.append((x,y,str(s),n,c,m,width or (min(x,Wd-x)-9)*2))
+@lru_cache(maxsize=8192)
+def text_width(f,z):return f.getlength(z)
+
 def overlay(im):
     # Ảnh thật và logo dán ở độ phân giải đầy đủ sau khi phóng ×4, để không bị vỡ hạt.
     for name,x,y,w,h in hires:
@@ -45,13 +48,13 @@ def overlay(im):
         size=n*4
         while True:
             parts=[(font(i,size),z) for i,z in runs]
-            w=sum(f.getlength(z) for f,z in parts)
+            w=sum(text_width(f,z) for f,z in parts)
             if w<=width*4:break
             size-=1
         left=x*4-w/2
         for f,z in parts:
             pen.text((left,y*4+size*.34),z,font=f,anchor='ls',fill=c)
-            left+=f.getlength(z)
+            left+=text_width(f,z)
 def panel(x,y,w,h,col=E):
     box(x+3,y+4,w,h,ink);box(x,y,w,h,ink,cream);box(x+1,y+1,w-2,2,teal)
     box(x+2,y+3,2,h-6,navy);box(x+3,y+h-4,w-6,2,B)
@@ -402,14 +405,6 @@ def capsule(x,y,w,z,c=W,sz=12):
 
 def market(t):
     b,h=a['bid_q'],a['ask_q']
-    if t<5:
-        x=106+33*t
-        r=21+12*t*t
-        box(x-3,42,6,181,G)
-        box(x-r,max(36,110-t*19),2*r,min(196,63+t*33),G,ink)
-        box(x-r+3,max(38,113-t*19),4,58+t*31,W)
-        if t<3:box(352+t*46,110,43,64,G,ink)
-        return
     for x,w,accent in [(12,295,G),(346,123,R)]:
         box(x,67,w,133,S,ink)
         box(x+6,80,w-12,117,ink)
@@ -426,9 +421,9 @@ def market(t):
     txt(159,62,'MUA   '+fmt(a['bid_px']),17,G)
     txt(407,62,'BÁN  '+fmt(a['ask_px']),15,R)
     for i in range(b//h+1):
-        x=407 if i==b//h else 35+i*31
+        x=407 if i==b//h else 35+i*31-int((1-phase)*254)
         c=R if i==b//h else [G,sky,Y][i%3]
-        man(x,198,0,c)
+        man(x,198,kframe%3 if phase<1 else 0,c)
         box(x-9,147,17,5,[S,ink,brick][i%3])
         box(x-11,170,23,15,cream,ink)
         box(x-8,173,13,1,S);box(x-8,176,8,1,S);oval(x+6,179,2,brick)
@@ -463,7 +458,7 @@ def logistic():
     line([(49,81),(49,191),(239,191)],W,2)
     for y in [89,138]:
         for x in range(50,237,7):box(x,y,3,1,M)
-    line([(x,round(190-101/(1+exp(-(x-144)/18)))) for x in range(50,236)],G,3)
+    line([(x,round(190-101/(1+exp(-(x-144)/18)))) for x in range(50,60+int(176*phase))],G,3)
     for x,z in [(51,'−1'),(144,'0'),(234,'1')]:txt(x,201,z,10)
     txt(31,86,'P  1',10);txt(32,190,'0',10);txt(252,190,'I',11)
     panel(260,84,205,98)
@@ -536,7 +531,7 @@ def scene(s,t):
             for y in range(200,235,7):box(0,y,480,1,stone)
         if v:board(20,107,230,218)
         elif s=='S01b':board(93,64,294,137)
-        elif s=='S01':board(243,81,203,104)
+        elif s=='S01':frame(243,81,203,104);box(243,81,203,104,E)
         if s=='S01b':
             # Anonymous lecturer, back view. Shoulder, elbow and chalk tip.
             box(102,193,273,4,L);box(110,189,25,5,S);box(139,191,10,2,W)
@@ -566,18 +561,18 @@ def scene(s,t):
                 txt(57,56,'WALL ST',12,W,True)
                 for i in range(7):
                     box(128+i*27,213,16,14,cream)
-            layers('bg')
+
         photo('simons.jpg',35 if v else 40,130 if v else 76,180)
         if s=='TH1':
             box(232,54,222,151,ink);lock(344,85,Y);txt(344,151,'66%/năm?',34,O,False,209);txt(344,190,'Medallion · trước phí',13);return
-        layers('mid')
+
         x,y=(125,266) if v else (346,113)
-        box(x-100,y-23,201,44,B);txt(x,y,'JIM SIMONS',26,O,True,194)
+        box(x-100,y-23,201,44,B);txt(x,y,'JIM SIMONS'[:1+int(phase*9)],26,O,True,194)
         panel(x-92,y+30,184,42);txt(x,y+44,'MEDALLION FUND',14,Y,True);txt(x,y+61,'Minh họa',8,M)
     elif s=='S02':
         title('Medallion   /   1988–2018')
         for i,(p,z) in enumerate([('~66%','trước phí'),('~39%','sau phí')][:t+1]):
-            x=132+216*i;panel(x-98,83,196,117);txt(x,128,p,41,[O,G][i],True);txt(x,176,'/năm  '+z,14)
+            x=132+216*i;panel(x-98,83,196,117);txt(x,128,'~'+str(round(int(p[1:-1])*min(1,max(0,2*phase-i))))+'%',41,[O,G][i],True);txt(x,176,'/năm  '+z,14)
         box(0,209,480,26,ink);txt(C,222,'Trung bình theo từng năm, không phải lãi kép · Zuckerman (2019)',10,M)
     elif s=='S03':
         title('Renaissance Technologies');panel(47,84,386,132,U);panel(59,94,157,111)
@@ -613,7 +608,8 @@ def scene(s,t):
     elif s=='S05':
         title('TED 2015');draw.ellipse((54,166,426,232),S,O)
         for x in [168,312]:
-            poly([(x-9,79),(x+9,79),(x+64,188),(x-64,188)],E)
+            dx=int(25*sin(phase*2*pi))
+            poly([(x-9+dx,79),(x+9+dx,79),(x+64,188),(x-64,188)],E)
             box(x-29,145,60,53,S,Y);oval(x,127,15,B);box(x-18,143,37,40,B);box(x-24,169,49,17,K)
         txt(C,220,'Minh họa',10)
     elif s=='S06':
@@ -628,8 +624,8 @@ def scene(s,t):
         else:box(0,211,480,24,ink);txt(C,223,'Giả thuyết minh họa, không phải mô hình của Medallion',11,M)
     elif s=='S07':
         title('Hai cây nến giống hệt nhau?');
-        for x in (106,374):box(x-2,90,5,109,G);box(x-21,110,43,64,G,ink);box(x+12,111,9,62,U);box(x-18,112,3,60,W)
-        person(239,226,t);oval(279,92-t%3,13,ink);txt(279,92-t%3,'?',18,Y)
+        for x in (106,374):box(x-2,199-round(109*phase),5,1+round(109*phase),G);box(x-21,174-round(64*phase),43,1+round(64*phase),G,ink)
+        oval(279,92-t%3,13,ink);txt(279,92-t%3,'?',18,Y)
     elif s=='S08':market(t)
     elif s=='S09':ledger(t)
     elif s=='S10':
@@ -640,7 +636,7 @@ def scene(s,t):
         for i,z in enumerate(['Ước lượng','Kiểm tra ngoài mẫu']):
             x=130+i*220;box(x-109,51,218,32,[E,K][i]);txt(x,66,z)
         for i in range(5):
-            if i!=2 or t<3:man(61+i*34,175,0,G if i!=2 else [Y,E,K][t])
+            if i<5-int(phase*3):man(61+i*34,175,0,G if i!=2 else [Y,E,K][min(t,2)])
         txt(C,224,f"Giá giữa = ({fmt(a['bid_px'])} + {fmt(a['ask_px'])}) / 2 = {fmt(q['mid'],3)}",11,Y,True)
         arrow(338,150);txt(337,119,fmt(q['mid'],3)+' → '+fmt(a['ask_px']),14,Y,True)
         txt(128,196,'Lệnh hủy');txt(337,196,'Giá giữa khó khớp')
@@ -662,13 +658,15 @@ def scene(s,t):
             c=R if j==3 else G
             oval(x,193,4,c,ink)
             for u in (-4,0,4):oval(x+u,187,1,c)
-        for j in range(6):elephant(116+j*54+t*3,1)
+        if code=='S13a':
+            capsule(300,118-int(phase*21),158,'Giá ↑',Y,17+int(phase*6));return
+        for j in range(6):elephant(116+j*54+int(54*phase),1)
     elif s=='S14':
         title('Lillo & Farmer');box(25,80,430,30,E);txt(C,94,'+1   +1   +1   −1   +1   +1   …',16,G,True)
         txt(146,141,'C(k) = Corr(εₜ, εₜ₊ₖ)',14,W,True)
         txt(146,173,'+1   Mua chủ động',12,G)
         txt(146,195,'−1   Bán chủ động',12,R)
-        for i in range(13):
+        for i in range(1+round(12*phase)):
             h=int(72/(1+i*.24));box(289+12*i,199-h,8,h,Y)
         txt(362,215,'minh họa định tính',10,M)
     elif s=='S15':
@@ -676,7 +674,7 @@ def scene(s,t):
             x=128+224*i;panel(x-105,56,210,164);txt(x,79,z,14)
             if i:line([(x-86+j*20,133+n) for j,n in enumerate([10,-11,4,-18,16,0,8,-14,4])],O,4)
             else:box(x-75,133,128,4,G);arrow(x+57,135)
-        for i in range(6):man(278+i*29,214,1,R)
+        for i in range(1+int(5*phase)):man(278+i*29,214,1,R)
         txt(125,187,'Thanh khoản điều chỉnh',11,M)
     elif s in ('S16','S19'):
 
@@ -703,9 +701,9 @@ def scene(s,t):
         for h in (-1,0,1):
             y=160-20*h;box(58,y,350,1,U if h else Y);txt(40,y,fmt(mu+h*sd,0),11)
         path=[(60+i*8,round(160-16*sin(i*.74)-rng.gauss(0,6))) for i in range(42)]
-        path.append((404,int(160-(q['spread_open']-mu)*10)));line(path,G,3);oval(*path[-1],5,O)
-        txt(212,94,f"z = ({q['spread_open']:g} − {mu:g}) / {sd:g} = {q['z_open']:g}",16,Y,True)
-        txt(406,87,fmt(q['spread_open'],0),12,O)
+        path.append((404,int(160-(q['spread_open']-mu)*10)));path=path[:2+round(41*phase)];line(path,G,3);oval(*path[-1],5,O)
+        if phase>.8:txt(212,94,f"z = ({q['spread_open']:g} − {mu:g}) / {sd:g} = {q['z_open']:g}",16,Y,True)
+        if phase>.8:txt(406,87,fmt(q['spread_open'],0),12,O)
         txt(C,220,f'Dữ liệu mô phỏng    /    μ = {mu:g}    σ = {sd:g}',12,M)
     elif s=='S18':convergence(t)
     elif s=='S20' and not v:console(t)
@@ -726,7 +724,8 @@ def scene(s,t):
     elif s=='S22':
         box(87,55,306,169,W,M);txt(240,83,'PHIẾU LỆNH',15,K)
         for i in range(4):box(115,110+i*13,147-i*11,3,M)
-        oval(326,128,37,W,R);txt(326,127,'✕',42,R)
+        if phase>.25:
+            size=round(37+8*sin(phase*pi*3)*(1-phase));oval(326,128,size,W,R);txt(326,127,'✕',size,R)
         txt(C,193,'α < chi phí → bỏ',21,B,True)
     elif s=='S23':
         title(f"{a['p']:.0%} là giả định, không phải tỷ lệ thắng của bất kỳ quỹ nào")
@@ -743,7 +742,7 @@ def scene(s,t):
     elif s in ('S25','S25b','S31'):
 
         if s=='S31':
-            board(22,65,186,125);oval(240,132,25,B,E);txt(240,130,'≠',32,O)
+            board(22,65,186,125);oval(240,132,25,B,E);txt(240,130,'≠',max(1,round(32*min(1,phase*2))),O)
             box(0,201,480,34,ink);txt(115,218,'Jim Simons',13);txt(365,218,'Warren Buffett',13)
         else:
             title('Omaha  /  Berkshire Hathaway')
@@ -753,6 +752,11 @@ def scene(s,t):
             man(234,201,0,M,True);box(230,158,7,5,sky,ink);box(238,158,6,5,sky,ink);box(198,180,74,33,W,B);box(234,181,1,31,M)
             for i in range(4):box(205,187+i*5,23,1,U)
             box(107,207,195,11,S,Y);box(150,184,17,23,R,W);box(152,186,3,18,W);box(133,205,49,3,stone);box(22,217,153,17,ink);txt(98,225,'Bối cảnh minh họa',11)
+        if s=='S25':
+            # Moving page, portrait held still.
+            edge=234+round(34*cos(phase*pi))
+            poly([(234,180),(edge,177-int(14*sin(pi*phase))),(edge,207),(234,212)],cream)
+            for j in range(3):line([(234,185+j*5),(edge,182+j*5-int(11*sin(pi*phase)))],stone)
         if s!='S25b':photo('buffett.jpg',311,95,118)
     elif s=='S26':
         title('2020 · Berkshire Hathaway')
@@ -767,18 +771,20 @@ def scene(s,t):
         txt(C,223,'Bán toàn bộ cổ phần 4 hãng hàng không lớn của Mỹ',13)
     elif s=='S27':
         for i,(z,b) in enumerate([('Thị trường giảm','→ bán'),('Triển vọng doanh nghiệp đổi','→ đánh giá lại')]):
+            if i and phase<.42:continue
             x=129+i*222;panel(x-106,60,212,154);txt(x,101,['✕','✓'][i],36,[R,G][i])
             txt(x,148,z,14,W,False,200);txt(x,181,b,16,[R,G][i])
     elif s=='S28':
 
 
-        layers('bg')
+
         box(228,115,24,94,S)
-        for i in range(5):
+        for i in range(1+round(4*phase)):
             x=57+i*91;y=113-abs(2-i)*-11
             line([(240,176),(x,y),(x,y-46)],S,8);oval(x,y-37,37,K,U)
-        layers('mid')
+
         for i,z in enumerate(['Đường sắt','Năng lượng','Sản xuất','Bán lẻ','Bảo hiểm']):
+            if i>round(4*phase):continue
             x=57+i*91;txt(x,76+abs(2-i)*11,z,12,O if i==4 else W,False,87)
         panel(125,175,230,39);txt(C,194,'Berkshire Hathaway',15,Y)
     elif s=='S29':
@@ -790,14 +796,14 @@ def scene(s,t):
             oval(round(388+23*cos(u)),round(97+23*sin(u)),1,W)
         oval(388,97,27,K,Y);line([(388,77),(388,97),(388+19*sin(t*pi/6),97-19*cos(t*pi/6))],W,3)
         box(0,134,480,101,ink);txt(85,149,'Đóng phí hôm nay',12);txt(365,149,'Bồi thường nhiều năm sau',12)
-        txt(C,188,'Phí thu − (Bồi thường + Chi phí) > 0 → chi phí float < 0',13,Y)
-        txt(C,218,'Chỉ đúng trong năm bảo hiểm có lãi',11,M)
+        if code!='S29' or phase>=.25:txt(C,188,'Phí thu − (Bồi thường + Chi phí) > 0 → chi phí float < 0',13,Y)
+        if code!='S29' or phase>=.25:txt(C,218,'Chỉ đúng trong năm bảo hiểm có lãi',11,M)
     elif s=='S30':
         box(0,36,480,165,teal)
         for i in range(15):
             tree(16+i*34,190,48+17*(i%3))
         box(0,178,480,23,U)
-        for i in range(9):
+        for i in range(1+round(8*phase)):
             oval(46+i*21,75-i%3*7,19,navy)
             oval(44+i*21,67-i%3*7,16,ink)
         poly([(58,80),(40,112),(56,111),(43,139),(76,103),(58,103),(70,80)],Y)
@@ -811,7 +817,7 @@ def scene(s,t):
         box(222,152,37,6,Y)
         poly([(211,155),(229,144),(229,166)],Y);box(245,144,14,22,teal)
         chest(348,148);line([(306,123),(380,90)],Y,6)
-        for j in range(5):coin(227+j*25,106+int(17*cos(j)))
+        for j in range(round(5*phase)):coin(227+j*25,106+int(17*cos(j)))
         txt(126,211,'Float = nghĩa vụ phải trả',13);txt(353,211,'Tiền mặt = nhiều nguồn',13)
     elif s=='S32':txt(C,126,'Lợi thế của bạn là gì?',28)
 
@@ -822,18 +828,108 @@ def render(s,t):
     if s!='S32':
         if Wd==480 and s in ('S09','S11','S18','S20','S29','S30'):
             box(0,0,480,270,ink);box(0,34,480,2,O);box(0,235,480,1,Y)
-        else:backdrop(s)
-    scene(s,t)
+        elif s in counts or s in originals:backdrop(s)
+        else:box(0,0,480,270,ink);box(0,34,480,2,O);box(0,235,480,1,Y)
+    if code=='S08c':
+        exchange_desk()
+        title('Khối lượng chờ mua')
+        b,h=a['bid_q'],a['ask_q']
+        for i in range(b//h):
+            x=59+i*44
+            man(x,170,kframe%2,G)
+            box(x-11,145,22,14,cream,S)
+            txt(x,151,str(h),8,ink,True,20)
+        txt(C,202,f'{b//h} × {h} = {b} cổ phiếu',17,G)
+    elif code=='S28d':
+        regional_view(random.Random(10))
+        title('Đường sắt và năng lượng')
+        for x in (64,229,390):
+            line([(x-18,191),(x,84),(x+18,191)],ink,4)
+            for i in range(4):
+                y=105+i*22
+                line([(x-12,y),(x+12,y+19)],ink,2)
+                line([(x+12,y),(x-12,y+19)],ink,2)
+            box(x-32,90,64,4,ink)
+            if x<390:
+                wire=[(x+u,94+int(19*sin(u*pi/164))) for u in range(165)]
+                line(wire,ink,2)
+                oval(*wire[int(160*phase)],4,Y)
+        box(0,193,480,42,ink)
+        txt(C,212,'Nhiều nguồn tạo ra lợi nhuận',14)
+    elif code=='S31c':
+        office(random.Random(28))
+        board(21,64,190,120)
+        paper(293,76,119,111,Y)
+        box(240,36,3,199,Y)
+        capsule(117,207,190,'Dữ liệu và xác suất',W,13)
+        capsule(360,207,204,'Giá trị doanh nghiệp',W,13)
+        line([(310,146),(310+int(82*phase),146)],brick,3)
+    elif code=='S03e':
+        exchange_desk()
+        title('Tài sản cuối = ban đầu')
+        for i,(x,f) in enumerate([(98,1),(240,1+a['r'][0]),(382,1+q['geo_mean'])]):
+            if i>round(phase*2):continue
+            for j in range(round(5*f)):coin(x,184-10*j)
+            txt(x,211,['Ban đầu','Sau năm đầu','Sau năm thứ hai'][i],12)
+            if i:arrow(x-71,152,[Y,G,R][i])
+    elif code=='S03f':
+        exchange_desk()
+        title('Medallion  /  1988–2018')
+        txt(240,117,'~66%   →   ~39%',29,Y,True)
+        txt(240,160,'Trước phí                 Sau phí',14)
+        txt(240,211,'Mức phí thay đổi theo thời gian  ·  Zuckerman (2019)',11,M)
+    elif code=='S19a':
+        exchange_desk()
+        title('Bản tin  /  Thâu tóm')
+        # Explicit scenario levels in paragraph 34, not observations.
+        import re
+        line34=[z for z in (ep/'script.md').read_text().splitlines() if z.startswith('> ')][34]
+        levels=list(map(int,re.search(r'từ (\d+) lên (\d+), (\d+)',line34).groups()))
+        assert levels[0]==q['spread_open']
+        for i,n in enumerate(levels):
+            if phase>=i*.32:
+                x=112+i*130
+                box(x-41,209-3*n,82,3*n,[G,Y,R][i])
+                txt(x,194-3*n,n,17,W,True)
+        txt(C,221,'Chênh lệch phân kỳ',12)
+    elif code=='S24a':
+        exchange_desk()
+        title('Tác động thị trường')
+        for i in range(4):
+            y=186-i*29
+            box(94,y,60+i*61,21,teal)
+            box(94,y,1+int((60+i*61)*min(1,max(0,4*phase-i))),21,O)
+        cost=max(float(key.split('_')[-1]) for key in q if key.startswith('ev_net_cost_'))
+        net=q[f'ev_net_cost_{cost}']
+        txt(240,221,f'Chi phí {fmt(cost)} → {fmt(net)} USD / lệnh',14,Y)
+    elif code=='S15b':
+        exchange_desk()
+        for i,label in enumerate(['Dự báo hướng lệnh','Kiếm được tiền']):
+            panel(20+i*255,85,185,100)
+            txt(112+i*255,135,label,14,W,False,174)
+        txt(C,135,'≠',26+round(4*phase),O)
+    elif code=='S05a':
+        office(random.Random(22))
+        for i,z in enumerate(['Toán học','Vật lý','Khoa học máy tính']):
+            x=86+i*151
+            man(x,185+int(3*sin(kframe+i)),kframe%3,[Y,G,R][i])
+            capsule(x,101,142,z)
+        txt(240,219,'Minh họa',11)
+    elif s in originals:scene(s,t)
+    else:insert(s,t)
+    if s in ('S16a','S16b','S31b','S28b'):
+        box(0,0,480,36,ink);box(0,34,480,2,O)
+        box(0,235,480,35,ink);box(0,235,480,1,Y)
     if s!='S32':
         y=49 if Wd==270 else 11
         hires.append(('LOGO',18,y,21,21));txt(70,y+10,'QuanTik',11)
-        txt(187 if Wd==270 else 401,y+10,tag,10,M,False,95 if Wd==270 else 125)
+        txt(398,y+10,tag,9,M,False,65)
     for i,z in enumerate(disclaimer):
         txt(125 if Wd==270 else 240,(362 if Wd==270 else 244)+i*(6 if Wd==270 else 10),z,5 if Wd==270 else 8,M,False,218 if Wd==270 else 450)
     if pieces:
         layers('fg');return Image.alpha_composite(Image.alpha_composite(*pieces[:2]),pieces[2])
     im=canvas.resize((Wd*4,H*4),Image.Resampling.NEAREST);overlay(im)
-    if sprite:im.alpha_composite(*sprite)
+
     return im
 
 logo_src=Image.open(assets/'logo.jpg').convert('RGB')
@@ -841,25 +937,298 @@ hires=[]
 disclaimer=['Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán.',
             'Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.']
 counts={'S23':3,'S01b':8,'S02':2,'S03':6,'S04':10,'S06':3,'S07':8,'S08':12,'S09':3,'S12':6,'S13':8,'S16':8,'S18':3,'S19':6,'S20':5,'S21':3,'S24':10,'S26':8,'S29':12}
-ids=['S01','S01b','S02','S03','S03b']+[f'S{i:02}' for i in range(4,33)]+['S25b','TH1']
+# V3 inserts. The shot list lives in timeline.json, independent of audio lengths.
+from host_actions import library
+timeline=json.loads((ep/'timeline.json').read_text())
+sprites=out/'sprites'
+sprites.mkdir(exist_ok=True)
+poses=library(sheet_src,sprites)
+fit=set('S02 S03b S06 S09 S11 S12a S14 S17 S18 S21 S23 S29b S29e'.split())
+once=set('S01b S01 S01d S03c S04 S07 S08a S08 S08b S10 S12 S13a S15a S19a S19 S20a S20b S22 S24 S24b S26 S27 S28 S30 S31'.split())
+gestures={}
+for act,codes in {
+ 'walk_in_left':'03b2 04a 08a 13a 15a 24b 28b',
+ 'walk_in_right':'04b 12b 16b 25 31a',
+ 'surprise':'02 08b 13b 19 20b 28a 30',
+ 'think':'01b 03a 07b 10 12 16a 24 31',
+ 'write':'03b2 03c 09a 11a 14a 16c 18a 25c 29a',
+ 'nod':'03 09 13 16 17 18 23 28 29',
+ 'shrug':'03b 10a 15b 19a 24c 27 31e',
+ 'talk':'01 05 06b 07 12b 16d 23a 25b 30b 31c'
+}.items():
+    for suffix in codes.split():gestures['S'+suffix]=act
+
+def paper(x,y,w,h,c):
+    box(x+4,y+5,w,h,ink)
+    box(x,y,w,h,cream,stone)
+    box(x+5,y+6,w-10,5,c)
+    for v in range(17,h-4,6):box(x+6,y+v,w-12-v%11,2,stone)
+
+def scope(x,y,r):
+    line([(x+r//2,y+r//2),(x+r+14,y+r+14)],ink,10)
+    line([(x+r//2,y+r//2),(x+r+14,y+r+14)],Y,5)
+    draw.ellipse((x-r,y-r,x+r,y+r),outline=ink,width=6)
+    draw.ellipse((x-r+2,y-r+2,x+r-2,y+r-2),outline=cream,width=3)
+
+def insert(s,k):
+    u=(1-cos(pi*k/11))/2
+    j=round(5*sin(k*pi/6))
+    exchange_desk()
+    if s in ('S16f','S16g','S16h'):
+        title({'S16f':'Gatev, Goetzmann & Rouwenhorst · 2006','S16g':'Hai đường giá chuẩn hóa','S16h':'Avellaneda & Lee · 2010'}[s])
+        for i in range(2 if s!='S16h' else 5):
+            points=[(48+x,round(150+23*sin(x/44)+12*cos(x/27+i)+10*i-6)) for x in range(2,160+22*k)]
+            line(points,[Y,G,R,sky,O][i],3)
+            oval(*points[-1],4,W)
+        txt(C,219,'Minh họa định tính',11,M)
+    elif s in ('S01c','S04b'):
+        frame(36,53,408,163);box(36,53,408,163,E)
+        capsule(240,75,330,'Stony Brook' if s=='S04b' else 'Hình học vi phân',Y,16)
+        for i in range(6):
+            line([(96+x,143+int(24*sin(x/37+i*.34))) for x in range(2,35+23*k)],W,1)
+        box(131+23*k,138+int(24*sin((35+23*k)/37)),11,3,W)
+    elif s in ('S01d','S03a','S24b'):
+        title('Renaissance Technologies' if s!='S24b' else 'Medallion Fund')
+        frame(99,87,282,114);box(99,87,282,114,B)
+        w=141 if s=='S03a' else 16+int(125*min(1,u*1.5))
+        for x in (99,381-w):
+            panel(x,87,w,114)
+            for i in range(3):box(x+4,100+34*i,8,12,M)
+        if w==141:
+            lock(240,132,Y)
+            for i in range(10):oval(109+i*28,196-(k+i)%7,1,M)
+        if s=='S24b':capsule(240,211,378,'Đóng với nhà đầu tư bên ngoài',Y,14)
+    elif s in ('S03b2','S03c','S04a','S18a','S18b','S25c'):
+        office(random.Random(3))
+        box(0,76,480,159,S)
+        for i in range(80):box(i*47%480,79+i*39%153,29,1,stone)
+        if s=='S04a':
+            title('Phòng giải mã  /  IDA')
+            paper(147-k,79,191,79,ink);panel(102,143,276,72)
+            for i in range(36):box(126+i%12*19,158+i//12*16+(3 if i==k*3 else 0),14,10,W if i!=k*3 else O)
+        else:
+            labels={'S03c':['Tài liệu lịch sử','Nghiên cứu công khai','Mô hình toán'],
+                    'S03b2':['Long Island','Sổ tay'],'S25c':['Báo cáo tài chính','Triển vọng'],
+                    'S18a':[f"Bán khống A · {a['a0']:g}",f"Mua B · {a['b0']:g}"],
+                    'S18b':[f"A   {a['a0']:g} → {a['a1']:g}",f"B   {a['b0']:g} → {a['b1']:g}"]}[s]
+            for i,z in enumerate(labels):
+                w=444//len(labels);x=18+i*w;y=91+int(77*max(0,1-(k-2*i)/5)) if s=='S03c' else 91+j*(i-1)
+                paper(x+6,y,w-14,108,[R,G,Y][i])
+                if s=='S03b2' and i==0:
+                    box(x+9,y+5,w-20,97,sea)
+                    poly([(x+16,y+83),(x+96,y+60),(x+134,y+61),(x+202,y+47),(x+178,y+68),(x+33,y+92)],G)
+                    oval(x+112,y+68,5+j//3,R,W)
+                capsule(x+w//2,y+35,w-12,z,W,14)
+    elif s=='S06b':
+        panel(24,67+j,432,135)
+        txt(240,111+j,'Giả thuyết minh họa,',19,Y)
+        txt(240,154+j,'không phải mô hình của Medallion',16)
+    elif s in ('S07b','S08a'):
+        for x in [150,330]:
+            box(x-3,63,6,147,G);box(x-38,91,76,81,G,W)
+        if s=='S07b':scope(150+round(180*u),121+j,51)
+        else:
+            line([(150,90),(137,117),(158,142),(135,174)][:2+k//4],ink,4)
+            for i in range(14):box(150+int(u*98*cos(i)),133+int(u*70*sin(i)),7,7,G,W)
+    elif s in ('S08b','S08c'):
+        title('Hàng chờ bên bán')
+        x=int(62+262*u) if s=='S08b' else 320
+        man(x,190,k%3,G)
+        for i in range(2):
+            y=167-i*63
+            if i or x<290:
+                panel(305,y-29,139,53)
+                txt(375,y,fmt(a['ask_px']+i*q['spread_tick']),17,R,True)
+        if x>=290:arrow(269,103,Y)
+        txt(240,217,f"Khớp {a['ask_q']} cổ phiếu",14,Y)
+    elif s=='S11a':
+        title('Gould & Bonart  /  Minh họa')
+        panel(140,79,200,109)
+        line([(160+i,155-int(48/(1+exp(-(i-80)/17)))) for i in range(155)],G,3)
+        for x in (105,370):man(x,199,k%2,Y)
+        scope(182+8*k,142,20)
+    elif s in ('S12a','S12c'):
+        title('Kiểm định theo thời gian')
+        for i,z in enumerate(['Ước lượng','Kiểm tra ngoài mẫu']):
+            x=29+i*214
+            panel(x,95,208,80)
+            txt(x+104,131,z,14,[Y,G][i])
+        box(29,184,int(415*u)+1,6,G)
+        box(239,84,3,119,O)
+    elif s=='S12b':
+        oval(300,134,74,ink,cream)
+        for i in range(12):oval(300+int(62*sin(i*pi/6)),134-int(62*cos(i*pi/6)),3,Y)
+        line([(300,90),(300,134),(300+int(50*sin(k*pi/6)),134-int(50*cos(k*pi/6)))],W,4)
+        man(50+k*18,202,k%3,B)
+    elif s in ('S14a','S14b'):
+        title('Dấu của giao dịch chủ động')
+        box(17,101,446,62,cream)
+        for i in range(8):
+            pos=48+i*56-k*2
+            txt(pos,130,'−1' if i%4==3 else '+1',19,S if i%4==3 else K,True,52)
+        txt(C,195,'+1 mua chủ động     /     −1 bán chủ động',14)
+    elif s in ('S16a','S16b','S31b'):
+        skyline(random.Random(44),190);park(random.Random(13))
+        if s=='S16a':
+            for x,z in [(129,'A'),(340,'B')]:
+                oval(x,123,47,ink);txt(x,123,z,26,Y)
+                scope(x+j,123,47)
+        else:
+            for i,z in enumerate(['100 m','Marathon'] if s=='S31b' else ['Cùng hướng','Xa dần']):
+                x=170+i*100+(2*i-1)*k*7
+                man(x,187-k*3,k%3,[R,G][i]);capsule(126+224*i,65,165,z)
+    elif s in ('S16c','S16f','S16g','S16h'):
+        for y in (47,139):
+            for i in range(38):
+                box(i*13,y+i%8,12,80-i%8,[S,teal,brick,U][i%4],ink)
+                box(i*13+2,y+19,8,3,Y)
+            box(0,y+80,480,8,stone)
+        for i,z in enumerate(['Gatev, Goetzmann & Rouwenhorst · 2006','Avellaneda & Lee · 2010']):
+            panel(46,64+i*90,388,53)
+            txt(C,90+i*90,z,14,Y if (s=='S16f' or s=='S16c' and k<6)==(i==0) else W)
+            box(61,106+i*90,45+23*k,2,O)
+    elif s in ('S20a','S20b'):
+        console(k)
+        for i in range(3):
+            if s=='S20a' and k<i*4:oval(65+86*i,89,18,E)
+        if s=='S20b':
+            for i in range(7):
+                r=21+k%4*4
+                line([(151+21*cos(i),163+21*sin(i)),(151+r*cos(i),163+r*sin(i))],Y,2)
+    elif s in ('S23b','S28a'):
+        title('Tiền mặt' if s=='S28a' else f"Chi phí 1,50 → +{fmt(q['ev_net_cost_1.5'])}")
+        for i in range(9):
+            x=151+i*22
+            for m in range((8-abs(i-4))+k//4 if s=='S28a' else 1+k//3):coin(x,210-10*m)
+        if s=='S23b':line([(136,102),(136,221),(343,221),(343,102)],sky,4)
+        coin(228,89+k*9)
+    elif s in ('S29a','S30b'):
+        if s=='S29a':
+            taxi(74,164);chest(350,148);coin(150+int(u*146),140-int(35*sin(pi*u)))
+            txt(C,83,'Đóng phí bảo hiểm',18)
+        else:
+            for i,z in enumerate(['Float = nghĩa vụ','Tiền mặt = nhiều nguồn']):
+                x=240+(2*i-1)*(58+int(u*58))
+                box(x-46,89,92,70,S,Y)
+                for m in range(4):coin(x-31+m*21,120)
+                capsule(120+i*240,190,216,z,W,14)
+    elif s=='S28b':
+        regional_view(random.Random(9))
+        for x in [152,264,376]:
+            box(x,78,6,118,ink);box(x-20,87,46,5,ink)
+            line([(x,87),(x+55,108),(x+112,87)],B,2)
+        box(31,94,98,78,brick);box(42,54,19,68,S)
+        for i in range(4):oval(54+i*15+j,51+i%2*6,7,M)
+        box(0,210,480,14,ink)
+        for i in range(5):
+            x=i*103+k*9-105
+            box(x,167,100,39,brick,ink);box(x+5,170,90,4,Y)
+            for dx in (14,78):oval(x+dx,206,7,B,M)
+    elif s in ('S31a','S31c'):
+        for x,name,label in [(35,'simons.jpg','Jim Simons'),(300,'buffett.jpg','Warren Buffett')]:
+            w=178 if x==35 else 118
+            photo(name,x,97,w);txt(x+w//2,212,label,13)
+        txt(C,68,'Hai cách tìm lợi thế',17,Y)
+        txt(256,141,'≠',27,O)
+    else:raise KeyError(s)
+
+# Cutaways keep the same props as the neighbouring wide shot.
+alternates={
+'03e':'03b','03f':'02','05a':'11a','09a':'09','10a':'09','11b':'09','11c':'11','12d':'12',
+'13a':'13','13b':'13','14c':'14','15a':'15','15b':'10','15c':'15','16d':'16b','16e':'16',
+'17a':'17','17b':'17','18c':'18','19a':'17','19b':'19','21a':'21','21b':'21','22a':'22','23a':'23','23c':'23',
+'24a':'24','24c':'24','26a':'26','26b':'26','28c':'28','28d':'28','29b':'29','29d':'29a','29e':'29',
+'30a':'30','30c':'30b','31d':'31b','31e':'31','31f':'31c'}
+alternates={'S'+k:'S'+v for k,v in alternates.items()}
+originals=set(['S01b','S03b','S25b','TH1']+[f'S{i:02}' for i in range(1,33)])
+research=set('S11a S11 S11c S14 S14c S15 S15c S16c S16f S16g S16h'.split())
+history=set('S01 S01b S01c S01d S02 S03 S03a S03f S04 S04a S04b S05 S05a S24b S25 S25b S25c S26 S26a S26b S27 S28 S28b S28c S28d S29 S29b S29e S30 S30b S31 S31a S31c S31f TH1'.split())
+ids=sorted(set(sum(timeline['scenes'].values(),[]))|originals)
+Wd,H,C=480,270,240
 index=[]
-sheet=Image.new('RGB',(1920,9*322),B)
+sheet=Image.new('RGB',(1920,((len(ids)+3)//4)*318),ink)
+def composite(im,action,k):
+    # Separate stage and investigator so the sprite cannot cover equations.
+    if code in ('S32','TH1'):return im
+    image=im.copy()
+    side=code in alternates or code in ('S01b','S08','S14a','S23b')
+    gutter=280
+    left=0 if side else gutter
+    image.paste(ink,(0,144,1920,940))
+    stage=im.crop((0,144,1920,940))
+    image.paste(stage.resize((1640,680),Image.Resampling.NEAREST),(left,202))
+    pen=ImageDraw.Draw(image)
+    right=1640 if side else 0
+    for j in range(3):
+        pen.rectangle((right+12,214+192*j,right+266,394+192*j),navy,teal,4)
+        for i in range(11):
+            h=round(35+20*sin(i*.71+j+k*.24))
+            pen.rectangle((right+24+21*i,379+192*j-2*h,right+36+21*i,379+192*j),teal)
+    pen.rectangle((right,814,right+279,938),S)
+    pen.rectangle((right,814,right+279,828),L)
+    for x in range(0,1920,44):
+        pen.rectangle((x,908,x+27,911),teal)
+    if action.startswith('walk'):action='walk_in_right' if side else 'walk_in_left'
+    pose=poses[action,k%12]
+    if side and not action.startswith('walk'):
+        pose=pose.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if action=='think':
+            pose.paste(pose.crop((42,15,130,128)).transpose(Image.Transpose.FLIP_LEFT_RIGHT),(42,15))
+    height=385 if code in timeline['math_scenes'] else 560
+    if action=='point':height=min(height,460)
+    pose=pose.resize((round(height*360/640),height),Image.Resampling.NEAREST)
+    dx=(1 if side else -1)*int(205*(1-phase)) if action.startswith('walk') else 0
+    if code=='S14a':
+        coat=ImageDraw.Draw(pose)
+        coat.line([(int(pose.width*.33),int(height*.36)),(int(pose.width*.31),int(height*.54))],W,9)
+    if code=='S15a':pose=pose.rotate(-round(66*phase),expand=True);height=pose.height
+    x=right+140-pose.width//2+dx
+    image.alpha_composite(pose,(x,841-height))
+    return image
+
 for j,code in enumerate(ids):
-    s=code.split('_')[0];Wd,H=(270,480) if '_' in code else (480,270);C=Wd//2
-    tag='[LỊCH SỬ]' if s in 'S01 S01b S02 S03 S04 S05 S25 S25b S26 S27 S28 S29 S30 S31 S32 TH1'.split() else '[NGHIÊN CỨU]' if s in ['S11','S14','S15'] else '[GIẢ ĐỊNH]'
-    sources=set();n=counts.get(s,1)
-    for t in range(n):
-        im=render(s,t).convert('RGB')
+    s=alternates.get(code,code)
+    tag='[NGHIÊN CỨU]' if code in research else '[LỊCH SỬ]' if code in history else '[GIẢ ĐỊNH]'
+    sources=set()
+    mode='fit' if code in fit else 'once' if code in once else 'loop'
+    action=gestures.get(code,'point' if not code in alternates else 'talk')
+    if action.startswith('walk'):mode='once'
+    n=1 if code in ('S32','TH1') else 3 if code in ('S18','S23') else 12 if code not in alternates else 8
+    folder=out/'frames'/code
+    if n>1:folder.mkdir(exist_ok=True,parents=True)
+    # Older exports can contain more frames. The renderer enumerates all PNGs.
+    if folder.exists():
+        for old in folder.glob('[0-9][0-9][0-9].png'):
+            if int(old.stem)>=n:old.unlink()
+    for kframe in range(n):
+        phase=kframe/(n-1) if n>1 else 1
+        t=round(phase*(counts[s]-1)) if s in counts else round(11*phase)
+        if s=='S08':t=11
+        if s=='S23' and code!='S23':t=2
+        if s=='S09' and code!='S09':t=2 if code=='S10a' else 0
+        if s=='S21' and code!='S21':t=0 if code=='S21a' else 2
+        if code=='S18':t=kframe
+        if code=='S18c':t=2
+        if code=='S23':t=kframe
+        if code=='S23a':t=0
+        if code=='S23c':t=1
+        if code=='S24a':t=9
+        if code=='S17a':phase=min(.72,phase)
+        if code=='S17b':phase=1
+        if code=='S11c':phase=1
+        if code=='S21b':phase=1
+        if code=='S28c':phase=1
+        im=composite(render(s,t),action,kframe).convert('RGB')
         if code=='TH1':im=im.resize((1280,720),Image.Resampling.LANCZOS)
-        if n>1:
-            folder=out/'frames'/code;folder.mkdir(exist_ok=True,parents=True)
-            im.save(folder/f'{t:03}.png',compress_level=2)
-    im.save(out/(code+'.png'))
-    row=dict(code=code,scene=s,size=im.size,frames=n,fps=30,tag=tag,sources=['assets/real/'+p for p in sources],layers=[code+'_'+p+'.png' for p in ['bg','mid','fg']] if pieces else [])
+        if n>1:im.save(folder/f'{kframe:03}.png',compress_level=1)
+    im.save(out/(code+'.png'),compress_level=2)
+    row=dict(code=code,scene=code,size=im.size,frames=n,fps=30,anim_fps=12,mode=mode,
+             gesture=action if n>1 else None,tag=tag,sources=['assets/real/'+p for p in sorted(sources)],layers=[])
     if sources:row.update(license='chưa xác nhận',source_record='assets/real/SOURCES.md')
     index.append(row)
-    im.thumbnail((474,278),Image.Resampling.NEAREST);x=j%4*480;y=j//4*322
-    sheet.paste(im,(x+(480-im.width)//2,y+33));ImageDraw.Draw(sheet).text((x+8,y+3),code,O,font(1,20))
+    x=j%4*480;y=j//4*318
+    sheet.paste(im.resize((480,270),Image.Resampling.NEAREST),(x,y+35))
+    ImageDraw.Draw(sheet).text((x+8,y+3),code,O,font(1,20))
+    print(code,flush=True)
 sheet.save(out/'contact-sheet.png')
 (out/'art-index.json').write_text(json.dumps(index,ensure_ascii=False,indent=2))
-print(out,len(index))
