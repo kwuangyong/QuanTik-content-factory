@@ -30,6 +30,11 @@ def poly(p,c):draw.polygon(p,c)
 def txt(x,y,s,n=14,c=W,m=False,width=None):
     texts.append((x,y,str(s),n,c,m,width or (min(x,Wd-x)-9)*2))
 def overlay(im):
+    # Ảnh thật và logo dán ở độ phân giải đầy đủ sau khi phóng ×4, để không bị vỡ hạt.
+    for name,x,y,w,h in hires:
+        src=logo_src if name=='LOGO' else Image.open(ep/'assets/real'/name).convert('RGB')
+        im.paste(src.resize((w*4,h*4),Image.Resampling.LANCZOS),(x*4,y*4))
+    hires.clear()
     pen=ImageDraw.Draw(im)
     for x,y,s,n,c,m,width in texts:
         runs=[]
@@ -57,7 +62,7 @@ def frame(x,y,w,h):
 def photo(name,x,y,w):
     p=Image.open(ep/'assets/real'/name).convert('RGB')
     h=round(w*p.height/p.width);frame(x,y,w,h)
-    canvas.paste(p.resize((w,h),Image.Resampling.NEAREST),(x,y));sources.add(name)
+    box(x,y,w,h,B);hires.append((name,x,y,w,h));sources.add(name)
 def lock(x,y,c):
     oval(x,y-7,14,K,c);oval(x,y-7,10,B,c);box(x-12,y-9,25,11,K)
     box(x-18,y-1,37,29,c,B);box(x-15,y+2,31,2,W);box(x-15,y+23,31,3,S)
@@ -645,14 +650,14 @@ def scene(s,t):
 
 def render(s,t):
     global canvas,draw,texts,pieces,sprite
-    sprite=None
+    sprite=None;hires.clear()
     canvas=Image.new('RGBA',(Wd,H),B);draw=ImageDraw.Draw(canvas);texts=[];pieces=[]
     if s!='S32':
         backdrop(s)
     scene(s,t)
     if s!='S32':
         y=49 if Wd==270 else 11
-        canvas.paste(logo,(18,y));txt(70,y+10,'QuanTik',11)
+        hires.append(('LOGO',18,y,21,21));txt(70,y+10,'QuanTik',11)
         txt(187 if Wd==270 else 401,y+10,tag,10,M,False,95 if Wd==270 else 125)
     for i,z in enumerate(disclaimer):
         txt(125 if Wd==270 else 240,(362 if Wd==270 else 244)+i*(6 if Wd==270 else 10),z,5 if Wd==270 else 8,M,False,218 if Wd==270 else 450)
@@ -662,7 +667,8 @@ def render(s,t):
     if sprite:im.alpha_composite(*sprite)
     return im
 
-logo=Image.open(assets/'logo.jpg').resize((21,21),Image.Resampling.NEAREST)
+logo_src=Image.open(assets/'logo.jpg').convert('RGB')
+hires=[]
 disclaimer=['Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán.',
             'Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.']
 counts={'S01b':8,'S02':2,'S03':6,'S04':10,'S06':3,'S07':8,'S08':12,'S09':3,'S12':6,'S13':8,'S16':8,'S18':3,'S19':6,'S20':5,'S21':3,'S24':10,'S26':8,'S29':12}
@@ -675,7 +681,7 @@ for j,code in enumerate(ids):
     sources=set();n=counts.get(s,1)
     for t in range(n):
         im=render(s,t).convert('RGB')
-        if code=='TH1':im=im.resize((1280,720),Image.Resampling.NEAREST)
+        if code=='TH1':im=im.resize((1280,720),Image.Resampling.LANCZOS)
         if n>1:
             folder=out/'frames'/code;folder.mkdir(exist_ok=True,parents=True)
             im.save(folder/f'{t:03}.png',compress_level=2)

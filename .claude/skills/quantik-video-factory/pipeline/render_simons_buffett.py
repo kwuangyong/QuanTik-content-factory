@@ -37,9 +37,10 @@ W, H, FPS, SR = 1920, 1080, 30, 44100
 ANIM_FPS = 6          # tốc độ lật khung của ảnh động
 LEAD = 0.25           # nghỉ trước mỗi đoạn
 TAIL = 0.35           # nghỉ sau mỗi đoạn
-ART_W, ART_H = 1680, 945   # ảnh thu 7/8, chừa dải phụ đề riêng bên dưới
-BAND_Y = ART_H        # dải phụ đề: y 945–1080
-BG = (8, 13, 11)
+# Ảnh giữ nguyên 1920×1080, không co giãn để logo, chữ và ảnh thật không bị nhòe.
+# Dải dưới của ảnh (y 945–1080) chuyển thành dải phụ đề; câu miễn trừ dời lên giữa thanh tiêu đề.
+BAND_Y = 945
+BAND = (24, 52, 75)   # màu dải dưới và thanh tiêu đề trong ảnh pixel
 
 
 def paragraphs():
@@ -74,17 +75,33 @@ SUB_FONT = font("sans-bold", 42)
 SUB_MAXW = 1600
 
 
+DISCLAIMER = ["Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán.",
+              "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai."]
+
+
+def video_layout(img):
+    """Xoá câu miễn trừ ở dải dưới, viết lại ở giữa thanh tiêu đề (chữ 20px, màu chữ phụ)."""
+    img = img.copy()
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, BAND_Y + 3, W, H), fill=BAND)
+    f = font("sans-bold", 20)
+    for i, s in enumerate(DISCLAIMER):
+        tw = d.textlength(s, font=f)
+        d.text(((W - tw) / 2 + 40, 40 + i * 28), s, font=f, fill=(166, 185, 173))
+    return img
+
+
 def subtitle(img, text):
-    canvas = Image.new("RGB", (W, H), BG)
-    canvas.paste(img, ((W - ART_W) // 2, 0))
-    if text:
-        d = ImageDraw.Draw(canvas)
-        lines = wrap(d, text, SUB_FONT, SUB_MAXW)[:2]
-        lh = 52
-        y0 = BAND_Y + (H - BAND_Y - lh * len(lines)) // 2 - 4
-        for i, l in enumerate(lines):
-            tw = d.textlength(l, font=SUB_FONT)
-            d.text(((W - tw) / 2, y0 + i * lh), l, font=SUB_FONT, fill=(237, 244, 239))
+    if not text:
+        return img
+    canvas = img.copy()
+    d = ImageDraw.Draw(canvas)
+    lines = wrap(d, text, SUB_FONT, SUB_MAXW)[:2]
+    lh = 52
+    y0 = BAND_Y + (H - BAND_Y - lh * len(lines)) // 2 - 2
+    for i, l in enumerate(lines):
+        tw = d.textlength(l, font=SUB_FONT)
+        d.text(((W - tw) / 2, y0 + i * lh), l, font=SUB_FONT, fill=(237, 244, 239))
     return canvas
 
 
@@ -92,7 +109,8 @@ def scene_frames(code):
     folder = ART / "frames" / code
     files = sorted(folder.glob("*.png")) if folder.exists() else []
     files = files or [ART / f"{code}.png"]
-    return [Image.open(p).convert("RGB").resize((ART_W, ART_H), Image.Resampling.LANCZOS) for p in files]
+    ims = [Image.open(p).convert("RGB") for p in files]
+    return ims if code == "S32" else [video_layout(im) for im in ims]
 
 
 def read_wav(p):
