@@ -93,6 +93,8 @@ def board(x,y,w,h):
 idle=sheet_src.convert('RGBA').crop((0,0,sheet_src.width//2,sheet_src.height//2))
 idle=idle.crop(idle.getchannel('A').point(lambda a: 255 if a>150 else 0).getbbox())
 def person(x,y,t):
+    # Mascot đã được composite() đặt ở cột bên của mọi cảnh; vẽ thêm ở đây sẽ thành hai mascot.
+    return
     global sprite
     h=idle.height if Wd==480 else 432
     pose=idle if h==idle.height else idle.resize((round(idle.width*h/idle.height),h),Image.Resampling.NEAREST)
