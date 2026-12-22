@@ -842,6 +842,8 @@ def render(s,t):
         txt(C,202,f'{b//h} × {h} = {b} cổ phiếu',17,G)
     elif code=='S28d':
         regional_view(random.Random(10))
+        # regional_view phủ cả thanh tiêu đề và dải dưới: vẽ lại hai dải này
+        box(0,0,Wd,36,ink);box(0,34,Wd,2,O);box(0,235,Wd,35,ink);box(0,235,Wd,1,Y)
         title('Đường sắt và năng lượng')
         for x in (64,229,390):
             line([(x-18,191),(x,84),(x+18,191)],ink,4)
@@ -943,8 +945,8 @@ timeline=json.loads((ep/'timeline.json').read_text())
 sprites=out/'sprites'
 sprites.mkdir(exist_ok=True)
 poses=library(sheet_src,sprites)
-fit=set('S02 S03b S06 S09 S11 S12a S14 S17 S18 S21 S23 S29b S29e'.split())
-once=set('S01b S01 S01d S03c S04 S07 S08a S08 S08b S10 S12 S13a S15a S19a S19 S20a S20b S22 S24 S24b S26 S27 S28 S30 S31'.split())
+fit=set('S01 S02 S03b S06 S09 S11 S12a S14 S17 S18 S21 S23 S29b S29e'.split())
+once=set('S01b S01d S03c S04 S07 S08a S08 S08b S10 S12 S13a S15a S19a S19 S20a S20b S22 S24 S24b S26 S27 S28 S30 S31'.split())
 gestures={}
 for act,codes in {
  'walk_in_left':'03b2 04a 08a 13a 15a 24b 28b',

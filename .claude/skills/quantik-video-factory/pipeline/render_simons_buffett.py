@@ -398,6 +398,9 @@ def main():
             return key, frames_cache[key]
         code = s["scene"]
         if code not in frames_cache:
+            # giữ tối đa 8 bộ khung gần nhất trong bộ nhớ (hơn 1.000 khung 1080p nếu nạp hết)
+            if len(frames_cache) >= 8:
+                frames_cache.pop(next(iter(frames_cache)))
             frames_cache[code] = scene_frames(code)
         fr = frames_cache[code]
         k = art_frame(segs, si, tt, len(fr))
@@ -420,7 +423,7 @@ def main():
         bkey, img = base_frame(si, tt)
         key = (bkey, sub)
         if key not in comp_cache:
-            if len(comp_cache) > 400:
+            if len(comp_cache) > 120:
                 comp_cache.clear()
             comp_cache[key] = subtitle(img, sub).tobytes()
         s = segs[si]
