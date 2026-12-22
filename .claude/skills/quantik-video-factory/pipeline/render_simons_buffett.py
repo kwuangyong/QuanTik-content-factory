@@ -126,7 +126,24 @@ def art_frame(segs, si, tt, n):
         return min(n-1, int(progress*n*1.25))
     if code in ("S04","S08","S12","S19","S24","S26"):
         return min(n-1, int(elapsed*(4 if code=="S08" else 1.5)))
-    return int(elapsed*ANIM_FPS) % n
+    meta = ART_META.get(code, {})
+    k = int(elapsed * meta.get("anim_fps", ANIM_FPS))
+    if meta.get("mode") == "once":      # diễn một lần rồi giữ khung cuối
+        return min(n - 1, k)
+    if meta.get("mode") == "fit":       # trải hết số khung theo độ dài cảnh (hiện dần theo lời đọc)
+        return min(n - 1, int(progress * n))
+    return k % n
+
+
+def _art_meta():
+    """Đọc anim_fps và mode (loop | once | fit) mà pixel_simons.py ghi vào art-index.json."""
+    try:
+        return {r["code"]: r for r in json.loads((ART / "art-index.json").read_text(encoding="utf-8"))}
+    except (OSError, ValueError):
+        return {}
+
+
+ART_META = _art_meta()
 
 
 def scene_frames(code):
@@ -291,7 +308,9 @@ def main():
             t += CARD_DUR
         clip, engine = voice_clip(i, paras[i], args.voice, cache)
         dur = LEAD + len(clip) / SR + TAIL + PAUSE_SCALE * float(tl.get("pause_after", {}).get(str(i), 0))
-        segs.append(dict(i=i, scene=tl["scenes"][str(i)], start=t, dur=dur, voice=clip, text=paras[i]))
+        codes = tl["scenes"][str(i)]
+        codes = codes if isinstance(codes, list) else [codes]
+        segs.append(dict(i=i, scene=codes[0], shots=codes, start=t, dur=dur, voice=clip, text=paras[i]))
         t += dur
     total = t
 
@@ -347,6 +366,28 @@ def main():
             done, active = (3, 0) if active else (done, active)
         s["locks"] = tuple(lock_states(done, active))
         s["hud"] = s["i"] is not None and hud_cfg.get("from", 99) <= s["i"] <= hud_cfg.get("to", -1)
+
+    # Một đoạn lời đọc có thể có nhiều cảnh (timeline.json: danh sách mã ảnh).
+    # Cảnh đổi ở ranh giới câu phụ đề; các câu chia đều cho số cảnh.
+    shots = []
+    for s in segs:
+        codes = s.get("shots") or [s["scene"]]
+        if len(codes) < 2:
+            shots.append(s)
+            continue
+        parts = chunks(s["text"]) or [s["text"]]
+        speak = len(s["voice"]) / SR
+        tot = sum(len(p) for p in parts)
+        edges, c = [], s["start"] + LEAD
+        for p in parts:
+            edges.append(c)
+            c += speak * len(p) / tot
+        m, n = len(parts), len(codes)
+        cuts = [s["start"]] + [edges[k * m // n] if m >= n else s["start"] + s["dur"] * k / n for k in range(1, n)]
+        cuts.append(s["start"] + s["dur"])
+        for k, code in enumerate(codes):
+            shots.append(dict(s, scene=code, start=cuts[k], dur=cuts[k + 1] - cuts[k]))
+    segs = shots
 
     def base_frame(si, tt):
         s = segs[si]
