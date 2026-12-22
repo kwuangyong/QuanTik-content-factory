@@ -105,6 +105,26 @@ def subtitle(img, text):
     return canvas
 
 
+def art_frame(segs, si, tt, n):
+    seg = segs[si]
+    code = seg["scene"]
+    start = seg["start"]
+    while si and segs[si-1]["scene"] == code:
+        si -= 1
+        start = segs[si]["start"]
+    elapsed = max(0, tt-start)
+    progress = max(0, (tt-seg["start"])/max(seg["dur"], .01))
+    if code in ("S18", "S23"):
+        if seg["i"] in (32,40):
+            return 0
+        return min(n-1, 1 + int(progress >= .44))
+    if code in ("S02","S06","S09","S21"):
+        return min(n-1, int(progress*n*1.25))
+    if code in ("S04","S08","S12","S19","S24","S26"):
+        return min(n-1, int(elapsed*(4 if code=="S08" else 1.5)))
+    return int(elapsed*ANIM_FPS) % n
+
+
 def scene_frames(code):
     folder = ART / "frames" / code
     files = sorted(folder.glob("*.png")) if folder.exists() else []
@@ -240,7 +260,7 @@ def main():
         if code not in frames_cache:
             frames_cache[code] = scene_frames(code)
         fr = frames_cache[code]
-        k = int((tt - segs[si]["start"]) * ANIM_FPS) % len(fr)
+        k = art_frame(segs, si, tt, len(fr))
         key = (code, k, sub)
         if key not in comp_cache:
             if len(comp_cache) > 400:
