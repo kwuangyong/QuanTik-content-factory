@@ -275,6 +275,25 @@ def ken_burns(frame, p, direction):
     return b.tobytes()
 
 
+def shot_cuts(start, dur, speak, text, n, snap=1.2):
+    """Chia một đoạn lời đọc thành n cú máy gần bằng nhau; mỗi điểm cắt hút về ranh giới câu phụ đề gần nhất
+    nếu cách không quá `snap` giây, để hình đổi cùng lúc với câu."""
+    parts = chunks(text) or [text]
+    tot = sum(len(p) for p in parts) or 1
+    edges, c = [], start + LEAD
+    for p in parts[:-1]:
+        c += speak * len(p) / tot
+        edges.append(c)
+    cuts = [start]
+    for k in range(1, n):
+        target = start + dur * k / n
+        near = min(edges, key=lambda e: abs(e - target), default=None)
+        cut = near if near is not None and abs(near - target) <= snap and near > cuts[-1] + 0.8 else target
+        cuts.append(cut)
+    cuts.append(start + dur)
+    return cuts
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="vieneu", choices=["vieneu", "silent"])
@@ -375,16 +394,7 @@ def main():
         if len(codes) < 2:
             shots.append(s)
             continue
-        parts = chunks(s["text"]) or [s["text"]]
-        speak = len(s["voice"]) / SR
-        tot = sum(len(p) for p in parts)
-        edges, c = [], s["start"] + LEAD
-        for p in parts:
-            edges.append(c)
-            c += speak * len(p) / tot
-        m, n = len(parts), len(codes)
-        cuts = [s["start"]] + [edges[k * m // n] if m >= n else s["start"] + s["dur"] * k / n for k in range(1, n)]
-        cuts.append(s["start"] + s["dur"])
+        cuts = shot_cuts(s["start"], s["dur"], len(s["voice"]) / SR, s["text"], len(codes))
         for k, code in enumerate(codes):
             shots.append(dict(s, scene=code, start=cuts[k], dur=cuts[k + 1] - cuts[k]))
     segs = shots
