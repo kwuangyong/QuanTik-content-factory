@@ -93,7 +93,7 @@ def end_card(question, path):
     f = font("sans-black", 64)
     centered(d, wrap(d, question, f, SAFE_X1 - SAFE_X0), f, 620, TEXT, 80)
     f2 = font("sans-bold", 38)
-    centered(d, wrap(d, "Bản đầy đủ 11 phút đã ghim trên trang", f2, SAFE_X1 - SAFE_X0), f2, 900, ORANGE, 50)
+    centered(d, wrap(d, "Xem bản đầy đủ 11 phút trên trang", f2, SAFE_X1 - SAFE_X0), f2, 900, ORANGE, 50)
     d.text((SAFE_X0, 200), "QuanTik", font=font("sans-bold", 30), fill=ORANGE)
     disclaimer(d, 1380)
     img.save(path)
