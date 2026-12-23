@@ -1,18 +1,26 @@
 # Lệnh giao Codex · Toàn bộ hình của phim
 
-> **Bản nháp, khoan giao.** Danh sách còn có thể đổi vì hook mới đang chờ chủ kênh duyệt.
-
 Codex vẽ mọi hình. Claude chỉ ghép và render. Dán khối dưới vào Codex, mở đúng nhánh có thư mục này.
 
 ```text
-Đọc AGENTS.md, rồi episodes/forex-flash-crash/README.md, ke-hoach.md, script.md và codex-bo-anh.md.
-Vẽ trọn bộ 47 PNG hi-bit pixel art trong codex-bo-anh.md, lưu vào episodes/forex-flash-crash/art/ đúng tên và đúng kích thước.
+Làm trên nhánh claude/charming-fermi-2bf20y. Cài trước: pip install numpy pillow fonttools
+
+Đọc AGENTS.md, rồi episodes/forex-flash-crash/README.md, script.md và codex-bo-anh.md.
+Vẽ 55 PNG hi-bit pixel art liệt kê trong codex-bo-anh.md, lưu vào episodes/forex-flash-crash/art/ đúng tên và đúng kích thước.
 Chạy "python3 film.py phac" trong episodes/forex-flash-crash để có bản phác bố cục ở social-output/forex-flash-crash/phac/.
-Bản phác chỉ để biết vị trí, tỷ lệ và thứ tự khung. Vẽ lại hoàn toàn, đẹp và nhiều chi tiết hơn, không chép bản phác.
-Mascot là người dẫn của kênh. Lấy đúng nhân vật trong
-.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png và chỉ thêm tư thế.
-Vẽ xong chạy "python3 film.py kiem-anh" tới khi đạt đủ, rồi "python3 film.py still 0.0.0+2 3.3.0+2 5.6.0+1 8.11.0+4.6"
-để xem ảnh trong cảnh thật. Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh, không mở pull request.
+Bản phác chỉ cho biết vị trí, tỷ lệ và thứ tự khung. Vẽ lại hoàn toàn, đẹp và nhiều chi tiết hơn, không chép bản phác.
+
+Mascot là người dẫn của kênh, lấy đúng nhân vật trong
+.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png
+
+ĐỢT 1, vẽ trước rồi dừng cho tôi duyệt:
+- 11 bối cảnh: bomb_sky, desk, server, paper, airport, street, london, bedroom, room, cu_monitor, cu_desk
+- 2 ảnh chốt nhận diện: cu_face (cận mặt mascot) và ant_M (con kiến)
+ĐỢT 2, sau khi tôi duyệt: toàn bộ ảnh còn lại.
+
+Xem ảnh trong cảnh thật bằng "python3 film.py still 0.0.0+6 0.3.0+1 0.3.0+3 0.3.0+5 3.3.0+2 5.6.0+1".
+Xong đợt 2, chạy "python3 film.py kiem-anh" tới khi đạt đủ 55/55 và ghi art/nguon.csv.
+Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh sau mỗi đợt, không mở pull request.
 ```
 
 ## Mascot
@@ -46,6 +54,21 @@ Vẽ xong chạy "python3 film.py kiem-anh" tới khi đạt đủ, rồi "pytho
 | `london.png` | London sau nửa đêm, mặt đồng hồ tròn không kim (tâm 486, 107, bán kính 21), cầu và sông Thames từ y = 242 |
 | `bedroom.png` | Phòng ngủ tối, giường bên trái (mặt nệm y = 238, x 52–290), cửa sổ thành phố (x 324–584, y 34–196) |
 | `room.png` | Phòng làm việc tối, màn hình lớn để trống (x 116–616, y 18–284), mặt bàn từ y = 290 |
+| `cu_monitor.png` | Cận màn hình máy tính trong phòng tối, kín khung. Màn hình trống từ (72, 18) tới (620, 288) |
+| `cu_desk.png` | Mặt bàn nhìn từ trên, bàn phím bên trái, lót chuột bên phải (392 tới 640), kín khung, ánh màn hình hắt từ trên xuống |
+
+## Cận cảnh ngồi trade
+
+Mascot ngồi trước màn hình trong phòng tối. Vẽ ở độ chi tiết của cỡ cận, không phóng to sprite nhỏ. Các lớp phải khít nhau vì trình dựng cho mắt đảo, chớp, miệng mở, ngón tay gõ riêng từng lớp, và tự thêm nến phản chiếu trên tròng kính.
+
+| Tệp | Cỡ tệp | Lưới | Nội dung |
+| --- | --- | --- | --- |
+| `cu_face.png` | 640×360 | 1×1 ô, mỗi ô 640×360 | CẬN MẶT MASCOT ngồi trước màn hình, đúng nhân vật gốc, ngực tới tóc, nền trong suốt. Tròng kính tâm (302, 178) và (400, 178), bán kính 32. Miệng quanh (348, 244). Ánh màn hình xanh hắt từ dưới phải |
+| `cu_eyes.png` | 900×100 | 5×1 ô, mỗi ô 180×100 | Lớp mắt đè lên cu_face, góc trên trái đặt ở (261, 128). Gồm da trong tròng kính, mắt, lông mày. Khung: liếc trái, nhìn thẳng, liếc phải, nhắm, lim dim đắc ý |
+| `cu_mouth.png` | 272×40 | 4×1 ô, mỗi ô 68×40 | Lớp miệng đè lên cu_face, đặt ở (314, 224). Khung: mím, hé, há, cười nhếch mép |
+| `cu_back.png` | 260×300 | 1×1 ô, mỗi ô 260×300 | Lưng, vai và gáy mascot nhìn từ sau, tiền cảnh cho cảnh quay qua vai, viền sáng xanh từ màn hình |
+| `cu_hand_mouse.png` | 440×200 | 2×1 ô, mỗi ô 220×200 | Bàn tay mascot cầm chuột nhìn từ trên, tay áo be. Khung: nghỉ, ngón trỏ bấm |
+| `cu_hand_keys.png` | 880×200 | 4×1 ô, mỗi ô 220×200 | Bàn tay mascot gõ phím nhìn từ trên. Bốn khung, mỗi khung một ngón nhấn xuống |
 
 ## Nhân vật và đạo cụ
 

@@ -29,7 +29,8 @@ def frame(t):
     z, cx, cy = o.zoom; w, h = W/z, H/z                                     # máy quay phóng từ lưới pixel thẳng ra 1080p
     a = (np.asarray(im.convert("RGB"), np.float32)*(vignette() if z == 1 else 1)).astype(np.uint8)
     if z == 1: big = Image.fromarray(a.repeat(3, 0).repeat(3, 1), "RGB").convert("RGBA")
-    else: x0, y0 = min(max(cx-w/2, 0), W-w), min(max(cy-h/2, 0), H-h); big = Image.fromarray(a, "RGB").transform((1920, 1080), Image.Transform.EXTENT, (x0, y0, x0+w, y0+h), Image.Resampling.NEAREST).convert("RGBA"); o.draw(big); put(big, logo(), 115, 65, "n"); sub = subtitle(big, t)
+    else: x0, y0 = min(max(cx-w/2, 0), W-w), min(max(cy-h/2, 0), H-h); big = Image.fromarray(a, "RGB").transform((1920, 1080), Image.Transform.EXTENT, (x0, y0, x0+w, y0+h), Image.Resampling.NEAREST).convert("RGBA")
+    o.draw(big); put(big, logo(), 115, 65, "n"); sub = subtitle(big, t)
     return big.convert("RGB"), o, sub
 
 

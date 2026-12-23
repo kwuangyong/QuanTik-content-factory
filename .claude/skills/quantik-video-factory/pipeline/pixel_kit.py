@@ -92,6 +92,39 @@ def _lantern(i, j):
     return a
 
 
+# ── cận cảnh: mascot ngồi trước màn hình. Vị trí tính trên khung 640x360 ──
+LENS, EYES_AT, MOUTH_AT = ((302, 178), (400, 178), 32), (261, 128), (314, 224)
+def _cu_face(im):
+    sh = Image.open(HOST_REF).convert("RGBA").crop((235, 10, 425, 250)); a = sh.getchannel("A").point(lambda v: 255 if v > 140 else 0); sh.putalpha(a); im.alpha_composite(sh.resize((380, 480), 0).crop((0, 50, 380, 410)), (130, 0))
+def _cu_eyes(i, j):
+    a = _cell(180, 100); d = ImageDraw.Draw(a)
+    for k, (cx, cy) in enumerate(((41, 50), (139, 50))):
+        d.ellipse((cx-28, cy-26, cx+28, cy+28), fill="#F3BA99"); d.line((cx-20, cy-22, cx+18, cy-24+(4 if i == 4 else 0)), fill=px.INK, width=6)
+        if i == 3: d.line((cx-16, cy+4, cx+16, cy+4), fill=px.INK, width=5); continue
+        d.ellipse((cx-18, cy-10, cx+18, cy+16), fill="#fff6e6", outline=px.INK); p = (-9, 0, 9, 0, 3)[i]; d.ellipse((cx+p-8, cy-6, cx+p+8, cy+14), fill="#2a1a14"); d.rectangle((cx+p-4, cy-3, cx+p-1, cy), fill="#ffffff")
+        if i == 4: d.pieslice((cx-18, cy-12, cx+18, cy+16), 180, 360, fill="#F3BA99"); d.line((cx-18, cy+2, cx+18, cy+2), fill=px.INK, width=4)
+    return a
+def _cu_mouth(i, j):
+    a = _cell(68, 40); d = ImageDraw.Draw(a); d.rectangle((6, 6, 62, 34), fill="#F3BA99")
+    if i == 0: d.line((20, 20, 48, 20), fill="#55372D", width=4)
+    if i == 1: d.ellipse((24, 14, 44, 26), fill="#55372D")
+    if i == 2: d.ellipse((20, 9, 48, 32), fill="#55372D")
+    if i == 3: d.arc((14, 0, 56, 28), 20, 130, fill="#55372D", width=4)
+    return a
+def _cu_monitor(im): im.paste(px.vgrad(640, 360, [(0, "#060b0c"), (1, "#0d1714")], 12), (0, 0)); d = ImageDraw.Draw(im); d.rectangle((60, 6, 632, 300), fill=px.STEEL[1], outline=px.INK); d.rectangle((72, 18, 620, 288), fill="#0a120f", outline=px.EDGE); d.rectangle((0, 306, 640, 360), fill="#2a1713"); d.line((0, 306, 640, 306), fill="#7d5236")
+def _cu_back(im): d = ImageDraw.Draw(im); d.polygon([(10, 299), (30, 200), (90, 168), (170, 168), (232, 204), (250, 299)], fill="#c9b594", outline=px.INK); px.ball(im, 130, 96, 74, 82, ("#0d0d10", "#17171c", "#24242c", "#33333e"), (.7, -.4)); d.rectangle((104, 160, 156, 182), fill="#d99c7a", outline=px.INK)
+def _cu_desk(im):
+    im.paste(px.vgrad(640, 360, [(0, "#4a2a1f"), (.5, "#36201a"), (1, "#140b09")], 14), (0, 0)); d = ImageDraw.Draw(im); d.polygon([(24, 120), (330, 96), (360, 250), (10, 280)], fill=px.STEEL[1], outline=px.INK)
+    for r in range(5):
+        for c in range(12): x = 40+c*25-r*2+r*1.2*c*.1; y = 126-c*2+r*28; d.rounded_rectangle((x, y, x+20, y+20), 3, fill=px.STEEL[2], outline=px.INK); d.line((x+3, y+2, x+17, y+2), fill=px.STEEL[4])
+    d.polygon([(392, 92), (626, 80), (640, 290), (400, 300)], fill="#101a17", outline=px.EDGE)
+def _hand(d, x, y, tips):
+    d.rounded_rectangle((x, y+44, x+92, y+150), 18, fill="#eab08c", outline=px.INK, width=2); d.rectangle((x-6, y+120, x+100, y+180), fill="#dfc8ad", outline=px.INK, width=2)
+    for k, t in enumerate(tips): d.rounded_rectangle((x+4+k*23, y+t, x+23+k*23, y+70), 9, fill="#f3ba99", outline=px.INK, width=2)
+def _cu_hand_mouse(i, j): a = _cell(220, 200); px.ball(a, 110, 74, 50, 70, px.STEEL); d = ImageDraw.Draw(a); d.line((110, 8, 110, 60), fill=px.INK, width=2); d.rounded_rectangle((105, 22, 115, 44), 3, fill=px.ORANGE, outline=px.INK); _hand(d, 64, 26, (8+i*7, 0, 6, 18)); return a
+def _cu_hand_keys(i, j): a = _cell(220, 200); _hand(ImageDraw.Draw(a), 64, 20, [(10, 0, 4, 14)[k]+(12 if k == i else 0) for k in range(4)]); return a
+
+
 KIT = {n: (1, 1, px.W, px.H, f, "phông nền kín khung") for n, f in px.PLATES.items()}
 def build_kit():
     for z in "SML": c, r, w, h, f = _ant(z); KIT[f"ant_{z}"] = c, r, w, h, f, "Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt"
@@ -108,6 +141,13 @@ def build_kit():
         for k, x in enumerate((4, 7, 10)): d.line((x, 5, x+((i+k) % 2)*2-1, 8), fill=A[1])
         d.ellipse((0, 1, 5, 5), fill=A[2]); d.line((1, 2, 3, 1), fill=A[4]); d.rectangle((6, 3, 8, 5), fill=A[3]); d.ellipse((9, 1, 13, 5), fill=A[3]); d.point((12, 3), fill=px.INK); d.line((12, 1, 14, 0), fill=A[1]); return im
     KIT["ant_tiny"] = 2, 1, 15, 9, lambda: _sheet(2, 1, 15, 9, _tiny), "Kiến tí hon cho cảnh cả đàn, 2 khung bước, không viền đen"
+    for n, f, m in (("cu_face", _cu_face, "CẬN MẶT MASCOT ngồi trước màn hình, đúng nhân vật gốc, ngực tới tóc, nền trong suốt. Tròng kính tâm (302, 178) và (400, 178), bán kính 32. Miệng quanh (348, 244). Ánh màn hình xanh hắt từ dưới phải"), ("cu_back", None, ""), ("cu_monitor", _cu_monitor, "Cận màn hình máy tính trong phòng tối, kín khung. Màn hình trống từ (72, 18) tới (620, 288)"), ("cu_desk", _cu_desk, "Mặt bàn nhìn từ trên, bàn phím bên trái, lót chuột bên phải (392 tới 640), kín khung, ánh màn hình hắt từ trên xuống")):
+        if f: KIT[n] = 1, 1, 640, 360, _draw(640, 360, f), m
+    KIT["cu_eyes"] = 5, 1, 180, 100, lambda: _sheet(5, 1, 180, 100, _cu_eyes), "Lớp mắt đè lên cu_face, góc trên trái đặt ở (261, 128). Gồm da trong tròng kính, mắt, lông mày. Khung: liếc trái, nhìn thẳng, liếc phải, nhắm, lim dim đắc ý"
+    KIT["cu_mouth"] = 4, 1, 68, 40, lambda: _sheet(4, 1, 68, 40, _cu_mouth), "Lớp miệng đè lên cu_face, đặt ở (314, 224). Khung: mím, hé, há, cười nhếch mép"
+    KIT["cu_back"] = 1, 1, 260, 300, _draw(260, 300, _cu_back), "Lưng, vai và gáy mascot nhìn từ sau, tiền cảnh cho cảnh quay qua vai, viền sáng xanh từ màn hình"
+    KIT["cu_hand_mouse"] = 2, 1, 220, 200, lambda: _sheet(2, 1, 220, 200, _cu_hand_mouse), "Bàn tay mascot cầm chuột nhìn từ trên, tay áo be. Khung: nghỉ, ngón trỏ bấm"
+    KIT["cu_hand_keys"] = 4, 1, 220, 200, lambda: _sheet(4, 1, 220, 200, _cu_hand_keys), "Bàn tay mascot gõ phím nhìn từ trên. Bốn khung, mỗi khung một ngón nhấn xuống"
     KIT["tumbleweed"] = 4, 1, 20, 20, lambda: _sheet(4, 1, 20, 20, _weed), "Bụi cỏ lăn, 4 khung xoay"; KIT["lever"] = 2, 1, 44, 62, lambda: _sheet(2, 1, 44, 62, _lever), "Cần gạt trên hộp điện, khung 1 bật, khung 2 tắt"
     KIT["coin"] = 4, 1, 28, 28, lambda: _sheet(4, 1, 28, 28, _coin), "Đồng xu xoay 4 khung"; KIT["pound"] = 6, 1, 48, 48, lambda: _sheet(6, 1, 48, 48, _pound), "Đồng xu bảng Anh xoay 6 khung, dấu £"
     KIT["fan"] = 4, 1, 64, 86, lambda: _sheet(4, 1, 64, 86, _fan), "Quạt bàn hỏng, cánh quay 4 khung, dán băng keo"; KIT["lantern"] = 2, 1, 46, 82, lambda: _sheet(2, 1, 46, 82, _lantern), "Đèn lồng, khung 1 tắt, khung 2 sáng"

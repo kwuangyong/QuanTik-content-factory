@@ -34,7 +34,49 @@ def a01(t, o):
     return im
 
 
+# ───────── cận cảnh ngồi trước màn hình ─────────
+def mini_chart(im, x0, y0, w, h, t, n=22, live=True):
+    """Nến chạy, cây cuối cựa quậy."""
+    c = sim.candles()[4:4+n]; lo, hi = c.min(), c.max(); d = ImageDraw.Draw(im); s = w/n; Y = lambda p: y0+h-(p-lo)/(hi-lo)*h
+    for i, (a, hh, l, b) in enumerate(c):
+        if live and i == n-1: b = a+(hi-lo)*.10*math.sin(t*3.1); hh, l = max(a, b)+.02, min(a, b)-.02
+        col = MINT if b >= a else RED; x = x0+i*s; d.line((x+s/2, Y(hh), x+s/2, Y(l)), fill=mix(col, INK, .2)); y1, y2 = sorted((Y(a), Y(b))); d.rectangle((x+1, y1, x+max(1, s-2), max(y1+1, y2)), fill=col)
+
+
+def face(t, t0, eyes=None, mouth=None, push=.16, dur=3.):
+    """Cận mặt mascot: mắt đảo theo nến, chớp, ánh màn hình đổi màu trên da và trên kính."""
+    q = t-t0; im = plate("room", 0, 0, .55); up = math.sin(t*3.1) > 0; glow(im, 560, 300, 330, MINT if up else RED, .20+.05*math.sin(t*9), 9)
+    lay = cell("cu_face").copy(); look = 1 if (q % 2.2) < .9 else 2 if (q % 2.2) < 1.6 else 0
+    k = 3 if (t % 2.7) < .12 else (eyes if eyes is not None else look); lay.alpha_composite(cell("cu_eyes", k), kit.EYES_AT)
+    e = energy(t); lay.alpha_composite(cell("cu_mouth", mouth if mouth is not None else 0), kit.MOUTH_AT)
+    ref = Image.new("RGBA", (W, H)); m = Image.new("L", (W, H)); (ax, ay), (bx, by), r = kit.LENS; md = ImageDraw.Draw(m); [md.ellipse((x-r+3, ay-r+3, x+r-3, ay+r-3), fill=96) for x in (ax, bx)]
+    for x in (ax, bx): mini_chart(ref, x-r-int(q*5) % 9, ay-r+8, 2*r+12, 2*r-22, t, 15)
+    lay.paste(Image.composite(ref, lay, ref.getchannel("A")), (0, 0), m); a = lay.getchannel("A")
+    lit = lay.convert("RGBA"); glow(lit, 520, 330, 300, MINT if up else RED, .26, 8); lit.putalpha(a); im.alpha_composite(lit); return im
+
+
+def slow_zoom(o, q, dur, z0=1.02, z1=1.18, cx=350, cy=170): z = z0+(z1-z0)*clamp(q/dur); o.zoom = (z, cx, cy)
+
+
 @shot("0.3.0", cut=None)
+def a02a(t, o):
+    """Quay qua vai: ngồi trước màn hình."""
+    q = since(t, "0.3.0"); im = plate("cu_monitor"); mini_chart(im, 96, 50, 500, 200, t, 30); d = ImageDraw.Draw(im); cx, cy = 430+60*math.sin(t*1.1), 130+34*math.sin(t*1.7); [d.line((72+j, cy, 76+j, cy), fill=EDGE) for j in range(0, 548, 9)]; [d.line((cx, 18+j, cx, 22+j), fill=EDGE) for j in range(0, 270, 9)]
+    d.polygon([(cx, cy), (cx, cy+13), (cx+4, cy+10), (cx+9, cy+9)], fill=WHITE, outline=INK); put(im, cell("cu_back"), 150-q*3, 362+2*math.sin(t*1.6), "b"); slow_zoom(o, q, 3., 1.0, 1.10, 420, 160); chip(im, o, x=596); return im
+
+
+@shot("0.3.0", off=2.3, cut=None)
+def a02b(t, o):
+    q = since(t, "0.3.0")-2.3; im = face(t, S("0.3.0")+2.3); slow_zoom(o, q, 3., 1.02, 1.30); return im
+
+
+@shot("0.3.0", off=4.6, cut=None)
+def a02c(t, o):
+    """Tay trên chuột và bàn phím, nhấp nhổm mà chưa dám bấm."""
+    q = since(t, "0.3.0")-4.6; im = plate("cu_desk"); glow(im, 330, 0, 330, MINT if math.sin(t*3.1) > 0 else RED, .22, 8, .6); put(im, cell("cu_hand_keys", int(t*7) % 4), 190, 376, "b"); put(im, cell("cu_hand_mouse", int(t*5) % 2), 510+3*math.sin(t*2), 330, "b"); slow_zoom(o, q, 1.8, 1.0, 1.12, 420, 190); return im
+
+
+@shot("0.3.0", off=6.3, cut=None)
 def a02(t, o):
     """Chờ nến 15 phút đóng cửa."""
     im = plate("room"); q = since(t, "0.3.0"); D = E("0.3.0")-S("0.3.0"); c = sim.candles()[:30]; lo, hi = c.min(), c.max(); w = 13; d = ImageDraw.Draw(im); Y = lambda p: 236-(p-lo)/(hi-lo)*150
@@ -46,7 +88,7 @@ def a02(t, o):
     hy = Y(c[:-1, 1].max()); k = u(t, "0.3.0", .5, D*.62)
     if k > 0: [d.line((136+x, hy, 142+x, hy), fill=ORANGE, width=2) for x in range(0, int(430*k), 11)]; o.t(250, hy-12, "Break of Structure?", 46, ORANGE, op=k)
     r = max(0, int(59-q*4)); panel(im, 470, 196, 126, 58, PANEL, GOLD); o.t(533, 212, "Nến 15 phút, còn", 32, SUB); o.t(533, 236, f"00:{r:02}", 62, GOLD, mono=1)
-    put_ant(im, 66, G, 0, 1.5, 1, "worry", t, look=(1, -.6)); chip(im, o, y=16); return im
+    host.draw(im, 66, G, t, 0, "think"); chip(im, o, y=16); return im
 
 
 @shot("0.3.1", cut=None)
@@ -102,9 +144,20 @@ def a06(t, o):
         if k > 0: panel(im, 400, yy-18, 196*k, 36, PANEL, col); o.t(410, yy-(5 if s else 0), n, 42, col, "l", op=min(1, k), w=180); o.t(410, yy+10, s, 28, SUB, "l", op=min(1, k), stroke=0)
     put_ant(im, 470, 262, 0, 1.5, -1, "smug", t, 2 if q > 0 else 0)
     if q > 0:
-        k = min(1.05, pop(t, "0.7.0", 1.9)); d = ImageDraw.Draw(im)
+        k = min(1.05, pop(t, "0.7.0", 3.2)); d = ImageDraw.Draw(im)
         if k > 0: panel(im, 128, 82, 244*k, 56, WHITE, INK, 1.); o.t(250, 100, "Đã hiểu Smart Money", 48, "#17120c", stroke=0, op=min(1, k)); o.t(250, 122, "nghĩ gì", 48, "#b5482a", stroke=0, op=min(1, k))
     return im
+
+
+@shot("0.7.0", cut=None)
+def a06b(t, o):
+    """Cận mặt nhếch mép: đã hiểu Smart Money."""
+    q = since(t, "0.7.0"); im = face(t, S("0.7.0"), eyes=4, mouth=3); slow_zoom(o, q, 3., 1.05, 1.28)
+    if q > 1.5: k = clamp((q-1.5)/.5); x = 270+170*k; ImageDraw.Draw(im).polygon([(x, 146), (x+9, 146), (x-13, 210), (x-22, 210)], fill="#eafff7") if k < 1 else None
+    return im
+
+
+SHOTS.append(dict(id="0.7.0", off=2.9, f=a06, cut=None))
 
 
 @shot("0.8.0")
@@ -131,6 +184,11 @@ def a08(t, o):
     return im
 
 
+@shot("0.10.1", cut=None)
+def a10(t, o):
+    q = since(t, "0.10.1"); im = face(t, S("0.10.1"), eyes=None if q > .7 else 1, mouth=1); im = shade(im, .75*(1-ease(q/.5)), "#050807"); slow_zoom(o, q, 2., 1.0, 1.14); return im
+
+
 @shot("0.10.0")
 def a09(t, o):
     q = since(t, "0.10.1")
@@ -139,6 +197,9 @@ def a09(t, o):
     im = plate("room"); D = E("0.10.1")-S("0.10.1"); candle_view(im, clamp(q/(D*.6))); host.draw(im, 62, G, t, energy(t), "point"); k = u(t, "0.10.1", .5, D*.62)
     if k > 0: panel(im, 176, 112, 380, 84, PANEL, ORANGE, .96); o.t(366, 138, "Bạn đang nhìn thấy", 64, WHITE, op=k); o.t(366, 174, "cái gì?", 88, ORANGE, op=k)
     chip(im, o, y=16); return im
+
+
+SHOTS.append(dict(id="0.10.1", off=1.9, f=a09, cut=None))
 
 
 def clock(im, t, minute=7):

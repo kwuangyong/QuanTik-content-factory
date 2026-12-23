@@ -46,6 +46,9 @@ Sửa cảnh thì xóa phần tương ứng trong `work/parts/` rồi render l�
 ## Nguồn và giới hạn
 
 - [BIS, The sterling ‘flash event’ of 7 October 2016, Executive summary](https://www.bis.org/publ/mktc09.pdf). Ngày và mức giảm xấp xỉ trong facts. Cần đối chiếu trực tiếp trước khi phát hành vì máy soạn kịch bản bị HTTP 403. Chỉ dùng thẻ chữ tự thiết kế, không chép biểu đồ hoặc tạo dữ liệu tick giả. Không kết luận HFT là thủ phạm.
+- [BIS, OTC foreign exchange turnover in April 2025](https://www.bis.org/statistics/rpfx25_fx.htm) cho mức 9.600 tỷ USD giao dịch mỗi ngày. Đây là lượng giao dịch, không phải quy mô tài sản.
+- [Aquilina, Budish & O’Neill, BIS Working Paper 955](https://www.bis.org/publications/working-paper-955-quantifying-high-frequency-trading-arms-race.pdf) cho “vài phần triệu giây”. Nghiên cứu đo trên cổ phiếu Anh, khoảng cách phổ biến giữa người thắng và người thua là 5–10 phần triệu giây.
+- Hook David và Goliath đã được chủ kênh chốt, thay câu đố A/B thường lệ.
 - [Avellaneda & Stoikov, High-frequency trading in a limit order book](https://doi.org/10.1080/14697680701381228) cho rủi ro tồn kho. [Glosten & Milgrom](https://doi.org/10.1016/0304-405X(85)90044-3) cho lựa chọn bất lợi. Dùng để giải thích cơ chế, không coi là bằng chứng về đêm GBP.
 
 ## Mô tả YouTube
