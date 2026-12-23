@@ -15,7 +15,7 @@ def phone(im, x, y):
 @shot("4.0.0")
 def e00(t, o):
     q = since(t, "4.0.0"); im = own(t, "calm", face=-1); rew = q < 1.1
-    if rew: walker(im, 470, 680, G, t, S("4.0.0"), S("4.0.0")+1.0, BLUE, 1.2, face=-1); eur_sack(im, 456-150*ease(q), 262-30*math.sin(math.pi*ease(q)), .8)
+    if rew: walker(im, 470, 680, G, t, S("4.0.0"), S("4.0.0")+1.0, "homie_a", 1.2, face=-1); eur_sack(im, 456-150*ease(q), 262-30*math.sin(math.pi*ease(q)), .8)
     k = u(t, "4.0.1", .5, 1.0); ref(im, o, NEW if k > .5 else str(build.bid), c=RED if k > .5 else MINT); stale = since(t, "4.0.2") > 0 and int(t*3) % 2
     prices(im, o, hb=stale, cb=RED if stale else MINT); hwalk(im, -40, 150, G+1, t, S("4.0.0")+1.4, E("4.0.0")+1.2, energy(t), "idle")
     if rew:
@@ -131,7 +131,7 @@ def e09(t, o):
 # ───────── chương 6: cả phố cùng đóng quầy ─────────
 INV = build.inventory; TOTAL = int(V["total"]); PP, GL = float(V["perpip"]), float(V["gbploss"])
 def shops(im, t, shut=(0, 0, 0), moods=("calm",)*3, lit=(1, 1, 1), show=(1, 1, 1)):
-    for j, (x, r, who) in enumerate(((22, VIOLET, VIOLET), (246, ANT, "ant"), (470, BLUE, BLUE))):
+    for j, (x, r, who) in enumerate(((22, VIOLET, "keeper"), (246, ANT, "ant"), (470, BLUE, "neighbor"))):
         booth(im, x, G-14, "GBP", r, 148, lit[j], shut[j])
         if show[j] and shut[j] < .6: keeper(im, x, G-14, 148, t, who, moods[j], 1.45, (-1 if j else 1, 0), -1 if j == 2 else 1)
 
@@ -141,7 +141,7 @@ def f00(t, o):
     im = plate("street"); D = E("5.0.3")-S("5.0.3"); T = [S("5.0.2")+.5, S("5.0.2")+1.9, S("5.0.3")+.4]; n = sum(t > x+.4 for x in T); shops(im, t, moods=("calm", ("calm", "smug", "worry", "shock")[n], "calm"))
     for j in range(6):
         x0 = -30-j*34; stop = 214-j*34; go = S("5.0.1")+.2; end = go+2.4
-        if t > go: walker(im, x0, stop, G+6, t, go, end, (CRIMSON, GREEN, BLUE, VIOLET)[j % 4], 1.0, "worry", sack=j >= n)
+        if t > go: walker(im, x0, stop, G+6, t, go, end, ("homie_b", "homie_c", "homie_a")[j % 3], 1.0, "worry", sack=j >= n)
     rain(im, t); tot = 0
     for j, v in enumerate(INV):
         if t > T[j]: k = ease((t-T[j])/.4); x = 262+j*44; crate(im, x, G+4-60*(1-k), v); o.t(x+20, G-9-60*(1-k), f"£{v}", 32, WHITE, mono=1, stroke=3); tot += v
@@ -184,18 +184,18 @@ def f04(t, o):
 def pushing(im, x, y, face, who, t, dist, mood="worry"):
     sx = x+face*46; put(im, safe(1.05), sx, y-4); d = ImageDraw.Draw(im); d.rectangle((sx-34, y-7, sx+34, y-4), fill=WOOD[4], outline=INK); [d.ellipse((sx+q-5, y-7, sx+q+5, y+3), fill=STEEL[2], outline=STEEL[4]) for q in (-22, 22)]
     if who == "ant": put_ant(im, x-8*face, y+2, dist, 1.35, face, mood, t, 1, hat=True)
-    else: put(im, bug(who, 1.15, mood, int(t*30) % 97 < 4, 1, face, (1, 0, -1, 0)[int(dist/5) % 4]), x-6*face, y+2)
+    else: put(im, person(who, 1.15, mood, int(t*30) % 97 < 4, 1, face, (1, 0, -1, 0)[int(dist/5) % 4]), x-6*face, y+2)
 
 
 @shot("5.5.0")
 def f05(t, o):
-    im = plate("street"); q = since(t, "5.5.0"); D = E("5.5.0")-S("5.5.0"); shops(im, t, show=(1, 0, 0)); a = 40+118*clamp(q/(D*.55)); b = key(q, (D*.42, 760), (D*1.05, 500)); pushing(im, a, G+8, 1, "ant", t, a); pushing(im, b, G+8, -1, BLUE, t, abs(b)); rain(im, t); return im
+    im = plate("street"); q = since(t, "5.5.0"); D = E("5.5.0")-S("5.5.0"); shops(im, t, show=(1, 0, 0)); a = 40+118*clamp(q/(D*.55)); b = key(q, (D*.42, 760), (D*1.05, 500)); pushing(im, a, G+8, 1, "ant", t, a); pushing(im, b, G+8, -1, "neighbor", t, abs(b)); rain(im, t); return im
 
 
 @shot("5.6.0", cut=None)
 def f06(t, o):
     im = plate("street", 0, 0, .25); s = 3
-    put_ant(im, 170, 316, 0, 3.4, 1, "shock" if since(t, "5.7.0") < 0 else "worry", t, look=(1, 0), hat=True, shadow=False); put(im, bug(BLUE, 3.4, "shock" if since(t, "5.7.0") < 0 else "worry", int(t*30) % 113 < 4, 0, -1), 500, 372); rain(im, t, 60)
+    put_ant(im, 170, 316, 0, 3.4, 1, "shock" if since(t, "5.7.0") < 0 else "worry", t, look=(1, 0), hat=True, shadow=False); put(im, person("neighbor", 3.4, "shock" if since(t, "5.7.0") < 0 else "worry", int(t*30) % 113 < 4, 0, -1), 500, 372); rain(im, t, 60)
     o.t(330, 78, "Ai mua bây giờ?", 110, ORANGE, op=u(t, "5.7.0", .3, .1)); return im
 
 
@@ -330,7 +330,7 @@ def h02(t, o):
         if not aw: [o.t(120+j*14, 176-j*16-4*math.sin(t*2+j), "z", 40+j*10, SUB) for j in range(3)]
         o.t(170, 90, "Phần ở giữa?", 60, ORANGE, op=u(t, "7.2.0", .4, D*.72))
     else:
-        im = plate("street", 0, 0, .3); shops(im, t, (1, 1, 1), lit=(0, 0, 0), show=(0, 0, 0)); walker(im, -30, 320, G+6, t, S("7.2.1"), S("7.2.1")+2.6, CRIMSON, 1.5, "shock", sack=True); rain(im, t, 170); o.t(320, 92, "Buộc phải bán, ngay lúc này", 62, RED, op=u(t, "7.2.1", .4, 1.2))
+        im = plate("street", 0, 0, .3); shops(im, t, (1, 1, 1), lit=(0, 0, 0), show=(0, 0, 0)); walker(im, -30, 320, G+6, t, S("7.2.1"), S("7.2.1")+2.6, "homie_c", 1.5, "shock", sack=True); rain(im, t, 170); o.t(320, 92, "Buộc phải bán, ngay lúc này", 62, RED, op=u(t, "7.2.1", .4, 1.2))
     return im
 
 
@@ -393,7 +393,7 @@ def h06(t, o):
 
 @shot("7.7.0")
 def h07(t, o):
-    im = plate("room", 0, 0, .35); put(im, bug(VIOLET, 2.2, "calm" if since(t, "7.7.1") < 0 else "worry", int(t*30) % 90 < 4, 1), 170, G+4); d = ImageDraw.Draw(im)
+    im = plate("room", 0, 0, .35); put(im, person("pro_a", 2.2, "calm" if since(t, "7.7.1") < 0 else "worry", int(t*30) % 90 < 4, 1), 170, G+4); d = ImageDraw.Draw(im)
     panel(im, 288, 60, 292, 74, PANEL, SUB); o.t(434, 84, "Dự đoán giá giảm tiếp?", 46, WHITE, op=u(t, "7.7.0", .4, .8)); o.t(434, 114, "Có thể là không", 44, SUB, op=u(t, "7.7.0", .4, 1.6)); k = u(t, "7.7.1", .5, .2)
     if k > 0: panel(im, 288, 150, 292, 96, "#e9e0c8", BRASS[2], 1.); o.t(434, 172, "QUY TẮC PHÒNG HỘ", 44, "#5c3a17", stroke=0, op=k); o.t(434, 200, "Lệch mức cho phép", 40, "#17120c", stroke=0, op=k); o.t(434, 226, "thì bán thêm để cân lại", 40, "#17120c", stroke=0, op=k)
     chip(im, o, "Cơ chế minh họa"); return im

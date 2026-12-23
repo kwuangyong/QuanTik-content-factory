@@ -14,7 +14,7 @@ import build
 from pixel_forex import *
 import pixel_kit as kit
 kit.ART, kit.HOST_REF = HERE/"art", SKILL/"episodes/02-testable-hypothesis/host-pixel-sprites.png"
-from pixel_kit import put_ant, bug, bomb, jar, safe, fan, coin, pound, crate, booth, cell, _sack as eur_sack
+from pixel_kit import put_ant, person, bomb, jar, safe, fan, coin, pound, crate, booth, cell, _sack as eur_sack
 
 FPS, V = 30, build.values
 _tl = OUT/"work/timeline.json"
@@ -183,16 +183,16 @@ def keeper(im, x, y, w, t, who="ant", mood="calm", s=1.6, look=(-1, 0), face=-1,
     """Chủ quầy đứng sau mặt quầy."""
     lay = Image.new("RGBA", (W, H))
     if who == "ant": put_ant(lay, x+w/2+4, y-28, 0, s, face, mood, t, arm, look, hat=True, shadow=False)
-    else: put(lay, bug(who, 1.15, mood, int(t*30) % 91 < 4, arm, face), x+w/2, y-26)
+    else: put(lay, person(who, 1.15, mood, int(t*30) % 91 < 4, arm, face), x+w/2, y-16)
     im.alpha_composite(lay.crop((0, 0, W, y-46)))
 
 
-def walker(im, x0, x1, y, t, t0, t1, ramp=BLUE, s=1.1, mood="calm", sack=False, arm=0, face=None):
+def walker(im, x0, x1, y, t, t0, t1, who="homie_a", s=1.1, mood="calm", sack=False, arm=0, face=None):
     q = clamp((t-t0)/max(.01, t1-t0)); x = x0+(x1-x0)*q; go = 0 < q < 1
     st = (1, 0, -1, 0)[int(abs(x-x0)/5) % 4] if go else 0
     f = face or (1 if x1 >= x0 else -1)
     ImageDraw.Draw(im).ellipse((x-16*s, y-2, x+14*s, y+2), fill="#0a0d0b")
-    put(im, bug(ramp, s, mood, int(t*30+x0) % 101 < 4, arm, f, st, sack), x, y-(1 if st else 0)); return x
+    put(im, person(who, s, mood, int(t*30+x0) % 101 < 4, arm, f, st, sack), x, y-(1 if st else 0)); return x
 
 
 def hwalk(im, x0, x1, y, t, t0, t1, en=0., pose="idle", face=None, stand=None):

@@ -13,7 +13,17 @@ ART = None                                                   # thư mục ảnh,
 ANT_SIZE = dict(S=.8, M=1.5, L=3.4)
 ANT_ROWS = [(a, h) for h in (False, True) for a in (0, 1, 2)]
 ANT_COLS = ("calm", "smug", "worry", "shock", "sad", "angry", "sleep", "blink")
-BUGS = dict(blue=px.BLUE, violet=px.VIOLET, crimson=px.CRIMSON, green=px.GREEN)
+# vai người: (màu áo cho bản phác, mô tả cho họa sĩ). Tránh áo đỏ và xanh lá vì hai màu đó nghĩa là giảm và tăng
+HOMIE = "Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến"
+PEOPLE = dict(
+    homie_a=("#5b7fb0", HOMIE+". Gầy, râu lún phún, áo thun xanh dương nhăn, quần đùi, dép lê"),
+    homie_b=("#c9973f", HOMIE+". Bụng bia, áo ba lỗ vàng đất dính vệt mì tôm, quần đùi hoa, dép tổ ong"),
+    homie_c=("#8d8f9c", HOMIE+". Áo hoodie xám trùm rộng, tai nghe đeo cổ, quần nỉ, tất và dép"),
+    keeper=("#8c5fb8", "Chủ quầy đổi tiền, cùng hội trader bỗ bã: MŨ LƯỠI TRAI NGƯỢC tím, áo thun tím nhạt, tạp dề đeo lệch, tăm ở khóe miệng"),
+    neighbor=("#3f6fa3", "Ông chủ quầy bên cạnh, to con, ria mép, MŨ LƯỠI TRAI NGƯỢC, áo ba lỗ xanh dương, tạp dề, khăn vắt vai"),
+    pro_a=("#e8e4da", "Dân chuyên, đối lập với hội ngồi nhà: tóc gọn, sơ mi trắng, thẻ nhân viên đeo cổ, quần âu, giày da, dáng thẳng"),
+    pro_b=("#33415c", "Dân chuyên, nữ, tóc buộc, áo len cổ tròn xanh than, thẻ nhân viên, kính mảnh"),
+    pro_c=("#6b5a8e", "Dân chuyên, da ngăm, áo gile tím than ngoài sơ mi, thẻ nhân viên, laptop kẹp nách"))
 BUG_COLS = ("calm", "worry", "shock", "sleep", "blink", "walk1", "walk2")
 BOOTHS = dict(orange=px.ANT, violet=px.VIOLET, blue=px.BLUE, green=px.GREEN)
 HOST_POSES = ("surprise", "think", "phone", "lever", "shrug", "cheer")
@@ -41,9 +51,22 @@ def _ant(size):
     return 8, 7, w, h, lambda: _sheet(8, 7, w, h, f)
 
 
-def _bug(ramp, s, rows):
+@lru_cache(1)
+def _ref():
+    from pixel_host import PixelHost
+    return PixelHost(HOST_REF).frames
+def _person(color, homie, s, rows):
+    """Bản phác người: sprite gốc đổi màu áo, thêm mũ ngược. Chỉ để giữ chỗ cho tranh của họa sĩ."""
+    import numpy as np
     w, h = int(56*s), int(74*s)
-    def f(i, j): m = BUG_COLS[i]; st = {"walk1": 1, "walk2": -1}.get(m, 0); return px.bug(ramp, s, m if i < 4 else "calm", m == "blink", int(j == 1), 1, st, j == 2)
+    def f(i, j):
+        m = BUG_COLS[i]; sp, an = _ref()["walk_right" if m == "walk1" else "point" if j == 1 else "idle", m in ("blink", "sleep"), 3 if m == "shock" else 0]
+        a = np.array(sp); a[..., 3] = np.where(a[..., 3] > 140, 255, 0); r, g, b = (a[..., k].astype(int) for k in range(3)); coat = (r > 150) & (abs(r-g) < 45) & (g > b+12) & (np.arange(a.shape[0])[:, None] > 30) & (np.arange(a.shape[0])[:, None] < 62)
+        c = np.array(px.rgb(color)); a[coat, :3] = np.clip(a[coat, :3].mean(1, keepdims=True)/215*c, 0, 255); im = Image.fromarray(a, "RGBA"); x = sp.width*an
+        if homie: d = ImageDraw.Draw(im); d.pieslice((x-14, 0, x+13, 26), 180, 360, fill=color, outline=px.INK); d.rectangle((x-20, 11, x-9, 14), fill=color, outline=px.INK)
+        k = (h-3)/96; im = im.resize((round(im.width*k), h-3), 0); q = _cell(w, h); px.put(q, im, w*.46-x*k+im.width/2, h)
+        if j == 2: px._sack(q, w*.72, h*.62, .45*s)
+        return q
     return 7, rows, w, h, lambda: _sheet(7, rows, w, h, f)
 
 
@@ -128,8 +151,9 @@ def _cu_hand_keys(i, j): a = _cell(220, 200); _hand(ImageDraw.Draw(a), 64, 20, [
 KIT = {n: (1, 1, px.W, px.H, f, "phông nền kín khung") for n, f in px.PLATES.items()}
 def build_kit():
     for z in "SML": c, r, w, h, f = _ant(z); KIT[f"ant_{z}"] = c, r, w, h, f, "Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt"
-    for n, r in BUGS.items(): c, k, w, h, f = _bug(r, 1.2, 3); KIT[f"bug_{n}_M"] = c, k, w, h, f, "Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền"
-    for n in ("blue", "violet"): c, k, w, h, f = _bug(BUGS[n], 3.2, 2); KIT[f"bug_{n}_L"] = c, k, w, h, f, "Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ"
+    COLS = "Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2"
+    for n, (col, m) in PEOPLE.items(): c, k, w, h, f = _person(col, not n.startswith("pro"), 1.2, 3); KIT[f"nguoi_{n}_M"] = c, k, w, h, f, m+". "+COLS+". Hàng: tay thường, tay chỉ sang phải, ôm bao tiền"
+    for n in ("neighbor", "pro_a"): c, k, w, h, f = _person(PEOPLE[n][0], n == "neighbor", 3.2, 2); KIT[f"nguoi_{n}_L"] = c, k, w, h, f, "Cỡ cận của nguoi_"+n+"_M, cùng một người. "+COLS+". Hàng: tay thường, tay chỉ sang phải"
     KIT["host_extra"] = 2, len(HOST_POSES), 80, 112, _host, "MASCOT của chủ kênh, tư thế mới dựa đúng sprite gốc. Cột: miệng khép, miệng mở. Hàng: "+", ".join(HOST_POSES)
     for n, (w, h, f, m) in dict(bomb=(190, 330, lambda im: im.alpha_composite(px.bomb()), "Bom nguyên tử chúc mũi xuống, cánh đuôi ở trên, đai sọc vàng đen, ký hiệu phóng xạ"), jar=(52, 65, lambda im: px.put(im, px.jar(1.05), 26, 65), "Hũ đường nắp cam"), safe=(72, 68, lambda im: px.put(im, px.safe(1.08), 36, 68), "Két sắt đóng, núm đồng"), safe_open_L=(132, 124, lambda im: px.put(im, px.safe(2., 1), 66, 124), "Két sắt lớn mở, tiền xếp bên trong"),
             sack=(30, 36, lambda im: px._sack(im, 15, 22, .9), "Bao tiền"), crate=(40, 26, _crate, "Thùng gỗ, để trống mặt trước cho nhãn số"), shutter=(148, 66, _shutter, "Cửa cuốn, trình dựng kéo xuống dần"), plane=(94, 40, _plane, "Máy bay chở khách nhìn ngang, mũi hướng phải"),
@@ -172,9 +196,9 @@ def put_ant(im, x, y, dist=0., s=1., face=1, mood="calm", t=0., arm=0, look=(1, 
     else: i, j = (7 if int(t*30) % 104 < 4 and mood not in ("shock", "sleep") else ANT_COLS.index(mood)), 1+ANT_ROWS.index((arm, hat))
     if shadow: ImageDraw.Draw(im).ellipse((x-27*s, y-2*s, x+27*s, y+2.4*s), fill="#0a0d0b")
     px.put(im, cell(f"ant_{z}", i, j, face), x, y+1)
-def bug(ramp=px.BLUE, s=1., mood="calm", blink=False, arm=0, face=1, step=0, sack=False):
-    n = next(k for k, v in BUGS.items() if v == ramp); z = "L" if s > 2 else "M"; i = 5 if step > 0 else 6 if step < 0 else 4 if blink and mood in ("calm", "smug", "worry") else BUG_COLS.index("calm" if mood in ("smug", "angry") else mood)
-    return cell(f"bug_{n}_{z}", i, 2 if sack and z == "M" else int(bool(arm)), face)
+def person(who, s=1., mood="calm", blink=False, arm=0, face=1, step=0, sack=False):
+    z = "L" if s > 2 else "M"; i = 5 if step > 0 else 6 if step < 0 else 4 if blink and mood in ("calm", "smug", "worry") else BUG_COLS.index("calm" if mood in ("smug", "angry") else mood)
+    return cell(f"nguoi_{who}_{z}", i, 2 if sack and z == "M" else int(bool(arm)), face)
 def bomb(*_): return cell("bomb")
 def jar(s=1.): return cell("jar")
 def safe(s=1., opened=0, label=""): return cell("safe_open_L" if opened else "safe")

@@ -103,13 +103,13 @@ def a03(t, o):
 def a04(t, o):
     im = plate("server", 0, 0, .45); leds(im, t, .8); q1, q2 = since(t, "0.4.1") > 0, since(t, "0.4.2") > 0
     if not q1:
-        for j, (x, r) in enumerate(((180, BLUE), (320, VIOLET), (460, GREEN))):
+        for j, (x, r) in enumerate(((180, "pro_a"), (320, "pro_b"), (460, "pro_c"))):
             k = min(1.04, pop(t, "0.4.0", .2+j*.35))
-            if k > 0: put(im, bug(r, 1.2, "smug", int(t*30+j*31) % 97 < 4), x, G); put(im, cell("medal"), x+2, 196-10*k+2*math.sin(t*3+j)); glow(im, x+2, 176, 34, "#ffd98a", .35, 6)
+            if k > 0: put(im, person(r, 1.2, "smug", int(t*30+j*31) % 97 < 4), x, G); put(im, cell("medal"), x+2, 190-10*k+2*math.sin(t*3+j)); glow(im, x+2, 176, 34, "#ffd98a", .35, 6)
         o.t(320, 78, "Huy chương Olympic Toán quốc tế", 58, GOLD, op=u(t, "0.4.0", .4, .9))
     elif not q2:
-        for j, (x, r, n, off) in enumerate(((150, BLUE, "Vật lý", .5), (320, VIOLET, "Thống kê", 1.0), (490, GREEN, "Khoa học máy tính", 1.6))):
-            put(im, bug(r, 1.2, "calm", int(t*30+j*31) % 97 < 4), x, G); put(im, cell("gradcap"), x+2, 226); k = u(t, "0.4.1", .4, off)
+        for j, (x, (who, r), n, off) in enumerate(((150, ("pro_a", BLUE), "Vật lý", .5), (320, ("pro_b", VIOLET), "Thống kê", 1.0), (490, ("pro_c", BRASS), "Khoa học máy tính", 1.6))):
+            put(im, person(who, 1.2, "calm", int(t*30+j*31) % 97 < 4), x, G); put(im, cell("gradcap"), x, 222); k = u(t, "0.4.1", .4, off)
             if k > 0: panel(im, x-76, 158, 152, 32, PANEL, r[4]); o.t(x, 174, n, 42, r[4], op=k, w=144)
         o.t(320, 86, "MIT  ·  Stanford  ·  Cambridge", 64, WHITE, op=u(t, "0.4.1", .4, 2.3)); o.t(320, 122, "Tiến sĩ", 46, SUB, op=u(t, "0.4.1", .3, .3))
     else:
@@ -162,11 +162,11 @@ SHOTS.append(dict(id="0.7.0", off=2.9, f=a06, cut=None))
 
 @shot("0.8.0")
 def a07(t, o):
-    im = plate("airport"); booth(im, 236, G, "EUR", VIOLET, 168); q = since(t, "0.8.1"); keeper(im, 236, G, 168, t, VIOLET, "calm"); D = E("0.8.1")-S("0.8.1"); q2 = since(t, "0.8.2")
-    walker(im, -30, 150, G, t, S("0.8.0"), S("0.8.0")+1.8, CRIMSON, 1.2); walker(im, 680, 490, G, t, S("0.8.0")+.3, S("0.8.0")+2.1, BLUE, 1.2)
+    im = plate("airport"); booth(im, 236, G, "EUR", VIOLET, 168); q = since(t, "0.8.1"); keeper(im, 236, G, 168, t, "keeper", "calm"); D = E("0.8.1")-S("0.8.1"); q2 = since(t, "0.8.2")
+    walker(im, -30, 150, G, t, S("0.8.0"), S("0.8.0")+1.8, "homie_b", 1.2); walker(im, 680, 490, G, t, S("0.8.0")+.3, S("0.8.0")+2.1, "homie_a", 1.2)
     if q2 < 0: o.t(320, 60, "Ngày mai euro tăng hay giảm?", 58, WHITE, op=u(t, "0.8.1", .4, D*.3)); o.t(320, 98, "Không cần đoán", 66, MINT, op=u(t, "0.8.1", .4, D*.62))
     else:
-        k = u(t, "0.8.2", .5, .9); o.t(150, 178, "Muốn bán", 46, CRIMSON[4], op=k); o.t(490, 178, "Muốn mua", 46, BLUE[4], op=k); arrow(im, 320-40, 112, 320-40-90*k-1, 112, GOLD, 3); arrow(im, 320+40, 112, 320+40+90*k+1, 112, GOLD, 3)
+        k = u(t, "0.8.2", .5, .9); o.t(150, 178, "Muốn bán", 46, "#b98ddb", op=k); o.t(490, 178, "Muốn mua", 46, BLUE[4], op=k); arrow(im, 320-40, 112, 320-40-90*k-1, 112, GOLD, 3); arrow(im, 320+40, 112, 320+40+90*k+1, 112, GOLD, 3)
         o.t(320, 86, "Khoảng cách ở giữa", 58, GOLD, op=u(t, "0.8.2", .4, 1.2)); [coin(ImageDraw.Draw(im), 296+j*16, 244-22*abs(math.sin(t*3+j)), 6, abs(math.cos(t*4+j))) for j in range(4)]
     return im
 
@@ -451,8 +451,8 @@ def c07(t, o):
 
 @shot("2.8.0")
 def c08(t, o):
-    im = plate("airport"); D = E("2.8.0")-S("2.8.0"); q = since(t, "2.8.0"); walker(im, -30, 150, G, t, S("2.8.0"), S("2.8.0")+1.3, VIOLET, sack=True); second = q > D*.27
-    if second: walker(im, 680, 500, G, t, S("2.8.0")+D*.27, S("2.8.0")+D*.27+1.6, BLUE)
+    im = plate("airport"); D = E("2.8.0")-S("2.8.0"); q = since(t, "2.8.0"); walker(im, -30, 150, G, t, S("2.8.0"), S("2.8.0")+1.3, "homie_b", sack=True); second = q > D*.27
+    if second: walker(im, 680, 500, G, t, S("2.8.0")+D*.27, S("2.8.0")+D*.27+1.6, "homie_a")
     put_ant(im, 322, G, 0, 1.7, -1 if not second else 1, "worry" if q > D*.6 else "calm", t)
     o.t(150, 188, "Muốn bán", 46, "#b98ddb", op=u(t, "2.8.0", .3, 1.2)); o.t(500, 188, "Muốn mua", 46, "#7ab4e0", op=u(t, "2.8.0", .3, D*.27+1.4)); k = u(t, "2.8.0", .5, D*.5)
     if k > 0:
@@ -483,7 +483,7 @@ def d00(t, o):
     bgd = im.copy(); put(im, cell("plane"), px+60, 150)                    # máy bay ở ngoài kính, khung cửa che lên trên
     for x0, x1 in ((0, 7), (122, 136), (250, 264), (378, 392), (506, 520), (634, 640)): im.paste(bgd.crop((x0, 40, x1, 262)), (x0, 40))
     im.paste(bgd.crop((0, 66, W, 74)), (0, 66)); im.paste(bgd.crop((0, 175, W, 184)), (0, 175))
-    booth(im, BX, G, "EUR", VIOLET, BW); keeper(im, BX, G, BW, t, VIOLET, "smug")
+    booth(im, BX, G, "EUR", VIOLET, BW); keeper(im, BX, G, BW, t, "keeper", "smug")
     x = key(t, (S("3.0.0"), -40), (E("3.0.0")+.2, 176)); put_ant(im, x, G, x, 1.35, 1, "calm" if since(t, "3.0.3") < 0 else "angry", t, look=(1, -.6))
     ImageDraw.Draw(im).rectangle((x-54, G-24, x-32, G-4), fill=WOOD[3], outline=INK); ImageDraw.Draw(im).line((x-48, G-28, x-38, G-28), fill=INK, width=2)
     if since(t, "3.0.1") > 0: prices(im, o, hb=0 < since(t, "3.0.2") and since(t, "3.0.3") < 0, ha=since(t, "3.0.3") > 0)
@@ -492,7 +492,7 @@ def d00(t, o):
 
 @shot("3.1.0", cut=None)
 def d01(t, o):
-    im = plate("airport"); booth(im, BX, G, "EUR", VIOLET, BW); keeper(im, BX, G, BW, t, VIOLET, "worry"); put_ant(im, 176, G, 0, 1.35, 1, "smug", t, look=(1, -.6))
+    im = plate("airport"); booth(im, BX, G, "EUR", VIOLET, BW); keeper(im, BX, G, BW, t, "keeper", "worry"); put_ant(im, 176, G, 0, 1.35, 1, "smug", t, look=(1, -.6))
     k = min(1.05, pop(t, "3.1.0", 1.6))
     if k > 0:
         d = ImageDraw.Draw(im); [d.ellipse((178-j*12-r, 214-j*16-r, 178-j*12+r, 214-j*16+r), fill=WHITE, outline=INK) for j, r in ((0, 3), (1, 5))]
@@ -518,7 +518,7 @@ def d02(t, o):
 def d03(t, o):
     got = u(t, "3.3.0", .7, .9); sold = u(t, "3.3.3", .7, .6); im = own(t, "calm" if sold < 1 else "smug", 1 if 0 < got < 1 else 0, face=1 if since(t, "3.3.2") > .8 else -1)
     hwalk(im, 168, -60, G+1, t, S("3.3.2")-.2, S("3.3.2")+1.6, energy(t), "point", stand=1 if since(t, "3.3.2") < 0 else -1)
-    if since(t, "3.3.2") > 0: walker(im, 680, 470, G, t, S("3.3.2")+.2, S("3.3.2")+2.0, BLUE, 1.2, face=-1)
+    if since(t, "3.3.2") > 0: walker(im, 680, 470, G, t, S("3.3.2")+.2, S("3.3.2")+2.0, "homie_a", 1.2, face=-1)
     x = key(got, (0, 190), (1, 300)); y = 240-46*math.sin(math.pi*got) 
     if sold <= 0: eur_sack(im, x, y if got < 1 else 236, .8)
     elif sold < 1: eur_sack(im, 300+150*sold, 236-46*math.sin(math.pi*sold), .8)
@@ -593,7 +593,7 @@ def d08(t, o):
             if j == a: f = since(t, "3.8.0")*1.1 % 1; i = min(2, int(f*3)); g = f*3-i; coin(d, p[i][0]+(p[i+1][0]-p[i][0])*g, p[i][1]+(p[i+1][1]-p[i][1])*g, 6)
         o.t(150, 150, "Lệnh của bạn", 46, WHITE)
     else:
-        booth(im, 352, G-4, "EUR", GREEN, 178); D = E("3.8.1")-S("3.8.1"); keeper(im, 352, G-4, 178, t, BLUE, "sleep" if since(t, "3.8.1") > D*.5 else "calm"); put(im, cell("gradcap"), 446, 186)
+        booth(im, 352, G-4, "EUR", GREEN, 178); D = E("3.8.1")-S("3.8.1"); keeper(im, 352, G-4, 178, t, "pro_a", "sleep" if since(t, "3.8.1") > D*.5 else "calm"); put(im, cell("gradcap"), 441, 199)
         put_ant(im, 190, G-2, 0, 1.6, 1, "worry", t, 1); o.t(441, 132, "Tiến sĩ toán", 42, WHITE); panel(im, 64, 84, 236, 74); o.t(182, 106, "Chờ sẵn mỗi cú bấm?", 42, WHITE); o.t(182, 136, "Không có gì đảm bảo", 46, RED, op=u(t, "3.8.1", .4, .4))
         for j in range(3): o.t(490+j*14, 190-j*15-4*math.sin(t*2+j), "z", 36+j*8, SUB, op=u(t, "3.8.1", .4, D*.55+j*.3))
     return im
@@ -609,7 +609,7 @@ def d09(t, o):
 
 @lru_cache(4)
 def silhouette(c="#0c1210"):
-    a = bug(BLUE, 1.25); m = Image.new("RGBA", a.size, rgb(c)+(255,)); m.putalpha(a.getchannel("A")); return m
+    a = person("homie_a", 1.25); m = Image.new("RGBA", a.size, rgb(c)+(255,)); m.putalpha(a.getchannel("A")); return m
 
 
 @shot("3.10.0", cut=None)

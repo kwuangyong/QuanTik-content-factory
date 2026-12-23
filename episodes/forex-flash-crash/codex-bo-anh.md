@@ -1,26 +1,34 @@
 # Lệnh giao Codex · Toàn bộ hình của phim
 
-Codex vẽ mọi hình. Claude chỉ ghép và render. Đợt 1 đã xong 36 ảnh. Khối dưới là đợt 2, 19 ảnh còn thiếu.
+Codex vẽ mọi hình. Claude chỉ ghép và render. Đã có 33 ảnh. Khối dưới là 26 ảnh còn thiếu.
 
 ```text
 Làm trên nhánh claude/charming-fermi-2bf20y, kéo bản mới nhất về trước.
 
-Bộ 36 ảnh trong episodes/forex-flash-crash/art/ đã đạt kiểm tra kỹ thuật, giữ nguyên, không vẽ lại.
-Đọc lại episodes/forex-flash-crash/codex-bo-anh.md và script.md (hook đã đổi), rồi vẽ tiếp 19 ảnh còn thiếu
+33 ảnh đang có trong episodes/forex-flash-crash/art/ giữ nguyên, không vẽ lại.
+Chủ kênh đã bỏ mấy con bọ cánh cứng, đổi hết thành người. Con kiến vẫn là côn trùng duy nhất trong phim.
+Đọc lại episodes/forex-flash-crash/codex-bo-anh.md và script.md, rồi vẽ 26 ảnh còn thiếu
 cùng phong cách, bảng màu và nét viền với bộ đã có. Lưu vào art/ đúng tên và đúng kích thước.
 Chạy "python3 film.py phac" trong episodes/forex-flash-crash để có bản phác bố cục ở social-output/forex-flash-crash/phac/.
 
-ƯU TIÊN 1, cảnh mascot ngồi trade, quay cận:
-cu_monitor, cu_desk, cu_face, cu_eyes, cu_mouth, cu_back, cu_hand_mouse, cu_hand_keys
-- cu_monitor và cu_desk là bối cảnh kín khung 640x360.
-- cu_face là cận mặt mascot, đúng nhân vật trong host-pixel-sprites.png của tập 02, vẽ ở độ chi tiết cỡ cận, không phóng to sprite nhỏ.
-- cu_eyes và cu_mouth là lớp chuyển động đè lên cu_face, phải khít vị trí ghi trong codex-bo-anh.md.
+ƯU TIÊN 1, nhân vật người (10 ảnh):
+nguoi_homie_a_M, nguoi_homie_b_M, nguoi_homie_c_M, nguoi_keeper_M, nguoi_neighbor_M, nguoi_pro_a_M, nguoi_pro_b_M, nguoi_pro_c_M, nguoi_neighbor_L, nguoi_pro_a_L
+- homie_a, homie_b, homie_c, keeper, neighbor: mấy ông trader ngồi nhà bỗ bã, ĐỘI MŨ LƯỠI TRAI NGƯỢC, áo thun nhăn, quần đùi,
+  dép lê, râu lún phún, mắt thâm vì thức canh nến. Hài, đời, có duyên, không chế giễu ngoại hình ác ý.
+- pro_a, pro_b, pro_c: dân chuyên ở công ty giao dịch, gọn gàng, thẻ nhân viên đeo cổ, không đội mũ. Phải nhìn là thấy đối lập với hội trên.
+- Mỗi người một dáng, một gương mặt khác nhau và khác hẳn mascot. Tất cả là người lớn, nhân vật hư cấu, không giống người thật.
+- Không dùng áo đỏ hay xanh lá, vì trong phim hai màu đó nghĩa là giá giảm và giá tăng. Không vẽ chữ hay logo lên áo, mũ.
+- Bản phác chỉ là mascot đổi màu áo để giữ chỗ, đừng chép.
 
-ƯU TIÊN 2, đạo cụ:
+ƯU TIÊN 2, cận cảnh mascot ngồi trade (5 ảnh):
+cu_eyes, cu_mouth, cu_back, cu_hand_mouse, cu_hand_keys
+- cu_eyes và cu_mouth đè khít lên cu_face.png đã có, đúng vị trí ghi trong codex-bo-anh.md, cùng tông da và nét viền.
+
+ƯU TIÊN 3, đạo cụ (11 ảnh):
 laptop, coffee, medal, antenna, chip, smartphone, notebook, magnifier, gradcap, tumbleweed, lever
 
-Xem trong cảnh thật: python3 film.py still 0.3.0+1 0.3.0+3 0.3.0+5 0.4.0+2.5 0.4.2+6.5 0.6.2+2 0.7.0+1 8.0.0+2 8.12.0+2
-Chạy "python3 film.py kiem-anh" tới khi đạt 55/55, bổ sung art/nguon.csv.
+Xem trong cảnh thật: python3 film.py still 0.3.0+1 0.3.0+3 0.3.0+5 0.4.0+2.5 0.4.1+4 0.6.2+2 0.7.0+1 0.8.2+3 5.0.3+2 5.5.0+5 5.6.0+1 7.7.0+3
+Chạy "python3 film.py kiem-anh" tới khi đạt 59/59, bổ sung art/nguon.csv.
 Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh, không mở pull request.
 ```
 
@@ -73,17 +81,23 @@ Mascot ngồi trước màn hình trong phòng tối. Vẽ ở độ chi tiết 
 
 ## Nhân vật và đạo cụ
 
+Người cao gần kín ô, chân chạm đáy ô. Hàng “tay chỉ” vươn tay sang phải mà vẫn nằm trong ô.
+
 | Tệp | Cỡ tệp | Lưới | Nội dung |
 | --- | --- | --- | --- |
 | `ant_S.png` | 504×336 | 8×7 ô, mỗi ô 63×48 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
 | `ant_M.png` | 920×616 | 8×7 ô, mỗi ô 115×88 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
 | `ant_L.png` | 2040×1358 | 8×7 ô, mỗi ô 255×194 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
-| `bug_blue_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
-| `bug_violet_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
-| `bug_crimson_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
-| `bug_green_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
-| `bug_blue_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ |
-| `bug_violet_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ |
+| `nguoi_homie_a_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến. Gầy, râu lún phún, áo thun xanh dương nhăn, quần đùi, dép lê. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_homie_b_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến. Bụng bia, áo ba lỗ vàng đất dính vệt mì tôm, quần đùi hoa, dép tổ ong. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_homie_c_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến. Áo hoodie xám trùm rộng, tai nghe đeo cổ, quần nỉ, tất và dép. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_keeper_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Chủ quầy đổi tiền, cùng hội trader bỗ bã: MŨ LƯỠI TRAI NGƯỢC tím, áo thun tím nhạt, tạp dề đeo lệch, tăm ở khóe miệng. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_neighbor_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Ông chủ quầy bên cạnh, to con, ria mép, MŨ LƯỠI TRAI NGƯỢC, áo ba lỗ xanh dương, tạp dề, khăn vắt vai. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_pro_a_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, đối lập với hội ngồi nhà: tóc gọn, sơ mi trắng, thẻ nhân viên đeo cổ, quần âu, giày da, dáng thẳng. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_pro_b_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, nữ, tóc buộc, áo len cổ tròn xanh than, thẻ nhân viên, kính mảnh. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_pro_c_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, da ngăm, áo gile tím than ngoài sơ mi, thẻ nhân viên, laptop kẹp nách. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_neighbor_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Cỡ cận của nguoi_neighbor_M, cùng một người. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải |
+| `nguoi_pro_a_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Cỡ cận của nguoi_pro_a_M, cùng một người. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải |
 | `host_extra.png` | 160×672 | 2×6 ô, mỗi ô 80×112 | MASCOT của chủ kênh, tư thế mới dựa đúng sprite gốc. Cột: miệng khép, miệng mở. Hàng: surprise, think, phone, lever, shrug, cheer |
 | `bomb.png` | 190×330 | 1×1 ô, mỗi ô 190×330 | Bom nguyên tử chúc mũi xuống, cánh đuôi ở trên, đai sọc vàng đen, ký hiệu phóng xạ |
 | `jar.png` | 52×65 | 1×1 ô, mỗi ô 52×65 | Hũ đường nắp cam |
