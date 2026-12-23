@@ -25,7 +25,7 @@ Bản ngang 1920×1080, 30 fps, 12–15 phút, giọng Xuân Vĩnh. Lưới pixe
 | Drift, nhiễu | Hũ đường, quạt hỏng |
 | Nhà tạo lập thị trường | Kiến làm chủ quầy đổi tiền |
 | Người có tin trước | Mascot của kênh trong vai khách |
-| Người giao dịch khác, chủ quầy khác | Mấy ông trader ngồi nhà bỗ bã, đội mũ lưỡi trai ngược |
+| Người giao dịch khác, chủ quầy khác | Ba kiểu trader: gymer, hip hop kính râm mũ ngược, mọt máy tính kính cận. Hai chủ quầy đội mũ ngược |
 | Công ty giao dịch định lượng | Dân chuyên gọn gàng, đeo thẻ nhân viên |
 | Tồn kho | Két và kiện hàng mang nhãn EUR, GBP |
 | Độ sâu sổ lệnh | Thanh ngang, sau đó là các bậc sàn đỡ người rơi |

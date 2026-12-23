@@ -1,34 +1,28 @@
 # Lệnh giao Codex · Toàn bộ hình của phim
 
-Codex vẽ mọi hình. Claude chỉ ghép và render. Đã có 33 ảnh. Khối dưới là 26 ảnh còn thiếu.
+Codex vẽ mọi hình. Claude chỉ ghép và render. Đủ 59 ảnh. Khối dưới là 4 ảnh vẽ lại theo ý chủ kênh.
 
 ```text
 Làm trên nhánh claude/charming-fermi-2bf20y, kéo bản mới nhất về trước.
 
-33 ảnh đang có trong episodes/forex-flash-crash/art/ giữ nguyên, không vẽ lại.
-Chủ kênh đã bỏ mấy con bọ cánh cứng, đổi hết thành người. Con kiến vẫn là côn trùng duy nhất trong phim.
-Đọc lại episodes/forex-flash-crash/codex-bo-anh.md và script.md, rồi vẽ 26 ảnh còn thiếu
-cùng phong cách, bảng màu và nét viền với bộ đã có. Lưu vào art/ đúng tên và đúng kích thước.
-Chạy "python3 film.py phac" trong episodes/forex-flash-crash để có bản phác bố cục ở social-output/forex-flash-crash/phac/.
+Chủ kênh đổi hình tượng ba trader. Vẽ lại ĐÚNG 4 ảnh dưới đây, ghi đè lên tệp cũ trong episodes/forex-flash-crash/art/.
+Mọi ảnh khác giữ nguyên. Kích thước, số khung, thứ tự cột và hàng y như tệp cũ (469x264, 7 cột x 3 hàng, mỗi ô 67x88).
 
-ƯU TIÊN 1, nhân vật người (10 ảnh):
-nguoi_homie_a_M, nguoi_homie_b_M, nguoi_homie_c_M, nguoi_keeper_M, nguoi_neighbor_M, nguoi_pro_a_M, nguoi_pro_b_M, nguoi_pro_c_M, nguoi_neighbor_L, nguoi_pro_a_L
-- homie_a, homie_b, homie_c, keeper, neighbor: mấy ông trader ngồi nhà bỗ bã, ĐỘI MŨ LƯỠI TRAI NGƯỢC, áo thun nhăn, quần đùi,
-  dép lê, râu lún phún, mắt thâm vì thức canh nến. Hài, đời, có duyên, không chế giễu ngoại hình ác ý.
-- pro_a, pro_b, pro_c: dân chuyên ở công ty giao dịch, gọn gàng, thẻ nhân viên đeo cổ, không đội mũ. Phải nhìn là thấy đối lập với hội trên.
-- Mỗi người một dáng, một gương mặt khác nhau và khác hẳn mascot. Tất cả là người lớn, nhân vật hư cấu, không giống người thật.
-- Không dùng áo đỏ hay xanh lá, vì trong phim hai màu đó nghĩa là giá giảm và giá tăng. Không vẽ chữ hay logo lên áo, mũ.
-- Bản phác chỉ là mascot đổi màu áo để giữ chỗ, đừng chép.
+1. nguoi_homie_a_M.png: GYMER da trắng. Vai rộng ngực nở, tay to chân bé, tóc vuốt ngược, hàm vuông, áo ba lỗ xanh dương bó sát,
+   quần short thể thao, giày tập, tay cầm bình lắc. Vẻ mặt tự tin thái quá.
+2. nguoi_homie_b_M.png: HIP HOP. Kính râm to, mũ lưỡi trai đội ngược, dây chuyền vàng to bản, áo thun vàng đất rộng thùng thình,
+   quần ống rộng, giày cao cổ, dáng ngả người ra sau.
+3. nguoi_homie_c_M.png: MỌT MÁY TÍNH. Béo tròn, kính cận dày cộp, tóc bết, mắt thâm, hoodie xám dính vệt mì tôm, quần nỉ, dép lê,
+   kẹp nách chiếc gối tròn hình xuyến vì ngồi canh nến quá lâu.
+4. nguoi_pro_b_M.png: giữ nhân vật cũ, chỉ sửa cặp kính thành gọng mảnh, tròng trong, nhìn rõ hai mắt. Hiện trông như đeo mặt nạ đen.
 
-ƯU TIÊN 2, cận cảnh mascot ngồi trade (5 ảnh):
-cu_eyes, cu_mouth, cu_back, cu_hand_mouse, cu_hand_keys
-- cu_eyes và cu_mouth đè khít lên cu_face.png đã có, đúng vị trí ghi trong codex-bo-anh.md, cùng tông da và nét viền.
+- Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền.
+- Nhân vật đeo kính râm thì đổi cảm xúc bằng lông mày, miệng và tư thế, khung ngủ gật cho kính trễ xuống mũi.
+- Ba người phải khác nhau ngay từ bóng dáng: một ông tam giác ngược, một ông áo rộng ngả sau, một ông tròn xoe.
+- Người lớn, hư cấu, hài mà có duyên. Không chữ, không logo. Không áo đỏ hay xanh lá, vì trong phim đó là màu giảm và tăng.
 
-ƯU TIÊN 3, đạo cụ (11 ảnh):
-laptop, coffee, medal, antenna, chip, smartphone, notebook, magnifier, gradcap, tumbleweed, lever
-
-Xem trong cảnh thật: python3 film.py still 0.3.0+1 0.3.0+3 0.3.0+5 0.4.0+2.5 0.4.1+4 0.6.2+2 0.7.0+1 0.8.2+3 5.0.3+2 5.5.0+5 5.6.0+1 7.7.0+3
-Chạy "python3 film.py kiem-anh" tới khi đạt 59/59, bổ sung art/nguon.csv.
+Xem trong cảnh thật: python3 film.py still 0.8.2+2.5 2.8.0+5.5 3.3.3+1.2 5.0.3+2 7.2.1+2 0.4.1+3
+Chạy "python3 film.py kiem-anh" phải đạt 59/59, cập nhật art/nguon.csv.
 Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh, không mở pull request.
 ```
 
@@ -88,13 +82,13 @@ Người cao gần kín ô, chân chạm đáy ô. Hàng “tay chỉ” vươn 
 | `ant_S.png` | 504×336 | 8×7 ô, mỗi ô 63×48 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
 | `ant_M.png` | 920×616 | 8×7 ô, mỗi ô 115×88 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
 | `ant_L.png` | 2040×1358 | 8×7 ô, mỗi ô 255×194 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
-| `nguoi_homie_a_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến. Gầy, râu lún phún, áo thun xanh dương nhăn, quần đùi, dép lê. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
-| `nguoi_homie_b_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến. Bụng bia, áo ba lỗ vàng đất dính vệt mì tôm, quần đùi hoa, dép tổ ong. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
-| `nguoi_homie_c_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến. Áo hoodie xám trùm rộng, tai nghe đeo cổ, quần nỉ, tất và dép. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_homie_a_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | GYMER da trắng, người lớn: vai rộng ngực nở, tay to chân bé, tóc vuốt ngược, hàm vuông, áo ba lỗ xanh dương bó sát, quần short thể thao, giày tập, tay cầm bình lắc. Tự tin thái quá. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_homie_b_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | HIP HOP, người lớn: KÍNH RÂM to, MŨ LƯỠI TRAI ĐỘI NGƯỢC, dây chuyền vàng to bản, áo thun vàng đất rộng thùng thình, quần ống rộng, giày cao cổ, dáng ngả người ra sau. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_homie_c_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | MỌT MÁY TÍNH, người lớn: béo tròn, KÍNH CẬN dày cộp, tóc bết, mắt thâm, áo hoodie xám dính vệt mì tôm, quần nỉ, dép lê, kẹp nách chiếc GỐI TRÒN HÌNH XUYẾN vì ngồi canh nến quá lâu. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
 | `nguoi_keeper_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Chủ quầy đổi tiền, cùng hội trader bỗ bã: MŨ LƯỠI TRAI NGƯỢC tím, áo thun tím nhạt, tạp dề đeo lệch, tăm ở khóe miệng. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
 | `nguoi_neighbor_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Ông chủ quầy bên cạnh, to con, ria mép, MŨ LƯỠI TRAI NGƯỢC, áo ba lỗ xanh dương, tạp dề, khăn vắt vai. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
 | `nguoi_pro_a_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, đối lập với hội ngồi nhà: tóc gọn, sơ mi trắng, thẻ nhân viên đeo cổ, quần âu, giày da, dáng thẳng. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
-| `nguoi_pro_b_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, nữ, tóc buộc, áo len cổ tròn xanh than, thẻ nhân viên, kính mảnh. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
+| `nguoi_pro_b_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, nữ, tóc buộc, áo len cổ tròn xanh than, thẻ nhân viên, kính gọng mảnh TRÒNG TRONG nhìn rõ mắt. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
 | `nguoi_pro_c_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Dân chuyên, da ngăm, áo gile tím than ngoài sơ mi, thẻ nhân viên, laptop kẹp nách. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải, ôm bao tiền |
 | `nguoi_neighbor_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Cỡ cận của nguoi_neighbor_M, cùng một người. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải |
 | `nguoi_pro_a_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Cỡ cận của nguoi_pro_a_M, cùng một người. Cột: bình thản, lo, sốc, ngủ gật, chớp mắt, bước 1, bước 2. Hàng: tay thường, tay chỉ sang phải |

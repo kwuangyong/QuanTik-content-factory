@@ -16,13 +16,13 @@ ANT_COLS = ("calm", "smug", "worry", "shock", "sad", "angry", "sleep", "blink")
 # vai người: (màu áo cho bản phác, mô tả cho họa sĩ). Tránh áo đỏ và xanh lá vì hai màu đó nghĩa là giảm và tăng
 HOMIE = "Trader ngồi nhà bỗ bã, người lớn, đội MŨ LƯỠI TRAI NGƯỢC, mắt thâm vì thức canh nến"
 PEOPLE = dict(
-    homie_a=("#5b7fb0", HOMIE+". Gầy, râu lún phún, áo thun xanh dương nhăn, quần đùi, dép lê"),
-    homie_b=("#c9973f", HOMIE+". Bụng bia, áo ba lỗ vàng đất dính vệt mì tôm, quần đùi hoa, dép tổ ong"),
-    homie_c=("#8d8f9c", HOMIE+". Áo hoodie xám trùm rộng, tai nghe đeo cổ, quần nỉ, tất và dép"),
+    homie_a=("#5b7fb0", "GYMER da trắng, người lớn: vai rộng ngực nở, tay to chân bé, tóc vuốt ngược, hàm vuông, áo ba lỗ xanh dương bó sát, quần short thể thao, giày tập, tay cầm bình lắc. Tự tin thái quá"),
+    homie_b=("#c9973f", "HIP HOP, người lớn: KÍNH RÂM to, MŨ LƯỠI TRAI ĐỘI NGƯỢC, dây chuyền vàng to bản, áo thun vàng đất rộng thùng thình, quần ống rộng, giày cao cổ, dáng ngả người ra sau"),
+    homie_c=("#8d8f9c", "MỌT MÁY TÍNH, người lớn: béo tròn, KÍNH CẬN dày cộp, tóc bết, mắt thâm, áo hoodie xám dính vệt mì tôm, quần nỉ, dép lê, kẹp nách chiếc GỐI TRÒN HÌNH XUYẾN vì ngồi canh nến quá lâu"),
     keeper=("#8c5fb8", "Chủ quầy đổi tiền, cùng hội trader bỗ bã: MŨ LƯỠI TRAI NGƯỢC tím, áo thun tím nhạt, tạp dề đeo lệch, tăm ở khóe miệng"),
     neighbor=("#3f6fa3", "Ông chủ quầy bên cạnh, to con, ria mép, MŨ LƯỠI TRAI NGƯỢC, áo ba lỗ xanh dương, tạp dề, khăn vắt vai"),
     pro_a=("#e8e4da", "Dân chuyên, đối lập với hội ngồi nhà: tóc gọn, sơ mi trắng, thẻ nhân viên đeo cổ, quần âu, giày da, dáng thẳng"),
-    pro_b=("#33415c", "Dân chuyên, nữ, tóc buộc, áo len cổ tròn xanh than, thẻ nhân viên, kính mảnh"),
+    pro_b=("#33415c", "Dân chuyên, nữ, tóc buộc, áo len cổ tròn xanh than, thẻ nhân viên, kính gọng mảnh TRÒNG TRONG nhìn rõ mắt"),
     pro_c=("#6b5a8e", "Dân chuyên, da ngăm, áo gile tím than ngoài sơ mi, thẻ nhân viên, laptop kẹp nách"))
 BUG_COLS = ("calm", "worry", "shock", "sleep", "blink", "walk1", "walk2")
 BOOTHS = dict(orange=px.ANT, violet=px.VIOLET, blue=px.BLUE, green=px.GREEN)
