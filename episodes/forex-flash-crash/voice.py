@@ -14,10 +14,15 @@ SKILL = ROOT/".claude/skills/quantik-video-factory"
 OUT = ROOT/"social-output/forex-flash-crash"
 VOICES = OUT/"work/voice"
 VOICE, SR = "Xuân Vĩnh", 48000
+TEMPO = 1.25                                  # chủ kênh chọn. Giữ cao độ, khoảng nghỉ giữa câu không đổi
 sys.path.insert(0, str(HERE))
 import build
 
 D = "không một hai ba bốn năm sáu bảy tám chín".split()
+
+
+import subprocess as _sp
+RUBBER = "rubberband" in _sp.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
 
 
 def words(n):
@@ -75,6 +80,15 @@ def write(p, x):
 def read(p):
     with wave.open(str(p)) as w:
         return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32)/32768
+
+
+def fast(r):
+    """Bản tăng tốc giữ cao độ của một câu, có bộ nhớ đệm."""
+    import subprocess
+    if TEMPO == 1: return read(path(r))
+    d = VOICES.with_name(f"voice_x{TEMPO}"); d.mkdir(exist_ok=True); src, dst = path(r), d/path(r).name
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime: subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", f"rubberband=tempo={TEMPO}:formant=preserved:pitchq=quality" if RUBBER else f"atempo={TEMPO}", "-ar", str(SR), str(dst)], check=True)
+    return read(dst)
 
 
 def trim(x):

@@ -57,7 +57,7 @@ def e03(t, o):
 
 @shot("4.5.0")
 def e04(t, o):
-    im = plate("airport", 0, 0, .7); D = E("4.5.1")-S("4.5.1"); hit = S("4.5.1")+.55; n = int(MULT*ease((t-S("4.5.0")-.3)/(hit-S("4.5.0")-1.0))); sw = clamp((t-hit-.35)/.8); d = ImageDraw.Draw(im)
+    im = plate("airport", 0, 0, .7); D = DUR("4.5.1"); hit = S("4.5.1")+.55; n = int(MULT*ease((t-S("4.5.0")-.3)/(hit-S("4.5.0")-1.0))); sw = clamp((t-hit-.35)/.8); d = ImageDraw.Draw(im)
     bar(im, 60, 250, 520, 6, WOOD[4])
     for j in range(n):
         x, y = 92+(j % 10)*46+7, 236-(j//10)*36
@@ -105,7 +105,7 @@ def e07(t, o):
 
 @shot("4.9.0")
 def e08(t, o):
-    im = plate("server"); leds(im, t, 2.4); D = E("4.9.0")-S("4.9.0"); d = ImageDraw.Draw(im); y = 226
+    im = plate("server"); leds(im, t, 2.4); D = DUR("4.9.0"); d = ImageDraw.Draw(im); y = 226
     if since(t, "4.9.1") < 0:
         far, near = (96, 226), (452, 226); k = u(t, "4.9.0", 1.4, D*.2); x = 96+270*k; panel(im, 462, 176, 124, 96, PANEL, MINT); o.t(524, 196, "Nơi khớp lệnh", 34, MINT); [d.rectangle((474+q*26, 212, 494+q*26, 260), fill=STEEL[2], outline=STEEL[4]) for q in range(4)]
         d = ImageDraw.Draw(im); d.line((x+50, 240, 462, 240), fill=STEEL[4], width=4); f = (t*(1+2*k)) % 1; glow(im, x+50+(412-x)*f, 240, 14, MINT, .9, 5); panel(im, x-46, 194, 96, 78, PANEL, ORANGE); o.t(x+2, 210, "Máy của bạn", 32, ORANGE); put_ant(im, x+2, 262, x, .8, 1, "calm", t, hat=True)
@@ -138,7 +138,7 @@ def shops(im, t, shut=(0, 0, 0), moods=("calm",)*3, lit=(1, 1, 1), show=(1, 1, 1
 
 @shot("5.0.0")
 def f00(t, o):
-    im = plate("street"); D = E("5.0.3")-S("5.0.3"); T = [S("5.0.2")+.5, S("5.0.2")+1.9, S("5.0.3")+.4]; n = sum(t > x+.4 for x in T); shops(im, t, moods=("calm", ("calm", "smug", "worry", "shock")[n], "calm"))
+    im = plate("street"); D = DUR("5.0.3"); T = [S("5.0.2")+.5, S("5.0.2")+1.9, S("5.0.3")+.4]; n = sum(t > x+.4 for x in T); shops(im, t, moods=("calm", ("calm", "smug", "worry", "shock")[n], "calm"))
     for j in range(6):
         x0 = -30-j*34; stop = 214-j*34; go = S("5.0.1")+.2; end = go+2.4
         if t > go: walker(im, x0, stop, G+6, t, go, end, ("homie_b", "homie_c", "homie_a")[j % 3], 1.0, "worry", sack=j >= n)
@@ -158,9 +158,9 @@ def f01(t, o):
 
 @shot("5.2.0")
 def f02(t, o):
-    im = plate("street", 0, 0, .35); rain(im, t, 80); put(im, safe(2, 1), 124, G+4); put_ant(im, 250, G+4, 0, 1.6, -1, "shock" if since(t, "5.2.1") > 0 else "worry", t); mv = int(float(V["move"])); D = E("5.2.1")-S("5.2.1")
+    im = plate("street", 0, 0, .35); rain(im, t, 80); put(im, safe(2, 1), 124, G+4); put_ant(im, 250, G+4, 0, 1.6, -1, "shock" if since(t, "5.2.1") > 0 else "worry", t); mv = int(float(V["move"])); D = DUR("5.2.1")
     n = 1 if since(t, "5.2.1") < 0 else max(1, int(1+(mv-1)*ease((since(t, "5.2.1"))/(D*.45)))); panel(im, 312, 44, 280, 210); o.t(452, 62, "GBP giảm so với USD", 38, SUB); o.t(452, 98, f"−{n} pip", 96, RED, mono=1, op=u(t, "5.2.0", .3, .6))
-    o.t(452, 136, f"{TOTAL}.000.000 × 0,0001 × {n}", 38, WHITE, mono=1, w=264, op=u(t, "5.2.0", .3, 2.5)); k = u(t, "5.2.0", .5, E("5.2.0")-S("5.2.0")-1.2)
+    o.t(452, 136, f"{TOTAL}.000.000 × 0,0001 × {n}", 38, WHITE, mono=1, w=264, op=u(t, "5.2.0", .3, 2.5)); k = u(t, "5.2.0", .5, DUR("5.2.0")-1.2)
     if k > 0: panel(im, 326, 158, 252, 62, mix(PANEL, RED, .14), RED); o.t(452, 189, f"−{vn(PP*n)} đô", 78, RED, mono=1, w=240, op=k); o.t(452, 238, "chưa phòng hộ", 38, SUB, op=u(t, "5.2.1", .3, D*.7))
     if n >= 2: [ImageDraw.Draw(im).rectangle((80+q*17, 190-((t*50+q*31) % 120), 92+q*17, 197-((t*50+q*31) % 120)), fill=GREEN[3], outline=INK) for q in range(6)]
     chip(im, o); return im
@@ -189,7 +189,7 @@ def pushing(im, x, y, face, who, t, dist, mood="worry"):
 
 @shot("5.5.0")
 def f05(t, o):
-    im = plate("street"); q = since(t, "5.5.0"); D = E("5.5.0")-S("5.5.0"); shops(im, t, show=(1, 0, 0)); a = 40+118*clamp(q/(D*.55)); b = key(q, (D*.42, 760), (D*1.05, 500)); pushing(im, a, G+8, 1, "ant", t, a); pushing(im, b, G+8, -1, "neighbor", t, abs(b)); rain(im, t); return im
+    im = plate("street"); q = since(t, "5.5.0"); D = DUR("5.5.0"); shops(im, t, show=(1, 0, 0)); a = 40+118*clamp(q/(D*.55)); b = key(q, (D*.42, 760), (D*1.05, 500)); pushing(im, a, G+8, 1, "ant", t, a); pushing(im, b, G+8, -1, "neighbor", t, abs(b)); rain(im, t); return im
 
 
 @shot("5.6.0", cut=None)
@@ -264,7 +264,7 @@ def g02(t, o):
 
 @shot("6.5.0")
 def g03(t, o):
-    im = plate("room", 0, 0, .55); D = E("6.5.2")-S("6.5.2"); worst = max(j for j, v in enumerate(FT[0]) if v); gap = float((D_(BOOK[0]["price"])-D_(BOOK[worst]["price"]))/build.pip)
+    im = plate("room", 0, 0, .55); D = DUR("6.5.2"); worst = max(j for j, v in enumerate(FT[0]) if v); gap = float((D_(BOOK[0]["price"])-D_(BOOK[worst]["price"]))/build.pip)
     rows = (("Lệnh bán", f"{SIZE} triệu", f"{SIZE} triệu", WHITE, .2), ("Số người bán thêm", "0", "0", WHITE, 1.2), ("Giá khớp thấp nhất", BOOK[0]["price"], BOOK[worst]["price"], ORANGE, E("6.5.1")-S("6.5.0")+.9), ("Chưa bán được", "0", f"{V['remaining']} triệu", RED, E("6.5.1")-S("6.5.0")+2.4))
     panel(im, 70, 48, 500, 214); o.t(352, 66, "Bình thường", 40, MINT); o.t(494, 66, "Đã rút báo giá", 40, ORANGE)
     for j, (n, a, b, c, off) in enumerate(rows): k = u(t, "6.5.0", .4, off); y = 100+j*40; ImageDraw.Draw(im).line((82, y-20, 558, y-20), fill=EDGE); o.t(84, y, n, 42, SUB, "l", op=k); o.t(352, y, a, 50, WHITE, mono=1, op=k); o.t(494, y, b, 54, c, mono=1, op=k)
@@ -310,7 +310,7 @@ def h00(t, o):
 
 @shot("7.1.0")
 def h01(t, o):
-    im = plate("london", 0, 0, .35); clock(im, t); thames(im, t); q = since(t, "7.1.0"); D = E("7.1.0")-S("7.1.0"); y = key(t, (S("7.1.0")+.3, 70), (S("7.1.0")+D*.4, 80), (S("7.1.0")+D*.72, 262), (S("7.1.1")+.3, 262), (E("7.1.1")+.4, 108)); fast = D*.4 < q < D*.72
+    im = plate("london", 0, 0, .35); clock(im, t); thames(im, t); q = since(t, "7.1.0"); D = DUR("7.1.0"); y = key(t, (S("7.1.0")+.3, 70), (S("7.1.0")+D*.4, 80), (S("7.1.0")+D*.72, 262), (S("7.1.1")+.3, 262), (E("7.1.1")+.4, 108)); fast = D*.4 < q < D*.72
     pound(im, 96, y+(math.sin(t*30) if fast else 0), 27, t*8 if fast else math.sin(t)*.4); d = ImageDraw.Draw(im)
     if fast: [d.line((78+j*9, y-40-(j % 3)*9, 78+j*9, y-74-(j % 2)*22), fill=GOLD) for j in range(5)]
     panel(im, 178, 60, 420, 170, PANEL, ORANGE); o.t(388, 80, V["date"], 42, SUB); o.t(388, 104, "Bảng Anh so với đô la Mỹ", 42, WHITE); k = min(1.05, pop(t, "7.1.0", D*.66))
@@ -321,7 +321,7 @@ def h01(t, o):
 
 @shot("7.2.0")
 def h02(t, o):
-    im = plate("bedroom"); q = since(t, "7.2.0"); D = E("7.2.0")-S("7.2.0"); a = clamp(q/(D*.6)); aw = since(t, "7.2.0") > D*.62
+    im = plate("bedroom"); q = since(t, "7.2.0"); D = DUR("7.2.0"); a = clamp(q/(D*.6)); aw = since(t, "7.2.0") > D*.62
     if since(t, "7.2.1") < 0:
         put_ant(im, 150, 240, 0, 1.4, -1, "sleep" if not aw else "calm", t, shadow=False); d = ImageDraw.Draw(im); d.rectangle((92, 236, 290, 262), fill="#3d4f78"); d.line((92, 236, 290, 236), fill="#6f86b5", width=3)
         if aw: glow(im, 454, 120, 210, "#ffb070", .4*ease((q-D*.62)/1.5), 8)
@@ -343,7 +343,7 @@ def platforms(im, t, gone, x0=250, n=6):
 
 @shot("7.3.0")
 def h03(t, o):
-    im = plate("room", 0, 0, .5); d = ImageDraw.Draw(im); gone = 1.6*u(t, "7.3.2", 1.6, 1.0); D = E("7.3.2")-S("7.3.2"); fall = S("7.3.2")+D*.36; platforms(im, t, gone); y = 88 if t < fall else min(224, 88+260*(t-fall)**2); lab = [(0, "mức dừng"), (4, "giá khớp")]
+    im = plate("room", 0, 0, .5); d = ImageDraw.Draw(im); gone = 1.6*u(t, "7.3.2", 1.6, 1.0); D = DUR("7.3.2"); fall = S("7.3.2")+D*.36; platforms(im, t, gone); y = 88 if t < fall else min(224, 88+260*(t-fall)**2); lab = [(0, "mức dừng"), (4, "giá khớp")]
     put_ant(im, 365, y, 0, 1.2, 1, "calm" if t < fall else "shock" if y < 224 else "sad", t, 0 if t < fall or y >= 224 else 2, shadow=False); k = u(t, "7.3.0", .4, .5)
     if k > 0: panel(im, 60, 74, 172, 34, PANEL, ORANGE); o.t(146, 91, "Mức dừng bạn chọn", 40, ORANGE, op=k); d = ImageDraw.Draw(im); d.line((232, 91, 250, 91), fill=ORANGE, width=2)
     if since(t, "7.3.2") > 0: o.t(146, 134, "Chạm mức: đi tìm người mua", 36, GOLD, w=176, op=u(t, "7.3.2", .4, 1.6))
@@ -359,7 +359,7 @@ def h04(t, o):
 
 @shot("7.5.0")
 def h05(t, o):
-    im = plate("london", 0, 0, .68); fog(im, t); o.t(320, 44, "Báo cáo xem xét nhiều yếu tố cùng lúc", 48, WHITE, op=u(t, "7.5.0", .4, 1.2)); D = E("7.5.3")-S("7.5.3")
+    im = plate("london", 0, 0, .68); fog(im, t); o.t(320, 44, "Báo cáo xem xét nhiều yếu tố cùng lúc", 48, WHITE, op=u(t, "7.5.0", .4, 1.2)); D = DUR("7.5.3")
     items = [("Giờ giao dịch mỏng", "7.5.1", .1, BLUE), ("Nhu cầu bán bảng", "7.5.2", .1, BRASS), ("Lệnh dừng lỗ", "7.5.3", .2, CRIMSON), ("Phòng hộ quyền chọn", "7.5.3", D*.22, VIOLET), ("Thuật toán khớp lệnh", "7.5.3", D*.55, GREEN)]
     for j, (n, i, off, r) in enumerate(items):
         x = 134+(j % 3)*186 if j < 3 else 227+(j-3)*186; y = 108 if j < 3 else 206; k = min(1.05, pop(t, i, off))
@@ -433,7 +433,7 @@ def h10(t, o):
     if since(t, "7.10.1") < 0: o.t(350, 110, "Một cơ chế có thể khuếch đại", 56, ORANGE, op=u(t, "7.10.0", .4, .3)); o.t(350, 150, "không phải lời buộc tội", 50, WHITE, op=u(t, "7.10.0", .4, 1.4))
     [put(im, silhouette("#1a2836"), x, G) for x in xs]; [o.t(x, 262-20, "?", 60, SUB) for x in xs]
     if since(t, "7.10.1") > 0:
-        D = E("7.10.1")-S("7.10.1"); j = int(since(t, "7.10.1")*1.5) % 4; x = xs[j]; d = ImageDraw.Draw(im); put(im, cell("magnifier"), x-36, 192, "n"); k = min(1.06, pop(t, "7.10.1", D*.45))
+        D = DUR("7.10.1"); j = int(since(t, "7.10.1")*1.5) % 4; x = xs[j]; d = ImageDraw.Draw(im); put(im, cell("magnifier"), x-36, 192, "n"); k = min(1.06, pop(t, "7.10.1", D*.45))
         if k > 0: panel(im, 184, 78, 372*k, 78, "#2a1014", RED, 1.); o.t(370, 104, "Không đủ căn cứ", 74, RED, op=min(1, k)); o.t(370, 138, "để chỉ vào một công ty cụ thể", 42, WHITE, op=min(1, k))
     return im
 
@@ -468,7 +468,7 @@ def i01(t, o):
 
 @shot("8.2.0")
 def i02(t, o):
-    im = plate("room"); small_host(im, t); D = E("8.2.0")-S("8.2.0"); d = ImageDraw.Draw(im)
+    im = plate("room"); small_host(im, t); D = DUR("8.2.0"); d = ImageDraw.Draw(im)
     for y, n, c in ((74, "ask", ORANGE), (194, "bid", MINT)): d.line((180, y, 520, y), fill=c, width=3); o.t(160, y, n, 50, c, mono=1)
     [d.line((x, 134, x+9, 134), fill=WHITE, width=2) for x in range(180, 520, 16)]; o.t(160, 134, "giữa", 42, WHITE); k = u(t, "8.2.0", .7, 1.0)
     for x, n, y1, off in ((280, "mua", 74, 0), (420, "bán", 194, .12)):
@@ -483,7 +483,7 @@ def receipt(im, x, y, w, h): d = ImageDraw.Draw(im); d.rectangle((x, y, x+w, y+h
 
 @shot("8.3.0")
 def i03(t, o):
-    im = plate("airport", 0, 0, .5); D = E("8.3.2")-S("8.3.2"); rows = [("Lãi trước chi phí", build.edge, "8.3.1", 1.2, "#1d6b48"), ("Spread cả vòng", -build.cost, "8.3.2", D*.2, "#a3262f"), ("Phí", -build.fee, "8.3.2", D*.48, "#a3262f"), ("Trượt giá", -build.slip, "8.3.2", D*.75, "#a3262f")]
+    im = plate("airport", 0, 0, .5); D = DUR("8.3.2"); rows = [("Lãi trước chi phí", build.edge, "8.3.1", 1.2, "#1d6b48"), ("Spread cả vòng", -build.cost, "8.3.2", D*.2, "#a3262f"), ("Phí", -build.fee, "8.3.2", D*.48, "#a3262f"), ("Trượt giá", -build.slip, "8.3.2", D*.75, "#a3262f")]
     n = sum(since(t, i) > off for _, _, i, off, _ in rows); ans = since(t, "8.4.0") > 0; hh = 40+n*36+(46 if since(t, "8.3.3") > 0 else 0); receipt(im, 60, 34, 270, max(40, hh)); o.t(195, 54, "HÓA ĐƠN MỘT VÒNG", 40, "#17120c", stroke=0); lev = 0.
     for j, (nme, v, i, off, c) in enumerate(rows):
         if since(t, i) > off: o.t(74, 86+j*36, nme, 42, "#2b2118", "l", stroke=0); o.t(318, 86+j*36, vn(v, 1, True), 50, c, "r", 1, stroke=0)
@@ -507,7 +507,7 @@ def i04(t, o):
 def i05(t, o):
     im = plate("room"); small_host(im, t)
     if since(t, "8.6.1") < 0:
-        k = u(t, "8.6.0", .4, 2.4); o.t(366, 50, "Mua ở ask, bán ở bid", 54, WHITE); o.t(366, 80, "đã gồm spread rồi", 44, MINT, op=u(t, "8.6.0", .4, 1.2)); receipt(im, 226, 104, 280, 128); D = E("8.6.0")-S("8.6.0")
+        k = u(t, "8.6.0", .4, 2.4); o.t(366, 50, "Mua ở ask, bán ở bid", 54, WHITE); o.t(366, 80, "đã gồm spread rồi", 44, MINT, op=u(t, "8.6.0", .4, 1.2)); receipt(im, 226, 104, 280, 128); D = DUR("8.6.0")
         o.t(240, 130, "Spread trong giá khớp", 38, "#2b2118", "l", stroke=0, w=200); o.t(496, 130, vn(-build.cost, 1), 46, "#a3262f", "r", 1, stroke=0); o.t(240, 176, "Trừ spread lần nữa", 38, "#2b2118", "l", stroke=0, op=k, w=200); o.t(496, 176, vn(-build.cost, 1), 46, "#a3262f", "r", 1, stroke=0, op=k); z = u(t, "8.6.0", .4, D*.8)
         if z > 0: ImageDraw.Draw(im).line((234, 176, 234+266*z, 176), fill=CRIMSON[3], width=5); o.t(366, 212, "tính trùng", 44, "#a3262f", stroke=0, op=z)
     else:
@@ -533,7 +533,7 @@ def i06(t, o):
 
 @shot("8.8.0")
 def i07(t, o):
-    im = plate("london", 0, 0, .5); thames(im, t); q = since(t, "8.8.0"); D = E("8.8.0")-S("8.8.0")
+    im = plate("london", 0, 0, .5); thames(im, t); q = since(t, "8.8.0"); D = DUR("8.8.0")
     for j, (x, n, c, i) in enumerate(((190, "Tắt rất nhanh", RED, "8.8.0"), (450, "Còn đủ lâu", MINT, "8.8.1"))):
         k = u(t, i, .3); a = max(0, math.exp(-max(0, since(t, i)-.8)*1.9)) if j == 0 else .8+.12*math.sin(t*5); d = ImageDraw.Draw(im); put(im, cell("lantern", int(k > 0 and a > .05)), x, 186)
         if k > 0 and a > .05: glow(im, x, 150, 90*a+6, "#ffb45c", .8*a*k, 8)
@@ -560,7 +560,7 @@ def i09(t, o):
 
 @shot("8.12.0")
 def i10(t, o):
-    im = plate("desk"); put(im, cell("notebook"), 74, 34, "n"); put_ant(im, 556, 262, 0, 1.5, -1, "calm", t, 1); D = E("8.12.1")-S("8.12.1")
+    im = plate("desk"); put(im, cell("notebook"), 74, 34, "n"); put_ant(im, 556, 262, 0, 1.5, -1, "calm", t, 1); D = DUR("8.12.1")
     o.t(287, 64, "Trước khi hỏi khung nến", 42, "#8c7a5e", stroke=0)
     for j, (s, a, b, c) in enumerate((("Tôi được trả tiền", 0, .22, "#17120c"), ("vì đã làm gì?", .22, .42, "#b5482a"), ("Sau khi trả hết chi phí,", .46, .72, "#17120c"), ("còn lại bao nhiêu?", .74, .98, "#b5482a"))):
         q = clamp((since(t, "8.12.1")/D-a)/(b-a)); o.t(100, 104+j*44, s[:int(len(s)*q)], 66, c, "l", stroke=0)

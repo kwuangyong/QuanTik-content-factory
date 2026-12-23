@@ -56,7 +56,7 @@ def main():
             if j: t += .9
             chaps.append(dict(c=r["c"], t=round(t, 3), name=build.scenes[r["c"]]["name"], card=0 if r["c"] == 0 else CARD))
             t += LEAD.get(r["c"], CARD)
-        x = voice.read(voice.path(r)); d = len(x)/SR
+        x = voice.fast(r); d = len(x)/SR
         t = round(t*30)/30
         r.update(start=round(t, 4), end=round(t+d, 4)); audio.append((t, x))
         cs = chunks(r["text"]); tot = sum(len(c)+4 for c in cs); a = t
@@ -65,12 +65,13 @@ def main():
         subs[-1]["end"] = round(subs[-1]["end"]+.2, 3)
         nxt = rows[j+1] if j+1 < len(rows) else None
         t += d+max(HOLD.get(r["id"], 0), 0 if not nxt or nxt["c"] != r["c"] else PARA if nxt["p"] != r["p"] else SENT)
+    for x, y in zip(subs, subs[1:]+[dict(start=t+9)]): x["end"] = round(max(x["end"], min(x["end"]+.7, y["start"]-.05)), 3) if y["start"] > x["end"] else min(x["end"], y["start"])
     end = t; total = round((end+END)*30)/30
     v = np.zeros(int(total*SR)+SR, np.float32)
     for a, x in audio: i = int(a*SR); v[i:i+len(x)] += x
     v = v[:int(total*SR)]; voice.write(OUT/"work/voice.wav", v)
     hop = SR//30; e = np.sqrt((v[:len(v)//hop*hop].reshape(-1, hop)**2).mean(1)); e = np.clip(e/np.percentile(e[e > .004], 92), 0, 1)
-    tl = dict(total=total, end=round(end, 3), chapters=chaps, lines=[{k: r[k] for k in ("id", "text", "say", "start", "end")} for r in rows], subs=subs, energy=[round(float(q), 3) for q in e])
+    tl = dict(tempo=voice.TEMPO, total=total, end=round(end, 3), chapters=chaps, lines=[{k: r[k] for k in ("id", "text", "say", "start", "end")} for r in rows], subs=subs, energy=[round(float(q), 3) for q in e])
     for f in (OUT/"work/timeline.json", build.root/"timeline.json"): f.write_text(json.dumps(tl, ensure_ascii=False))   # bản trong repo để Codex xem khung mà không cần sinh giọng
     (OUT/"subtitles.srt").write_text("\n".join(f"{i}\n{stamp(s['start'])} --> {stamp(s['end'])}\n"+"\n".join(s["lines"])+"\n" for i, s in enumerate(subs, 1)))
     (OUT/"chapters.txt").write_text("\n".join(f"{int(c['t'])//60:02}:{int(c['t'])%60:02} {c['name']}" for c in chaps)+"\n")

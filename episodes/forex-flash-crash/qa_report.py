@@ -16,7 +16,7 @@ tl = json.loads((OUT/"work/timeline.json").read_text()); V = build.values
 p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(MP4)], capture_output=True, text=True).stdout)
 v = next(s for s in p["streams"] if s["codec_type"] == "video"); a = next(s for s in p["streams"] if s["codec_type"] == "audio"); dur = float(p["format"]["duration"])
 ok("1920×1080, 30 fps, H.264 + AAC", (v["width"], v["height"], v["r_frame_rate"], v["codec_name"], a["codec_name"]) == (1920, 1080, "30/1", "h264", "aac"), f"{int(v['nb_frames'])} khung, {int(p['format']['size'])/1e6:.0f} MB")
-ok("Thời lượng 12–15 phút", 720 <= dur <= 900, f"{int(dur)//60}:{int(dur)%60:02}")
+ok("Thời lượng 11–15 phút (giọng x1,25 theo chủ kênh)", 660 <= dur <= 900, f"{int(dur)//60}:{int(dur)%60:02}")
 ok("Hình và tiếng dài bằng nhau", abs(float(v["duration"])-float(a["duration"])) < .1, f"lệch {abs(float(v['duration'])-float(a['duration']))*1000:.0f} ms")
 with ThreadPoolExecutor(3) as ex:
     f1 = ex.submit(ff, "-i", str(MP4), "-map", "0:a", "-af", "ebur128=peak=true"); f2 = ex.submit(ff, "-i", str(MP4), "-map", "0:v", "-vf", "scale=320:-1,blackdetect=d=0.3:pix_th=0.04,freezedetect=n=0.0005:d=5"); e, b = f1.result(), f2.result()
@@ -53,7 +53,7 @@ bis = (build.root/"doi-chieu-bis.md"); note = bis.read_text().split("\n", 1)[1].
 
 **Kết luận máy: {'ĐẠT' if all(x[1] for x in R) else 'CẦN SỬA'}** ({sum(x[1] for x in R)}/{len(R)} mục). Đây là bản duyệt, chưa đăng.
 
-Giọng: VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc), không đổi tốc độ. Nhạc và hiệu ứng tự tổng hợp bằng code.
+Giọng: VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc), tốc độ x1,25 giữ cao độ theo yêu cầu chủ kênh. Nhạc và hiệu ứng tự tổng hợp bằng code.
 
 | Mục | Kết quả | Chi tiết |
 | --- | --- | --- |

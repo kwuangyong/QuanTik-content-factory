@@ -9,6 +9,8 @@ TL = json.loads((OUT/"work/timeline.json").read_text()); L = {r["id"]: r for r i
 def T(d): return np.arange(int(d*SR))/SR
 def S(i): return L[i]["start"]
 def E(i): return L[i]["end"]
+TEMPO = TL.get("tempo", 1)
+def real(i, off): d = E(i)-S(i); return off if off <= 0 else off/TEMPO if off <= d*TEMPO else d+off-d*TEMPO
 def ch(c): return next(x["t"] for x in TL["chapters"] if x["c"] == c)
 def filt(x, f, kind="low", n=2): return sosfilt(butter(n, f, kind, fs=SR, output="sos"), x)
 def noise(d): return rng.standard_normal(int(d*SR))
@@ -83,6 +85,9 @@ def music(mood, d):
     return (x+e)*g
 
 
+BED = .085                                    # nhạc thấp hơn giọng rõ rệt
+
+
 def loud(path, af="anull"):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", af+",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(e[e.rindex("I:")+2:].split("LUFS")[0])
@@ -114,10 +119,10 @@ def main():
     a, b = S("6.7.0"), E("7.1.1")+1; ambience(wind(b-a)+.5*filt(noise(b-a), 300), a, b, .07); a, b = S("7.2.1"), E("7.2.1")+1; ambience(filt(noise(b-a), [900, 7000], "band"), a, b, .045)
     hush = np.ones(N); a, b = int((E("5.5.0")+.6)*SR), int((S("5.7.0")-.05)*SR); hush[a:b] = .25; amb *= filt(hush, 3, n=1).clip(0, 1)
     for c in CUES:
-        name, i, off, g = c[:4]; t = (E(i) if len(c) > 4 else S(i))+off; lay(fx, FX[name](), max(0, t), g*.16)
+        name, i, off, g = c[:4]; t = E(i)+off if len(c) > 4 else S(i)+real(i, off); lay(fx, FX[name](), max(0, t), g*.16)
     env = np.sqrt(filt(v**2, 5, n=1).clip(0)); env = (env/np.percentile(env, 90)).clip(0, 1); duck = 1-.72*filt(env, 3, n=1).clip(0, 1)
-    v = filt(v, 70, "high"); y = v+bed*.115*duck+amb*(1-.35*env)+fx*(1-.3*env); y = y/np.abs(y).max()*.9
-    voice.write(OUT/"work/mix_raw.wav", y); voice.write(OUT/"work/bed.wav", bed*.115*duck+amb+fx)
+    v = filt(v, 70, "high"); y = v+bed*BED*duck+amb*(1-.35*env)+fx*(1-.3*env); y = y/np.abs(y).max()*.9
+    voice.write(OUT/"work/mix_raw.wav", y); voice.write(OUT/"work/bed.wav", bed*BED*duck+amb+fx)
     master(); print("mix", round(tot, 2), "s")
     quiet = [(a, b) for (_, _, a), (_, b, _) in zip(parts, parts[1:]) if b-a > 1]; print("không nhạc:", [f"{a:.0f}-{b:.0f}s" for a, b in quiet])
 

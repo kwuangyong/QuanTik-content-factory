@@ -3,7 +3,7 @@ import subprocess, sys
 import act2
 from stage import *
 
-ORDER = sorted((S(s["id"])+s["off"], n) for n, s in enumerate(SHOTS)) if TL else []
+ORDER = sorted((S(s["id"])+real(s["id"], s["off"]), n) for n, s in enumerate(SHOTS)) if TL else []
 
 
 def frame_world(t, o):
