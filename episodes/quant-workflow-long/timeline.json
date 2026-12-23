@@ -1,0 +1,1202 @@
+{
+ "total": 455.86,
+ "end": 447.86,
+ "chapters": [
+  {
+   "c": 0,
+   "t": 1.0,
+   "name": "Hai báo cáo"
+  },
+  {
+   "c": 1,
+   "t": 29.215,
+   "name": "Để anh nói hết đã"
+  },
+  {
+   "c": 2,
+   "t": 62.787,
+   "name": "Tờ giấy trước khi có kết quả"
+  },
+  {
+   "c": 3,
+   "t": 103.57,
+   "name": "Cái giá của một ý tưởng"
+  },
+  {
+   "c": 4,
+   "t": 145.411,
+   "name": "Một câu chuyện rất hợp lý"
+  },
+  {
+   "c": 5,
+   "t": 182.429,
+   "name": "Ô trống"
+  },
+  {
+   "c": 6,
+   "t": 224.038,
+   "name": "Chưa biết"
+  },
+  {
+   "c": 7,
+   "t": 280.945,
+   "name": "Trên phiếu ghi bao nhiêu?"
+  },
+  {
+   "c": 8,
+   "t": 316.272,
+   "name": "Phiếu thứ hai"
+  },
+  {
+   "c": 9,
+   "t": 355.939,
+   "name": "Phần chưa từng sở hữu"
+  },
+  {
+   "c": 10,
+   "t": 394.927,
+   "name": "Trang cũ để ở đâu"
+  },
+  {
+   "c": 11,
+   "t": 421.19,
+   "name": "Buổi sáng"
+  }
+ ],
+ "lines": [
+  {
+   "id": "0.0.0",
+   "who": "n",
+   "text": "Cùng một ý tưởng, cùng một bộ dữ liệu.",
+   "start": 1.0,
+   "end": 2.736
+  },
+  {
+   "id": "0.0.1",
+   "who": "n",
+   "text": "Một bản nói tôi vượt chỉ số 5 điểm cơ bản mỗi giao dịch, đã trừ chi phí.",
+   "start": 3.036,
+   "end": 6.897
+  },
+  {
+   "id": "0.0.2",
+   "who": "n",
+   "text": "Bản kia nói tôi thua 7.",
+   "start": 7.197,
+   "end": 8.39
+  },
+  {
+   "id": "0.0.3",
+   "who": "n",
+   "text": "Cả hai đều tính đúng.",
+   "start": 8.69,
+   "end": 9.688
+  },
+  {
+   "id": "0.0.4",
+   "who": "n",
+   "text": "Bạn tin bản nào?",
+   "start": 9.988,
+   "end": 10.906
+  },
+  {
+   "id": "0.1.0",
+   "who": "n",
+   "text": "Tối hôm ấy, tôi chọn bản đẹp.",
+   "start": 12.906,
+   "end": 14.437
+  },
+  {
+   "id": "0.1.1",
+   "who": "n",
+   "text": "Tôi đọc đi đọc lại câu đầu tiên.",
+   "start": 14.737,
+   "end": 16.363
+  },
+  {
+   "id": "0.1.2",
+   "who": "n",
+   "text": "Cuối cùng cũng có cái để trình bày sáng mai.",
+   "start": 16.663,
+   "end": 18.528
+  },
+  {
+   "id": "0.1.3",
+   "who": "n",
+   "text": "Rồi trợ lý của tôi, Alisa, hỏi nhỏ.",
+   "start": 18.828,
+   "end": 20.817
+  },
+  {
+   "id": "0.2.0",
+   "who": "a",
+   "text": "Anh muốn em để trang kết quả cũ ở đâu?",
+   "start": 21.367,
+   "end": 23.519
+  },
+  {
+   "id": "0.3.0",
+   "who": "n",
+   "text": "Tôi không trả lời.",
+   "start": 25.119,
+   "end": 25.966
+  },
+  {
+   "id": "0.3.1",
+   "who": "n",
+   "text": "Tôi ẩn nó đi.",
+   "start": 26.266,
+   "end": 27.015
+  },
+  {
+   "id": "1.0.0",
+   "who": "n",
+   "text": "Tôi làm quant.",
+   "start": 29.215,
+   "end": 29.884
+  },
+  {
+   "id": "1.0.1",
+   "who": "n",
+   "text": "Bình thường tôi có thể dành cả buổi để giải thích vì sao một mô hình sai.",
+   "start": 30.184,
+   "end": 33.084
+  },
+  {
+   "id": "1.0.2",
+   "who": "n",
+   "text": "Tối ấy, chỉ một dòng trong báo cáo tuần mà tôi gõ rồi xóa mãi.",
+   "start": 33.384,
+   "end": 36.421
+  },
+  {
+   "id": "1.0.3",
+   "who": "n",
+   "text": "“Tuần này tôi đã làm được gì?”",
+   "start": 36.721,
+   "end": 37.942
+  },
+  {
+   "id": "1.1.0",
+   "who": "a",
+   "text": "Anh muốn em mở lại bảng tính hay anh muốn kể em nghe trước?",
+   "start": 38.492,
+   "end": 41.688
+  },
+  {
+   "id": "1.2.0",
+   "who": "n",
+   "text": "Để anh nói hết đã.",
+   "start": 42.238,
+   "end": 43.053
+  },
+  {
+   "id": "1.2.1",
+   "who": "n",
+   "text": "Anh lỡ bảo với mọi người là sắp chạy được rồi.",
+   "start": 43.353,
+   "end": 45.457
+  },
+  {
+   "id": "1.2.2",
+   "who": "n",
+   "text": "Giờ anh sợ sáng mai họ hỏi, thế cả tuần anh làm gì?",
+   "start": 45.757,
+   "end": 48.563
+  },
+  {
+   "id": "1.3.0",
+   "who": "a",
+   "text": "Ừ, em nghe đây.",
+   "start": 49.113,
+   "end": 50.225
+  },
+  {
+   "id": "1.4.0",
+   "who": "n",
+   "text": "Một lúc sau, tôi nhờ Alisa tìm lại ghi chú ngày đầu tiên.",
+   "start": 53.225,
+   "end": 56.648
+  },
+  {
+   "id": "1.4.1",
+   "who": "n",
+   "text": "Tôi muốn nhớ xem hồi còn chưa biết kết quả, mình đã định kiểm tra chuyện gì.",
+   "start": 56.948,
+   "end": 60.587
+  },
+  {
+   "id": "2.0.0",
+   "who": "n",
+   "text": "Tôi nhớ buổi sáng ấy.",
+   "start": 62.787,
+   "end": 63.739
+  },
+  {
+   "id": "2.0.1",
+   "who": "n",
+   "text": "Một cổ phiếu vừa tăng mạnh hôm qua, hôm nay mở cửa đã cao hơn hẳn.",
+   "start": 64.039,
+   "end": 67.115
+  },
+  {
+   "id": "2.0.2",
+   "who": "n",
+   "text": "Tôi tiếc vì mình đứng ngoài.",
+   "start": 67.415,
+   "end": 68.655
+  },
+  {
+   "id": "2.0.3",
+   "who": "n",
+   "text": "Trong sổ, tôi viết đúng một câu.",
+   "start": 68.955,
+   "end": 70.651
+  },
+  {
+   "id": "2.0.4",
+   "who": "n",
+   "text": "“Sau một ngày tăng mạnh, còn kịp đi theo không?”",
+   "start": 70.951,
+   "end": 72.983
+  },
+  {
+   "id": "2.1.0",
+   "who": "a",
+   "text": "Em đánh dấu đoạn anh tiếc nhất rồi. Anh nhìn xem, đến lúc mở cửa, đoạn này đã đi hết chưa?",
+   "start": 73.533,
+   "end": 78.501
+  },
+  {
+   "id": "2.2.0",
+   "who": "n",
+   "text": "Đi hết rồi.",
+   "start": 79.051,
+   "end": 79.713
+  },
+  {
+   "id": "2.2.1",
+   "who": "n",
+   "text": "Thứ tôi cần đo là phần còn lại, sau khi thị trường mở cửa.",
+   "start": 80.013,
+   "end": 82.694
+  },
+  {
+   "id": "2.3.0",
+   "who": "n",
+   "text": "Nên tôi đợi một phiên tăng ít nhất 3 phần trăm kết thúc hẳn.",
+   "start": 83.444,
+   "end": 85.873
+  },
+  {
+   "id": "2.3.1",
+   "who": "n",
+   "text": "Sang hôm sau, tôi đo từ giá mở cửa đến giá đóng cửa, rồi so với chỉ số trong đúng khoảng ấy.",
+   "start": 86.173,
+   "end": 91.41
+  },
+  {
+   "id": "2.4.0",
+   "who": "n",
+   "text": "Trong bài thử này, mua và bán được trong cùng một phiên.",
+   "start": 92.16,
+   "end": 94.69
+  },
+  {
+   "id": "2.4.1",
+   "who": "n",
+   "text": "Đó là giả định của tôi.",
+   "start": 94.99,
+   "end": 96.115
+  },
+  {
+   "id": "2.4.2",
+   "who": "n",
+   "text": "Còn cái phiên đã làm tôi tiếc, tôi gạch khỏi mẫu.",
+   "start": 96.415,
+   "end": 98.726
+  },
+  {
+   "id": "2.4.3",
+   "who": "n",
+   "text": "Nó gợi ra câu hỏi, nên không được đứng ra trả lời.",
+   "start": 99.026,
+   "end": 101.37
+  },
+  {
+   "id": "3.0.0",
+   "who": "n",
+   "text": "Có 7 quan sát giả lập.",
+   "start": 103.57,
+   "end": 104.705
+  },
+  {
+   "id": "3.0.1",
+   "who": "n",
+   "text": "Qua điều kiện ban đầu, còn 5.",
+   "start": 105.005,
+   "end": 106.823
+  },
+  {
+   "id": "3.0.2",
+   "who": "n",
+   "text": "Mẫu nhỏ để bạn kiểm được từng dòng bằng tay.",
+   "start": 107.123,
+   "end": 108.993
+  },
+  {
+   "id": "3.0.3",
+   "who": "n",
+   "text": "Một điểm cơ bản là 0,01 điểm phần trăm.",
+   "start": 109.293,
+   "end": 111.896
+  },
+  {
+   "id": "3.1.0",
+   "who": "n",
+   "text": "Dòng đầu, cổ phiếu tăng 60 điểm cơ bản.",
+   "start": 112.646,
+   "end": 115.002
+  },
+  {
+   "id": "3.1.1",
+   "who": "n",
+   "text": "Thị trường tăng 20.",
+   "start": 115.302,
+   "end": 116.339
+  },
+  {
+   "id": "3.1.2",
+   "who": "n",
+   "text": "Chi phí cả lượt mua và bán là 25.",
+   "start": 116.639,
+   "end": 118.482
+  },
+  {
+   "id": "3.1.3",
+   "who": "n",
+   "text": "Trừ lần lượt, tôi còn hơn thị trường 15 điểm cơ bản.",
+   "start": 118.782,
+   "end": 121.515
+  },
+  {
+   "id": "3.1.4",
+   "who": "n",
+   "text": "Đây là kiểu phiên mà tôi nhớ rất lâu.",
+   "start": 121.815,
+   "end": 123.464
+  },
+  {
+   "id": "3.2.0",
+   "who": "n",
+   "text": "Giờ mở hết sổ.",
+   "start": 124.214,
+   "end": 125.111
+  },
+  {
+   "id": "3.2.1",
+   "who": "n",
+   "text": "Trung bình cổ phiếu tăng 30.",
+   "start": 125.411,
+   "end": 126.795
+  },
+  {
+   "id": "3.2.2",
+   "who": "n",
+   "text": "Chỉ số tăng 12.",
+   "start": 127.095,
+   "end": 128.157
+  },
+  {
+   "id": "3.2.3",
+   "who": "n",
+   "text": "Vậy trước khi trả bất cứ khoản phí nào, tôi chỉ có 18 điểm cơ bản để trang trải mọi thứ.",
+   "start": 128.457,
+   "end": 133.202
+  },
+  {
+   "id": "3.3.0",
+   "who": "n",
+   "text": "Mà riêng chi phí đã là 25.",
+   "start": 133.952,
+   "end": 135.627
+  },
+  {
+   "id": "3.3.1",
+   "who": "n",
+   "text": "Tôi vẫn lãi 5 điểm cơ bản.",
+   "start": 135.927,
+   "end": 137.202
+  },
+  {
+   "id": "3.3.2",
+   "who": "n",
+   "text": "Nhưng so với chỉ số, tôi thua 7.",
+   "start": 137.502,
+   "end": 139.295
+  },
+  {
+   "id": "3.4.0",
+   "who": "n",
+   "text": "Tôi nhìn dòng cuối một lúc.",
+   "start": 140.045,
+   "end": 141.298
+  },
+  {
+   "id": "3.4.1",
+   "who": "n",
+   "text": "Rồi tôi để ý những hôm thị trường giảm.",
+   "start": 141.598,
+   "end": 143.211
+  },
+  {
+   "id": "4.0.0",
+   "who": "n",
+   "text": "Có khi đà tăng của cổ phiếu cần cả thị trường ủng hộ thì mới kéo dài được?",
+   "start": 145.411,
+   "end": 149.346
+  },
+  {
+   "id": "4.0.1",
+   "who": "n",
+   "text": "Nghe xuôi tai.",
+   "start": 149.646,
+   "end": 150.352
+  },
+  {
+   "id": "4.0.2",
+   "who": "n",
+   "text": "Tôi nhờ Alisa thêm một điều kiện.",
+   "start": 150.652,
+   "end": 152.154
+  },
+  {
+   "id": "4.0.3",
+   "who": "n",
+   "text": "Chỉ giữ những phiên mà chỉ số tăng từ mở cửa đến đóng cửa trong ngày giao dịch.",
+   "start": 152.454,
+   "end": 155.651
+  },
+  {
+   "id": "4.1.0",
+   "who": "a",
+   "text": "Xong rồi anh. Đẹp hơn hẳn này!",
+   "start": 156.201,
+   "end": 158.306
+  },
+  {
+   "id": "4.2.0",
+   "who": "n",
+   "text": "Có 2 dòng vừa biến mất.",
+   "start": 158.856,
+   "end": 159.952
+  },
+  {
+   "id": "4.2.1",
+   "who": "n",
+   "text": "Cộng các mức chênh sau phí trên những dòng ấy lại, ta được âm 50 điểm cơ bản.",
+   "start": 160.252,
+   "end": 164.014
+  },
+  {
+   "id": "4.2.2",
+   "who": "n",
+   "text": "Những dòng còn lại cộng được dương 15.",
+   "start": 164.314,
+   "end": 165.919
+  },
+  {
+   "id": "4.2.3",
+   "who": "n",
+   "text": "Chia cho 3 lần quan sát, ra dương 5.",
+   "start": 166.219,
+   "end": 168.544
+  },
+  {
+   "id": "4.3.0",
+   "who": "n",
+   "text": "Tôi kéo kết quả mới lên đầu báo cáo.",
+   "start": 169.294,
+   "end": 171.024
+  },
+  {
+   "id": "4.3.1",
+   "who": "n",
+   "text": "Đổi tên cột “Thị trường tăng hôm nay” thành “Bộ lọc trạng thái thị trường”.",
+   "start": 171.324,
+   "end": 174.597
+  },
+  {
+   "id": "4.3.2",
+   "who": "n",
+   "text": "Cái tên thứ hai nghe chuyên nghiệp hơn hẳn.",
+   "start": 174.897,
+   "end": 176.483
+  },
+  {
+   "id": "4.3.3",
+   "who": "n",
+   "text": "Nó cũng làm biến mất hai chữ quan trọng nhất.",
+   "start": 176.783,
+   "end": 178.543
+  },
+  {
+   "id": "4.4.0",
+   "who": "n",
+   "text": "Hôm nay.",
+   "start": 179.743,
+   "end": 180.229
+  },
+  {
+   "id": "5.0.0",
+   "who": "n",
+   "text": "Trước khi đóng máy, tôi nhờ Alisa chạy thử như thể sáng mai chúng tôi phải đặt lệnh.",
+   "start": 182.429,
+   "end": 186.551
+  },
+  {
+   "id": "5.0.1",
+   "who": "n",
+   "text": "Cô ấy che tất cả những cột chưa có dữ liệu lúc mở cửa.",
+   "start": 186.851,
+   "end": 189.348
+  },
+  {
+   "id": "5.1.0",
+   "who": "a",
+   "text": "Anh đọc giúp em điều kiện chọn phiên nhé. Em đang thiếu một ô.",
+   "start": 189.898,
+   "end": 193.45
+  },
+  {
+   "id": "5.2.0",
+   "who": "n",
+   "text": "Tôi định chỉ cho Alisa chỗ lấy giá đóng cửa.",
+   "start": 194.0,
+   "end": 196.162
+  },
+  {
+   "id": "5.2.1",
+   "who": "n",
+   "text": "Rồi tôi nhìn đồng hồ.",
+   "start": 199.162,
+   "end": 200.321
+  },
+  {
+   "id": "5.3.0",
+   "who": "n",
+   "text": "Phải đến chiều tôi mới biết hôm nay chỉ số tăng hay giảm.",
+   "start": 201.921,
+   "end": 204.191
+  },
+  {
+   "id": "5.3.1",
+   "who": "n",
+   "text": "Trong tập tin lịch sử, giá mở cửa và giá đóng cửa chỉ cách nhau một cột.",
+   "start": 204.491,
+   "end": 208.21
+  },
+  {
+   "id": "5.3.2",
+   "who": "n",
+   "text": "Ngoài đời, chúng cách nhau cả một phiên.",
+   "start": 208.51,
+   "end": 210.292
+  },
+  {
+   "id": "5.4.0",
+   "who": "a",
+   "text": "Lúc nãy em chạy nó mà không hỏi lại. Em cũng chỉ nhìn thấy nó đẹp.",
+   "start": 210.842,
+   "end": 215.108
+  },
+  {
+   "id": "5.5.0",
+   "who": "n",
+   "text": "Tệ nhất là lúc ô ấy biến mất, điều đầu tiên tôi nghĩ tới lại là bài thuyết trình sáng mai.",
+   "start": 215.658,
+   "end": 219.871
+  },
+  {
+   "id": "5.5.1",
+   "who": "n",
+   "text": "Tôi vẫn đang cố cứu cái biểu đồ.",
+   "start": 220.171,
+   "end": 221.838
+  },
+  {
+   "id": "6.0.0",
+   "who": "n",
+   "text": "Tôi nói, “Alisa, anh mệt quá.",
+   "start": 224.038,
+   "end": 225.824
+  },
+  {
+   "id": "6.0.1",
+   "who": "n",
+   "text": "Giờ anh nhìn dòng nào cũng thấy mình làm sai.”",
+   "start": 226.124,
+   "end": 227.884
+  },
+  {
+   "id": "6.1.0",
+   "who": "a",
+   "text": "Mình nghỉ một lát nhé. Em lưu cả hai bản rồi.",
+   "start": 228.434,
+   "end": 231.479
+  },
+  {
+   "id": "6.2.0",
+   "who": "n",
+   "text": "Lúc quay lại, tôi hỏi, thế nếu lấy trạng thái thị trường hôm qua thì sao?",
+   "start": 232.029,
+   "end": 235.594
+  },
+  {
+   "id": "6.3.0",
+   "who": "a",
+   "text": "Thì hết lỗi thời gian. Nhưng em ghi là mình nghĩ ra nó trước hay sau khi xem những phiên thua?",
+   "start": 236.144,
+   "end": 241.546
+  },
+  {
+   "id": "6.4.0",
+   "who": "n",
+   "text": "Sau.",
+   "start": 242.096,
+   "end": 242.452
+  },
+  {
+   "id": "6.5.0",
+   "who": "n",
+   "text": "Bỏ 2 trong 5 dòng thì có 10 cách.",
+   "start": 243.652,
+   "end": 245.224
+  },
+  {
+   "id": "6.5.1",
+   "who": "n",
+   "text": "Bộ lọc của tôi trúng đúng cách đẹp nhất.",
+   "start": 245.524,
+   "end": 247.636
+  },
+  {
+   "id": "6.5.2",
+   "who": "n",
+   "text": "Tôi đâu có tìm ra quy luật.",
+   "start": 247.936,
+   "end": 249.1
+  },
+  {
+   "id": "6.5.3",
+   "who": "n",
+   "text": "Tôi đã xem đáp án rồi mới sửa đề.",
+   "start": 249.4,
+   "end": 251.033
+  },
+  {
+   "id": "6.6.0",
+   "who": "n",
+   "text": "Vậy tin bản nào?",
+   "start": 251.783,
+   "end": 252.844
+  },
+  {
+   "id": "6.6.1",
+   "who": "n",
+   "text": "Bản thua 7 điểm cơ bản dùng đúng những gì tôi biết lúc mở cửa.",
+   "start": 253.144,
+   "end": 255.803
+  },
+  {
+   "id": "6.6.2",
+   "who": "n",
+   "text": "Nhưng nó cũng chỉ có 5 dòng.",
+   "start": 256.103,
+   "end": 257.414
+  },
+  {
+   "id": "6.6.3",
+   "who": "n",
+   "text": "Chưa đủ để nói ý tưởng này hay, cũng chưa đủ để nói nó dở.",
+   "start": 257.714,
+   "end": 260.668
+  },
+  {
+   "id": "6.7.0",
+   "who": "n",
+   "text": "Tôi giữ nguyên câu hỏi ban đầu, để dành cho một giai đoạn dữ liệu chưa mở.",
+   "start": 261.418,
+   "end": 265.259
+  },
+  {
+   "id": "6.7.1",
+   "who": "n",
+   "text": "Chỗ kết quả, tôi ghi “Chưa biết”.",
+   "start": 265.559,
+   "end": 267.297
+  },
+  {
+   "id": "6.7.2",
+   "who": "n",
+   "text": "Nó chưa được đi tiếp.",
+   "start": 267.597,
+   "end": 268.586
+  },
+  {
+   "id": "6.8.0",
+   "who": "n",
+   "text": "Nhưng tôi đã lỡ nói với mọi người là sắp chạy được.",
+   "start": 270.386,
+   "end": 272.475
+  },
+  {
+   "id": "6.8.1",
+   "who": "n",
+   "text": "Nếu tối nay không ai che cái ô ấy, sáng mai lệnh sẽ đi thế nào?",
+   "start": 272.775,
+   "end": 276.219
+  },
+  {
+   "id": "6.9.0",
+   "who": "a",
+   "text": "Mình thử trên tài khoản giả lập nhé?",
+   "start": 276.769,
+   "end": 278.745
+  },
+  {
+   "id": "7.0.0",
+   "who": "n",
+   "text": "Alisa dựng một mã giả tên QTA.",
+   "start": 280.945,
+   "end": 282.914
+  },
+  {
+   "id": "7.0.1",
+   "who": "n",
+   "text": "Hệ thống được giữ tối đa 25 triệu đồng ở mã này.",
+   "start": 283.214,
+   "end": 285.683
+  },
+  {
+   "id": "7.0.2",
+   "who": "n",
+   "text": "Giá giới hạn 30 nghìn đồng, mỗi lô 100 đơn vị.",
+   "start": 285.983,
+   "end": 288.357
+  },
+  {
+   "id": "7.0.3",
+   "who": "n",
+   "text": "Phí để riêng.",
+   "start": 288.657,
+   "end": 289.37
+  },
+  {
+   "id": "7.1.0",
+   "who": "n",
+   "text": "Xếp đủ lô dưới mức trần ấy, ta được 800 đơn vị, tốn 24 triệu.",
+   "start": 290.12,
+   "end": 294.237
+  },
+  {
+   "id": "7.1.1",
+   "who": "n",
+   "text": "Thêm một lô nữa là vượt.",
+   "start": 294.537,
+   "end": 295.661
+  },
+  {
+   "id": "7.1.2",
+   "who": "n",
+   "text": "Vậy trên phiếu có ghi 800 không?",
+   "start": 295.961,
+   "end": 297.448
+  },
+  {
+   "id": "7.2.0",
+   "who": "n",
+   "text": "Mở sổ ra, tài khoản đã có sẵn 200.",
+   "start": 298.648,
+   "end": 301.155
+  },
+  {
+   "id": "7.2.1",
+   "who": "n",
+   "text": "Phần cần đặt thêm chỉ là 600.",
+   "start": 301.455,
+   "end": 303.112
+  },
+  {
+   "id": "7.2.2",
+   "who": "n",
+   "text": "Lúc này không có lệnh nào đang chờ, nên tôi bỏ qua luôn ô ấy trong code.",
+   "start": 303.412,
+   "end": 307.237
+  },
+  {
+   "id": "7.3.0",
+   "who": "n",
+   "text": "Trước khi chuyển phiếu, hệ thống lấy số đang giữ cộng với phiếu mới, xem có vượt hạn mức không. Không vượt. Phiếu đi.",
+   "start": 307.987,
+   "end": 314.072
+  },
+  {
+   "id": "8.0.0",
+   "who": "n",
+   "text": "Máy báo đã nhận.",
+   "start": 316.272,
+   "end": 317.057
+  },
+  {
+   "id": "8.0.1",
+   "who": "n",
+   "text": "Tôi nhìn vào tài khoản, vẫn chỉ có 200 đơn vị.",
+   "start": 317.357,
+   "end": 319.922
+  },
+  {
+   "id": "8.0.2",
+   "who": "n",
+   "text": "Có lỗi à? Chưa chắc.",
+   "start": 320.222,
+   "end": 321.216
+  },
+  {
+   "id": "8.0.3",
+   "who": "n",
+   "text": "Nhận lệnh chưa phải là khớp lệnh.",
+   "start": 321.516,
+   "end": 322.786
+  },
+  {
+   "id": "8.0.4",
+   "who": "n",
+   "text": "Lệnh giới hạn có thể phải chờ người bán ở mức giá phù hợp.",
+   "start": 323.086,
+   "end": 325.523
+  },
+  {
+   "id": "8.1.0",
+   "who": "n",
+   "text": "Một thông báo mới hiện lên.",
+   "start": 326.273,
+   "end": 327.422
+  },
+  {
+   "id": "8.1.1",
+   "who": "n",
+   "text": "Đã khớp 400.",
+   "start": 327.722,
+   "end": 328.668
+  },
+  {
+   "id": "8.1.2",
+   "who": "n",
+   "text": "Tài khoản đang giữ 600 đơn vị.",
+   "start": 328.968,
+   "end": 330.353
+  },
+  {
+   "id": "8.1.3",
+   "who": "n",
+   "text": "Tôi chạy lại đoạn tính khối lượng.",
+   "start": 330.653,
+   "end": 331.949
+  },
+  {
+   "id": "8.1.4",
+   "who": "n",
+   "text": "Trên màn hình xuất hiện thêm một phiếu.",
+   "start": 332.249,
+   "end": 333.824
+  },
+  {
+   "id": "8.2.0",
+   "who": "a",
+   "text": "Khoan đã anh. Phiếu trước còn 200 đang chờ. Anh tính phần ấy chưa?",
+   "start": 334.374,
+   "end": 338.393
+  },
+  {
+   "id": "8.3.0",
+   "who": "n",
+   "text": "Tôi mở code.",
+   "start": 339.793,
+   "end": 340.447
+  },
+  {
+   "id": "8.3.1",
+   "who": "n",
+   "text": "Tôi chỉ đọc số đang giữ.",
+   "start": 340.747,
+   "end": 341.883
+  },
+  {
+   "id": "8.4.0",
+   "who": "n",
+   "text": "Nó tưởng còn thiếu 200, nên định gửi thêm lần nữa.",
+   "start": 342.633,
+   "end": 345.347
+  },
+  {
+   "id": "8.4.1",
+   "who": "n",
+   "text": "Bước kiểm tra hạn mức cũng đọc đúng con số ấy, nên sẽ cho qua.",
+   "start": 345.647,
+   "end": 348.803
+  },
+  {
+   "id": "8.4.2",
+   "who": "n",
+   "text": "Nếu cả hai phần cùng khớp, tôi có 1000 đơn vị, tức 30 triệu.",
+   "start": 349.103,
+   "end": 352.436
+  },
+  {
+   "id": "8.4.3",
+   "who": "n",
+   "text": "Trần là 25.",
+   "start": 352.736,
+   "end": 353.739
+  },
+  {
+   "id": "9.0.0",
+   "who": "n",
+   "text": "Tôi sửa cách tính, cả ở bước kiểm tra hạn mức.",
+   "start": 355.939,
+   "end": 358.255
+  },
+  {
+   "id": "9.0.1",
+   "who": "n",
+   "text": "Alisa phát lại các thông báo theo đúng thứ tự cũ.",
+   "start": 358.555,
+   "end": 360.847
+  },
+  {
+   "id": "9.0.2",
+   "who": "n",
+   "text": "600 đang giữ, cộng 200 đang chờ, vừa đủ 800.",
+   "start": 361.147,
+   "end": 364.132
+  },
+  {
+   "id": "9.0.3",
+   "who": "n",
+   "text": "Phiếu thứ hai không xuất hiện nữa.",
+   "start": 364.432,
+   "end": 365.71
+  },
+  {
+   "id": "9.1.0",
+   "who": "n",
+   "text": "Lần đầu trong tối ấy, tôi thấy nhẹ người.",
+   "start": 366.46,
+   "end": 368.42
+  },
+  {
+   "id": "9.1.1",
+   "who": "n",
+   "text": "Lỗi này mới chỉ tốn tiền giả.",
+   "start": 368.72,
+   "end": 370.059
+  },
+  {
+   "id": "9.2.0",
+   "who": "n",
+   "text": "Hết phiên, phần dư bị hủy.",
+   "start": 370.809,
+   "end": 372.316
+  },
+  {
+   "id": "9.2.1",
+   "who": "n",
+   "text": "Sổ ghi 600.",
+   "start": 372.616,
+   "end": 373.586
+  },
+  {
+   "id": "9.2.2",
+   "who": "n",
+   "text": "Giờ thì thiếu 200 thật, nhưng phiên đã đóng, nên hệ thống chỉ ghi lại và chờ quyết định mới.",
+   "start": 373.886,
+   "end": 378.847
+  },
+  {
+   "id": "9.3.0",
+   "who": "n",
+   "text": "Tôi nhìn lại bản mô phỏng của mình.",
+   "start": 379.597,
+   "end": 381.039
+  },
+  {
+   "id": "9.3.1",
+   "who": "n",
+   "text": "Trong đó, lúc nào lệnh cũng khớp đủ.",
+   "start": 381.339,
+   "end": 383.155
+  },
+  {
+   "id": "9.3.2",
+   "who": "n",
+   "text": "Ngoài đời, hôm giá chạy lên, lệnh mua giới hạn dễ khớp thiếu.",
+   "start": 383.455,
+   "end": 386.873
+  },
+  {
+   "id": "9.3.3",
+   "who": "n",
+   "text": "Hôm giá rơi, nó lại dễ khớp đủ.",
+   "start": 387.173,
+   "end": 389.16
+  },
+  {
+   "id": "9.3.4",
+   "who": "n",
+   "text": "Hai chiều ấy không tự bù cho nhau, nên mô phỏng thường đẹp hơn đời thật.",
+   "start": 389.46,
+   "end": 392.727
+  },
+  {
+   "id": "10.0.0",
+   "who": "n",
+   "text": "Tuần này tôi đã làm được gì?",
+   "start": 394.927,
+   "end": 396.248
+  },
+  {
+   "id": "10.0.1",
+   "who": "n",
+   "text": "Lần này tôi gõ liền một mạch.",
+   "start": 396.548,
+   "end": 397.729
+  },
+  {
+   "id": "10.0.2",
+   "who": "n",
+   "text": "“Ý tưởng chưa đủ bằng chứng.",
+   "start": 398.029,
+   "end": 399.233
+  },
+  {
+   "id": "10.0.3",
+   "who": "n",
+   "text": "Bộ lọc dùng dữ liệu tương lai.",
+   "start": 399.533,
+   "end": 400.879
+  },
+  {
+   "id": "10.0.4",
+   "who": "n",
+   "text": "Chúng tôi tìm ra lỗi đặt trùng lệnh và đã sửa.”",
+   "start": 401.179,
+   "end": 403.295
+  },
+  {
+   "id": "10.1.0",
+   "who": "n",
+   "text": "Đến chữ “chúng tôi”, tôi dừng lại.",
+   "start": 404.045,
+   "end": 405.516
+  },
+  {
+   "id": "10.2.0",
+   "who": "n",
+   "text": "Alisa này, cảm ơn em.",
+   "start": 406.266,
+   "end": 407.677
+  },
+  {
+   "id": "10.2.1",
+   "who": "n",
+   "text": "Lúc anh bảo để anh nói hết ấy, anh cứ tưởng em sẽ mở thêm một cái bảng.",
+   "start": 407.977,
+   "end": 411.634
+  },
+  {
+   "id": "10.3.0",
+   "who": "a",
+   "text": "Em cũng định thế.",
+   "start": 412.184,
+   "end": 413.16
+  },
+  {
+   "id": "10.4.0",
+   "who": "a",
+   "text": "Vậy trang cũ mình để ở đâu anh?",
+   "start": 414.56,
+   "end": 416.306
+  },
+  {
+   "id": "10.5.0",
+   "who": "n",
+   "text": "Để đầu tiên.",
+   "start": 418.306,
+   "end": 418.99
+  },
+  {
+   "id": "11.0.0",
+   "who": "n",
+   "text": "Sáng hôm sau, tôi vẫn hồi hộp.",
+   "start": 421.19,
+   "end": 422.806
+  },
+  {
+   "id": "11.0.1",
+   "who": "n",
+   "text": "Tôi nói, “Trang này ghi tôi thua chỉ số 7 điểm cơ bản.",
+   "start": 423.106,
+   "end": 425.949
+  },
+  {
+   "id": "11.0.2",
+   "who": "n",
+   "text": "Tối qua tôi đã ẩn nó đi.”",
+   "start": 426.249,
+   "end": 427.523
+  },
+  {
+   "id": "11.1.0",
+   "who": "n",
+   "text": "Có người xóa hai chữ “sắp chạy” trên bảng.",
+   "start": 430.523,
+   "end": 432.225
+  },
+  {
+   "id": "11.1.1",
+   "who": "n",
+   "text": "Tôi nhìn theo, vẫn thấy xót.",
+   "start": 432.525,
+   "end": 433.995
+  },
+  {
+   "id": "11.2.0",
+   "who": "n",
+   "text": "Rồi một đồng nghiệp bảo, “Cho mình xem cái ô trống ấy.”",
+   "start": 434.745,
+   "end": 437.551
+  },
+  {
+   "id": "11.2.1",
+   "who": "n",
+   "text": "Xem xong, người ấy mở máy mình ra.",
+   "start": 437.851,
+   "end": 439.743
+  },
+  {
+   "id": "11.2.2",
+   "who": "n",
+   "text": "“Chắc mình cũng có một file như thế.”",
+   "start": 440.043,
+   "end": 441.574
+  },
+  {
+   "id": "11.3.0",
+   "who": "n",
+   "text": "Còn bạn, nếu phải kể về một tuần làm việc như thế, bạn sẽ bắt đầu từ trang nào?",
+   "start": 442.324,
+   "end": 446.861
+  }
+ ]
+}

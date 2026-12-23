@@ -25,4 +25,8 @@ Kịch bản đã sửa theo nhận xét của Claude. [claude-review.md](claude
 - Lệnh mua giới hạn dễ khớp thiếu khi giá chạy lên và dễ khớp đủ khi giá rơi, nên sai lệch không tự bù. Phim chỉ nói chiều lệch, không nêu độ lớn.
 - Bộ lọc trúng cách bỏ dòng cho trung bình cao nhất trong mọi cách bỏ cùng số dòng. `build.py` kiểm điều này và kiểm việc phiếu trùng làm vượt ngân sách.
 - Phiên gợi ra ý tưởng nằm ngoài mẫu. Mẫu quá nhỏ để kết luận theo hướng nào, nên trạng thái cuối là “Chưa biết”.
-- Mốc thời gian ước tính theo số tiếng, căn lại sau khi có audio thật. Người kể dùng Xuân Vĩnh. Alisa dùng [giọng J](../../assets/characters/alisa/voice/VOICE-J-APPROVED.md), thu theo [danh sách câu](alisa-lines.md).
+- Mốc thời gian trong kịch bản lấy từ bản thu thật, xem `timeline.json`.
+
+## Lời đọc
+
+Người kể dùng Xuân Vĩnh. Alisa nhái mẫu J từ [alisa-J-B.m4a](../../assets/characters/alisa/voice/VOICE-J-APPROVED.md) bằng VieNeu, chủ kênh duyệt ngày 23/12/2026. Chạy `voice_film.py` lần lượt với `synth 0 1`, `check`, `soat`. Âm thanh và phụ đề nằm ở `social-output/quant-workflow-long/`, không đưa lên git. Sửa lời thì chạy lại `build.py` rồi thu lại, chỉ câu đổi mới phải đọc lại.

@@ -2,6 +2,7 @@
 
 python3 voice_film.py synth <worker> <workers>   sinh wav từng câu, bỏ qua câu đã có
 python3 voice_film.py check                      nghe lại bằng faster-whisper, đọc lại câu chưa rõ
+python3 voice_film.py soat                       soát bản ghép bằng mô hình nghe lớn, đọc lại câu còn sai, rồi chạy mix
 python3 voice_film.py mix                        ghép voice.wav, voice.mp3, timeline.json, subtitles.srt
 """
 import difflib, hashlib, json, re, subprocess, sys
@@ -100,6 +101,41 @@ def check():
     s = [log[q][0] for q in chosen.values()]; print("câu", len(s), "khớp trung bình", round(float(np.mean(s)), 3), "dưới mức", sum(x < DAT for x in s))
 
 
+def near(say, heard):
+    """Độ khớp theo tiếng. Bỏ qua một tiếng thừa ở đầu hoặc cuối vì mốc thời gian của câu bên cạnh hay lấn sang."""
+    n = lambda q: V.bare(V.speakable(re.sub(r"(\d) ([.,]\d)", r"\1\2", q).replace(".000", " nghìn").replace("%", " phần trăm")))
+    a, b = n(say), n(heard); cuts = [b, b[1:], b[:-1], b[1:-1]]
+    return max(difflib.SequenceMatcher(None, a, c).ratio() for c in cuts)
+
+
+def soat():
+    """Nghe theo khối dài với mô hình lớn. Câu có tiếng sai được đọc thêm 5 lượt, chấm cùng bản đang dùng rồi giữ bản đúng nhất."""
+    from faster_whisper import WhisperModel
+    from scipy.signal import resample_poly
+    asr = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=4)
+    def hear(clips):
+        """clips là danh sách (khóa, đường dẫn). Ghép cách nhau 1 giây để nghe một lượt."""
+        buf, span, t = [], {}, 0.
+        for key, p in clips:
+            x = level(V.read(p)); span[key] = t, t+len(x)/SR; buf += [x, np.zeros(SR, np.float32)]; t += len(x)/SR+1
+        seg, _ = asr.transcribe(resample_poly(np.concatenate(buf), 1, 3).astype(np.float32), language="vi", beam_size=1, word_timestamps=True, condition_on_previous_text=False)
+        W = [(w.start, w.end, w.word.strip()) for s in seg for w in s.words]
+        return {k: " ".join(w for a, b, w in W if u-.5 < (a+b)/2 < v+.5) for k, (u, v) in span.items()}
+    R, _ = lines(); f = OUT/"work/chon.json"; chosen = json.loads(f.read_text())
+    H = hear([(r["id"], WAVS/chosen[r["id"]]) for r in R]); bad = [r for r in R if near(r["say"], H[r["id"]]) < .999]
+    print("cần đọc lại", len(bad), flush=True)
+    for r in bad:
+        for k in range(10, 15):
+            if not path(r, k).exists(): say(r, k)
+    G = hear([((r["id"], k), WAVS/chosen[r["id"]] if k < 0 else path(r, k)) for k in (-1, *range(10, 15)) for r in bad])
+    for r in bad:
+        got = {k: near(r["say"], G[r["id"], k]) for k in (-1, *range(10, 15))}; k = max(got, key=lambda k: (got[k], k == -1))
+        if k >= 0: chosen[r["id"]] = path(r, k).name
+        if got[k] < .999: print(f"{got[k]:.2f} {r['id']} {r['say']} => {G[r['id'], k]}", flush=True)
+    f.write_text(json.dumps(chosen, indent=1)); (OUT/"work/soat.json").write_text(json.dumps({f"{i}|{k}": v for (i, k), v in G.items()}, ensure_ascii=False, indent=1))
+    mix()
+
+
 def level(x):
     v = x[abs(x) > .02]; x = x*10**(-19.5/20)/max(1e-4, np.sqrt((v**2).mean())); n = 240
     x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
@@ -140,4 +176,4 @@ def mix():
 
 
 if __name__ == "__main__":
-    {"synth": lambda: synth(int(sys.argv[2]), int(sys.argv[3])), "check": check, "mix": mix}[sys.argv[1]]()
+    {"synth": lambda: synth(int(sys.argv[2]), int(sys.argv[3])), "check": check, "soat": soat, "mix": mix}[sys.argv[1]]()

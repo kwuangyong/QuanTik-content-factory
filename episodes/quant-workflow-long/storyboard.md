@@ -1,6 +1,6 @@
 # Một quant làm việc thế nào, từ ý tưởng đến đặt lệnh?
 
-**Trang bị giấu** · Phim kể chuyện 16:9, khoảng 9 phút. Giữ nhãn “Tình huống hư cấu • Dữ liệu mô phỏng”. Mascot chủ kênh là tôi. Đọc các đoạn trích bằng giọng tôi, riêng dòng có nhãn Alisa dùng giọng trợ lý, bỏ nhãn khi thu. Giữ khoảng lặng sau mỗi câu hỏi riêng tư.
+**Trang bị giấu** · Phim kể chuyện 16:9, khoảng 7 phút 36 giây. Giữ nhãn “Tình huống hư cấu • Dữ liệu mô phỏng”. Mascot chủ kênh là tôi. Đọc các đoạn trích bằng giọng tôi, riêng dòng có nhãn Alisa dùng giọng trợ lý, bỏ nhãn khi thu. Giữ khoảng lặng sau mỗi câu hỏi riêng tư.
 
 ## 00:00 · Hai báo cáo
 
@@ -16,7 +16,7 @@ Con trỏ dừng trên trang B, rồi chọn “Ẩn trang”.
 
 > Tôi không trả lời. Tôi ẩn nó đi.
 
-## 00:33 · Để anh nói hết đã
+## 00:29 · Để anh nói hết đã
 
 Lùi về đầu buổi tối. Alisa 03 ngồi trong khung bên phải, hạ cửa sổ báo cáo khi tôi ngừng gõ. Không nhạc. Chuyển 04 khi tôi nhờ tìm ghi chú.
 
@@ -32,7 +32,7 @@ Lùi về đầu buổi tối. Alisa 03 ngồi trong khung bên phải, hạ c�
 
 > Một lúc sau, tôi nhờ Alisa tìm lại ghi chú ngày đầu tiên. Tôi muốn nhớ xem hồi còn chưa biết kết quả, mình đã định kiểm tra chuyện gì.
 
-## 01:16 · Tờ giấy trước khi có kết quả
+## 01:02 · Tờ giấy trước khi có kết quả
 
 Lật sổ. Mascot gạch dưới “biết lúc nào” và “so với ai”. Kéo đường giá qua đêm ra ngoài vùng tô. Khi nhắc giả định, hiện nhãn “Giả định mô phỏng: được mua và bán trong cùng phiên. Không mô tả quy định giao dịch cổ phiếu Việt Nam.” và giữ nhãn đến hết cảnh bảng tính. Không nhạc khi đo.
 
@@ -46,7 +46,7 @@ Lật sổ. Mascot gạch dưới “biết lúc nào” và “so với ai”. 
 
 > Trong bài thử này, mua và bán được trong cùng một phiên. Đó là giả định của tôi. Còn cái phiên đã làm tôi tiếc, tôi gạch khỏi mẫu. Nó gợi ra câu hỏi, nên không được đứng ra trả lời.
 
-## 02:09 · Cái giá của một ý tưởng
+## 01:43 · Cái giá của một ý tưởng
 
 Phóng đoạn lọc của build.py. Bảng tính theo điểm cơ bản, từng dòng hiện cùng lời. Giữ dấu âm. Chú thích dưới bảng “Chỉ số là chuẩn tham chiếu, không trừ phí”. Không nhạc, không hiệu ứng.
 
@@ -70,7 +70,7 @@ Phóng đoạn lọc của build.py. Bảng tính theo điểm cơ bản, từng
 
 > Tôi nhìn dòng cuối một lúc. Rồi tôi để ý những hôm thị trường giảm.
 
-## 02:59 · Một câu chuyện rất hợp lý
+## 02:25 · Một câu chuyện rất hợp lý
 
 Giữ nguyên vị trí các dòng. Rê chuột qua cột chỉ số của phiên sau. Làm mờ các dòng âm ở cột đó, giữ phép cộng ở mép phải. Đưa lại trang A mở phim. Alisa 01 khi báo chạy xong.
 
@@ -84,7 +84,7 @@ Giữ nguyên vị trí các dòng. Rê chuột qua cột chỉ số của phiê
 
 > Hôm nay.
 
-## 03:47 · Ô trống
+## 03:02 · Ô trống
 
 Alisa 03. Tua về lúc mở cửa. Ô chỉ số đóng cửa biến thành ô trống. Dừng ba giây trước khi tôi nhìn đồng hồ. Alisa 11 khi nhận phần mình.
 
@@ -100,7 +100,7 @@ Alisa 03. Tua về lúc mở cửa. Ô chỉ số đóng cửa biến thành ô 
 
 > Tệ nhất là lúc ô ấy biến mất, điều đầu tiên tôi nghĩ tới lại là bài thuyết trình sáng mai. Tôi vẫn đang cố cứu cái biểu đồ.
 
-## 04:37 · Chưa biết
+## 03:44 · Chưa biết
 
 Alisa 03. Tắt màn hình phụ, để âm phòng. Khi tôi trở lại, Alisa 04 mở nhật ký. Hiện lại hai báo cáo đầu phim, gạch điều kiện “hôm nay” ở bản A. Xếp 10 cách bỏ dòng thành một hàng, sáng lên cách của bộ lọc.
 
@@ -126,7 +126,7 @@ Tôi với tay tắt đèn bàn, rồi dừng lại.
 
 > Alisa — Mình thử trên tài khoản giả lập nhé?
 
-## 05:48 · Trên phiếu ghi bao nhiêu?
+## 04:40 · Trên phiếu ghi bao nhiêu?
 
 Khóa nhãn “MÔ PHỎNG • KHÔNG GỬI RA SÀN”. Bên trái là ngân sách vị thế, bên phải là phiếu giới hạn. Tắt nhạc. Xếp khối theo lô. Khi nhắc lệnh chờ, để ô “Đang chờ” mờ và trống trên bảng.
 
@@ -138,7 +138,7 @@ Khóa nhãn “MÔ PHỎNG • KHÔNG GỬI RA SÀN”. Bên trái là ngân sá
 
 > Trước khi chuyển phiếu, hệ thống lấy số đang giữ cộng với phiếu mới, xem có vượt hạn mức không. Không vượt. Phiếu đi.
 
-## 06:29 · Phiếu thứ hai
+## 05:16 · Phiếu thứ hai
 
 Hiện trạng thái Đã nhận → Khớp một phần. Giữ riêng ba hàng “Đang giữ / Đang chờ / Mục tiêu”. Im lặng khi cộng số. Số 30 triệu hiện cạnh vạch trần 25 triệu.
 
@@ -152,7 +152,7 @@ Hiện trạng thái Đã nhận → Khớp một phần. Giữ riêng ba hàng 
 
 > Nó tưởng còn thiếu 200, nên định gửi thêm lần nữa. Bước kiểm tra hạn mức cũng đọc đúng con số ấy, nên sẽ cho qua. Nếu cả hai phần cùng khớp, tôi có 1000 đơn vị, tức 30 triệu. Trần là 25.
 
-## 07:17 · Phần chưa từng sở hữu
+## 05:55 · Phần chưa từng sở hữu
 
 Alisa 04 ghi lại chuỗi thông báo. Tôi sửa code. Tua lại cùng một tình huống. Khi hết phiên, hiện trạng thái Đã hủy phần dư và đưa hàng “Đang chờ” về không. Hai đường giá nhỏ đặt cạnh nhau, một đường chạy lên để lại khối chưa khớp, một đường rơi xuống lấp đầy khối.
 
@@ -164,7 +164,7 @@ Alisa 04 ghi lại chuỗi thông báo. Tôi sửa code. Tua lại cùng một t
 
 > Tôi nhìn lại bản mô phỏng của mình. Trong đó, lúc nào lệnh cũng khớp đủ. Ngoài đời, hôm giá chạy lên, lệnh mua giới hạn dễ khớp thiếu. Hôm giá rơi, nó lại dễ khớp đủ. Hai chiều ấy không tự bù cho nhau, nên mô phỏng thường đẹp hơn đời thật.
 
-## 08:03 · Trang cũ để ở đâu
+## 06:34 · Trang cũ để ở đâu
 
 Trở về dòng báo cáo bỏ trống. Alisa 04. Nhạc nhẹ vào sau tiếng gõ phím đầu tiên. Alisa 08 ở câu “Em cũng định thế”. Giữ một nhịp cười rồi tắt nhạc.
 
@@ -182,7 +182,7 @@ Dừng hai giây. Tôi tự bỏ ẩn trang B và kéo nó lên vị trí đầu
 
 > Để đầu tiên.
 
-## 08:36 · Buổi sáng
+## 07:01 · Buổi sáng
 
 Phòng họp, bóng vài đồng nghiệp. Trang B phủ màn chiếu. Không nhạc. Lời đồng nghiệp do tôi thuật lại.
 
