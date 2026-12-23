@@ -16,7 +16,7 @@ tl = json.loads((OUT/"work/timeline.json").read_text()); V = build.values
 p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(MP4)], capture_output=True, text=True).stdout)
 v = next(s for s in p["streams"] if s["codec_type"] == "video"); a = next(s for s in p["streams"] if s["codec_type"] == "audio"); dur = float(p["format"]["duration"])
 ok("1920×1080, 30 fps, H.264 + AAC", (v["width"], v["height"], v["r_frame_rate"], v["codec_name"], a["codec_name"]) == (1920, 1080, "30/1", "h264", "aac"), f"{int(v['nb_frames'])} khung, {int(p['format']['size'])/1e6:.0f} MB")
-ok("Thời lượng 11–15 phút (giọng x1,25 theo chủ kênh)", 660 <= dur <= 900, f"{int(dur)//60}:{int(dur)%60:02}")
+ok("Thời lượng 11–15 phút (chủ kênh chọn nhịp đọc nhanh)", 660 <= dur <= 900, f"{int(dur)//60}:{int(dur)%60:02}")
 ok("Hình và tiếng dài bằng nhau", abs(float(v["duration"])-float(a["duration"])) < .1, f"lệch {abs(float(v['duration'])-float(a['duration']))*1000:.0f} ms")
 with ThreadPoolExecutor(3) as ex:
     f1 = ex.submit(ff, "-i", str(MP4), "-map", "0:a", "-af", "ebur128=peak=true"); f2 = ex.submit(ff, "-i", str(MP4), "-map", "0:v", "-vf", "scale=320:-1,blackdetect=d=0.3:pix_th=0.04,freezedetect=n=0.0005:d=5"); e, b = f1.result(), f2.result()
@@ -36,7 +36,7 @@ ok("Không có cụm cấm trong lời, chữ trên hình và caption", not r["f
 subs = tl["subs"]; ok("Phụ đề tối đa hai dòng, không chồng giờ", all(len(x["lines"]) <= 2 for x in subs) and all(x["start"] < x["end"] for x in subs) and all(x["end"] <= y["start"]+.21 for x, y in zip(subs, subs[1:])), f"{len(subs)} thẻ, dòng dài nhất {max(len(q) for x in subs for q in x['lines'])} chữ")
 cps = max(len(" ".join(x["lines"]))/(x["end"]-x["start"]) for x in subs)
 ok("Phụ đề khớp nguyên văn lời đọc", " ".join(" ".join(x["lines"]) for x in subs) == " ".join(x["text"] for x in tl["lines"]))
-log = json.loads((OUT/"work/asr.json").read_text()); sc = [log[voice.path(x)["name"] if 0 else voice.path(x).name] for x in voice.lines()]; low = [(x[0], x[3], x[2]) for x in sc if x[0] < .8]
+log = json.loads((OUT/"work/asr_perform.json").read_text()); sc = [[log[x["id"]][0], 0, log[x["id"]][1], x["text"]] for x in voice.lines()]; low = [(x[0], x[3], x[2]) for x in sc if x[0] < .8]
 ok("Máy nghe lại giọng khớp kịch bản", np.mean([x[0] for x in sc]) > .9, f"{len(sc)} câu, khớp trung bình {np.mean([x[0] for x in sc])*100:.0f}%, {len(low)} câu dưới 80%")
 q = json.loads((OUT/"work/qa_frames.json").read_text()); bad = [x for x in q["issues"] if x["text"] not in ("−10.000", "đô") and "TUA LẠI" not in x["text"]]
 ok("Chữ trong vùng an toàn 6%, không đè phụ đề, không chồng nhau", not bad, f"{q['frames']} khung"); L = {x["id"]: x for x in tl["lines"]}
@@ -53,7 +53,7 @@ bis = (build.root/"doi-chieu-bis.md"); note = bis.read_text().split("\n", 1)[1].
 
 **Kết luận máy: {'ĐẠT' if all(x[1] for x in R) else 'CẦN SỬA'}** ({sum(x[1] for x in R)}/{len(R)} mục). Đây là bản duyệt, chưa đăng.
 
-Giọng: VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc), tốc độ x1,25 giữ cao độ theo yêu cầu chủ kênh. Nhạc và hiệu ứng tự tổng hợp bằng code.
+Giọng: VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc), tốc độ khoảng x1,22 giữ cao độ, có đạo diễn ngữ điệu theo đoạn. Nhạc và hiệu ứng tự tổng hợp bằng code.
 
 | Mục | Kết quả | Chi tiết |
 | --- | --- | --- |

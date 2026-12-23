@@ -28,7 +28,7 @@ PLAN = dict(
     nhe="1.2.5 1.3.2 1.4.1 3.5.2 4.1.0 4.1.1 4.2.0 4.10.0 4.10.1 4.10.2 5.5.0 6.6.2 7.7.1 7.10.0 7.11.0 8.1.0 8.6.2 8.8.0 8.8.1 8.9.0 8.12.0 8.13.0")
 OF = {i: m for m, ids in PLAN.items() for i in ids.split()}
 # chỉnh riêng vài câu
-TUNE = {"0.2.0": dict(truoc=.25), "0.5.0": dict(truoc=.3, keo=1.3), "3.10.0": dict(truoc=.35), "5.7.0": dict(keo=1.3), "8.4.0": dict(truoc=.2), "8.11.0": dict(truoc=.2, keo=1.25)}
+TUNE = {"0.2.0": dict(truoc=.25), "0.5.0": dict(truoc=.3, keo=1.3), "3.10.0": dict(truoc=.35), "5.7.0": dict(keo=1.15, nhip=.82), "8.4.0": dict(truoc=.2), "8.11.0": dict(truoc=.2, keo=1.25)}
 # tiếng cười, thở dài, hắng giọng: chỉ có trong lời đọc, không vào phụ đề
 CUE = {"0.7.0": ("Rồi bằng", "[cười] Rồi bằng"), "4.1.2": ("lịch sự, anh", "lịch sự, [hắng giọng] anh")}
 
