@@ -10,6 +10,7 @@ from voice import SR, VOICES
 from prosody_check import f0
 
 TAKES, OUT = VOICES.with_name("takes"), VOICES.with_name("perform"); N = 3
+FIX = OUT.with_name("chon.json")
 BAN = OUT.with_name("ban.json")                         # lượt máy nghe không ra chữ, không dùng nữa
 
 
@@ -33,33 +34,46 @@ def measure(x):
 
 
 def choose(r):
-    """Điểm = biên độ rộng + hướng cuối câu đúng ý − lệch độ dài so với bản đã được máy nghe duyệt."""
-    base = voice.read(voice.path(r)); P = direction.params(r); has = r["id"] in direction.CUE
-    C = ([] if has else [voice.path(r)])+[take(r, j) for j in range(N) if take(r, j).exists()] if need(r) else [voice.path(r)]
-    ban = json.loads(BAN.read_text()) if BAN.exists() else []; C = [p for p in C if p.name not in ban] or [voice.path(r)]
-    best = None
-    for p in C:
-        x = voice.read(p); w, e = measure(x); ratio = len(x)/len(base); s = min(w, 11)*.5+np.sign(P["cuoi"])*np.clip(e, -4, 4)*.5-8*max(0, abs(ratio-(1.25 if has else 1))-(.35 if has else .22))
-        if best is None or s > best[0]: best = s, p
-    return best[1] if best else voice.path(r)
+    """Giữ một chất giọng suốt phim: luôn dùng lượt đọc gốc, trừ câu máy nghe không rõ (đã đọc lại) và hai câu có tiếng cười, hắng giọng."""
+    if r["id"] in direction.CUE:
+        C = [take(r, j) for j in range(N) if take(r, j).exists()]; want = 1.12*len(voice.read(voice.path(r)))
+        if C: return min(C, key=lambda p: abs(len(voice.read(p))-want))
+    p = TAKES/f"{r['id']}.chon.wav"; fx = json.loads(FIX.read_text()) if FIX.exists() else {}
+    return p if r["id"] in fx and p.exists() else voice.path(r)
 
 
-def shape(r):
+BASE_RATE = 6.35                                              # âm tiết mỗi giây của giọng nền
+def raw(r):
+    x = voice.read(choose(r)); s = 12*np.log2(f0(x)/110); v = s[~np.isnan(s)]; v = v[abs(v-np.median(v)) < 9]; return float(np.median(v)), len(r["say"].split())/(len(x)/SR)
+
+
+def plan(R, M):
+    """Mức cao độ, tốc độ, to nhỏ đích của từng câu: lấy sắc thái, trung bình theo đoạn văn, rồi san với câu trước và sau trong cùng chương."""
+    P = [direction.params(r) for r in R]; key = [(r["c"], r["p"]) for r in R]; A = np.array([[p["nen"], p["nhip"], p["to"]] for p in P]); para = np.array([A[[k == q for q in key]].mean(0) for k in key]); B = .55*para+.45*A; C = B.copy()
+    for i in range(len(R)):
+        n = [q for q in (i-1, i, i, i+1) if 0 <= q < len(R) and R[q]["c"] == R[i]["c"]]; C[i] = B[n].mean(0)
+    mid = float(np.median([m[0] for m in M]))
+    return [dict(P[i], dich=mid+C[i, 0], toc=BASE_RATE*C[i, 1], to=C[i, 2]) for i in range(len(R))]
+
+
+def shape(a):
+    r, P = a
     """Uốn một câu. Trả về (id, độ dài gốc, độ dài mới)."""
-    p = choose(r); x = voice.read(p); P = direction.params(r); n = len(x); hop = 480; m = n//hop
+    p = choose(r); x = voice.read(p); n = len(x); hop = 480; m = n//hop
     env = np.sqrt((x[:m*hop].reshape(m, hop)**2).mean(1)); env = np.convolve(env, np.ones(3)/3, "same"); pk = np.percentile(env, 95)
     f = f0(x); s = 12*np.log2(f/110); t = np.arange(len(s))*256/16000*SR; ok = ~np.isnan(s); med = np.median(s[ok]); ok &= abs(s-med) < 9
     g = np.interp(np.arange(m)*hop, t[ok], s[ok]-med); g = np.convolve(np.pad(g, 6, "edge"), np.ones(13)/13, "valid")[:m]     # đường cao độ mượt, chỉ giữ câu chữ lớn
     talk = np.flatnonzero(env > .1*pk); a, b = talk[0], talk[-1]; u = np.clip((np.arange(m)-(a+(b-a)*.62))/max(1, (b-a)*.38), 0, 1); u = u*u*(3-2*u)
-    pitch = np.clip(P["nen"]+(P["rong"]-1)*np.clip(g, -5, 5)+P["cuoi"]*u, -4.5, 4.5)
+    tempo = float(np.clip((len(r["say"].split())/(n/SR))**-.75*P["toc"]**.75*1.0, 1.06, 1.36)); nen = float(np.clip(P["dich"]-med, -2., 2.))   # kéo về giọng nền, chừa lại một phần nhịp tự nhiên
+    pitch = np.clip(nen+(P["rong"]-1)*np.clip(g, -5, 5)+P["cuoi"]*u, -4.5, 4.5)
     # nhịp: nghỉ ở dấu phẩy theo ý, kéo tiếng cuối
-    low = env < .07*pk; rate = np.full(m, 1/P["tempo"]); i = a
+    low = env < .07*pk; rate = np.full(m, 1/tempo); i = a
     while i < b:
         if low[i]:
             j = i
             while j < b and low[j]: j += 1
             L = (j-i)*hop/SR
-            if L >= .07: rate[i:j] = max(P["phay"], L/P["tempo"] if P["phay"] > .2 else 0)/L
+            if L >= .07: rate[i:j] = max(P["phay"], L/tempo if P["phay"] >= .2 else 0)/L
             i = j
         i += 1
     k0 = max(a, b-30); seg = env[k0:b+1]; cut = b-22
@@ -94,5 +108,5 @@ if __name__ == "__main__":
     elif sys.argv[1] == "verify": verify()
     else:
         R = voice.lines()
-        with ProcessPoolExecutor(4) as p: S = list(p.map(shape, R, chunksize=8))
+        with ProcessPoolExecutor(4) as p: M = list(p.map(raw, R, chunksize=12)); S = list(p.map(shape, zip(R, plan(R, M)), chunksize=8))
         (OUT/"index.json").write_text(json.dumps({i: dict(goc=a, moi=b, luot=c) for i, a, b, c in S})); print(len(S), "câu, tổng", round(sum(s[1] for s in S)), "→", round(sum(s[2] for s in S)), "giây, tốc độ trung bình", round(sum(s[1] for s in S)/sum(s[2] for s in S), 2))
