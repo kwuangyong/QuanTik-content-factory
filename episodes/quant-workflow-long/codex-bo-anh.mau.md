@@ -7,7 +7,7 @@ Làm trên nhánh claude/ecstatic-clarke-7oeaot, kéo bản mới nhất về tr
 
 Đọc AGENTS.md, episodes/quant-workflow-long/storyboard.md và episodes/quant-workflow-long/codex-bo-anh.md.
 Vẽ đủ @@SO@@ ảnh trong codex-bo-anh.md, lưu vào episodes/quant-workflow-long/art/, đúng tên, cỡ, lưới và tọa độ.
-Cùng phong cách với episodes/forex-flash-crash/art/. Mở các tệp cu_face.png, room.png, nguoi_pro_c_M.png ở đó làm chuẩn.
+Cùng phong cách với episodes/forex-flash-crash/art/. Mở các tệp room.png, nguoi_pro_c_M.png ở đó làm chuẩn.
 
 Vẽ theo ba đợt, mỗi đợt một commit để chủ kênh xem sớm:
   Đợt 1: office_night, host_sit, alisa_act, cu_alisa, cu_alisa_eyes, cu_alisa_mouth
@@ -47,8 +47,12 @@ Phim về một người giấu kết quả xấu rồi tự đưa nó ra. Đêm
 
 @@SPRITE@@
 
+## Cận mặt chủ kênh · tập 02
+
+Dùng `episodes/quant-workflow-long/art/cu_face.png` (RGBA 640×360) ở (0, 0), ghép `cu_eyes_mood.png` tại (261, 128) và `cu_mouth_mood.png` tại (314, 224) từ cùng thư mục. Mặt nền là ô đầu của sprite tập 02. Không lấy mặt, mắt hay miệng từ Forex.
+
 ## Không cần vẽ lại
 
-Lấy thẳng từ `episodes/forex-flash-crash/art/`: `cu_face`, `cu_eyes`, `cu_mouth`, `cu_back`, `cu_monitor`, `cu_desk`, `cu_hand_mouse`, `cu_hand_keys`, `notebook`, `coffee`, `magnifier`, `nguoi_pro_a_M`, `nguoi_pro_b_M`, `nguoi_pro_c_M`, `host_extra`.
+Lấy thẳng từ `episodes/forex-flash-crash/art/`: `cu_back`, `cu_monitor`, `cu_desk`, `cu_hand_mouse`, `cu_hand_keys`, `notebook`, `coffee`, `magnifier`, `nguoi_pro_a_M`, `nguoi_pro_b_M`, `nguoi_pro_c_M`, `host_extra`.
 
 Bảng số liệu, trang phiếu có chữ, đường giá, kim đồng hồ, con trỏ và mọi con số do code dựng.
