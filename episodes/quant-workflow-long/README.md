@@ -25,4 +25,4 @@ Kịch bản đã sửa theo nhận xét của Claude. [claude-review.md](claude
 - Lệnh mua giới hạn dễ khớp thiếu khi giá chạy lên và dễ khớp đủ khi giá rơi, nên sai lệch không tự bù. Phim chỉ nói chiều lệch, không nêu độ lớn.
 - Bộ lọc trúng cách bỏ dòng cho trung bình cao nhất trong mọi cách bỏ cùng số dòng. `build.py` kiểm điều này và kiểm việc phiếu trùng làm vượt ngân sách.
 - Phiên gợi ra ý tưởng nằm ngoài mẫu. Mẫu quá nhỏ để kết luận theo hướng nào, nên trạng thái cuối là “Chưa biết”.
-- Mốc thời gian ước tính theo số tiếng, căn lại sau khi có audio thật. Cần chốt giọng Alisa trước khi thu.
+- Mốc thời gian ước tính theo số tiếng, căn lại sau khi có audio thật. Người kể dùng Xuân Vĩnh. Alisa dùng [giọng J](../../assets/characters/alisa/voice/VOICE-J-APPROVED.md), thu theo [danh sách câu](alisa-lines.md).
