@@ -15,117 +15,130 @@ def bomb_world(t, by=0, shake=0, dark=0.):
 
 @shot("0.0.0", cut=None)
 def a00(t, o):
-    im = bomb_world(t, key(t, (0, -120), (E("0.0.0"), -44)), 0)
-    dust(im, t, "#ffb27a", 40)
-    put_ant(im, 218, G, 0, 1.5, 1, "calm", t, look=(.7, -.9)); host.draw(im, 96, G, t, energy(t), "point")
-    panel(im, 40, 48, 236, 122)
-    o.t(158, 68, "Ai cập nhật báo giá trước?", 46, WHITE)
-    for k, (a, b, c) in enumerate((("A", "Bạn bấm tay", ORANGE), ("B", "Máy tự động", MINT))):
-        y = 92+k*36; hot = int(t*2.2) % 2 == k and after(t, "0.0.0") > 0
-        panel(im, 50, y, 216, 30, mix(PANEL, c, .30 if hot else .12), c)
-        o.t(66, y+15, a, 50, c, "m", 1); o.t(84, y+15, b, 46, WHITE, "l")
+    im = bomb_world(t, -150, 0); dust(im, t, "#ffb27a", 40); q = since(t, "0.1.0"); D = E("0.0.0")
+    o.zoom = (key(t, (0, 3.2), (D, 1.9), (S("0.2.0"), 1.7)), key(t, (0, 226), (D, 180), (S("0.2.0"), 190)), key(t, (0, 252), (D, 226), (S("0.2.0"), 222)))
+    host.draw(im, 96, G, t, energy(t), "point"); put_ant(im, 218, G, 0, 1.5, 1, "calm" if q < 0 else "worry", t)
+    k = u(t, "0.0.0", .5, D*.62)
+    if k > 0:
+        no = q > .1
+        o.t(320, 58, "David đấu với Goliath?", 84, SUB if no else WHITE, op=k)
+        if no: o.lines.append((150, 58, 150+340*ease((q-.1)/.3), 58, RED)); o.t(320, 96, "Vẫn còn lạc quan", 64, ORANGE, op=u(t, "0.1.0", .4, 1.1))
     return im
 
 
-@shot("0.1.0", cut=None)
+@shot("0.2.0", cut=None)
 def a01(t, o):
-    q = since(t, "0.1.0")
-    im = bomb_world(t, key(q, (0, -44), (3.0, 12)), 1 if after(t, "0.1.0") < 0 else 0)
-    dust(im, t, "#ffb27a", 40)
-    sh = key(q, (0, 0), (3, .42)); im = shade(im, sh, "#0c0508")
-    host.draw(im, 96, G, t, energy(t), "surprise")
-    put_ant(im, 218+round(math.sin(t*37)) if q > 1 else 218, G, 0, 1.5, 1, "shock" if q > 1.0 else "angry", t, 2 if q < 1. else 0, (.7, -.9))
+    q = since(t, "0.2.0"); D = E("0.2.0")-S("0.2.0"); im = bomb_world(t, key(q, (0, -150), (D*.45, -120), (D*.95, 12)), 1 if q < D else 0); dust(im, t, "#ffb27a", 40)
+    o.zoom = (key(q, (0, 1.7), (D*.85, 1.)), key(q, (0, 190), (D*.85, 320)), key(q, (0, 222), (D*.85, 180))); im = shade(im, .4*ease((q-D*.5)/(D*.5)), "#0c0508")
+    host.draw(im, 96, G, t, energy(t), "surprise" if q > D*.6 else "idle"); put_ant(im, 218+(round(math.sin(t*37)) if q > D*.7 else 0), G, 0, 1.5, 1, "shock" if q > D*.6 else "angry", t, 0 if q > D*.6 else 2)
     return im
 
 
-@shot("0.2.0")
+@shot("0.3.0", cut=None)
 def a02(t, o):
-    im = plate("desk", -since(t, "0.2.0")*1.2)
-    pr = 2 if since(t, "0.2.0") > 1.2 and int(since(t, "0.2.0")*3) % 2 else 0
-    mouse(im, 210, 262, 1.7, pr)
-    put_ant(im, 206, 174+pr, 0, 1.5, 1, "smug", t, arm=1)
-    cable(im, t, 316, 256)
-    panel(im, 420, 70, 150, 92, "#0b1a16", MINT)
-    o.t(495, 88, "BÁO GIÁ", 34, SUB); o.t(495, 112, "Quầy bán", 40, WHITE); o.t(495, 138, "Còn hàng", 48, MINT)
-    chip(im, o, "Minh họa")
-    return im
+    """Chờ nến 15 phút đóng cửa."""
+    im = plate("room"); q = since(t, "0.3.0"); D = E("0.3.0")-S("0.3.0"); c = sim.candles()[:30]; lo, hi = c.min(), c.max(); w = 13; d = ImageDraw.Draw(im); Y = lambda p: 236-(p-lo)/(hi-lo)*150
+    for y in range(60, 250, 26): d.line((130, y, 602, y), fill="#12211b")
+    for i, (a, h, l, b) in enumerate(c):
+        x = 136+i*w; col = MINT if b >= a else RED
+        if i == len(c)-1: b = a+(b-a)*(.5+.5*math.sin(t*2.3)); h = max(a, b); l = min(a, b); col = GOLD
+        d.line((x+w/2, Y(h), x+w/2, Y(l)), fill=mix(col, INK, .2)); t0, t1 = sorted((Y(a), Y(b))); d.rectangle((x+1, t0, x+w-3, max(t0+1, t1)), fill=col)
+    hy = Y(c[:-1, 1].max()); k = u(t, "0.3.0", .5, D*.62)
+    if k > 0: [d.line((136+x, hy, 142+x, hy), fill=ORANGE, width=2) for x in range(0, int(430*k), 11)]; o.t(250, hy-12, "Break of Structure?", 46, ORANGE, op=k)
+    r = max(0, int(59-q*4)); panel(im, 470, 196, 126, 58, PANEL, GOLD); o.t(533, 212, "Nến 15 phút, còn", 32, SUB); o.t(533, 236, f"00:{r:02}", 62, GOLD, mono=1)
+    put_ant(im, 66, G, 0, 1.5, 1, "worry", t, look=(1, -.6)); chip(im, o, y=16); return im
 
 
-def cable(im, t, x, y, fast=1.):
-    d = ImageDraw.Draw(im); p = [(x+i*4, y+10*math.sin(i*.16)*(1-i/90)-i*.35) for i in range(82)]
-    d.line(p, fill=INK, width=6); d.line(p, fill=STEEL[2], width=4)
-    for k in range(4):
-        i = int(((t*fast*1.6+k/4) % 1)*78); d.line(p[i:i+4], fill="#d8fff0", width=2); glow(im, *p[i], 13, MINT, .7, 5); d = ImageDraw.Draw(im)
-
-
-def lanes(im, o, a, b, y=196, op=1.):
-    """Hai làn đua. a, b là tiến độ của tay người và máy."""
-    panel(im, 60, y, 520, 92)
-    for k, (n, q, c, steps) in enumerate((("Bạn", a, ORANGE, ("thấy giá", "nghĩ", "bấm")), ("Máy", b, MINT, ("nhận giá", "tính lại", "rút giá")))):
-        yy = y+24+k*40; o.t(84, yy, n, 40, c)
-        ImageDraw.Draw(im).line((112, yy, 540, yy), fill=EDGE, width=3); bar(im, 112, yy-2, 428*q, 5, c)
-        for j, s in enumerate(steps):
-            x = 112+428*(j+1)/3; on = q >= (j+1)/3-.01
-            d = ImageDraw.Draw(im); d.rectangle((x-4, yy-4, x+4, yy+4), fill=c if on else PANEL, outline=c)
-            o.t(x-58, yy-11, s, 32, WHITE if on else SUB, stroke=3)
-
-
-@shot("0.2.1", cut=None)
+@shot("0.3.1", cut=None)
 def a03(t, o):
-    im = plate("server"); leds(im, t, 1.8); q = since(t, "0.2.1")
-    D = E("0.2.1")-S("0.2.1")
-    lanes(im, o, clamp(q/D)*.30, key(q, (.4, 0), (D*.92, 1)))
-    chip(im, o, "Minh họa, không theo tỷ lệ")
-    put_ant(im, 320, 172, 0, .5, 1, "shock", t, shadow=True)
-    return im
-
-
-@shot("0.2.2", cut=None)
-def a04(t, o):
-    im = plate("desk", -3); q = since(t, "0.2.2"); D = E("0.2.2")-S("0.2.2"); hit = q > D*.30
-    mouse(im, 210, 262, 1.7, 3 if hit else 0); cable(im, t, 316, 256, .7)
-    put_ant(im, 206, 174+(3 if hit else 0), 0, 1.5, 1, "sad" if q > D*.7 else "smug", t, arm=0 if q > D*.7 else 1)
-    panel(im, 420, 70, 150, 92, "#1c1013" if q > D*.6 else "#0b1a16", RED if q > D*.6 else MINT)
-    o.t(495, 88, "BÁO GIÁ", 34, SUB); o.t(495, 112, "Quầy bán", 40, WHITE)
-    if q > D*.6: o.t(495, 138, "Hết hàng", 48*min(1.1, pop(t, "0.2.2", D*.6)), RED)
-    else: o.t(495, 138, "Còn hàng", 48, MINT)
-    chip(im, o, "Minh họa")
-    return im
-
-
-@shot("0.3.0")
-def a05(t, o):
-    im = plate("bedroom"); q = since(t, "0.3.0")
-    glow(im, 454, 160, 170, "#ff9a5c", .12+.1*ease(q/4), 7)
-    n = int(q*3.2); up = (q*3.2) % 1 < .5
-    put_ant(im, 420, G, 0, 1.7, -1, "angry", t, arm=2 if up else 1, look=(1, -.3))
-    mouse(im, 368, 256-(24 if up else 0), .42)
-    for k in range(3 if up else 1): ImageDraw.Draw(im).line((340-k*8, 214-k*7, 334-k*8, 208-k*7), fill=GOLD, width=2)
-    panel(im, 78, 96, 176, 76); o.t(166, 116, "Bài tập buổi sáng", 38, SUB)
-    o.t(166, 145, f"Bấm chuột × {n+1}", 52, ORANGE)
-    return im
+    im = plate("server"); leds(im, t, 2.2); q = since(t, "0.3.1"); D = E("0.3.1")-S("0.3.1"); panel(im, 60, 176, 520, 104)
+    for k, (n, c, lag) in enumerate((("Công ty A", MINT, 0), ("Công ty B", ORANGE, .022))):
+        y = 200+k*40; f = clamp(((q*.62) % 1.25)-lag); o.t(72, y, n, 38, c, "l"); d = ImageDraw.Draw(im); d.line((160, y, 556, y), fill=EDGE, width=3); bar(im, 160, y-2, 396*f, 5, c); glow(im, 160+396*f, y, 12, c, .9, 5); ImageDraw.Draw(im).rectangle((554, y-8, 558, y+8), fill=WHITE)
+    o.t(320, 266, "Hơn nhau vài phần triệu giây", 44, GOLD, op=u(t, "0.3.1", .4, D*.72)); o.t(320, 92, "Hàng triệu đô la cho tốc độ", 60, WHITE, op=u(t, "0.3.1", .4, D*.28)); chip(im, o, "Minh họa, không theo tỷ lệ"); return im
 
 
 @shot("0.4.0")
+def a04(t, o):
+    im = plate("server", 0, 0, .45); leds(im, t, .8); q1, q2 = since(t, "0.4.1") > 0, since(t, "0.4.2") > 0
+    if not q1:
+        for j, (x, r) in enumerate(((180, BLUE), (320, VIOLET), (460, GREEN))):
+            k = min(1.04, pop(t, "0.4.0", .2+j*.35))
+            if k > 0: put(im, bug(r, 1.2, "smug", int(t*30+j*31) % 97 < 4), x, G); put(im, cell("medal"), x+2, 196-10*k+2*math.sin(t*3+j)); glow(im, x+2, 176, 34, "#ffd98a", .35, 6)
+        o.t(320, 78, "Huy chương Olympic Toán quốc tế", 58, GOLD, op=u(t, "0.4.0", .4, .9))
+    elif not q2:
+        for j, (x, r, n, off) in enumerate(((150, BLUE, "Vật lý", .5), (320, VIOLET, "Thống kê", 1.0), (490, GREEN, "Khoa học máy tính", 1.6))):
+            put(im, bug(r, 1.2, "calm", int(t*30+j*31) % 97 < 4), x, G); put(im, cell("gradcap"), x+2, 226); k = u(t, "0.4.1", .4, off)
+            if k > 0: panel(im, x-76, 158, 152, 32, PANEL, r[4]); o.t(x, 174, n, 42, r[4], op=k, w=144)
+        o.t(320, 86, "MIT  ·  Stanford  ·  Cambridge", 64, WHITE, op=u(t, "0.4.1", .4, 2.3)); o.t(320, 122, "Tiến sĩ", 46, SUB, op=u(t, "0.4.1", .3, .3))
+    else:
+        D = E("0.4.2")-S("0.4.2")
+        for x, n, off, a in ((140, "Phần cứng riêng", .3, "chip"), (320, "Đường truyền riêng", D*.2, "antenna"), (500, "Mô hình riêng", D*.4, "")):
+            k = min(1.04, pop(t, "0.4.2", off))
+            if k <= 0: continue
+            panel(im, x-84*k, 160-104*k, 168*k, 208*k, PANEL, MINT if a else ORANGE)
+            if k < .9: continue
+            if a: put(im, cell(a), x, 172 if a == "chip" else 222)
+            if a == "antenna": [ImageDraw.Draw(im).arc((x+14+r, 92-r, x+30+r*2, 92+r), -50, 50, fill=mix(MINT, BG, r/40)) for r in (int(t*20) % 10+4, int(t*20) % 10+16)]
+            if not a: [o.t(x, 90+j*30, m, 40, (WHITE, GOLD, MINT, WHITE)[j], mono=1, w=156, op=ease((since(t, "0.4.2")-off-.3*j)/.4)) for j, m in enumerate(("∂V/∂t + ½σ²S²…", "E[X | Fₜ]", "∫ σ(s) dWₛ", "argmin ‖y−Xβ‖²"))]
+            o.t(x, 244, n, 40, MINT if a else ORANGE, w=158)
+        put_ant(im, 34, G, 0, .8, 1, "shock", t); o.t(320, 284, "Đọc hiểu thôi: vài năm đại học", 44, SUB, op=u(t, "0.4.2", .4, D*.72))
+    return im
+
+
+@shot("0.5.0", cut=None)
+def a05(t, o):
+    im = plate("bedroom", 0, 0, .3); put_ant(im, 330, G, 0, 1.5, 1, "calm", t); glow(im, 330, 268, 90, "#fff0c8", .3, 8); return im
+
+
+@shot("0.6.0", cut=None)
 def a06(t, o):
-    im = plate("server"); leds(im, t)
-    hwalk(im, -30, 214, G+2, t, S("0.4.0"), S("0.4.0")+2.2, energy(t), "point")
-    put_ant(im, key(t, (S("0.4.1"), 420), (E("0.4.1"), 455)), G+2, max(0, since(t, "0.4.1")*16) if since(t, "0.4.1") < 2 else 32, 1.3, -1 if since(t, "0.4.1") < 0 else 1, "calm", t)
+    """Gia tài của người giao dịch cá nhân, hiện từng món."""
+    im = plate("desk"); q = since(t, "0.7.0"); x, y = 250, 262; put(im, cell("laptop"), x, y); d = ImageDraw.Draw(im); c = sim.candles()[10:34]; lo, hi = c.min(), c.max(); x0, y0 = x-80+24, y-102+10
+    for i, (a, h, l, b) in enumerate(c): Y = lambda p: y0+60-(p-lo)/(hi-lo)*54; X = x0+i*4.6; col = MINT if b >= a else RED; d.line((X+1, Y(h), X+1, Y(l)), fill=col); d.rectangle((X, min(Y(a), Y(b)), X+2, max(Y(a), Y(b))), fill=col)
+    put(im, cell("coffee"), 366, 262); [d.line((358+j*7, 218-(t*9+j*5) % 14, 360+j*7, 213-(t*9+j*5) % 14), fill="#a6b9ad") for j in range(3)]; glow(im, x, y-60, 90, "#3fb79a", .18, 6)
+    host.draw(im, 88, G, t, energy(t), "shrug" if q < 0 else "think")
+    for j, (i, n, s, col) in enumerate((("0.6.0", "Một chiếc laptop", "", WHITE), ("0.6.1", "TradingView Premium", "đã gia hạn", MINT), ("0.6.2", "Smart Money Concepts", "khóa học, trọn đời", ORANGE))):
+        k = min(1.03, pop(t, i, .15)); yy = 62+j*42
+        if k > 0: panel(im, 400, yy-18, 196*k, 36, PANEL, col); o.t(410, yy-(5 if s else 0), n, 42, col, "l", op=min(1, k), w=180); o.t(410, yy+10, s, 28, SUB, "l", op=min(1, k), stroke=0)
+    put_ant(im, 470, 262, 0, 1.5, -1, "smug", t, 2 if q > 0 else 0)
+    if q > 0:
+        k = min(1.05, pop(t, "0.7.0", 1.9)); d = ImageDraw.Draw(im)
+        if k > 0: panel(im, 128, 82, 244*k, 56, WHITE, INK, 1.); o.t(250, 100, "Đã hiểu Smart Money", 48, "#17120c", stroke=0, op=min(1, k)); o.t(250, 122, "nghĩ gì", 48, "#b5482a", stroke=0, op=min(1, k))
     return im
 
 
-@shot("0.4.2", cut=None)
+@shot("0.8.0")
 def a07(t, o):
-    im = plate("server", 0, 0, .15); leds(im, t, 2); q = since(t, "0.4.2")
-    host.draw(im, 120, G+2, t, energy(t), "point")
-    k = u(t, "0.4.2", .6, 2.2)
-    glow(im, 340, 208, 70*k+2, "#ffcf87", .6*k, 8)
-    if k > 0: coin(ImageDraw.Draw(im), 340, 208, 7, abs(math.cos(t*3)))
-    o.t(340, 108, "Cả hệ thống này", 48, WHITE, op=u(t, "0.4.2", .4, 1.2)); arrow(im, 340, 126, 340, 126+60*k+1, ORANGE) if k > .1 else None
-    x = after(t, "0.4.2")+1.1
-    if x > 0: panel(im, 268, 232, 144, 46, PANEL, ORANGE); o.t(340, 255, f"{vn(V['spread'], 1)} pip", 84, ORANGE, mono=1)
-    chip(im, o)
+    im = plate("airport"); booth(im, 236, G, "EUR", VIOLET, 168); q = since(t, "0.8.1"); keeper(im, 236, G, 168, t, VIOLET, "calm"); D = E("0.8.1")-S("0.8.1"); q2 = since(t, "0.8.2")
+    walker(im, -30, 150, G, t, S("0.8.0"), S("0.8.0")+1.8, CRIMSON, 1.2); walker(im, 680, 490, G, t, S("0.8.0")+.3, S("0.8.0")+2.1, BLUE, 1.2)
+    if q2 < 0: o.t(320, 60, "Ngày mai euro tăng hay giảm?", 58, WHITE, op=u(t, "0.8.1", .4, D*.3)); o.t(320, 98, "Không cần đoán", 66, MINT, op=u(t, "0.8.1", .4, D*.62))
+    else:
+        k = u(t, "0.8.2", .5, .9); o.t(150, 178, "Muốn bán", 46, CRIMSON[4], op=k); o.t(490, 178, "Muốn mua", 46, BLUE[4], op=k); arrow(im, 320-40, 112, 320-40-90*k-1, 112, GOLD, 3); arrow(im, 320+40, 112, 320+40+90*k+1, 112, GOLD, 3)
+        o.t(320, 86, "Khoảng cách ở giữa", 58, GOLD, op=u(t, "0.8.2", .4, 1.2)); [coin(ImageDraw.Draw(im), 296+j*16, 244-22*abs(math.sin(t*3+j)), 6, abs(math.cos(t*4+j))) for j in range(4)]
     return im
+
+
+@shot("0.9.0")
+def a08(t, o):
+    q = since(t, "0.9.0"); D = E("0.9.0")-S("0.9.0"); wild = ease((q-D*.72)/.6); sh = round(3*wild*math.sin(t*47)); im = plate("london", sh, round(2*wild*math.sin(t*39))); clock(im, t); thames(im, t)
+    for j in range(7):
+        x = 60+j*46; y = 226-38*abs(math.sin(t*2.6+j*.8)); 
+        if q < D*.55: coin(ImageDraw.Draw(im), x, y, 6, abs(math.cos(t*4+j)))
+    if q > D*.55: y = key(q, (D*.55, 90), (D*.74, 96), (D*.98, 330)); pound(im, 226, y, 22, t*(2+8*wild))
+    if wild > 0: im = Image.blend(im, Image.new("RGBA", im.size, rgb("#8f1a24")+(255,)), .28*wild*(.6+.4*math.sin(t*16)))
+    o.t(230, 118, "Nhặt từng đồng cắc", 58, GOLD, op=u(t, "0.9.0", .4, 1.0)*(q < D*.45)); k = u(t, "0.9.0", .4, D*.6)
+    if k > 0: panel(im, 40, 118, 372*k, 84, PANEL, RED if wild > .3 else ORANGE); o.t(226, 146, f"{vn(V['turnover'])} tỷ USD mỗi ngày", 70, ORANGE, op=k, w=354); o.t(226, 172, "giao dịch ngoại hối toàn cầu, tháng 4/2025", 32, WHITE, op=k, w=354); o.t(226, 190, "Nguồn: BIS, Triennial Survey", 28, SUB, op=k)
+    return im
+
+
+@shot("0.10.0")
+def a09(t, o):
+    q = since(t, "0.10.1")
+    if q < 0:
+        im = plate("room", 0, 0, .4); host.draw(im, 320, G, t, energy(t), "think"); glow(im, 320, 240, 110, "#ffe6b0", .2, 7); o.t(320, 108, "Một câu hỏi trước đã", 72, WHITE, op=u(t, "0.10.0", .4, 1.6)); return im
+    im = plate("room"); D = E("0.10.1")-S("0.10.1"); candle_view(im, clamp(q/(D*.6))); host.draw(im, 62, G, t, energy(t), "point"); k = u(t, "0.10.1", .5, D*.62)
+    if k > 0: panel(im, 176, 112, 380, 84, PANEL, ORANGE, .96); o.t(366, 138, "Bạn đang nhìn thấy", 64, WHITE, op=k); o.t(366, 174, "cái gì?", 88, ORANGE, op=k)
+    chip(im, o, y=16); return im
 
 
 def clock(im, t, minute=7):
@@ -140,15 +153,6 @@ def thames(im, t):
         x = (k*83) % W; y = 252+(k*37) % 100; L = 4+(k % 5)*4
         near = abs(x-486) < 34; c = "#ffcf7a" if near else ("#b9d3e6" if abs(x-118) < 24 else "#2f4c6a")
         if math.sin(t*2+k*1.7) > (.1 if near else .35): d.line((x+3*math.sin(t+k), y, x+L+3*math.sin(t+k), y), fill=mix(c, "#0c1a2c", .25+.4*(y-250)/100))
-
-
-@shot("0.5.0")
-def a08(t, o):
-    im = plate("london", -since(t, "0.5.0")*.6); clock(im, t); thames(im, t); q = since(t, "0.5.0"); D = E("0.5.0")-S("0.5.0")
-    y = key(q, (0, 92), (D*.72, 98), (D*1.02, 330)); pound(im, 300, y, 22, t*(1.2 if q < D*.72 else 7))
-    if q > D*.72:
-        for k in range(5): ImageDraw.Draw(im).line((288+k*6, y-34-k % 2*8, 288+k*6, y-60-k % 3*12), fill=GOLD)
-    return im
 
 
 # ───────── chương 2: tắt hết nến đi ─────────
@@ -176,10 +180,7 @@ def indicators(im, o, k):
         for i in range(0, n, 2): d.line((x[i], 262, x[i], 262-12-10*math.sin(i*.7)), fill="#8c5fb8" if i % 4 else ORANGE, width=3)
 
 
-def lever(im, k):
-    d = ImageDraw.Draw(im); x, y = 92, 214
-    d.rectangle((x-12, y-10, x+12, y+14), fill=STEEL[2], outline=INK); d.rectangle((x-3, y-8, x+3, y+10), fill=INK)
-    a = -1.0+2.0*k; X, Y = x+34*math.sin(a+.0)*.5, y-32*math.cos(a)+6; limb(d, [(x, y+2), (X, Y)], STEEL[4], 3); ball(im, X, Y, 6, 6, CRIMSON)
+def lever(im, k): put(im, cell("lever", int(k > .5)), 94, 230)
 
 
 @shot("1.0.0")
@@ -525,8 +526,7 @@ def d08(t, o):
             if j == a: f = since(t, "3.8.0")*1.1 % 1; i = min(2, int(f*3)); g = f*3-i; coin(d, p[i][0]+(p[i+1][0]-p[i][0])*g, p[i][1]+(p[i+1][1]-p[i][1])*g, 6)
         o.t(150, 150, "Lệnh của bạn", 46, WHITE)
     else:
-        booth(im, 352, G-4, "EUR", GREEN, 178); D = E("3.8.1")-S("3.8.1"); keeper(im, 352, G-4, 178, t, BLUE, "sleep" if since(t, "3.8.1") > D*.5 else "calm"); hd = ImageDraw.Draw(im)
-        hd.polygon([(420, 170), (446, 162), (472, 170), (446, 178)], fill=INK, outline=SUB); hd.line((470, 170, 474, 184), fill=GOLD, width=2)
+        booth(im, 352, G-4, "EUR", GREEN, 178); D = E("3.8.1")-S("3.8.1"); keeper(im, 352, G-4, 178, t, BLUE, "sleep" if since(t, "3.8.1") > D*.5 else "calm"); put(im, cell("gradcap"), 446, 186)
         put_ant(im, 190, G-2, 0, 1.6, 1, "worry", t, 1); o.t(441, 132, "Tiến sĩ toán", 42, WHITE); panel(im, 64, 84, 236, 74); o.t(182, 106, "Chờ sẵn mỗi cú bấm?", 42, WHITE); o.t(182, 136, "Không có gì đảm bảo", 46, RED, op=u(t, "3.8.1", .4, .4))
         for j in range(3): o.t(490+j*14, 190-j*15-4*math.sin(t*2+j), "z", 36+j*8, SUB, op=u(t, "3.8.1", .4, D*.55+j*.3))
     return im

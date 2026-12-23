@@ -1,10 +1,12 @@
 # Lệnh giao Codex · Toàn bộ hình của phim
 
+> **Bản nháp, khoan giao.** Danh sách còn có thể đổi vì hook mới đang chờ chủ kênh duyệt.
+
 Codex vẽ mọi hình. Claude chỉ ghép và render. Dán khối dưới vào Codex, mở đúng nhánh có thư mục này.
 
 ```text
 Đọc AGENTS.md, rồi episodes/forex-flash-crash/README.md, ke-hoach.md, script.md và codex-bo-anh.md.
-Vẽ trọn bộ 38 PNG hi-bit pixel art trong codex-bo-anh.md, lưu vào episodes/forex-flash-crash/art/ đúng tên và đúng kích thước.
+Vẽ trọn bộ 47 PNG hi-bit pixel art trong codex-bo-anh.md, lưu vào episodes/forex-flash-crash/art/ đúng tên và đúng kích thước.
 Chạy "python3 film.py phac" trong episodes/forex-flash-crash để có bản phác bố cục ở social-output/forex-flash-crash/phac/.
 Bản phác chỉ để biết vị trí, tỷ lệ và thứ tự khung. Vẽ lại hoàn toàn, đẹp và nhiều chi tiết hơn, không chép bản phác.
 Mascot là người dẫn của kênh. Lấy đúng nhân vật trong
@@ -66,14 +68,23 @@ Vẽ xong chạy "python3 film.py kiem-anh" tới khi đạt đủ, rồi "pytho
 | `sack.png` | 30×36 | 1×1 ô, mỗi ô 30×36 | Bao tiền |
 | `crate.png` | 40×26 | 1×1 ô, mỗi ô 40×26 | Thùng gỗ, để trống mặt trước cho nhãn số |
 | `shutter.png` | 148×66 | 1×1 ô, mỗi ô 148×66 | Cửa cuốn, trình dựng kéo xuống dần |
-| `mouse_L.png` | 232×100 | 1×1 ô, mỗi ô 232×100 | Chuột máy tính cận cảnh, nhìn ngang, con lăn cam |
-| `mouse_S.png` | 58×26 | 1×1 ô, mỗi ô 58×26 | Chuột máy tính cỡ quả tạ |
 | `plane.png` | 94×40 | 1×1 ô, mỗi ô 94×40 | Máy bay chở khách nhìn ngang, mũi hướng phải |
+| `laptop.png` | 160×102 | 1×1 ô, mỗi ô 160×102 | Laptop mở nhìn thẳng. Màn hình để trống từ (22, 8) tới (137, 76) |
+| `coffee.png` | 36×36 | 1×1 ô, mỗi ô 36×36 | Cốc cà phê sứ |
+| `medal.png` | 52×64 | 1×1 ô, mỗi ô 52×64 | Huy chương vàng đeo dây, không chữ |
+| `antenna.png` | 60×150 | 1×1 ô, mỗi ô 60×150 | Tháp ăng ten vi ba có chảo thu |
+| `chip.png` | 80×80 | 1×1 ô, mỗi ô 80×80 | Chip xử lý nhìn từ trên, chân vàng |
+| `smartphone.png` | 134×204 | 1×1 ô, mỗi ô 134×204 | Điện thoại dựng đứng, giữa màn hình có biểu tượng ứng dụng giao dịch chung chung ở (37, 54) tới (97, 114) |
+| `notebook.png` | 426×246 | 1×1 ô, mỗi ô 426×246 | Sổ gáy lò xo mở trang trắng có dòng kẻ, dòng đầu y=44, cách nhau 30 px |
+| `magnifier.png` | 92×96 | 1×1 ô, mỗi ô 92×96 | Kính lúp, lòng kính trong suốt, tâm (36, 36) |
+| `gradcap.png` | 58×26 | 1×1 ô, mỗi ô 58×26 | Mũ tiến sĩ |
 | `booth_orange.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
 | `booth_violet.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
 | `booth_blue.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
 | `booth_green.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
 | `ant_tiny.png` | 30×9 | 2×1 ô, mỗi ô 15×9 | Kiến tí hon cho cảnh cả đàn, 2 khung bước, không viền đen |
+| `tumbleweed.png` | 80×20 | 4×1 ô, mỗi ô 20×20 | Bụi cỏ lăn, 4 khung xoay |
+| `lever.png` | 88×62 | 2×1 ô, mỗi ô 44×62 | Cần gạt trên hộp điện, khung 1 bật, khung 2 tắt |
 | `coin.png` | 112×28 | 4×1 ô, mỗi ô 28×28 | Đồng xu xoay 4 khung |
 | `pound.png` | 288×48 | 6×1 ô, mỗi ô 48×48 | Đồng xu bảng Anh xoay 6 khung, dấu £ |
 | `fan.png` | 256×86 | 4×1 ô, mỗi ô 64×86 | Quạt bàn hỏng, cánh quay 4 khung, dán băng keo |

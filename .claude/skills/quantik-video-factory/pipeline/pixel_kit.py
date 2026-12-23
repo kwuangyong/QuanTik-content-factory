@@ -62,12 +62,17 @@ def _coin(i, j): a = _cell(28, 28); px.coin(ImageDraw.Draw(a), 13.5, 13.5, 13, (
 def _fan(i, j): a = _cell(64, 86); px.fan(a, 34, 83, i*math.pi/2/4/17, 1.); return a
 
 
-def _mouse(s):
-    def f(im):
-        w, h = im.size; x, y = w/2, h-1
-        px.ball(im, x, y-2, 60*s, h*.86, px.STEEL, (-.25, -.85)); d = ImageDraw.Draw(im); d.rectangle((0, h-round(9*s), w, h), fill=(0, 0, 0, 0)); d.line((x-59*s, h-9*s, x+59*s, h-9*s), fill=px.INK, width=2)
-        d.arc((x+2*s, h*.12, x+92*s, h*1.7), 178, 262, fill=px.INK, width=max(1, round(2*s))); d.rounded_rectangle((x+14*s, y-55*s, x+28*s, y-46*s), 3, fill=px.ORANGE, outline=px.INK); d.rounded_rectangle((x-60*s, y-9*s, x+60*s, y-2*s), 2, fill=px.STEEL[1], outline=px.INK); d.line((x-54*s, y-5*s, x+54*s, y-5*s), fill=px.ORANGE)
-    return f
+def _laptop(im): d = ImageDraw.Draw(im); d.rounded_rectangle((16, 2, 143, 82), 4, fill=px.STEEL[2], outline=px.INK); d.rectangle((22, 8, 137, 76), fill="#0a120f"); d.polygon([(10, 84), (149, 84), (159, 101), (0, 101)], fill=px.STEEL[4], outline=px.INK); [d.line((18-q*2, 88+q*4, 141+q*2, 88+q*4), fill=px.STEEL[2]) for q in range(3)]
+def _coffee(im): d = ImageDraw.Draw(im); d.rectangle((3, 8, 25, 35), fill="#e8ddcb", outline=px.INK); d.arc((20, 13, 35, 29), 270, 90, fill=px.INK, width=3); d.ellipse((3, 4, 25, 12), fill="#4a2a1f", outline=px.INK)
+def _medal(im): d = ImageDraw.Draw(im); d.polygon([(8, 0), (20, 0), (30, 30), (20, 30)], fill=px.CRIMSON[3], outline=px.INK); d.polygon([(32, 0), (44, 0), (32, 30), (22, 30)], fill=px.BLUE[3], outline=px.INK); px.ball(im, 26, 44, 19, 19, px.BRASS)
+def _antenna(im): d = ImageDraw.Draw(im); [d.line(p, fill=px.STEEL[4], width=2) for p in ((30, 20, 12, 149), (30, 20, 48, 149))]; [d.line((30-18*q, 20+129*q, 30+18*(q+.16), 20+129*(q+.16)), fill=px.STEEL[3]) for q in (.1, .26, .42, .58, .74)]; px.ball(im, 40, 26, 14, 16, px.STEEL); px.ball(im, 18, 54, 11, 13, px.STEEL)
+def _chip(im): d = ImageDraw.Draw(im); [d.rectangle((40+q*9-1, y, 40+q*9+1, y+8), fill=px.BRASS[4]) for q in range(-3, 4) for y in (0, 71)]; [d.rectangle((x, 40+q*9-1, x+8, 40+q*9+1), fill=px.BRASS[4]) for q in range(-3, 4) for x in (0, 71)]; d.rectangle((8, 8, 71, 71), fill=px.STEEL[1], outline=px.INK); d.rectangle((13, 13, 66, 66), outline=px.STEEL[3]); d.rectangle((27, 27, 52, 52), fill=px.GREEN[3], outline=px.INK)
+def _smart(im): d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, 133, 203), 12, fill=px.INK, outline=px.STEEL[4], width=2); d.rectangle((8, 14, 125, 189), fill="#0f1d18"); d.rounded_rectangle((37, 54, 97, 114), 10, fill=px.ANT[3], outline=px.INK); d.line([(47, 94), (59, 80), (71, 88), (87, 70)], fill=px.WHITE, width=4)
+def _note(im): d = ImageDraw.Draw(im); w, h = im.size; d.rectangle((0, 6, w-1, h-1), fill="#f3ead6", outline=px.INK); [d.line((18, 44+q*30, w-18, 44+q*30), fill="#c9bda0") for q in range(7)]; [d.ellipse((16+q*28, 0, 24+q*28, 12), fill=px.STEEL[3], outline=px.INK) for q in range(14)]
+def _mag(im): d = ImageDraw.Draw(im); d.line((60, 58, 82, 88), fill=px.INK, width=9); d.line((60, 58, 82, 88), fill=px.WOOD[4], width=6); d.ellipse((2, 2, 70, 70), outline=px.INK, width=6); d.ellipse((3, 3, 69, 69), outline=px.BRASS[4], width=4)
+def _weed(i, j): a = _cell(20, 20); px.ball(a, 10, 10, 8, 8, px.WOOD); d = ImageDraw.Draw(a); d.arc((2, 2, 18, 18), i*90, i*90+190, fill=px.WOOD[5]); return a
+def _cap(im): d = ImageDraw.Draw(im); d.polygon([(2, 9), (28, 1), (54, 9), (28, 17)], fill=px.INK, outline=px.SUB); d.line((52, 9, 56, 23), fill=px.GOLD, width=2)
+def _lever(i, j): a = _cell(44, 62); d = ImageDraw.Draw(a); d.rectangle((10, 36, 34, 61), fill=px.STEEL[2], outline=px.INK); d.rectangle((19, 39, 25, 56), fill=px.INK); X, Y = ((9, 14), (35, 14))[i]; px.limb(d, [(22, 48), (X, Y)], px.STEEL[4], 3); px.ball(a, X, Y, 6, 6, px.CRIMSON); return a
 
 
 def _pound(i, j):
@@ -94,13 +99,16 @@ def build_kit():
     for n in ("blue", "violet"): c, k, w, h, f = _bug(BUGS[n], 3.2, 2); KIT[f"bug_{n}_L"] = c, k, w, h, f, "Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ"
     KIT["host_extra"] = 2, len(HOST_POSES), 80, 112, _host, "MASCOT của chủ kênh, tư thế mới dựa đúng sprite gốc. Cột: miệng khép, miệng mở. Hàng: "+", ".join(HOST_POSES)
     for n, (w, h, f, m) in dict(bomb=(190, 330, lambda im: im.alpha_composite(px.bomb()), "Bom nguyên tử chúc mũi xuống, cánh đuôi ở trên, đai sọc vàng đen, ký hiệu phóng xạ"), jar=(52, 65, lambda im: px.put(im, px.jar(1.05), 26, 65), "Hũ đường nắp cam"), safe=(72, 68, lambda im: px.put(im, px.safe(1.08), 36, 68), "Két sắt đóng, núm đồng"), safe_open_L=(132, 124, lambda im: px.put(im, px.safe(2., 1), 66, 124), "Két sắt lớn mở, tiền xếp bên trong"),
-            sack=(30, 36, lambda im: px._sack(im, 15, 22, .9), "Bao tiền"), crate=(40, 26, _crate, "Thùng gỗ, để trống mặt trước cho nhãn số"), shutter=(148, 66, _shutter, "Cửa cuốn, trình dựng kéo xuống dần"), mouse_L=(232, 100, _mouse(1.7), "Chuột máy tính cận cảnh, nhìn ngang, con lăn cam"), mouse_S=(58, 26, _mouse(.42), "Chuột máy tính cỡ quả tạ"), plane=(94, 40, _plane, "Máy bay chở khách nhìn ngang, mũi hướng phải")).items(): KIT[n] = 1, 1, w, h, _draw(w, h, f), m
+            sack=(30, 36, lambda im: px._sack(im, 15, 22, .9), "Bao tiền"), crate=(40, 26, _crate, "Thùng gỗ, để trống mặt trước cho nhãn số"), shutter=(148, 66, _shutter, "Cửa cuốn, trình dựng kéo xuống dần"), plane=(94, 40, _plane, "Máy bay chở khách nhìn ngang, mũi hướng phải"),
+            laptop=(160, 102, _laptop, "Laptop mở nhìn thẳng. Màn hình để trống từ (22, 8) tới (137, 76)"), coffee=(36, 36, _coffee, "Cốc cà phê sứ"), medal=(52, 64, _medal, "Huy chương vàng đeo dây, không chữ"), antenna=(60, 150, _antenna, "Tháp ăng ten vi ba có chảo thu"), chip=(80, 80, _chip, "Chip xử lý nhìn từ trên, chân vàng"), smartphone=(134, 204, _smart, "Điện thoại dựng đứng, giữa màn hình có biểu tượng ứng dụng giao dịch chung chung ở (37, 54) tới (97, 114)"),
+            notebook=(426, 246, _note, "Sổ gáy lò xo mở trang trắng có dòng kẻ, dòng đầu y=44, cách nhau 30 px"), magnifier=(92, 96, _mag, "Kính lúp, lòng kính trong suốt, tâm (36, 36)"), gradcap=(58, 26, _cap, "Mũ tiến sĩ")).items(): KIT[n] = 1, 1, w, h, _draw(w, h, f), m
     for n, r in BOOTHS.items(): KIT[f"booth_{n}"] = 1, 1, 176, 146, _booth(r), "Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy"
     def _tiny(i, j):
         im = _cell(15, 9); d = ImageDraw.Draw(im); A = px.ANT
         for k, x in enumerate((4, 7, 10)): d.line((x, 5, x+((i+k) % 2)*2-1, 8), fill=A[1])
         d.ellipse((0, 1, 5, 5), fill=A[2]); d.line((1, 2, 3, 1), fill=A[4]); d.rectangle((6, 3, 8, 5), fill=A[3]); d.ellipse((9, 1, 13, 5), fill=A[3]); d.point((12, 3), fill=px.INK); d.line((12, 1, 14, 0), fill=A[1]); return im
     KIT["ant_tiny"] = 2, 1, 15, 9, lambda: _sheet(2, 1, 15, 9, _tiny), "Kiến tí hon cho cảnh cả đàn, 2 khung bước, không viền đen"
+    KIT["tumbleweed"] = 4, 1, 20, 20, lambda: _sheet(4, 1, 20, 20, _weed), "Bụi cỏ lăn, 4 khung xoay"; KIT["lever"] = 2, 1, 44, 62, lambda: _sheet(2, 1, 44, 62, _lever), "Cần gạt trên hộp điện, khung 1 bật, khung 2 tắt"
     KIT["coin"] = 4, 1, 28, 28, lambda: _sheet(4, 1, 28, 28, _coin), "Đồng xu xoay 4 khung"; KIT["pound"] = 6, 1, 48, 48, lambda: _sheet(6, 1, 48, 48, _pound), "Đồng xu bảng Anh xoay 6 khung, dấu £"
     KIT["fan"] = 4, 1, 64, 86, lambda: _sheet(4, 1, 64, 86, _fan), "Quạt bàn hỏng, cánh quay 4 khung, dán băng keo"; KIT["lantern"] = 2, 1, 46, 82, lambda: _sheet(2, 1, 46, 82, _lantern), "Đèn lồng, khung 1 tắt, khung 2 sáng"
 
@@ -136,7 +144,6 @@ def coin(d, x, y, r=5, sq=1.):
 def pound(im, x, y, r=20, spin=0.): a = cell("pound", int(spin/math.pi*6) % 6); px.put(im, a if r > 12 else a.resize((24, 24), 0), x, y, "c")
 def _sack(im, x, y, s=.8, label=""): px.put(im, cell("sack"), x, y+13)
 def crate(im, x, y, n, s=1.): px.put(im, cell("crate"), x+20, y)
-def mouse(im, x, y, s=1., press=0): px.put(im, cell("mouse_L" if s > 1 else "mouse_S"), x, y+press)
 def booth(im, x, y, name="", ramp=px.ANT, w=150, lit=1., shut=0.):
     a = cell("booth_"+next(k for k, v in BOOTHS.items() if v == ramp)); cx = x+w/2
     if lit < 1: b = Image.blend(a, Image.new("RGBA", a.size, px.rgb("#0b1020")+(255,)), .5*(1-lit)); b.putalpha(a.getchannel("A")); a = b

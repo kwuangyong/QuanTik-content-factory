@@ -9,6 +9,7 @@ root = Path(__file__).resolve().parent
 source = "https://www.bis.org/publ/mktc09.htm"
 facts = {k: dict(value=v, source=source) for k, v in
          dict(date="ngày 7 tháng 10 năm 2016", drop=9).items()}
+facts["turnover"] = dict(value=9600, unit="tỷ USD mỗi ngày, tháng 4/2025", source="https://www.bis.org/statistics/rpfx25_fx.htm")
 mu, vol = 10, 15
 snr = []
 for label, n in zip(["Năm", "Ngày", "Giờ", "Phút"], [1, 252, 252*24, 252*24*60]):

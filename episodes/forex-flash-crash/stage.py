@@ -14,7 +14,7 @@ import build
 from pixel_forex import *
 import pixel_kit as kit
 kit.ART, kit.HOST_REF = HERE/"art", SKILL/"episodes/02-testable-hypothesis/host-pixel-sprites.png"
-from pixel_kit import put_ant, bug, bomb, jar, safe, fan, coin, pound, crate, mouse, booth, cell, _sack as eur_sack
+from pixel_kit import put_ant, bug, bomb, jar, safe, fan, coin, pound, crate, booth, cell, _sack as eur_sack
 
 FPS, V = 30, build.values
 _tl = OUT/"work/timeline.json"
@@ -90,7 +90,7 @@ def _cmap(mono):
 
 class O:
     """Lớp chữ 1080p. Ghi lại khung chữ để QA kiểm vùng an toàn và chồng chữ."""
-    def __init__(self): self.q, self.boxes = [], []
+    def __init__(self): self.q, self.boxes, self.zoom = [], [], (1., 320, 180); self.lines = []
     def t(self, x, y, s, size=44, c=WHITE, a="m", mono=0, w=None, op=1., stroke=5):
         """x, y theo lưới 640x360; y là giữa dòng; a = l, m, r."""
         if op <= .03 or not s: return
@@ -105,6 +105,7 @@ class O:
         self.boxes.append((s, round(X)+stroke, round(y*3-size*.42), round(X)+im.width-stroke-4, round(y*3+size*.36), op))
     def draw(self, big):
         for im, x, y in self.q: put(big, im, x, y, "n")
+        for x0, y0, x1, y1, c in self.lines: ImageDraw.Draw(big).line((x0*3, y0*3, x1*3, y1*3), fill=c, width=9)
 
 
 def panel(im, x, y, w, h, fill=PANEL, edge=EDGE, op=.93):

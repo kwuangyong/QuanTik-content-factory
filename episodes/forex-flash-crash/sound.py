@@ -38,7 +38,7 @@ FX = dict(
     step=lambda: fade(filt(noise(.05), [300, 1500], "band")*np.exp(-T(.05)*90)*.8, .001, .01))
 
 # (hiệu ứng, câu, lệch giây, mức, tính từ cuối câu)
-CUES = [("boom", "0.1.0", 1.2, .8), ("click", "0.2.0", 1.2, 1), ("click", "0.2.0", 1.55, .9), ("whoosh", "0.2.1", 0, .5), ("click", "0.2.2", 1.05, 1.1), ("stamp", "0.2.2", 2.2, .9), *[("click", "0.3.0", .15+k*.3125, .6) for k in range(11)], ("coin", "0.4.2", 0, .8, 1), ("fall", "0.5.0", 5.2, .5),
+CUES = [("boom", "0.2.0", 1.9, .9), *[("tick", "0.3.0", k*1., .4) for k in range(8)], ("whoosh", "0.3.1", .1, .5), *[("pop", "0.4.0", .2+k*.35, .5) for k in range(3)], *[("pop", "0.4.1", x, .5) for x in (.5, 1.0, 1.6)], ("pop", "0.4.2", .3, .5), ("pop", "0.6.0", .15, .7), ("pop", "0.6.1", .15, .7), ("pop", "0.6.2", .15, .7), ("coin", "0.7.0", 1.9, .6), ("tick", "0.8.1", 3.2, .5), *[("coin", "0.8.2", .9+k*.4, .35) for k in range(4)], *[("coin", "0.9.0", .6+k*.42, .3) for k in range(8)], ("fall", "0.9.0", -1.6, .6, 1), ("boom", "0.9.0", -.2, .8, 1), ("pop", "0.10.1", 2.4, .6),
     ("lever", "1.0.0", 1.4, .9), ("whoosh", "1.0.1", .3, .5), ("pop", "1.1.2", .5, .6), ("pop", "1.1.2", 1.0, .6), ("whoosh", "1.2.5", .2, .8), ("tick", "1.3.2", .8, .5), ("tick", "1.4.0", 3, .5), ("pop", "1.5.3", .1, .5), ("pop", "1.5.3", 1.6, .5),
     *[("tick", "2.0.0", x, .5) for x in (.2, .7, 1.1, 1.5, 1.9)], ("tick", "2.1.0", 1.2, .8), ("tick", "2.2.1", 1.4, .5), ("tick", "2.2.2", 1.4, .5), ("tick", "2.2.3", 1.4, .5), *[("key", "2.3.0", .09*k+.02*(k % 3), .35) for k in range(76)], *[("tick", "2.4.0", x, .6) for x in (.8, 1.9, 3.0, 4.4)], ("tick", "2.7.2", 1.2, .6),
     ("pop", "3.1.0", 1.6, .6), ("pop", "3.2.0", .4, .5), ("thud", "3.3.0", 1.6, .8), ("coin", "3.3.3", 1.3, .9), ("tick", "3.4.1", .1, .5), ("tick", "3.4.2", 1.6, .6), ("tick", "3.4.3", 1.4, .7), ("register", "3.5.0", 1.6, .8), *[("pop", f"3.7.{k}", .1, .5) for k in range(4)], ("coin", "3.8.0", .6, .4),
@@ -86,14 +86,14 @@ def music(mood, d):
 def main():
     v = voice.read(OUT/"work/voice.wav").astype(np.float64); N = len(v); bed, fx = np.zeros(N), np.zeros(N); tot = TL["total"]
     def lay(track, x, t, g=1.): i = int(t*SR); x = x[:max(0, N-i)]; track[i:i+len(x)] += x*g
-    parts = [("curious", E("0.1.0")+.9, ch(1)), ("curious", ch(1), E("1.5.3")+1.6), ("curious", ch(3), E("3.3.3")+1.0), ("curious", S("3.6.0")-.4, ch(4)), ("tense", ch(4), E("4.3.0")+1.2), ("tense", S("4.6.0")-.3, ch(5)), ("tense", ch(5), E("5.1.1")+1.0), ("tense", S("5.3.0")-.2, E("5.5.0")+.2),
+    parts = [("tense", S("0.3.0")-.1, E("0.4.2")+.5), ("curious", S("0.6.0")-.1, E("0.8.2")+.7), ("tense", S("0.9.0")-.1, E("0.9.0")+.3), ("curious", S("0.10.0")-.1, ch(1)), ("curious", ch(1), E("1.5.3")+1.6), ("curious", ch(3), E("3.3.3")+1.0), ("curious", S("3.6.0")-.4, ch(4)), ("tense", ch(4), E("4.3.0")+1.2), ("tense", S("4.6.0")-.3, ch(5)), ("tense", ch(5), E("5.1.1")+1.0), ("tense", S("5.3.0")-.2, E("5.5.0")+.2),
              ("dark", S("7.2.0")-.4, E("7.5.3")+.5), ("dark", S("7.9.0")-.4, ch(8)), ("curious", ch(8), E("8.2.0")+.8), ("warm", S("8.8.0")-.2, tot)]
     for m, a, b in parts:
         x = music(m, b-a+.5); n = int(.6*SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); lay(bed, x, a)
     amb = np.zeros(N)
     def ambience(x, a, b, g): x = x[:int((b-a)*SR)]; n = min(int(.5*SR), len(x)//3); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); lay(amb, x, a, g)
     wind = lambda d: filt(noise(d), [160, 700], "band")*(1+.6*np.sin(T(d)*1.1))
-    a, b = 0, E("0.1.0")+.12; x = filt(noise(b), 130)*1.6+wind(b)*.5+.14*np.sin(TAU*41*T(b)); x *= np.linspace(.5, 1.25, len(x)); lay(amb, x, 0, .16)
+    a, b = 0, E("0.2.0")+.12; x = filt(noise(b), 130)*1.6+wind(b)*.5+.14*np.sin(TAU*41*T(b)); x *= np.linspace(.5, 1.25, len(x)); lay(amb, x, 0, .16)
     a, b = S("1.2.0"), E("1.4.1")+1; hum = (filt(noise(b-a), [200, 900], "band")*.7+.2*np.sin(TAU*118*T(b-a)))*(1+.35*np.sin(TAU*9*T(b-a))); ambience(hum, a, b, .05)
     a, b = ch(5), E("5.7.0")+2.2; r = filt(noise(b-a), [900, 7000], "band"); ambience(r, a, b, .045)
     a, b = S("6.7.0"), E("7.1.1")+1; ambience(wind(b-a)+.5*filt(noise(b-a), 300), a, b, .07); a, b = S("7.2.1"), E("7.2.1")+1; ambience(filt(noise(b-a), [900, 7000], "band"), a, b, .045)

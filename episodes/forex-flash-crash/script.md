@@ -1,22 +1,32 @@
 # Bí mật vì sao bạn không nên trade Forex
 
-## 00:00 | Con kiến
-> Macro pixel art. Kiến nhìn lên quả bom che kín trời. Bảng cược ngay khung đầu “Ai cập nhật báo giá trước? A · Bạn bấm tay / B · Máy tự động”. Ngắt tiếng sau chữ “nguyên tử”. Cắt sang đồng hồ và nút chuột.
+## 00:00 | Con kiến và quả bom
+> Cận mặt con kiến trên mặt đất, mascot đứng cạnh. Camera lùi dần, tới chữ “nguyên tử” thì lộ quả bom che kín trời rồi cắt hẳn nhạc. Nến 15 phút đối lại phòng máy chủ. “Còn bạn thì sao?” để im một nhịp. Laptop, cà phê, khóa học hiện từng món. Không dùng logo TradingView, Discord hay trường đại học. Thẻ {turnover} tỷ USD ghi nguồn BIS.
 
-Nếu bạn định dùng chuột để đua tốc độ với một công ty giao dịch cao tần, bạn có biết mình trông giống cái gì không?
+Bạn nghĩ một người giao dịch cá nhân đối đầu với những công ty giao dịch định lượng hàng đầu thế giới thì giống David đấu với Goliath?
 
-Một con kiến đang đòi đánh nhau với một quả bom nguyên tử.
+Không. Tôi thấy ví như vậy vẫn còn lạc quan.
 
-Bạn vừa đặt ngón tay lên chuột. Bên kia, máy đã nhận giá mới, tính lại rủi ro và rút cái giá mà bạn định bấm vào. Đến lúc bạn bấm xuống, bạn đang đòi mua một thứ đã hết hàng.
+Nó giống một con kiến đang đòi đánh nhau với một quả bom nguyên tử.
 
-Thế mà sáng mai, bạn vẫn định dậy sớm hơn để luyện phản xạ.
+Trong lúc bạn ngồi trước màn hình, nín thở chờ cây nến mười lăm phút đóng cửa, để xem đây đã phải là một cú Break of Structure hay chưa... Thì ở một nơi khác, có những công ty chi hàng triệu đô la, chỉ để lệnh của họ tới nơi sớm hơn đối thủ vài phần triệu giây.
 
-Tôi có một tin vui. Bạn hoàn toàn có quyền bỏ cuộc đua này. Nhưng trước khi bỏ, ở lại xem thử tại sao có người sẵn sàng xây cả một hệ thống máy tính cực nhanh để kiếm có {spread} pip.
+Họ tuyển những người từng đoạt huy chương Olympic Toán quốc tế. Họ tuyển tiến sĩ vật lý, thống kê, khoa học máy tính từ MIT, Stanford, Cambridge. Họ thiết kế phần cứng riêng, dựng đường truyền riêng, và nghiên cứu những mô hình mà chỉ để đọc hiểu thôi, có lẽ bạn cũng mất vài năm đại học.
 
-Và tại sao, vào một đêm tháng Mười, khi người ta cần những cái máy ấy đứng ra mua bảng Anh nhất, giá lại rơi gần như thẳng đứng.
+Còn bạn thì sao?
 
-## 00:55 | Tắt hết nến đi
-> Hiện B sau khi hai dấu thời gian chạm đích. Mascot kéo cần tắt lớp chỉ báo. Chuyển sang kiến đi ngược gió trên tờ giấy ô ly. Vẽ lại cùng một đường đi ở hai độ phóng đại.
+Bạn có một chiếc laptop. Một tài khoản TradingView Premium. Và một khóa học Smart Money Concepts.
+
+Rồi bằng một cách thần kỳ nào đó, bạn tin rằng mình đã hiểu Smart Money vận hành ra sao.
+
+Nhưng đoạn thú vị nhất là đây. Một số công ty tôi vừa kể chẳng cần đoán ngày mai đồng euro tăng hay giảm, mà vẫn có thể kiếm tiền. Họ kiếm từ chính khoảng cách giữa người muốn mua và người muốn bán.
+
+Và có những lúc, trong khi nhặt từng đồng cắc như thế, các thuật toán lại có thể góp phần khiến cả một thị trường giao dịch hàng nghìn tỷ đô la mỗi ngày phát điên.
+
+Muốn hiểu tại sao, trước hết ta phải trả lời một câu hỏi. Khi bạn mở biểu đồ Forex lên, bạn thực sự đang nhìn thấy cái gì?
+
+## 01:30 | Tắt hết nến đi
+> Mascot kéo cần tắt lớp chỉ báo. Chuyển sang kiến đi ngược gió trên tờ giấy ô ly. Vẽ lại cùng một đường đi ở hai độ phóng đại.
 
 Bạn thử tắt hết chỉ báo trên biểu đồ đi. Bây giờ tôi che nửa bên phải lại và hỏi bạn một câu. Đường giá tiếp theo sẽ đi đâu?
 
@@ -30,7 +40,7 @@ Còn cái vùng mà cả đàn kiến tản ra xung quanh điểm trung bình ch
 
 Giờ nhìn lại biểu đồ. Bạn chỉ được xem đường đi của đúng một con kiến. Nó vừa lùi liền mấy bước. Hũ đường đã chuyển sang bên trái, hay quạt vừa thổi mạnh?
 
-## 02:10 | Cái giá của việc phóng to
+## 02:45 | Cái giá của việc phóng to
 > Mở dần dS/S = μdt + σdW. Đường tâm μΔt, dải ±σ√Δt của lợi suất số học xấp xỉ. Cho chạy Python từ build.py. Dùng bảng snr trong JSON, hiện từng hàng.
 
 Trên màn hình là cách viết câu chuyện ấy bằng toán. Vế đầu cho biết trung bình ta kỳ vọng giá dịch chuyển bao nhiêu tính theo tỷ lệ. Vế sau mô tả cú đẩy ngẫu nhiên. Chữ sigma điều chỉnh độ mạnh của gió.
@@ -51,7 +61,7 @@ Cái bẫy nằm ở câu hỏi ban đầu. Tôi hỏi bạn giá sắp đi đâ
 
 Nếu có người muốn bán luôn bây giờ và một người khác muốn mua sau đó, tôi cần được trả bao nhiêu để đứng giữa và chịu rủi ro trong lúc chờ?
 
-## 03:50 | Quầy đổi tiền
+## 04:25 | Quầy đổi tiền
 > Kiến mở quầy, hai khách đứng hai phía. Nhãn cố định “Quầy mua EUR / Quầy bán EUR”. Từng lượt khớp làm đổi tiền mặt và tồn kho. Hiện {bid} và {ask} với dấu thập phân quốc tế.
 
 Bạn vừa đáp xuống sân bay. Quầy đổi ngoại tệ treo hai giá. Bạn bán euro cho quầy thì họ trả thấp. Bạn mua lại ngay chính tờ euro ấy thì họ đòi cao hơn.
@@ -76,7 +86,7 @@ Quay lại cái quầy. Bạn thấy tôi vừa kể chuyện hơi thuận lợi
 
 Người khách thứ hai.
 
-## 05:45 | Vị khách biết trước
+## 06:20 | Vị khách biết trước
 > Tua ngược lần khớp cuối. Giá tham chiếu đổi sang {new}. Giữ bid cũ thêm một nhịp. Xếp {multiple} đồng xu rồi xóa cả chồng bằng một tiếng máy tính tiền.
 
 Lần này, ngay trước khi tôi bước vào quầy, có tin mới. Giá euro bên ngoài đã tụt xuống mức bạn đang thấy trên màn hình. Bảng của bạn chưa kịp đổi.
@@ -101,7 +111,7 @@ Giờ bạn hiểu tại sao người ta bỏ tiền đặt máy chủ sát nơi
 
 Nhưng giả sử bảng giá của bạn luôn cập nhật kịp. Không ai có tin trước bạn cả. Bạn vẫn có thể gặp rắc rối.
 
-## 07:15 | Cả phố cùng đóng quầy
+## 07:50 | Cả phố cùng đóng quầy
 > Đổi biển EUR thành GBP. Từng kiện hàng mang nhãn từ inventory. Đặt ba quầy cùng phố, lần lượt thu nhỏ lượng nhận mua. Không dùng logo công ty thật.
 
 Hãy chuyển sang bảng Anh. Sáng nay có một đoàn khách, ai cũng muốn đổi bảng lấy đô. Bạn nhận đợt đầu, rồi thêm một đợt nữa. Đến đợt cuối cùng, trong két của bạn đã có {total} triệu bảng.
@@ -120,7 +130,7 @@ Hai ông nhìn nhau.
 
 Ai mua bây giờ?
 
-## 08:20 | Lệnh bán y hệt, giá khớp khác hẳn
+## 08:55 | Lệnh bán y hệt, giá khớp khác hẳn
 > Vẽ hai sổ lệnh song song từ book. Khối bán đi từ trên xuống, mỗi hàng co theo lượng khớp. Dừng hình khi bên phải còn {remaining} triệu. Nhãn “Một địa điểm giả định · Dữ liệu mô phỏng”.
 
 Tôi sẽ cho bạn bán cùng một lượng bảng Anh hai lần. Bạn để ý xem lần nào cần nhiều người hoảng loạn hơn để giá giảm nhé.
@@ -139,7 +149,7 @@ Thị trường ngoại hối giao ngay có nhiều nơi giao dịch. Không có
 
 Giữ câu hỏi ấy trong đầu. Bây giờ chúng ta đến London.
 
-## 09:55 | Đêm đồng bảng rơi
+## 10:30 | Đêm đồng bảng rơi
 > Cắt hẳn nhạc. Hiện {date}, giờ London. Dùng thẻ sự kiện BIS và chữ “khoảng {drop}%”. Không nội suy đường tick. Sau thẻ, chuyển hẳn sang sơ đồ ghi “Cơ chế minh họa”. 
 
 Đã qua nửa đêm ở London, rạng sáng {date}. Thị trường châu Á đang giao dịch. Đây là khoảng thời gian mà việc tìm người mua bán bảng Anh thường khó hơn giờ làm việc ở London.
@@ -166,7 +176,7 @@ Mỗi người đang cố thu nhỏ rủi ro của riêng mình. Khi nhiều ng�
 
 Nhưng nó cho ta một cách hiểu rất khác về chữ thanh khoản. Con số giao dịch của cả ngày hôm qua chẳng trả lời được câu hỏi ai sẽ mua của bạn trong giây tiếp theo.
 
-## 12:10 | Đổi cuộc thi
+## 12:45 | Đổi cuộc thi
 > Trở lại quầy. Bật từng khoản chi phí trên biên lai. Chỉ lật kết quả sau khi người xem đoán. Cuối cảnh, kiến đi vòng qua quả bom tới hũ đường.
 
 Vậy sau tất cả, bạn có nên xóa ứng dụng giao dịch đi không?

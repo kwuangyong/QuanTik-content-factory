@@ -117,10 +117,7 @@ def e08(t, o):
     chip(im, o, "Minh họa, không theo tỷ lệ"); return im
 
 
-def chipset(im, x, y, k=1.):
-    d = ImageDraw.Draw(im); r = 34*k
-    for q in range(-3, 4): [d.rectangle((x+q*9*k-1, y+s*r-3, x+q*9*k+1, y+s*r+3+3*s), fill=BRASS[4]) for s in (-1, 1)]; [d.rectangle((x+s*r-3, y+q*9*k-1, x+s*r+3+3*s, y+q*9*k+1), fill=BRASS[4]) for s in (-1, 1)]
-    d.rectangle((x-r, y-r, x+r, y+r), fill=STEEL[1], outline=INK); d.rectangle((x-r+5, y-r+5, x+r-5, y+r-5), outline=STEEL[3]); d.rectangle((x-13*k, y-13*k, x+13*k, y+13*k), fill=GREEN[3], outline=INK); glow(im, x, y, 46, MINT, .5, 6)
+def chipset(im, x, y, k=1.): put(im, cell("chip"), x, y, "c"); glow(im, x, y, 46, MINT, .4, 6)
 
 
 @shot("4.10.0")
@@ -156,7 +153,7 @@ def f00(t, o):
 @shot("5.1.0")
 def f01(t, o):
     im = plate("street"); shops(im, t, moods=("sleep", "worry", "sleep")); [crate(im, 262+j*44, G+4, v) for j, v in enumerate(INV)]; [o.t(282+j*44, G-9, f"£{v}", 32, WHITE, mono=1, stroke=3) for j, v in enumerate(INV)]; rain(im, t, 170)
-    x = (t*70) % 760-60; d = ImageDraw.Draw(im); y = G+8-6*abs(math.sin(t*5)); ball(im, x, y-6, 8, 8, WOOD); d.arc((x-8, y-14, x+8, y+2), t*300 % 360, t*300 % 360+190, fill=WOOD[5]); o.t(320, 74, "Khách mua bảng: 0", 66, RED, op=u(t, "5.1.1", .4, .5)); return im
+    x = (t*70) % 760-60; put(im, cell("tumbleweed", int(t*9) % 4), x, G+8-6*abs(math.sin(t*5))); o.t(320, 74, "Khách mua bảng: 0", 66, RED, op=u(t, "5.1.1", .4, .5)); return im
 
 
 @shot("5.2.0")
@@ -436,7 +433,7 @@ def h10(t, o):
     if since(t, "7.10.1") < 0: o.t(350, 110, "Một cơ chế có thể khuếch đại", 56, ORANGE, op=u(t, "7.10.0", .4, .3)); o.t(350, 150, "không phải lời buộc tội", 50, WHITE, op=u(t, "7.10.0", .4, 1.4))
     [put(im, silhouette("#1a2836"), x, G) for x in xs]; [o.t(x, 262-20, "?", 60, SUB) for x in xs]
     if since(t, "7.10.1") > 0:
-        D = E("7.10.1")-S("7.10.1"); j = int(since(t, "7.10.1")*1.5) % 4; x = xs[j]; d = ImageDraw.Draw(im); d.ellipse((x-34, 194, x+34, 262), outline=GOLD, width=4); d.line((x+24, 252, x+46, 282), fill=WOOD[4], width=6); k = min(1.06, pop(t, "7.10.1", D*.45))
+        D = E("7.10.1")-S("7.10.1"); j = int(since(t, "7.10.1")*1.5) % 4; x = xs[j]; d = ImageDraw.Draw(im); put(im, cell("magnifier"), x-36, 192, "n"); k = min(1.06, pop(t, "7.10.1", D*.45))
         if k > 0: panel(im, 184, 78, 372*k, 78, "#2a1014", RED, 1.); o.t(370, 104, "Không đủ căn cứ", 74, RED, op=min(1, k)); o.t(370, 138, "để chỉ vào một công ty cụ thể", 42, WHITE, op=min(1, k))
     return im
 
@@ -452,7 +449,7 @@ def h11(t, o):
 @shot("8.0.0")
 def i00(t, o):
     im = plate("bedroom"); glow(im, 454, 130, 200, "#ffb070", .22, 8); put_ant(im, 210, G+2, 0, 1.8, 1, "worry", t, 1); d = ImageDraw.Draw(im); w = 2*math.sin(t*20) if since(t, "8.0.0") > 1.6 else 0
-    d.rounded_rectangle((372, 66, 506, 270), 12, fill=INK, outline=STEEL[4], width=2); d.rectangle((380, 80, 498, 256), fill="#0f1d18"); x, y = 439+w, 150; d.rounded_rectangle((x-30, y-30, x+30, y+30), 10, fill=ANT[3], outline=INK); d.line([(x-20, y+10), (x-8, y-4), (x+4, y+4), (x+20, y-14)], fill=WHITE, width=4)
+    put(im, cell("smartphone"), 439+w, 270); x, y = 439+w, 150
     if since(t, "8.0.0") > 1.6: ball(im, x+30, y-30, 10, 10, CRIMSON); o.t(x+30, y-30, "×", 50, WHITE, stroke=0)
     o.t(439, 210, "Xóa ứng dụng?", 42, WHITE, op=u(t, "8.0.0", .3, 1.6)); return im
 
@@ -563,7 +560,7 @@ def i09(t, o):
 
 @shot("8.12.0")
 def i10(t, o):
-    im = plate("desk"); d = ImageDraw.Draw(im); d.rectangle((74, 40, 500, 286), fill="#f3ead6", outline=INK); [d.line((92, 78+q*30, 482, 78+q*30), fill="#c9bda0") for q in range(7)]; [d.ellipse((90+q*28, 34, 98+q*28, 46), fill=STEEL[3], outline=INK) for q in range(14)]; put_ant(im, 556, 262, 0, 1.5, -1, "calm", t, 1); D = E("8.12.1")-S("8.12.1")
+    im = plate("desk"); put(im, cell("notebook"), 74, 34, "n"); put_ant(im, 556, 262, 0, 1.5, -1, "calm", t, 1); D = E("8.12.1")-S("8.12.1")
     o.t(287, 64, "Trước khi hỏi khung nến", 42, "#8c7a5e", stroke=0)
     for j, (s, a, b, c) in enumerate((("Tôi được trả tiền", 0, .22, "#17120c"), ("vì đã làm gì?", .22, .42, "#b5482a"), ("Sau khi trả hết chi phí,", .46, .72, "#17120c"), ("còn lại bao nhiêu?", .74, .98, "#b5482a"))):
         q = clamp((since(t, "8.12.1")/D-a)/(b-a)); o.t(100, 104+j*44, s[:int(len(s)*q)], 66, c, "l", stroke=0)

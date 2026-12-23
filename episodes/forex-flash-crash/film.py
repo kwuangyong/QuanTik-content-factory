@@ -19,8 +19,6 @@ def frame_world(t, o):
 NEXT = {0: "bomb_sky", 1: "room", 2: "room", 3: "airport", 4: "airport", 5: "street", 6: "room", 7: "london", 8: "airport"}
 def card(c, t, o):
     q = t-c["t"]; im = plate(NEXT[c["c"]], 0, 0, .68); k = ease(q/.35)*ease((c["card"]+.05-q)/.3); d = ImageDraw.Draw(im)
-    if c["c"] == 1:
-        act2.lanes(im, o, .33, min(1, q/.5), 60); z = ease((q-.5)/.3); panel(im, 60, 160, 520, 56, mix(PANEL, MINT, .2*z), MINT); o.t(320, 188, "Đáp án: B · Máy tự động", 72, MINT, op=z); o.t(320, 246, f"2  ·  {c['name']}", 54, WHITE, op=z); chip(im, o, "Minh họa, không theo tỷ lệ"); return im
     d.line((320-170*k, 200, 320+170*k, 200), fill=ORANGE, width=2); x = 180+q*92; put_ant(im, x, 200, x, 1.0, 1, "calm", t, shadow=False); host.draw(im, x-66, 200, t, 0, dist=x)
     o.t(320, 74, f"{c['c']+1}", 84, ORANGE, mono=1, op=k); o.t(320, 226, c["name"], 76, WHITE, op=k, w=540); return im
 
@@ -28,8 +26,10 @@ def card(c, t, o):
 def frame(t):
     o = O(); c = next((c for c in TL["chapters"] if c["card"] and c["t"] <= t < c["t"]+c["card"]-.12), None)
     im = card(c, t, o) if c else frame_world(t, o)
-    a = (np.asarray(im.convert("RGB"), np.float32)*vignette()).astype(np.uint8); a = a.repeat(3, 0).repeat(3, 1)
-    big = Image.fromarray(a, "RGB").convert("RGBA"); o.draw(big); put(big, logo(), 115, 65, "n"); sub = subtitle(big, t)
+    z, cx, cy = o.zoom; w, h = W/z, H/z                                     # máy quay phóng từ lưới pixel thẳng ra 1080p
+    a = (np.asarray(im.convert("RGB"), np.float32)*(vignette() if z == 1 else 1)).astype(np.uint8)
+    if z == 1: big = Image.fromarray(a.repeat(3, 0).repeat(3, 1), "RGB").convert("RGBA")
+    else: x0, y0 = min(max(cx-w/2, 0), W-w), min(max(cy-h/2, 0), H-h); big = Image.fromarray(a, "RGB").transform((1920, 1080), Image.Transform.EXTENT, (x0, y0, x0+w, y0+h), Image.Resampling.NEAREST).convert("RGBA"); o.draw(big); put(big, logo(), 115, 65, "n"); sub = subtitle(big, t)
     return big.convert("RGB"), o, sub
 
 
