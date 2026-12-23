@@ -1,5 +1,6 @@
 import json
 import re
+from itertools import combinations
 from pathlib import Path
 from statistics import mean
 
@@ -26,7 +27,13 @@ def values():
     kept = [g-i-fee for g,i in hits if i > 0]
     excluded = [g-i-fee for g,i in hits if i <= 0]
     assert mean(kept) > 0 and sum(kept+excluded) == len(hits)*(net-index)
+    # The hindsight filter lands on the best possible way to drop that many rows.
+    edges = [g-i-fee for g,i in hits]
+    ways = list(combinations(edges, len(kept)))
+    assert mean(kept) == max(map(mean, ways))
     assert position+pending == target and position+2*pending > target
+    # A limit check that ignores pending orders passes the duplicate, yet both fills breach the budget.
+    assert (position+pending)*limit <= budget < (target+pending)*limit
     return dict(pretty=mean(kept), kept=len(kept), removed=len(excluded),
                 lost=abs(sum(excluded)), total=sum(kept), n=len(rows), count=len(hits), pct=threshold//100, unit='0,01',
                 first=hits[0][0], ref=hits[0][1], edge=hits[0][0]-fee-hits[0][1],
@@ -34,6 +41,7 @@ def values():
                 budget=budget//10**6, limit=limit//1000, lot=lot, held=held, target=target,
                 order=order, filled=filled, position=position, pending=pending,
                 cost=target*limit//10**6, duplicate=target+pending,
+                over=(target+pending)*limit//10**6, ways=len(ways),
                 table='\n'.join(f'| {r} | {g} | {i} | {g-i-fee if r>=threshold else "Loại"} |'
                                 for r,g,i in rows))
 
