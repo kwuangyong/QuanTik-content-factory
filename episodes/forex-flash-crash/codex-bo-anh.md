@@ -1,26 +1,27 @@
 # Lệnh giao Codex · Toàn bộ hình của phim
 
-Codex vẽ mọi hình. Claude chỉ ghép và render. Dán khối dưới vào Codex, mở đúng nhánh có thư mục này.
+Codex vẽ mọi hình. Claude chỉ ghép và render. Đợt 1 đã xong 36 ảnh. Khối dưới là đợt 2, 19 ảnh còn thiếu.
 
 ```text
-Làm trên nhánh claude/charming-fermi-2bf20y. Cài trước: pip install numpy pillow fonttools
+Làm trên nhánh claude/charming-fermi-2bf20y, kéo bản mới nhất về trước.
 
-Đọc AGENTS.md, rồi episodes/forex-flash-crash/README.md, script.md và codex-bo-anh.md.
-Vẽ 55 PNG hi-bit pixel art liệt kê trong codex-bo-anh.md, lưu vào episodes/forex-flash-crash/art/ đúng tên và đúng kích thước.
+Bộ 36 ảnh trong episodes/forex-flash-crash/art/ đã đạt kiểm tra kỹ thuật, giữ nguyên, không vẽ lại.
+Đọc lại episodes/forex-flash-crash/codex-bo-anh.md và script.md (hook đã đổi), rồi vẽ tiếp 19 ảnh còn thiếu
+cùng phong cách, bảng màu và nét viền với bộ đã có. Lưu vào art/ đúng tên và đúng kích thước.
 Chạy "python3 film.py phac" trong episodes/forex-flash-crash để có bản phác bố cục ở social-output/forex-flash-crash/phac/.
-Bản phác chỉ cho biết vị trí, tỷ lệ và thứ tự khung. Vẽ lại hoàn toàn, đẹp và nhiều chi tiết hơn, không chép bản phác.
 
-Mascot là người dẫn của kênh, lấy đúng nhân vật trong
-.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png
+ƯU TIÊN 1, cảnh mascot ngồi trade, quay cận:
+cu_monitor, cu_desk, cu_face, cu_eyes, cu_mouth, cu_back, cu_hand_mouse, cu_hand_keys
+- cu_monitor và cu_desk là bối cảnh kín khung 640x360.
+- cu_face là cận mặt mascot, đúng nhân vật trong host-pixel-sprites.png của tập 02, vẽ ở độ chi tiết cỡ cận, không phóng to sprite nhỏ.
+- cu_eyes và cu_mouth là lớp chuyển động đè lên cu_face, phải khít vị trí ghi trong codex-bo-anh.md.
 
-ĐỢT 1, vẽ trước rồi dừng cho tôi duyệt:
-- 11 bối cảnh: bomb_sky, desk, server, paper, airport, street, london, bedroom, room, cu_monitor, cu_desk
-- 2 ảnh chốt nhận diện: cu_face (cận mặt mascot) và ant_M (con kiến)
-ĐỢT 2, sau khi tôi duyệt: toàn bộ ảnh còn lại.
+ƯU TIÊN 2, đạo cụ:
+laptop, coffee, medal, antenna, chip, smartphone, notebook, magnifier, gradcap, tumbleweed, lever
 
-Xem ảnh trong cảnh thật bằng "python3 film.py still 0.0.0+6 0.3.0+1 0.3.0+3 0.3.0+5 3.3.0+2 5.6.0+1".
-Xong đợt 2, chạy "python3 film.py kiem-anh" tới khi đạt đủ 55/55 và ghi art/nguon.csv.
-Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh sau mỗi đợt, không mở pull request.
+Xem trong cảnh thật: python3 film.py still 0.3.0+1 0.3.0+3 0.3.0+5 0.4.0+2.5 0.4.2+6.5 0.6.2+2 0.7.0+1 8.0.0+2 8.12.0+2
+Chạy "python3 film.py kiem-anh" tới khi đạt 55/55, bổ sung art/nguon.csv.
+Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh, không mở pull request.
 ```
 
 ## Mascot

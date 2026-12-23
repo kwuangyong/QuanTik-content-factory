@@ -232,7 +232,7 @@ def indicators(im, o, k):
     c = sim.candles()[:, 3]; lo, hi = sim.candles().min(), sim.candles().max(); x = np.linspace(136, 594, len(c)); Y = lambda p: 262-(p-lo)/(hi-lo)*222
     n = max(2, int(len(c)*k))
     for w, col in ((5, ORANGE), (11, GOLD), (21, "#7ab4e0"), (30, "#b98ddb")):
-        m = np.convolve(np.pad(c, (w, 0), "edge"), np.ones(w)/w, "same")[w:][:len(c)]
+        m = np.convolve(np.pad(c, (w-1, 0), "edge"), np.ones(w)/w, "valid")
         if k > .03: plot(im, x[:n], Y(m)[:n], col, 1)
         for s in (-1, 1):
             if w > 10 and k > .03: plot(im, x[:n], (Y(m)+s*(16+w*.6))[:n], mix(col, BG, .35), 1)
@@ -295,7 +295,12 @@ def b02(t, o):
     return im
 
 
-def tiny(step, face=1): return cell("ant_tiny", step % 2, 0, face)
+@lru_cache(8)
+def tiny(step, face=1):
+    """Kiến tí hon kèm bóng tối 1 px để nổi trên giấy sáng."""
+    a = cell("ant_tiny", step % 2, 0, face); b = Image.new("RGBA", (a.width+2, a.height+2)); m = a.getchannel("A")
+    for q in ((0, 1), (2, 1), (1, 0), (1, 2)): b.paste("#4a1c12", q, m)
+    b.alpha_composite(a, (1, 1)); return b
 
 
 @shot("1.3.0")
@@ -475,8 +480,9 @@ UNITS = build.units; PAY = float(build.bid)*UNITS
 @shot("3.0.0")
 def d00(t, o):
     im = plate("airport"); d = ImageDraw.Draw(im); px = 60+since(t, "3.0.0")*16
-    put(im, cell("plane"), px+42, 236)
-    for x in range(-10, W, 106): d.rectangle((x, 100, x+7, 262), fill="#12171c")
+    bgd = im.copy(); put(im, cell("plane"), px+60, 150)                    # máy bay ở ngoài kính, khung cửa che lên trên
+    for x0, x1 in ((0, 7), (122, 136), (250, 264), (378, 392), (506, 520), (634, 640)): im.paste(bgd.crop((x0, 40, x1, 262)), (x0, 40))
+    im.paste(bgd.crop((0, 66, W, 74)), (0, 66)); im.paste(bgd.crop((0, 175, W, 184)), (0, 175))
     booth(im, BX, G, "EUR", VIOLET, BW); keeper(im, BX, G, BW, t, VIOLET, "smug")
     x = key(t, (S("3.0.0"), -40), (E("3.0.0")+.2, 176)); put_ant(im, x, G, x, 1.35, 1, "calm" if since(t, "3.0.3") < 0 else "angry", t, look=(1, -.6))
     ImageDraw.Draw(im).rectangle((x-54, G-24, x-32, G-4), fill=WOOD[3], outline=INK); ImageDraw.Draw(im).line((x-48, G-28, x-38, G-28), fill=INK, width=2)
