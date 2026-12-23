@@ -70,7 +70,7 @@ Giọng: VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc), tốc độ x1,25 
 ## Còn chờ người duyệt
 
 - Nghe toàn bộ giọng. Máy chỉ chấm được độ khớp chữ, không chấm được ngữ điệu châm biếm.
-- Phụ đề trôi nhanh vì giọng x{voice.TEMPO}: chỗ nhanh nhất {cps:.0f} ký tự/giây, mức dễ đọc thường dưới 20. Phụ đề giữ nguyên văn lời đọc nên không rút gọn.
+- Phụ đề trôi nhanh vì nhịp đọc nhanh: chỗ nhanh nhất {cps:.0f} ký tự/giây, mức dễ đọc thường dưới 20. Phụ đề giữ nguyên văn lời đọc nên không rút gọn.
 - Nhận diện mascot trong các tư thế mới do Codex vẽ.
 - Khai báo AI trong YouTube Studio nếu bản đăng thuộc diện áp dụng.
 

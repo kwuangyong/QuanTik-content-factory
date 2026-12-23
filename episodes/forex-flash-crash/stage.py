@@ -46,13 +46,13 @@ def trimz(x, dec):
 
 def S(i): return LINE[i]["start"]
 def E(i): return LINE[i]["end"]
-TEMPO = TL.get("tempo", 1)
-def DUR(i): return (E(i)-S(i))*TEMPO                       # độ dài câu theo nhịp gốc
+def K(i): return LINE[i].get("k", 1)                      # câu này đọc nhanh hơn giọng gốc bao nhiêu lần
+def DUR(i): return (E(i)-S(i))*K(i)                       # độ dài câu theo nhịp gốc
 def real(i, off):
     """Đổi mốc tính bằng nhịp gốc sang giây thật: trong câu thì co theo tốc độ giọng, sau câu thì giữ nguyên."""
-    return off if off <= 0 else off/TEMPO if off <= DUR(i) else E(i)-S(i)+off-DUR(i)
+    return off if off <= 0 else off/K(i) if off <= DUR(i) else E(i)-S(i)+off-DUR(i)
 def since(t, i):
-    q = t-S(i); d = E(i)-S(i); return q if q <= 0 else q*TEMPO if q <= d else d*TEMPO+q-d
+    q = t-S(i); d = E(i)-S(i); return q if q <= 0 else q*K(i) if q <= d else d*K(i)+q-d
 def after(t, i): return t-E(i)
 def u(t, i, dur=.5, off=0.): return ease((since(t, i)-off)/dur)
 def pop(t, i, off=0.): x = (since(t, i)-off)/.32; return 0 if x <= 0 else out_back(x)

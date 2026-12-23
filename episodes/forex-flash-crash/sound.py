@@ -9,8 +9,7 @@ TL = json.loads((OUT/"work/timeline.json").read_text()); L = {r["id"]: r for r i
 def T(d): return np.arange(int(d*SR))/SR
 def S(i): return L[i]["start"]
 def E(i): return L[i]["end"]
-TEMPO = TL.get("tempo", 1)
-def real(i, off): d = E(i)-S(i); return off if off <= 0 else off/TEMPO if off <= d*TEMPO else d+off-d*TEMPO
+def real(i, off): d = E(i)-S(i); k = L[i].get("k", 1); return off if off <= 0 else off/k if off <= d*k else d+off-d*k
 def ch(c): return next(x["t"] for x in TL["chapters"] if x["c"] == c)
 def filt(x, f, kind="low", n=2): return sosfilt(butter(n, f, kind, fs=SR, output="sos"), x)
 def noise(d): return rng.standard_normal(int(d*SR))
