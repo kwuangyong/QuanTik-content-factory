@@ -2,7 +2,7 @@
 
 Phan tieng Viet: sinh bang giong B cua Muse (speed 98) thanh tung file MP3 doan.
 Phan tieng Nga: script nay sinh bang edge-tts (Svetlana, pitch +18Hz, rate -8%),
-roi hau ky rubberband tempo 0.84 / pitch 1.122 (+2 ban am) va ghep bang ffmpeg.
+roi hau ky rubberband tempo 0.84 / pitch 1.122 (+2 ban am), ha 3 ban am cho ban B va ghep bang ffmpeg.
 
 Cach dung:
     pip install edge-tts
@@ -25,7 +25,9 @@ from pathlib import Path
 
 VI_FILTER = "aresample=44100,treble=g=-2:f=6000,bass=g=1:f=200,loudnorm=I=-16:TP=-1.5"
 RU_FILTER = ("aresample=44100,rubberband=tempo=0.84:pitch=1.122,"
-             "treble=g=-2:f=6000,loudnorm=I=-17.5:TP=-1.5")
+             "treble=g=-2:f=6000,loudnorm=I=-17.5:TP=-1.5,"
+             "aresample=48000,rubberband=pitch=0.840896:formant=shifted:pitchq=quality,"
+             "treble=g=-1.4:f=5700,bass=g=1:f=230")
 GAP_S = 0.40  # khoang lang khi chuyen ngon ngu
 
 

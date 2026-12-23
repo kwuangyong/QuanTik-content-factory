@@ -12,4 +12,4 @@ Tạo hình bằng ImageGen theo mẫu chủ kênh chọn. Tách khung và căn 
 
 ## Giọng nói
 
-[Hướng dẫn dựng lời thoại Việt–Nga và mẫu nghe thử](voice/README.md).
+[Hướng dẫn dựng lời thoại Việt–Nga và mẫu nghe thử](voice/VOICE-J-APPROVED.md).

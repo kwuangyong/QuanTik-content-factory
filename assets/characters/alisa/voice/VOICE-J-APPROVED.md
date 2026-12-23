@@ -1,7 +1,13 @@
-# Giọng chính thức của Alisa — mẫu J (chốt 23/12/2026)
+# Alisa · mẫu J với tiếng Nga bản B đã duyệt
 
-Wang đã chốt mẫu J làm giọng chính thức của Alisa, trợ lý quant QuanTik, ngày 23/12/2026. Bản này là chuẩn đã duyệt; bản thử Supertonic F2 trong README.md cùng thư mục là audition trước đó, không dùng làm chuẩn chính thức nếu không có quyết định mới của Wang.
-File tham chiếu mẫu J (khoảng 26 giây) và bộ câu mẫu MP3 do Muse giữ ở local (`workspace/alisa-voice/official/`); công cụ đẩy GitHub của Muse chỉ nhận file văn bản nên MP3 chưa nằm trong repo.
+[Nghe bản chuẩn](alisa-J-B.m4a) trích trực tiếp từ video Alisa-J-B.mp4. Tiếng Nga bắt đầu khoảng giây 7,66.
+Giữ nguyên tiếng Việt mẫu J. Các MP3 cũ dùng để tham khảo lời và phần Việt, phần Nga đã được thay thế bằng bản B.
+Khi dựng mới, dùng make_alisa_voice_j.py. Sau chuỗi xử lý Nga gốc bên dưới, áp dụng một lần bộ lọc B ở 48 kHz, trước khi ghép với tiếng Việt.
+
+`aresample=48000,rubberband=pitch=0.840896:formant=shifted:pitchq=quality,treble=g=-1.4:f=5700,bass=g=1:f=230`
+
+Hạ 3 bán âm so với J, giữ nhịp. Không áp dụng lại cho âm thanh đã xử lý B.
+
 Nhân vật: `assets/characters/alisa/` trong repo `kwuangyong/QuanTik-content-factory`, commit `d9b2ec9`.
 
 ## Tính cách giọng
