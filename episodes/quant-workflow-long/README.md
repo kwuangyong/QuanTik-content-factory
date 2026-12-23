@@ -30,3 +30,7 @@ Kịch bản đã sửa theo nhận xét của Claude. [claude-review.md](claude
 ## Lời đọc
 
 Người kể dùng Xuân Vĩnh. Alisa nhái mẫu J từ [alisa-J-B.m4a](../../assets/characters/alisa/voice/VOICE-J-APPROVED.md) bằng VieNeu, chủ kênh duyệt ngày 23/12/2026. Chạy `voice_film.py` lần lượt với `synth 0 1`, `check`, `soat`. Âm thanh và phụ đề nằm ở `social-output/quant-workflow-long/`, không đưa lên git. Sửa lời thì chạy lại `build.py` rồi thu lại, chỉ câu đổi mới phải đọc lại.
+
+## Hình
+
+Codex vẽ theo [lệnh giao ảnh](codex-bo-anh.md), lưu vào `art/`. Kiểm bằng `python3 episodes/quant-workflow-long/kiem_anh.py`. Phần còn lại dùng hình của phim Forex.
