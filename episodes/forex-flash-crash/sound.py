@@ -83,6 +83,21 @@ def music(mood, d):
     return (x+e)*g
 
 
+def loud(path, af="anull"):
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", af+",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(e[e.rindex("I:")+2:].split("LUFS")[0])
+
+
+def master(target=-14.):
+    """Nén nhẹ, nâng tới mức chuẩn rồi chặn đỉnh ở -2,5 dB, chừa chỗ cho AAC."""
+    raw, comp = OUT/"work/mix_raw.wav", "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160"; g = target-loud(raw, comp)
+    for _ in range(3):
+        af = f"{comp},volume={g:.2f}dB,alimiter=limit=0.75:attack=4:release=60:level=0:latency=1"; got = loud(raw, af)
+        if abs(got-target) < .15: break
+        g += target-got
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", af, "-ar", "48000", str(OUT/"work/mix.wav")], check=True); print(f"độ lớn {got} LUFS")
+
+
 def main():
     v = voice.read(OUT/"work/voice.wav").astype(np.float64); N = len(v); bed, fx = np.zeros(N), np.zeros(N); tot = TL["total"]
     def lay(track, x, t, g=1.): i = int(t*SR); x = x[:max(0, N-i)]; track[i:i+len(x)] += x*g
@@ -103,9 +118,7 @@ def main():
     env = np.sqrt(filt(v**2, 5, n=1).clip(0)); env = (env/np.percentile(env, 90)).clip(0, 1); duck = 1-.72*filt(env, 3, n=1).clip(0, 1)
     v = filt(v, 70, "high"); y = v+bed*.115*duck+amb*(1-.35*env)+fx*(1-.3*env); y = y/np.abs(y).max()*.9
     voice.write(OUT/"work/mix_raw.wav", y); voice.write(OUT/"work/bed.wav", bed*.115*duck+amb+fx)
-    p = subprocess.run(["ffmpeg", "-i", str(OUT/"work/mix_raw.wav"), "-af", "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-14:TP=-2.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-    m = json.loads(p[p.rindex("{"):]); lf = "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-14:TP=-2.5:LRA=9:linear=true:" + ":".join(f"measured_{k}={m['input_'+s]}" for k, s in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh")))+f":offset={m['target_offset']}"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT/"work/mix_raw.wav"), "-af", lf, "-ar", "48000", str(OUT/"work/mix.wav")], check=True); print("mix", round(tot, 2), "s", m["input_i"], "LUFS trước chuẩn hóa")
+    master(); print("mix", round(tot, 2), "s")
     quiet = [(a, b) for (_, _, a), (_, b, _) in zip(parts, parts[1:]) if b-a > 1]; print("không nhạc:", [f"{a:.0f}-{b:.0f}s" for a, b in quiet])
 
 
