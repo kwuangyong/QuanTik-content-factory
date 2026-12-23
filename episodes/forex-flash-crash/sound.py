@@ -103,8 +103,8 @@ def main():
     env = np.sqrt(filt(v**2, 5, n=1).clip(0)); env = (env/np.percentile(env, 90)).clip(0, 1); duck = 1-.72*filt(env, 3, n=1).clip(0, 1)
     v = filt(v, 70, "high"); y = v+bed*.115*duck+amb*(1-.35*env)+fx*(1-.3*env); y = y/np.abs(y).max()*.9
     voice.write(OUT/"work/mix_raw.wav", y); voice.write(OUT/"work/bed.wav", bed*.115*duck+amb+fx)
-    p = subprocess.run(["ffmpeg", "-i", str(OUT/"work/mix_raw.wav"), "-af", "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-    m = json.loads(p[p.rindex("{"):]); lf = "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-14:TP=-1.5:LRA=9:linear=true:" + ":".join(f"measured_{k}={m['input_'+s]}" for k, s in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh")))+f":offset={m['target_offset']}"
+    p = subprocess.run(["ffmpeg", "-i", str(OUT/"work/mix_raw.wav"), "-af", "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-14:TP=-2.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(p[p.rindex("{"):]); lf = "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=160,loudnorm=I=-14:TP=-2.5:LRA=9:linear=true:" + ":".join(f"measured_{k}={m['input_'+s]}" for k, s in (("I", "i"), ("TP", "tp"), ("LRA", "lra"), ("thresh", "thresh")))+f":offset={m['target_offset']}"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT/"work/mix_raw.wav"), "-af", lf, "-ar", "48000", str(OUT/"work/mix.wav")], check=True); print("mix", round(tot, 2), "s", m["input_i"], "LUFS trước chuẩn hóa")
     quiet = [(a, b) for (_, _, a), (_, b, _) in zip(parts, parts[1:]) if b-a > 1]; print("không nhạc:", [f"{a:.0f}-{b:.0f}s" for a, b in quiet])
 
