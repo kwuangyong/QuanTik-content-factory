@@ -18,7 +18,7 @@ JSON này dành cho bản dựng dài tùy chỉnh. Viết trình dựng riêng 
 
 ## Đạo diễn
 
-- Đọc AGENTS.md và chuẩn video của repo. Tập ngoại truyện, không đánh dấu hoàn thành tập trong lộ trình. YouTube 1920×1080, 30 fps, khoảng 12–15 phút. start_hint_s chỉ để dựng nháp. Căn lại chapter, cắt hình và SRT theo audio Xuân Vĩnh thực tế. Nếu vượt thời lượng, ưu tiên giữ nhịp giải toán. Không ép tốc độ giọng.
+- Đọc AGENTS.md và chuẩn video của repo. Tập ngoại truyện, không đánh dấu hoàn thành tập trong lộ trình. YouTube 1920×1080, 30 fps, khoảng 12–15 phút. start_hint_s chỉ để dựng nháp. Căn lại chapter, cắt hình và SRT theo audio Xuân Vĩnh thực tế. Nếu vượt thời lượng, ưu tiên giữ nhịp giải toán. Chủ kênh đã chọn tốc độ x1,25.
 - Dùng sprite host gốc ở tập 02 khi giải thích, rời khung ở phần lịch sử. Vẽ riêng kiến sáu chân, quạt, hũ đường, quầy đổi tiền, két và bóng quả bom bằng pixel art. Chuyển động chân theo bước, đổi góc quầy khi đổi vai khách và chủ. Giữ cùng một con kiến xuyên suốt. B-roll tự dựng cận cảnh chuột, dây mạng, đồng hồ London. Ghi giấy phép nếu thay bằng tư liệu ngoài.
 - Nền #080d0b, nhấn #ff914d, chữ Be Vietnam Pro, số IBM Plex Mono. Giữ chữ cách mép 6%, chừa dải phụ đề dưới. Tối đa hai dòng phụ đề. Đọc HFT là “hát ép ti”, phụ đề ghi HFT. Đọc dấu phẩy thập phân tiếng Việt. Dùng tiếng gõ phím, két đóng và khoảng lặng lúc hai chủ quầy gặp nhau. Hạ nhạc dưới thoại. Thumbnail có kiến, bóng bom, mascot và “BẠN ĐANG ĐẤU VỚI AI?”.
 - Cảnh mô hình ghi “Dữ liệu mô phỏng”. Dùng seed 42 cho gió và đường ngẫu nhiên. SNR đo drift vô điều kiện so với độ lệch chuẩn trong mô hình hệ số cố định, quy ước 252 ngày × 24 giờ. Không diễn giải thành tỷ lệ dự báo đúng. Giá trị kho là thay đổi định giá trước phòng hộ. Tình huống rút báo giá là minh họa, không gán cho tổ chức thật.
@@ -26,7 +26,7 @@ JSON này dành cho bản dựng dài tùy chỉnh. Viết trình dựng riêng 
 
 ## Lệnh dựng
 
-Bản này dùng giọng Xuân Vĩnh theo yêu cầu mới nhất của chủ kênh. Cách làm và phần phản biện nằm trong [kế hoạch dựng](ke-hoach.md). **Toàn bộ hình do Codex vẽ** theo [lệnh giao ảnh](codex-bo-anh.md), đặt trong `art/`. Trình dựng chỉ ghép và render. Thiếu ảnh thì `film.py render` tự dừng, muốn xem nháp bằng hình phác thì thêm `--phac`.
+Bản này dùng giọng Xuân Vĩnh, tốc độ x1,25 (`TEMPO` trong `voice.py`), theo yêu cầu mới nhất của chủ kênh. Phim dài 11 phút 35 giây. Cách làm và phần phản biện nằm trong [kế hoạch dựng](ke-hoach.md). **Toàn bộ hình do Codex vẽ** theo [lệnh giao ảnh](codex-bo-anh.md), đặt trong `art/`. Trình dựng chỉ ghép và render. Thiếu ảnh thì `film.py render` tự dừng, muốn xem nháp bằng hình phác thì thêm `--phac`.
 
 ```bash
 pip install -r .claude/skills/quantik-video-factory/requirements.txt 'tokenizers<1' faster-whisper scipy

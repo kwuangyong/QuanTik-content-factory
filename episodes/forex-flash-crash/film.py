@@ -51,7 +51,7 @@ if __name__ == "__main__":
             try: a = np.asarray(kit.sheet(n))[..., 3]
             except AssertionError as e: print("sai cỡ", e); bad += 1; continue
             c, r, w, h, *_ = kit.KIT[n]; soft = ((a > 0) & (a < 255)).mean()
-            if soft > .002: print("viền mờ", n, f"{soft:.1%} điểm bán trong suốt"); bad += 1
+            if soft > .002: print("viền mờ", n, f"{soft:.1%} pixel có alpha lưng chừng"); bad += 1
             empty = [(i, j) for j in range(r) for i in range(c) if not a[j*h:j*h+h, i*w:i*w+w].any()]
             if empty: print("ô trống", n, empty); bad += 1
         print(len(kit.KIT)-bad, "/", len(kit.KIT), "đạt"); sys.exit(bool(bad))
