@@ -4,6 +4,10 @@
 
 > Dựng bản duyệt YouTube ngang theo episodes/forex-flash-crash/README.md. Đọc script.md, chạy build.py, dùng trường voice làm lời đọc nguyên văn và visual làm chỉ dẫn. Tự thực hiện phần dựng, xuất bản duyệt và báo cáo QA. Không đăng lên nền tảng.
 
+## Tình trạng
+
+Chủ kênh đã duyệt bản cuối ngày 23/12/2026: 12 phút 02 giây, 1080p30, giọng Xuân Vĩnh, 59 ảnh Codex, QA 20/20. Chưa đăng. Tập ngoại truyện, không tính vào lộ trình 100 tập.
+
 ## Đầu vào
 
 Từ gốc repo chạy
