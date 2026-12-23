@@ -431,7 +431,7 @@ def h09(t, o):
 def h10(t, o):
     im = plate("london", 0, 0, .6); thames(im, t); fog(im, t, 1.3); host.draw(im, 96, G, t, energy(t), "shrug" if since(t, "7.10.1") > 0 else "point"); xs = (250, 340, 430, 520)
     if since(t, "7.10.1") < 0: o.t(350, 110, "Một cơ chế có thể khuếch đại", 56, ORANGE, op=u(t, "7.10.0", .4, .3)); o.t(350, 150, "không phải lời buộc tội", 50, WHITE, op=u(t, "7.10.0", .4, 1.4))
-    [put(im, silhouette("#1a2836"), x, G) for x in xs]; [o.t(x, 262-20, "?", 60, SUB) for x in xs]
+    [put(im, silhouette("#1a2836", "pro_a"), x, G) for x in xs]; [o.t(x, 262-20, "?", 60, SUB) for x in xs]
     if since(t, "7.10.1") > 0:
         D = DUR("7.10.1"); j = int(since(t, "7.10.1")*1.5) % 4; x = xs[j]; d = ImageDraw.Draw(im); put(im, cell("magnifier"), x-36, 192, "n"); k = min(1.06, pop(t, "7.10.1", D*.45))
         if k > 0: panel(im, 184, 78, 372*k, 78, "#2a1014", RED, 1.); o.t(370, 104, "Không đủ căn cứ", 74, RED, op=min(1, k)); o.t(370, 138, "để chỉ vào một công ty cụ thể", 42, WHITE, op=min(1, k))

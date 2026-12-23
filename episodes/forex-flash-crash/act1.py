@@ -608,8 +608,8 @@ def d09(t, o):
 
 
 @lru_cache(4)
-def silhouette(c="#0c1210"):
-    a = person("homie_a", 1.25); m = Image.new("RGBA", a.size, rgb(c)+(255,)); m.putalpha(a.getchannel("A")); return m
+def silhouette(c="#0c1210", who="homie_a"):
+    a = person(who, 1.25); m = Image.new("RGBA", a.size, rgb(c)+(255,)); m.putalpha(a.getchannel("A")); return m
 
 
 @shot("3.10.0", cut=None)
