@@ -37,6 +37,7 @@ VID_H = 532
 SUB_TOP, SUB_BOT = 1100, 1330    # vùng phụ đề
 SAFE_X0, SAFE_X1 = 60, 940
 END_DUR = 3.0
+COVER_DUR = 0.4   # ảnh bìa ở đầu clip (Facebook lấy khung đầu làm ảnh bìa mặc định)
 DISCLAIMER = ("Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. "
               "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.")
 
@@ -185,6 +186,9 @@ def main():
             tmp = Path(tmp)
             bg = tmp / "bg.png"
             background(clip["title"]).save(bg)
+            cover = OUT / clip.get("cover", "")
+            if not clip.get("cover") or not cover.exists():
+                raise SystemExit(f"Thiếu ảnh bìa {cover}. Chạy: python pipeline/simons_covers.py")
             card = tmp / "end.png"
             end_card(clip["end"], card)
 
@@ -212,7 +216,7 @@ def main():
                     def ts(x):
                         ms = int(round(x * 1000))
                         return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
-                    fh.write(f"{j}\n{ts(a)} --> {ts(b)}\n{t.replace(chr(92) + 'N', chr(10))}\n\n")
+                    fh.write(f"{j}\n{ts(a + COVER_DUR)} --> {ts(b + COVER_DUR)}\n{t.replace(chr(92) + 'N', chr(10))}\n\n")
 
             # cắt từng khoảng ra file riêng (tua thẳng tới điểm cắt, ít tốn bộ nhớ), rồi ghép lại
             parts = []
@@ -233,15 +237,17 @@ def main():
             fc = [f"[1:v][0:v]overlay=0:{VID_Y}:shortest=1,ass={ass}:fontsdir={fontsdir},fps={FPS},format=yuv420p[main]",
                   f"[2:v]loop=loop=-1:size=1:start=0,trim=0:{END_DUR},fps={FPS},format=yuv420p,fade=t=in:d=0.3[end]",
                   f"anullsrc=r=44100:cl=mono,atrim=0:{END_DUR}[es]",
-                  "[main][0:a][end][es]concat=n=2:v=1:a=1[ov][oa0]",
+                  f"[3:v]loop=loop=-1:size=1:start=0,trim=0:{COVER_DUR},fps={FPS},format=yuv420p[cov]",
+                  f"anullsrc=r=44100:cl=mono,atrim=0:{COVER_DUR}[cs]",
+                  "[cov][cs][main][0:a][end][es]concat=n=3:v=1:a=1[ov][oa0]",
                   "[oa0]loudnorm=I=-13:TP=-1.0:LRA=7[oa]"]
             out = OUT / f"{clip['id']}.mp4"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(body_file),
-                            "-loop", "1", "-i", str(bg), "-i", str(card),
+                            "-loop", "1", "-i", str(bg), "-i", str(card), "-i", str(cover),
                             "-filter_complex", ";".join(fc), "-map", "[ov]", "-map", "[oa]",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "160k",
                             "-ar", "44100", "-movflags", "+faststart", str(out)], check=True)
-        total = body + END_DUR
+        total = COVER_DUR + body + END_DUR
         print(f"{out}  {total:.1f}s")
 
 

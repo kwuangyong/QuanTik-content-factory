@@ -16,7 +16,8 @@
     56,
     57
    ],
-   "end": "Bạn nghĩ ai giỏi hơn?"
+   "end": "Bạn nghĩ ai giỏi hơn?",
+   "cover": "cover-P1.png"
   },
   {
    "id": "short2-hang-cho",
@@ -32,7 +33,8 @@
     18,
     20
    ],
-   "end": "Bạn từng nghĩ 0,8 là 80% không?"
+   "end": "Bạn từng nghĩ 0,8 là 80% không?",
+   "cover": "cover-P2.png"
   },
   {
    "id": "short3-giao-dich-cap",
@@ -48,7 +50,9 @@
     33,
     34
    ],
-   "end": "Theo bạn, rủi ro lớn nhất của giao dịch cặp là gì?"
+   "end": "Theo bạn, rủi ro lớn nhất của giao dịch cặp là gì?",
+   "cover": "cover-P3.png"
   }
- ]
+ ],
+ "_cover_note": "cover: ảnh trong shorts/ (pipeline/simons_covers.py), chèn 0,4 giây đầu để Facebook lấy làm ảnh bìa mặc định."
 }
