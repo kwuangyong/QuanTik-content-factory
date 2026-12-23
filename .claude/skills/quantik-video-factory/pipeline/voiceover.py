@@ -1,6 +1,6 @@
 """Vietnamese voice-over. Tries engines in order and reports which one was used.
 
-  vieneu  — VieNeu-TTS v3 Turbo, Hải Đăng (default Northern Vietnamese male voice).
+  vieneu  — VieNeu-TTS v3 Turbo, Xuân Vĩnh (default Northern Vietnamese male voice).
   edge    — Microsoft Edge neural voices. Needs Internet.
   gtts    — Google Translate TTS. Needs Internet.
   espeak  — espeak-ng offline, robotic; last resort before silence.

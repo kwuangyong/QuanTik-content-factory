@@ -6,7 +6,7 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 Đã bàn giao video và thumbnail cho tập **01**. Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
-Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100 tăng 20% rồi giảm 20% thì còn 96, và vì sao cùng tỷ lệ $r$ cho hai lượt thì phần hụt là $r^2$. Video dùng mascot pixel art của chủ kênh và giọng Hải Đăng. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2/storyboard.md)
+Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100 tăng 20% rồi giảm 20% thì còn 96, và vì sao cùng tỷ lệ $r$ cho hai lượt thì phần hụt là $r^2$. Video dùng mascot pixel art của chủ kênh và giọng nam mặc định trước đây. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2/storyboard.md)
 
 ## Tiếp tục series
 
@@ -18,7 +18,7 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
 
 - Theo [quy trình nhóm sản xuất và các mốc duyệt](docs/quy-trinh-san-xuat-quant-edu.md). Dùng [sprite mascot pixel art của chủ kênh](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) cho cảnh người dẫn.
 - Đọc [quy trình và luật nội dung](docs/luat-noi-dung.md) cùng [quy định nội dung và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md) trước khi viết kịch bản.
-- Dùng preset mặc định **Hải Đăng** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
+- Dùng preset mặc định **Xuân Vĩnh** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
 - Khi chọn tông kem cho video, dùng nền kem xuyên suốt các cảnh đồ họa, biểu đồ và thẻ cuối. Cắt B-roll, ảnh thật và ảnh minh họa tràn khung dọc 9:16 khi chủ thể đọc rõ. Mở hoạt họa tự vẽ ra toàn bố cục, giữ chữ trong vùng an toàn. Ghi nguồn từng clip Pexels trong kịch bản tập.
 - Chọn biểu đồ 2D, mô hình 3D hoặc code theo nội dung từng tập. Dùng 2D khi cần đọc số hoặc so sánh, dùng 3D khi trục thứ ba giúp hiểu mô hình, hiện code khi người xem cần thấy cách tính. Tập thiên về trực giác có thể kể bằng hoạt họa, hình ảnh và B-roll.
 - Dành thêm thời gian ở các đoạn có phép tính hoặc nhiều bước. Canh phụ đề theo lời đọc, giữ giọng rõ và nổi trên nhạc nền. Kiểm tra độ dễ đọc, cảnh chuyển động, số liệu và âm thanh trên bản xuất trước khi bàn giao.

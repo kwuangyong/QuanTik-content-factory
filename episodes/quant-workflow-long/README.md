@@ -12,11 +12,11 @@
 
 ## Đề xuất hình và âm
 
-Bàn trực pixel. Màn trái là bằng chứng, màn phải là sổ lệnh, thẻ giấy là một lần quan sát. Thẻ giấy không mô tả độ trễ và thứ tự ưu tiên trên sàn. Vẽ mới bằng code thẻ, lịch, biểu đồ và phiếu giả lập trên nền #080d0b. Dùng [mascot](../../.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) phóng nearest-neighbor và chừa dải phụ đề. Hải Đăng dự kiến đọc, âm thanh tự tạo. Quiz mở phim là “Cả hai đều tính đúng. Bạn tin bản nào?”, trả lời ở cảnh Chưa biết. Câu mở dự phòng là “Đã nhận lệnh thì vì sao số đang giữ vẫn đứng yên?”
+Bàn trực pixel. Màn trái là bằng chứng, màn phải là sổ lệnh, thẻ giấy là một lần quan sát. Thẻ giấy không mô tả độ trễ và thứ tự ưu tiên trên sàn. Vẽ mới bằng code thẻ, lịch, biểu đồ và phiếu giả lập trên nền #080d0b. Dùng [mascot](../../.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) phóng nearest-neighbor và chừa dải phụ đề. Xuân Vĩnh đọc lời người kể, âm thanh tự tạo. Quiz mở phim là “Cả hai đều tính đúng. Bạn tin bản nào?”, trả lời ở cảnh Chưa biết. Câu mở dự phòng là “Đã nhận lệnh thì vì sao số đang giữ vẫn đứng yên?”
 
 ## Bản phim hậu trường · Trang bị giấu
 
-Chủ kênh kể ở ngôi tôi cùng [Alisa](../../assets/characters/alisa/README.md). Lời thoại và sự kiện được hư cấu. Dùng khung pixel 01, 03, 04, 08, 11 theo storyboard, neo giữa cạnh dưới. Chỉ dẫn giọng Hải Đăng áp dụng cho người kể, thu riêng lời Alisa. Câu chuyện khai thác áp lực báo cáo, thiên lệch nhìn trước và trách nhiệm khi đối soát. Điều kiện chỉ số tăng trong chính phiên đo lợi suất là lỗi cố ý để minh họa. Giữ cả các dòng bị loại trên hình. Kết quả lọc chỉ mô tả quá khứ. Không có dữ liệu ngoài mẫu trong phim. Đối chiếu thêm [Bailey và cộng sự, The Probability of Backtest Overfitting](https://doi.org/10.21314/JCF.2016.322) về chọn mô hình sau nhiều lần thử. Phân biệt lỗi chọn sau khi xem kết quả với dùng thông tin tương lai.
+Chủ kênh kể ở ngôi tôi cùng [Alisa](../../assets/characters/alisa/README.md). Lời thoại và sự kiện được hư cấu. Dùng khung pixel 01, 03, 04, 08, 11 theo storyboard, neo giữa cạnh dưới. Giọng Xuân Vĩnh áp dụng cho người kể, thu riêng lời Alisa. Câu chuyện khai thác áp lực báo cáo, thiên lệch nhìn trước và trách nhiệm khi đối soát. Điều kiện chỉ số tăng trong chính phiên đo lợi suất là lỗi cố ý để minh họa. Giữ cả các dòng bị loại trên hình. Kết quả lọc chỉ mô tả quá khứ. Không có dữ liệu ngoài mẫu trong phim. Đối chiếu thêm [Bailey và cộng sự, The Probability of Backtest Overfitting](https://doi.org/10.21314/JCF.2016.322) về chọn mô hình sau nhiều lần thử. Phân biệt lỗi chọn sau khi xem kết quả với dùng thông tin tương lai.
 
 ## Sau vòng đọc duyệt
 

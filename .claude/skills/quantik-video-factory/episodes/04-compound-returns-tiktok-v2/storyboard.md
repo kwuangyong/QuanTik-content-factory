@@ -15,7 +15,7 @@ Bản TikTok giải thích vì sao hai lượt tăng và giảm cùng tỷ lệ 
 
 - Tham khảo cách dùng hoạt họa để dẫn đến trực giác và lời giải. Tập này dùng phép ghép hình và bố cục riêng của QuanTik. [Median](https://www.median-lab.com/join-us) · [3Blue1Brown](https://www.3blue1brown.com/about/)
 - Mascot của chủ kênh xuất hiện khi đặt câu hỏi và chỉ vào hình. [Sprite gốc từ tập 02](../02-testable-hypothesis/host-pixel-sprites.png)
-- Dùng đúng preset Hải Đăng của VieNeu-TTS v3 Turbo như bản trước. Thu từng cụm ngắn và chừa khoảng nghỉ ở quiz, lúc đặt miếng xoay và trước quy luật chung. Căn hình, lời và phụ đề theo tiếng đọc thực tế. [Model card và quyền sử dụng preset](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo)
+- Bản đã dựng dùng giọng nam mặc định trước đây của VieNeu-TTS v3 Turbo. Khi dựng lại dùng Xuân Vĩnh. Thu từng cụm ngắn và chừa khoảng nghỉ ở quiz, lúc đặt miếng xoay và trước quy luật chung. Căn hình, lời và phụ đề theo tiếng đọc thực tế. [Model card và quyền sử dụng preset](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo)
 
 ## Bản đã duyệt
 
