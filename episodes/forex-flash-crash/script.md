@@ -49,7 +49,7 @@ Nhưng khoan. Nếu thế thì mấy ông giao dịch cao tần kiếm tiền ki
 
 Cái bẫy nằm ở câu hỏi ban đầu. Tôi hỏi bạn giá sắp đi đâu. Một nhà tạo lập thị trường có thể bắt đầu bằng câu hỏi khác hẳn.
 
-Nếu có người muốn bán ngay bây giờ và một người khác muốn mua sau đó, tôi cần được trả bao nhiêu để đứng giữa và chịu rủi ro trong lúc chờ?
+Nếu có người muốn bán luôn bây giờ và một người khác muốn mua sau đó, tôi cần được trả bao nhiêu để đứng giữa và chịu rủi ro trong lúc chờ?
 
 ## 03:50 | Quầy đổi tiền
 > Kiến mở quầy, hai khách đứng hai phía. Nhãn cố định “Quầy mua EUR / Quầy bán EUR”. Từng lượt khớp làm đổi tiền mặt và tồn kho. Hiện {bid} và {ask} với dấu thập phân quốc tế.
@@ -85,7 +85,7 @@ Tôi nhìn điện thoại. Tôi nhìn bảng. Tôi hỏi rất lịch sự, anh
 
 Bạn gật đầu.
 
-Tôi bán ngay.
+Tôi bán luôn.
 
 Giờ bạn có trong tay {size} triệu euro, mua cao hơn giá tham chiếu mới đúng {move} pip. Nếu định giá lại kho theo mức đó, bạn vừa âm {loss} đô.
 

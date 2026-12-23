@@ -18,11 +18,29 @@ JSON này dành cho bản dựng dài tùy chỉnh. Viết trình dựng riêng 
 
 ## Đạo diễn
 
-- Đọc AGENTS.md và chuẩn video của repo. Tập ngoại truyện, không đánh dấu hoàn thành tập trong lộ trình. YouTube 1920×1080, 30 fps, khoảng 12–15 phút. start_hint_s chỉ để dựng nháp. Căn lại chapter, cắt hình và SRT theo audio Hải Đăng thực tế. Nếu vượt thời lượng, ưu tiên giữ nhịp giải toán. Không ép tốc độ giọng.
+- Đọc AGENTS.md và chuẩn video của repo. Tập ngoại truyện, không đánh dấu hoàn thành tập trong lộ trình. YouTube 1920×1080, 30 fps, khoảng 12–15 phút. start_hint_s chỉ để dựng nháp. Căn lại chapter, cắt hình và SRT theo audio Xuân Vĩnh thực tế. Nếu vượt thời lượng, ưu tiên giữ nhịp giải toán. Không ép tốc độ giọng.
 - Dùng sprite host gốc ở tập 02 khi giải thích, rời khung ở phần lịch sử. Vẽ riêng kiến sáu chân, quạt, hũ đường, quầy đổi tiền, két và bóng quả bom bằng pixel art. Chuyển động chân theo bước, đổi góc quầy khi đổi vai khách và chủ. Giữ cùng một con kiến xuyên suốt. B-roll tự dựng cận cảnh chuột, dây mạng, đồng hồ London. Ghi giấy phép nếu thay bằng tư liệu ngoài.
 - Nền #080d0b, nhấn #ff914d, chữ Be Vietnam Pro, số IBM Plex Mono. Giữ chữ cách mép 6%, chừa dải phụ đề dưới. Tối đa hai dòng phụ đề. Đọc HFT là “hát ép ti”, phụ đề ghi HFT. Đọc dấu phẩy thập phân tiếng Việt. Dùng tiếng gõ phím, két đóng và khoảng lặng lúc hai chủ quầy gặp nhau. Hạ nhạc dưới thoại. Thumbnail chỉ có kiến, bóng bom và “BẠN ĐANG ĐẤU VỚI AI?”.
 - Cảnh mô hình ghi “Dữ liệu mô phỏng”. Dùng seed 42 cho gió và đường ngẫu nhiên. SNR đo drift vô điều kiện so với độ lệch chuẩn trong mô hình hệ số cố định, quy ước 252 ngày × 24 giờ. Không diễn giải thành tỷ lệ dự báo đúng. Giá trị kho là thay đổi định giá trước phòng hộ. Tình huống rút báo giá là minh họa, không gán cho tổ chức thật.
 - Mốc duyệt gồm storyboard, bản có tiếng, bản cuối theo docs/quy-trinh-san-xuat-quant-edu.md. Kiểm tra phép tính và đọc dấu âm, so khớp từng mức giá, vùng an toàn, phụ đề và âm lượng. Xuất preview.mp4, subtitles.srt, thumbnail.jpg, chapters.txt, captions.md và qa_report.md vào thư mục out. Ghi lệnh dựng lại và các điểm còn chờ duyệt.
+
+## Lệnh dựng
+
+Bản này dùng giọng Xuân Vĩnh theo yêu cầu mới nhất của chủ kênh. Cách làm và phần phản biện nằm trong [kế hoạch dựng](ke-hoach.md). Bộ ảnh có thể thay bằng tranh của Codex theo [lệnh giao ảnh](codex-bo-anh.md).
+
+```bash
+pip install -r .claude/skills/quantik-video-factory/requirements.txt 'tokenizers<1' faster-whisper scipy
+cd episodes/forex-flash-crash
+python3 voice.py synth 0 1        # giọng từng câu, bỏ qua câu đã có
+python3 voice.py timeline         # timeline, SRT, chapters theo audio thật
+python3 voice.py check            # máy nghe lại, đọc lại câu sai, sau đó chạy timeline lần nữa
+python3 sound.py                  # nhạc, hiệu ứng, bản trộn
+python3 qa_frames.py              # vùng an toàn, chữ chồng nhau
+for k in 0 1 2 3; do python3 film.py render $k 4 & done; wait
+python3 film.py join && python3 thumbnail.py && python3 qa_report.py
+```
+
+Sửa cảnh thì xóa phần tương ứng trong `work/parts/` rồi render lại. Mỗi phần dài 10 giây. Xem nhanh một khung bằng `python3 film.py still 6.4.3+2`, tức 2 giây sau khi câu 6.4.3 bắt đầu.
 
 ## Nguồn và giới hạn
 
