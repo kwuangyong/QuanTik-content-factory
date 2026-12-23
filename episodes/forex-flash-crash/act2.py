@@ -27,8 +27,8 @@ def e00(t, o):
 @shot("4.1.0", cut=None)
 def e01(t, o):
     im = own(t, "smug" if since(t, "4.2.0") < 0 else "calm", face=-1, look=(-1, .2 if 0 < since(t, "4.2.0") < .5 else -.2)); ref(im, o, NEW); prices(im, o, hb=since(t, "4.1.1") > 0, cb=RED if since(t, "4.1.1") > 0 else MINT)
-    pose = "point" if since(t, "4.1.1") > 0 else "idle"; host.draw(im, 150, G+1, t, energy(t), pose)
-    if since(t, "4.1.1") < 0: phone(im, 166, 236); [ImageDraw.Draw(im).line((166, 226, 130, 100), fill="#24463b")]
+    pose = "point" if since(t, "4.1.1") > 0 else "phone"; host.draw(im, 150, G+1, t, energy(t), pose)
+    if since(t, "4.1.1") < 0: phone(im, 166, 236) if not kit.has("host_extra") else None; [ImageDraw.Draw(im).line((166, 226, 130, 100), fill="#24463b")]
     if since(t, "4.1.1") > 0 and since(t, "4.1.2") < 0: arrow(im, 184, 206, 416, 80, GOLD)
     if since(t, "4.1.2") > 0 and since(t, "4.2.0") < 0: panel(im, 40, 122, 194, 54, WHITE, INK, 1.); o.t(137, 139, "Anh còn mua euro", 40, "#17120c", stroke=0); o.t(137, 160, "giá này không ạ?", 40, "#17120c", stroke=0)
     if since(t, "4.2.0") > 0: panel(im, 262, 132, 116, 32, WHITE, INK, 1.); o.t(320, 148, "Ừ.", 52, "#17120c", stroke=0)
@@ -137,10 +137,6 @@ def shops(im, t, shut=(0, 0, 0), moods=("calm",)*3, lit=(1, 1, 1), show=(1, 1, 1
     for j, (x, r, who) in enumerate(((22, VIOLET, VIOLET), (246, ANT, "ant"), (470, BLUE, BLUE))):
         booth(im, x, G-14, "GBP", r, 148, lit[j], shut[j])
         if show[j] and shut[j] < .6: keeper(im, x, G-14, 148, t, who, moods[j], 1.45, (-1 if j else 1, 0), -1 if j == 2 else 1)
-
-
-def crate(im, x, y, n, s=1.):
-    d = ImageDraw.Draw(im); w, h = 40*s, 26*s; d.rectangle((x, y-h, x+w, y), fill=WOOD[3], outline=INK); d.line((x+1, y-h+1, x+w-1, y-h+1), fill=WOOD[5]); [d.line((x+1, y-h*q, x+w-1, y-h*q), fill=WOOD[2]) for q in (.33, .66)]
 
 
 @shot("5.0.0")
@@ -436,7 +432,7 @@ def h09(t, o):
 
 @shot("7.10.0")
 def h10(t, o):
-    im = plate("london", 0, 0, .6); thames(im, t); fog(im, t, 1.3); host.draw(im, 96, G, t, energy(t), "point"); xs = (250, 340, 430, 520)
+    im = plate("london", 0, 0, .6); thames(im, t); fog(im, t, 1.3); host.draw(im, 96, G, t, energy(t), "shrug" if since(t, "7.10.1") > 0 else "point"); xs = (250, 340, 430, 520)
     if since(t, "7.10.1") < 0: o.t(350, 110, "Một cơ chế có thể khuếch đại", 56, ORANGE, op=u(t, "7.10.0", .4, .3)); o.t(350, 150, "không phải lời buộc tội", 50, WHITE, op=u(t, "7.10.0", .4, 1.4))
     [put(im, silhouette("#1a2836"), x, G) for x in xs]; [o.t(x, 262-20, "?", 60, SUB) for x in xs]
     if since(t, "7.10.1") > 0:
@@ -542,8 +538,8 @@ def i06(t, o):
 def i07(t, o):
     im = plate("london", 0, 0, .5); thames(im, t); q = since(t, "8.8.0"); D = E("8.8.0")-S("8.8.0")
     for j, (x, n, c, i) in enumerate(((190, "Tắt rất nhanh", RED, "8.8.0"), (450, "Còn đủ lâu", MINT, "8.8.1"))):
-        k = u(t, i, .3); a = max(0, math.exp(-max(0, since(t, i)-.8)*1.9)) if j == 0 else .8+.12*math.sin(t*5); d = ImageDraw.Draw(im); d.rectangle((x-17, 120, x+17, 176), fill="#17130f", outline=BRASS[3], width=2); d.polygon([(x-20, 120), (x+20, 120), (x+8, 106), (x-8, 106)], fill=BRASS[2], outline=INK); d.rectangle((x-20, 176, x+20, 182), fill=BRASS[2], outline=INK)
-        if k > 0 and a > .05: glow(im, x, 150, 90*a+6, "#ffb45c", .8*a*k, 8); d = ImageDraw.Draw(im); d.ellipse((x-7*a, 160-22*a, x+7*a, 164), fill="#ffd98a"); d.ellipse((x-3*a, 160-10*a, x+3*a, 163), fill="#fffbe6")
+        k = u(t, i, .3); a = max(0, math.exp(-max(0, since(t, i)-.8)*1.9)) if j == 0 else .8+.12*math.sin(t*5); d = ImageDraw.Draw(im); put(im, cell("lantern", int(k > 0 and a > .05)), x, 186)
+        if k > 0 and a > .05: glow(im, x, 150, 90*a+6, "#ffb45c", .8*a*k, 8)
         o.t(x, 80, n, 52, c, op=k)
     put_ant(im, 320, 236, 0, 1.4, 1 if since(t, "8.8.1") > 0 else -1, "sad" if since(t, "8.8.1") < 0 else "calm", t, shadow=False)
     if since(t, "8.8.2") > 0: panel(im, 200, 244, 240, 40, PANEL, ORANGE); o.t(320, 264, "Phải đo mới biết", 58, ORANGE)
@@ -553,13 +549,14 @@ def i07(t, o):
 
 @shot("8.9.0")
 def i08(t, o):
-    im = bomb_world(t, 6, 0); dust(im, t, "#ffb27a", 40); put_ant(im, 218, G, 0, 1.5, 1, "angry" if since(t, "8.9.1") < 0 else "calm", t, 2 if since(t, "8.9.1") < 0 else 0, (.7, -.9)); o.t(170, 110, "Một chi tiết bị giấu", 54, WHITE, op=u(t, "8.9.1", .4, .6)); return im
+    im = bomb_world(t, 6, 0); dust(im, t, "#ffb27a", 40); host.draw(im, 96, G, t, energy(t), "point"); put_ant(im, 218, G, 0, 1.5, 1, "angry" if since(t, "8.9.1") < 0 else "calm", t, 2 if since(t, "8.9.1") < 0 else 0, (.7, -.9)); o.t(170, 110, "Một chi tiết bị giấu", 54, WHITE, op=u(t, "8.9.1", .4, .6)); return im
 
 
 @shot("8.10.0", cut=None)
 def i09(t, o):
     im = bomb_world(t, 6, 0); dust(im, t, "#ffe0a8", 40); jx = 596; k = u(t, "8.10.0", .8, .4); glow(im, jx, G-26, 90*k+1, "#fff0c8", .55*k, 9); put(im, jar(1.05), jx, G+2) if k > .02 else None
     go = S("8.10.0")+1.6; end = E("8.11.0")+2.2; x = 218 if t < go else key(t, (go, 218), (end, 536)); f = clamp((x-300)/60)*clamp((520-x)/40); arrive = t >= end
+    host.draw(im, 96, G, t, energy(t), "cheer" if arrive else "idle")
     put_ant(im, x, G+4*f, x, 1.5, 1, "calm" if not arrive else "smug", t, 2 if arrive else 0, (1, -.2 if f == 0 else -.9 if t < S("8.11.0") else 0))
     o.t(210, 96, "Đến để lấy đường", 66, ORANGE, op=u(t, "8.10.0", .4, .9)*(since(t, "8.11.0") < 0)); o.t(190, 88, "Không cần", 72, WHITE, op=u(t, "8.11.0", .4, .4)); o.t(190, 124, "thắng quả bom", 72, ORANGE, op=u(t, "8.11.0", .4, .8)); return im
 
@@ -580,9 +577,9 @@ def i11(t, o):
 
 
 def end_card(t, o):
-    im = bomb_world(t, -40, 0, .72); dust(im, t, "#ffe0a8", 40); put(im, jar(1.0), 560, G); put_ant(im, 494, G, 0, 1.4, 1, "smug", t, 2); host.draw(im, 88, G, t, 0, "point"); q = t-TL["end"]
+    im = bomb_world(t, -40, 0, .72); dust(im, t, "#ffe0a8", 40); put(im, jar(1.0), 560, G); put_ant(im, 494, G, 0, 1.4, 1, "smug", t, 2); host.draw(im, 88, G, t, 0, "cheer"); q = t-TL["end"]
     o.t(320, 58, "Theo dõi QuanTik", 84, ORANGE, op=ease(q/.4)); o.t(320, 92, "để học một kiến thức quant mỗi ngày", 50, WHITE, op=ease((q-.3)/.4)); panel(im, 134, 116, 372, 84, PANEL, EDGE)
     from core import disclaimer
     import textwrap
     for j, s in enumerate(textwrap.wrap(disclaimer(), 66)): o.t(320, 132+j*20, s, 32, WHITE, op=ease((q-.6)/.4), stroke=0, w=354)
-    o.t(320, 240, "Giọng đọc tổng hợp. Hình và âm thanh dựng bằng code.", 30, SUB); return im
+    o.t(320, 240, "Giọng đọc tổng hợp. Nhạc và hiệu ứng tự dựng.", 30, SUB); return im

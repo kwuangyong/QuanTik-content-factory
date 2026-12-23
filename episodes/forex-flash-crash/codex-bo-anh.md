@@ -1,33 +1,84 @@
-# Lệnh giao Codex · Bộ ảnh hi-bit pixel art
+# Lệnh giao Codex · Toàn bộ hình của phim
 
-Dán nguyên khối dưới vào Codex. Ảnh trả về đặt trong `episodes/forex-flash-crash/art/`, đúng tên tệp. Trình dựng tự dùng ảnh ở đó thay cho bản vẽ bằng code, không cần sửa code.
+Codex vẽ mọi hình. Claude chỉ ghép và render. Dán khối dưới vào Codex, mở đúng nhánh có thư mục này.
 
 ```text
-Đọc AGENTS.md, episodes/forex-flash-crash/README.md và ke-hoach.md.
-Vẽ lại bộ phông nền của phim theo phong cách hi-bit pixel art điện ảnh. Mở các PNG cùng tên trong
-social-output/forex-flash-crash/plates/ làm bản phác bố cục (chạy python3 episodes/forex-flash-crash/film.py plates để sinh).
-
-Quy cách
-- PNG RGB, đúng 640×360 px, mỗi điểm ảnh là một pixel thật. Không phóng to sẵn, không khử răng cưa, không làm mờ.
-- Bảng màu nền #080d0b, bề mặt #0d1913, viền #294337, nhấn #ff914d, xanh #67d6a5, đỏ #f08088, vàng #e3c16c, chữ #edf4ef.
-  Được thêm màu chuyển cho trời, đá, gỗ. Dither kiểu Bayer thay cho gradient mịn. Nguồn sáng rõ, viền sáng ở mép vật.
-- Giữ nguyên vị trí và kích thước vật có tương tác trong bản phác. Nhân vật, đồng hồ kim, mưa, đèn nháy và chữ số được code vẽ đè lên.
-- 60 hàng pixel cuối là chỗ của phụ đề. Để tối và ít chi tiết.
-- Không vẽ chữ, logo công ty thật, người thật hay biểu đồ giá.
-
-Danh sách tệp
-bomb_sky     trời hoàng hôn cháy sau quả bom, cỏ và sỏi phóng đại ở tiền cảnh
-desk         mặt bàn gỗ ban đêm nhìn sát, ánh màn hình hắt từ bên phải
-server       dãy tủ máy chủ, lối đi giữa, sàn phản chiếu
-paper        tờ giấy ô ly trên bàn, ánh đèn vàng, nhìn ngang
-airport      sảnh sân bay lúc chạng vạng, kính lớn, đường băng phía xa
-street       phố ba quầy đổi tiền lúc đêm mưa, mặt đường ướt
-london       London sau nửa đêm, tháp đồng hồ bên phải, cầu và sông Thames
-bedroom      phòng ngủ tối, cửa sổ nhìn ra thành phố
-room         phòng làm việc tối, một màn hình lớn ở giữa để trống
-
-Đầu ra
-- 9 PNG trong episodes/forex-flash-crash/art/.
-- Tệp nguon.csv ghi tên tệp, công cụ tạo, ngày, quyền sử dụng.
-- Chạy python3 episodes/forex-flash-crash/film.py still 0.1.0 để xem ảnh trong cảnh thật trước khi bàn giao.
+Đọc AGENTS.md, rồi episodes/forex-flash-crash/README.md, ke-hoach.md, script.md và codex-bo-anh.md.
+Vẽ trọn bộ 38 PNG hi-bit pixel art trong codex-bo-anh.md, lưu vào episodes/forex-flash-crash/art/ đúng tên và đúng kích thước.
+Chạy "python3 film.py phac" trong episodes/forex-flash-crash để có bản phác bố cục ở social-output/forex-flash-crash/phac/.
+Bản phác chỉ để biết vị trí, tỷ lệ và thứ tự khung. Vẽ lại hoàn toàn, đẹp và nhiều chi tiết hơn, không chép bản phác.
+Mascot là người dẫn của kênh. Lấy đúng nhân vật trong
+.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png và chỉ thêm tư thế.
+Vẽ xong chạy "python3 film.py kiem-anh" tới khi đạt đủ, rồi "python3 film.py still 0.0.0+2 3.3.0+2 5.6.0+1 8.11.0+4.6"
+để xem ảnh trong cảnh thật. Không sửa các tệp .py. Commit thư mục art/ lên cùng nhánh, không mở pull request.
 ```
+
+## Mascot
+
+- Giữ nguyên tóc đen rẽ ngôi, kính tròn gọng nâu, áo khoác be, áo trắng trong, quần xám đậm, giày trắng. Cùng tỷ lệ đầu và thân với sprite gốc.
+- Người cao 96 px trong ô 80×112, chân chạm đáy ô, thân ở giữa ô, quay mặt sang phải.
+- Tư thế đứng, chỉ tay và bước đi dùng thẳng sprite gốc, không vẽ lại.
+- Sáu tư thế mới trong `host_extra.png`, theo thứ tự hàng: giật mình trước quả bom, chống cằm nghĩ, cúi nhìn điện thoại, kéo cần gạt, nhún vai, giơ tay ăn mừng.
+
+## Quy cách chung
+
+- Mỗi điểm ảnh là một pixel thật ở đúng cỡ ghi trong bảng. Không phóng sẵn, không khử răng cưa, không làm mờ.
+- Sprite nền trong suốt, alpha chỉ 0 hoặc 255. Nhân vật và vật đứng chạm đáy ô, giữa ô, quay mặt sang phải. Trình dựng tự lật và tự vẽ bóng đổ.
+- Viền tối gần đen, sáng từ trên trái, 5 đến 6 nấc màu mỗi chất liệu, dither kiểu Bayer ở vùng chuyển.
+- Bảng màu: nền #080d0b, bề mặt #0d1913, viền #294337, cam #ff914d, xanh #67d6a5, đỏ #f08088, vàng #e3c16c, chữ #edf4ef. Được thêm màu chuyển cho trời, đá, gỗ.
+- Kiến là một con duy nhất xuyên suốt: thân cam, khăn xanh #67d6a5, mắt to. Ba cỡ S, M, L phải nhận ra là cùng một con.
+- Không vẽ chữ, số, biểu đồ, logo công ty hay người thật. Riêng đồng bảng có dấu £.
+
+## Phông nền, 640×360, RGB kín khung
+
+60 hàng pixel cuối là chỗ phụ đề, để tối và ít chi tiết. Mặt đất nhân vật đứng ở y = 296. Giữ đúng vị trí các vật ghi trong ngoặc.
+
+| Tệp | Cảnh |
+| --- | --- |
+| `bomb_sky.png` | Hoàng hôn cháy nhìn từ mặt đất, cỏ và sỏi phóng đại, chừa trống giữa trời cho quả bom |
+| `desk.png` | Mặt bàn gỗ ban đêm nhìn sát (mép bàn y = 210), ánh màn hình hắt từ bên phải |
+| `server.png` | Lối đi giữa hai dãy tủ máy chủ (điểm tụ ở 320, 152), sàn phản chiếu |
+| `paper.png` | Tờ giấy ô ly trên bàn (hình thang 40–600 ở y = 214, 4–636 ở y = 306), đèn vàng |
+| `airport.png` | Sảnh sân bay chạng vạng, kính lớn, đường băng xa (sàn từ y = 262) |
+| `street.png` | Phố đêm mưa, tường gạch, hai cột đèn (x = 213 và 427, vỉa hè y = 268). Không vẽ quầy |
+| `london.png` | London sau nửa đêm, mặt đồng hồ tròn không kim (tâm 486, 107, bán kính 21), cầu và sông Thames từ y = 242 |
+| `bedroom.png` | Phòng ngủ tối, giường bên trái (mặt nệm y = 238, x 52–290), cửa sổ thành phố (x 324–584, y 34–196) |
+| `room.png` | Phòng làm việc tối, màn hình lớn để trống (x 116–616, y 18–284), mặt bàn từ y = 290 |
+
+## Nhân vật và đạo cụ
+
+| Tệp | Cỡ tệp | Lưới | Nội dung |
+| --- | --- | --- | --- |
+| `ant_S.png` | 504×336 | 8×7 ô, mỗi ô 63×48 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
+| `ant_M.png` | 920×616 | 8×7 ô, mỗi ô 115×88 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
+| `ant_L.png` | 2040×1358 | 8×7 ô, mỗi ô 255×194 | Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt |
+| `bug_blue_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
+| `bug_violet_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
+| `bug_crimson_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
+| `bug_green_M.png` | 469×264 | 7×3 ô, mỗi ô 67×88 | Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền |
+| `bug_blue_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ |
+| `bug_violet_L.png` | 1253×472 | 7×2 ô, mỗi ô 179×236 | Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ |
+| `host_extra.png` | 160×672 | 2×6 ô, mỗi ô 80×112 | MASCOT của chủ kênh, tư thế mới dựa đúng sprite gốc. Cột: miệng khép, miệng mở. Hàng: surprise, think, phone, lever, shrug, cheer |
+| `bomb.png` | 190×330 | 1×1 ô, mỗi ô 190×330 | Bom nguyên tử chúc mũi xuống, cánh đuôi ở trên, đai sọc vàng đen, ký hiệu phóng xạ |
+| `jar.png` | 52×65 | 1×1 ô, mỗi ô 52×65 | Hũ đường nắp cam |
+| `safe.png` | 72×68 | 1×1 ô, mỗi ô 72×68 | Két sắt đóng, núm đồng |
+| `safe_open_L.png` | 132×124 | 1×1 ô, mỗi ô 132×124 | Két sắt lớn mở, tiền xếp bên trong |
+| `sack.png` | 30×36 | 1×1 ô, mỗi ô 30×36 | Bao tiền |
+| `crate.png` | 40×26 | 1×1 ô, mỗi ô 40×26 | Thùng gỗ, để trống mặt trước cho nhãn số |
+| `shutter.png` | 148×66 | 1×1 ô, mỗi ô 148×66 | Cửa cuốn, trình dựng kéo xuống dần |
+| `mouse_L.png` | 232×100 | 1×1 ô, mỗi ô 232×100 | Chuột máy tính cận cảnh, nhìn ngang, con lăn cam |
+| `mouse_S.png` | 58×26 | 1×1 ô, mỗi ô 58×26 | Chuột máy tính cỡ quả tạ |
+| `plane.png` | 94×40 | 1×1 ô, mỗi ô 94×40 | Máy bay chở khách nhìn ngang, mũi hướng phải |
+| `booth_orange.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
+| `booth_violet.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
+| `booth_blue.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
+| `booth_green.png` | 176×146 | 1×1 ô, mỗi ô 176×146 | Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy |
+| `ant_tiny.png` | 30×9 | 2×1 ô, mỗi ô 15×9 | Kiến tí hon cho cảnh cả đàn, 2 khung bước, không viền đen |
+| `coin.png` | 112×28 | 4×1 ô, mỗi ô 28×28 | Đồng xu xoay 4 khung |
+| `pound.png` | 288×48 | 6×1 ô, mỗi ô 48×48 | Đồng xu bảng Anh xoay 6 khung, dấu £ |
+| `fan.png` | 256×86 | 4×1 ô, mỗi ô 64×86 | Quạt bàn hỏng, cánh quay 4 khung, dán băng keo |
+| `lantern.png` | 92×82 | 2×1 ô, mỗi ô 46×82 | Đèn lồng, khung 1 tắt, khung 2 sáng |
+
+## Kèm theo
+
+`art/nguon.csv` ghi tên tệp, công cụ tạo, ngày và quyền sử dụng.

@@ -43,6 +43,8 @@ ok("Chữ trong vùng an toàn 6%, không đè phụ đề, không chồng nhau"
 bed = voice.read(OUT/"work/bed.wav"); rms = lambda i, j: 20*np.log10(np.sqrt((bed[int(i*48000):int(j*48000)]**2).mean())+1e-9); m = [rms(L["2.5.0"]["start"], L["2.6.1"]["end"]), rms(L["6.1.0"]["start"], L["6.1.2"]["end"]), rms(L["7.0.1"]["start"], L["7.0.2"]["end"])]
 ok("Tắt nhạc ở cảnh toán, sổ lệnh và đêm GBP", m[0] < -55 and m[1] < -45 and rms(L["1.0.0"]["start"], L["1.1.2"]["end"]) > -48, f"nền {m[0]:.0f}, {m[1]:.0f} dB; đêm GBP chỉ còn tiếng gió {m[2]:.0f} dB")
 sp = SKILL/"episodes/02-testable-hypothesis/host-pixel-sprites.png"; g = subprocess.run(["git", "status", "--porcelain", str(sp)], cwd=ROOT, capture_output=True, text=True).stdout; ok("Mascot dùng nguyên sprite gốc tập 02", not g, hashlib.sha256(sp.read_bytes()).hexdigest()[:12])
+import pixel_kit as kit
+kit.ART = build.root/"art"; ok("Toàn bộ hình do Codex vẽ, không còn hình phác", not kit.missing(), f"{len(kit.KIT)-len(kit.missing())}/{len(kit.KIT)} ảnh"); csv = kit.ART/"nguon.csv"; ok("Có bảng nguồn và quyền của bộ ảnh", csv.exists())
 from PIL import Image
 im = Image.open(OUT/"thumbnail.jpg"); ok("Thumbnail 1280×720, dưới 2 MB", im.size == (1280, 720) and (OUT/"thumbnail.jpg").stat().st_size < 2e6, f"{(OUT/'thumbnail.jpg').stat().st_size/1e3:.0f} KB")
 hashes = "\n".join(f"- `{f}` {hashlib.sha256((OUT/f).read_bytes()).hexdigest()}" for f in ("preview.mp4", "subtitles.srt", "thumbnail.jpg"))
@@ -68,7 +70,7 @@ Giọng: VieNeu-TTS v3 Turbo, Xuân Vĩnh (nam miền Bắc), không đổi tố
 ## Còn chờ người duyệt
 
 - Nghe toàn bộ giọng. Máy chỉ chấm được độ khớp chữ, không chấm được ngữ điệu châm biếm.
-- Bộ ảnh hiện vẽ bằng code. Codex chưa vẽ vì môi trường này không có Codex. Lệnh giao nằm trong `episodes/forex-flash-crash/codex-bo-anh.md`.
+- Nhận diện mascot trong các tư thế mới do Codex vẽ.
 - Khai báo AI trong YouTube Studio nếu bản đăng thuộc diện áp dụng.
 
 ## Dựng lại

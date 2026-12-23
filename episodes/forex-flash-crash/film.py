@@ -21,8 +21,8 @@ def card(c, t, o):
     q = t-c["t"]; im = plate(NEXT[c["c"]], 0, 0, .68); k = ease(q/.35)*ease((c["card"]+.05-q)/.3); d = ImageDraw.Draw(im)
     if c["c"] == 1:
         act2.lanes(im, o, .33, min(1, q/.5), 60); z = ease((q-.5)/.3); panel(im, 60, 160, 520, 56, mix(PANEL, MINT, .2*z), MINT); o.t(320, 188, "Đáp án: B · Máy tự động", 72, MINT, op=z); o.t(320, 246, f"2  ·  {c['name']}", 54, WHITE, op=z); chip(im, o, "Minh họa, không theo tỷ lệ"); return im
-    d.line((320-170*k, 200, 320+170*k, 200), fill=ORANGE, width=2); x = 150+q*92; put_ant(im, x, 200, x, 1.0, 1, "calm", t, shadow=False)
-    o.t(320, 118, f"{c['c']+1}", 84, ORANGE, mono=1, op=k); o.t(320, 226, c["name"], 76, WHITE, op=k, w=540); return im
+    d.line((320-170*k, 200, 320+170*k, 200), fill=ORANGE, width=2); x = 180+q*92; put_ant(im, x, 200, x, 1.0, 1, "calm", t, shadow=False); host.draw(im, x-66, 200, t, 0, dist=x)
+    o.t(320, 74, f"{c['c']+1}", 84, ORANGE, mono=1, op=k); o.t(320, 226, c["name"], 76, WHITE, op=k, w=540); return im
 
 
 def frame(t):
@@ -41,14 +41,26 @@ def encode(path, a, b):
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd == "plates":
-        (OUT/"plates").mkdir(exist_ok=True); [PLATES[n]().convert("RGB").save(OUT/"plates"/f"{n}.png") for n in PLATES]
+    if cmd == "phac":                                        # bản phác bố cục cho Codex, đúng tên và kích thước
+        (OUT/"phac").mkdir(parents=True, exist_ok=True); [kit.KIT[n][4]().save(OUT/"phac"/f"{n}.png") for n in kit.KIT]
+    if cmd == "kiem-anh":                                     # kiểm bộ ảnh Codex trả về
+        bad = 0
+        for n in kit.KIT:
+            if not kit.has(n): print("thiếu", n); bad += 1; continue
+            try: a = np.asarray(kit.sheet(n))[..., 3]
+            except AssertionError as e: print("sai cỡ", e); bad += 1; continue
+            c, r, w, h, *_ = kit.KIT[n]; soft = ((a > 0) & (a < 255)).mean()
+            if soft > .002: print("viền mờ", n, f"{soft:.1%} điểm bán trong suốt"); bad += 1
+            empty = [(i, j) for j in range(r) for i in range(c) if not a[j*h:j*h+h, i*w:i*w+w].any()]
+            if empty: print("ô trống", n, empty); bad += 1
+        print(len(kit.KIT)-bad, "/", len(kit.KIT), "đạt"); sys.exit(bool(bad))
     if cmd == "still":
-        (OUT/"work/still").mkdir(exist_ok=True)
+        (OUT/"work/still").mkdir(parents=True, exist_ok=True)
         for x in sys.argv[2:]:
             i, _, d = x.partition("+"); t = (S(i) if i in LINE else float(i))+float(d or 0); im, _, _ = frame(t); im.save(OUT/"work/still"/f"{x}.png")
     if cmd == "render":
-        k, n = int(sys.argv[2]), int(sys.argv[3]); N = round(TL["total"]*FPS); (OUT/"work/parts").mkdir(exist_ok=True); C = 300; todo = range(k, -(-N//C), n)
+        if kit.missing() and "--phac" not in sys.argv: sys.exit("Chưa render bản chính. Thiếu ảnh Codex: "+", ".join(kit.missing())+"\nMuốn xem bản nháp bằng hình phác thì thêm --phac")
+        k, n = int(sys.argv[2]), int(sys.argv[3]); N = round(TL["total"]*FPS); (OUT/"work/parts").mkdir(parents=True, exist_ok=True); C = 300; todo = range(k, -(-N//C), n)
         for j in todo:
             q = OUT/f"work/parts/{j:03}.mp4"
             if not q.exists(): encode(q.with_suffix(".tmp.mp4"), j*C, min(N, j*C+C)); q.with_suffix(".tmp.mp4").replace(q)

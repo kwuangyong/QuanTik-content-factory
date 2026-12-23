@@ -38,7 +38,7 @@ Nhạc và hiệu ứng đều tổng hợp bằng code. Tắt nhạc ở chươ
 ## Thứ tự làm
 
 1. Giọng từng câu, chấm bằng ASR, lập timeline theo audio thật.
-2. Bộ phông nền và sprite, xuất PNG để thay bằng tranh vẽ tay.
-3. Dựng cảnh theo mốc câu, xem khung tĩnh, sửa, rồi render.
+2. Codex vẽ toàn bộ hình theo `codex-bo-anh.md`. Claude không vẽ, chỉ xuất bản phác bố cục và ghép.
+3. Đủ ảnh Codex thì render. Thiếu ảnh, lệnh render bản chính tự dừng.
 4. Trộn tiếng, kiểm tra độ lớn, phụ đề, vùng an toàn, số liệu.
 5. Đối chiếu báo cáo BIS gốc, xuất bản duyệt. Không tự đăng.

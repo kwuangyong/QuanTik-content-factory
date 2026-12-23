@@ -12,14 +12,26 @@ OUT = ROOT/"social-output/forex-flash-crash"
 sys.path[:0] = [str(HERE), str(SKILL/"pipeline")]
 import build
 from pixel_forex import *
+import pixel_kit as kit
+kit.ART, kit.HOST_REF = HERE/"art", SKILL/"episodes/02-testable-hypothesis/host-pixel-sprites.png"
+from pixel_kit import put_ant, bug, bomb, jar, safe, fan, coin, pound, crate, mouse, booth, cell, _sack as eur_sack
 
 FPS, V = 30, build.values
-TL = json.loads((OUT/"work/timeline.json").read_text()) if (OUT/"work/timeline.json").exists() else None
+_tl = OUT/"work/timeline.json"
+TL = json.loads((_tl if _tl.exists() else HERE/"timeline.json").read_text())
 LINE = {r["id"]: r for r in TL["lines"]} if TL else {}
 FONTS = {0: SKILL/"brand/assets/fonts/BeVietnamPro-Bold.ttf", 1: SKILL/"brand/assets/fonts/IBMPlexMono-Bold.ttf"}
 SAFE = (115, 65, 1805, 1015)
 SUB_TOP = 902
-host = Host(SKILL/"episodes/02-testable-hypothesis/host-pixel-sprites.png")
+class Mascot(Host):
+    """Sprite gốc của chủ kênh. Tư thế mới chỉ có khi Codex đã vẽ host_extra.png, chưa có thì dùng đứng hoặc chỉ tay."""
+    def draw(self, im, x, y, t, energy=0., pose="idle", face=1, dist=None, z=1, extra=None):
+        if dist is None and pose in kit.HOST_POSES:
+            if kit.has("host_extra"):
+                ImageDraw.Draw(im).ellipse((x-20, y-3, x+20, y+2), fill="#0a0d0b"); return put(im, cell("host_extra", int(energy > .2), kit.HOST_POSES.index(pose), face), x, y)
+            pose = "point" if pose in ("phone", "lever", "cheer") else "idle"
+        super().draw(im, x, y, t, energy, pose, face, dist, z)
+host = Mascot(kit.HOST_REF)
 SHOTS, SFX, MOOD = [], [], []
 
 
@@ -112,11 +124,7 @@ def chip(im, o, s="Dữ liệu mô phỏng", x=601, y=30, c=MINT, size=30):
 
 
 @lru_cache(16)
-def _plate(name):
-    p = HERE/"art"/f"{name}.png"
-    if p.exists():
-        im = Image.open(p).convert("RGBA"); assert im.size == (W, H), f"{p} phải đúng 640x360"; return im
-    return PLATES[name]()
+def _plate(name): return kit.sheet(name)
 def plate(name, dx=0, dy=0, dark=0.):
     a = _plate(name); im = a.copy(); dx, dy = round(dx), round(dy)
     if dx or dy: put(im, a, dx, dy, "n")

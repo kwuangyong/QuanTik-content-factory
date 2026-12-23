@@ -1,0 +1,147 @@
+"""Bộ ảnh của phim. Mỗi mục là một PNG do họa sĩ (Codex) vẽ, trình dựng chỉ cắt khung và ghép.
+
+KIT[tên] = (cột, hàng, rộng ô, cao ô, hàm phác, mô tả). Có ảnh trong thư mục art/ thì dùng ảnh đó, chưa có thì dùng bản phác.
+Neo: nhân vật và vật đứng trên đất đều chạm đáy ô, ở giữa theo chiều ngang.
+"""
+from functools import lru_cache
+from pathlib import Path
+import math
+from PIL import Image, ImageDraw
+import pixel_forex as px
+
+ART = None                                                   # thư mục ảnh, stage.py đặt
+ANT_SIZE = dict(S=.8, M=1.5, L=3.4)
+ANT_ROWS = [(a, h) for h in (False, True) for a in (0, 1, 2)]
+ANT_COLS = ("calm", "smug", "worry", "shock", "sad", "angry", "sleep", "blink")
+BUGS = dict(blue=px.BLUE, violet=px.VIOLET, crimson=px.CRIMSON, green=px.GREEN)
+BUG_COLS = ("calm", "worry", "shock", "sleep", "blink", "walk1", "walk2")
+BOOTHS = dict(orange=px.ANT, violet=px.VIOLET, blue=px.BLUE, green=px.GREEN)
+HOST_POSES = ("surprise", "think", "phone", "lever", "shrug", "cheer")
+HOST_REF = None                                              # sprite gốc, stage.py đặt
+
+
+def _cell(w, h): return Image.new("RGBA", (w, h))
+def _sheet(c, r, w, h, f):
+    s = Image.new("RGBA", (c*w, r*h))
+    for j in range(r):
+        for i in range(c):
+            a = f(i, j)
+            if a: s.paste(a, (i*w, j*h))
+    return s
+def _bottom(sp, w, h):
+    """Đặt sprite chạm đáy, giữa ô, cắt phần tràn."""
+    a = _cell(w, h); px.put(a, sp, w/2, h); return a
+
+
+def _ant(size):
+    s = ANT_SIZE[size]; w, h = int(74*s)+4, int(56*s)+4
+    def f(i, j):
+        if j == 0: return px.ant(s, i*2, 1, "calm")[0]
+        a, hat = ANT_ROWS[j-1]; m = ANT_COLS[i]; return px.ant(s, 0, 1, "calm" if m == "blink" else m, m == "blink", a, 0, (.8, -.3), hat)[0]
+    return 8, 7, w, h, lambda: _sheet(8, 7, w, h, f)
+
+
+def _bug(ramp, s, rows):
+    w, h = int(56*s), int(74*s)
+    def f(i, j): m = BUG_COLS[i]; st = {"walk1": 1, "walk2": -1}.get(m, 0); return px.bug(ramp, s, m if i < 4 else "calm", m == "blink", int(j == 1), 1, st, j == 2)
+    return 7, rows, w, h, lambda: _sheet(7, rows, w, h, f)
+
+
+def _draw(w, h, f):
+    def g(): im = _cell(w, h); f(im); return im
+    return g
+
+
+def _booth(ramp): return _draw(176, 146, lambda im: px.booth(im, 8, 145, "", ramp, 160))
+def _host():
+    from pixel_host import PixelHost
+    fr = PixelHost(HOST_REF).frames
+    def f(i, j): sp, an = fr[("point" if HOST_POSES[j] in ("phone", "lever", "cheer") else "idle", False, i*2)]; a = _cell(80, 112); px.put(a, sp, 40-sp.width*an+sp.width/2, 112); return a
+    return _sheet(2, len(HOST_POSES), 80, 112, f)
+def _coin(i, j): a = _cell(28, 28); px.coin(ImageDraw.Draw(a), 13.5, 13.5, 13, (1, .72, .4, .12)[i]); return a
+def _fan(i, j): a = _cell(64, 86); px.fan(a, 34, 83, i*math.pi/2/4/17, 1.); return a
+
+
+def _mouse(s):
+    def f(im):
+        w, h = im.size; x, y = w/2, h-1
+        px.ball(im, x, y-2, 60*s, h*.86, px.STEEL, (-.25, -.85)); d = ImageDraw.Draw(im); d.rectangle((0, h-round(9*s), w, h), fill=(0, 0, 0, 0)); d.line((x-59*s, h-9*s, x+59*s, h-9*s), fill=px.INK, width=2)
+        d.arc((x+2*s, h*.12, x+92*s, h*1.7), 178, 262, fill=px.INK, width=max(1, round(2*s))); d.rounded_rectangle((x+14*s, y-55*s, x+28*s, y-46*s), 3, fill=px.ORANGE, outline=px.INK); d.rounded_rectangle((x-60*s, y-9*s, x+60*s, y-2*s), 2, fill=px.STEEL[1], outline=px.INK); d.line((x-54*s, y-5*s, x+54*s, y-5*s), fill=px.ORANGE)
+    return f
+
+
+def _pound(i, j):
+    a = _cell(48, 48); sq = (1, .8, .5, .15, .5, .8)[i]; r = 22; px.ball(a, 24, 24, r*sq, r, px.BRASS); d = ImageDraw.Draw(a); d.ellipse((24-r*sq*.78, 24-r*.78, 24+r*sq*.78, 24+r*.78), outline=px.BRASS[1]); w = r*sq
+    if sq > .3: d.arc((24-w*.2, 24-r*.55, 24+w*.5, 24+r*.1), 170, 350, fill=px.INK, width=3); d.line((24-w*.18, 24-r*.25, 24-w*.18, 24+r*.42), fill=px.INK, width=3); d.line((24-w*.42, 24+r*.45, 24+w*.42, 24+r*.45), fill=px.INK, width=3); d.line((24-w*.4, 24+r*.06, 24+w*.18, 24+r*.06), fill=px.INK, width=3)
+    return a
+
+
+def _crate(im): d = ImageDraw.Draw(im); w, h = im.size; d.rectangle((0, 0, w-1, h-1), fill=px.WOOD[3], outline=px.INK); d.line((1, 1, w-2, 1), fill=px.WOOD[5]); [d.line((1, h*q, w-2, h*q), fill=px.WOOD[2]) for q in (.33, .66)]
+def _shutter(im):
+    d = ImageDraw.Draw(im); w, h = im.size; d.rectangle((0, 0, w-1, h-1), fill=px.STEEL[2], outline=px.INK)
+    for j in range(4, h, 5): d.line((1, j, w-2, j), fill=px.STEEL[1]); d.line((1, j+1, w-2, j+1), fill=px.STEEL[3])
+def _plane(im): d = ImageDraw.Draw(im); d.polygon([(6, 28), (80, 28), (92, 21), (80, 16), (20, 16), (8, 2), (0, 2), (4, 18)], fill="#d9d3dc", outline=px.INK); d.polygon([(36, 24), (54, 24), (36, 37), (28, 37)], fill="#8c8496", outline=px.INK); [d.point((26+k*7, 20), fill="#22304a") for k in range(7)]
+def _lantern(i, j):
+    a = _cell(46, 82); d = ImageDraw.Draw(a); d.rectangle((6, 18, 40, 72), fill="#17130f", outline=px.BRASS[3], width=2); d.polygon([(3, 18), (43, 18), (31, 4), (15, 4)], fill=px.BRASS[2], outline=px.INK); d.rectangle((3, 73, 43, 79), fill=px.BRASS[2], outline=px.INK)
+    if i: d.ellipse((16, 36, 30, 64), fill="#ffd98a"); d.ellipse((20, 48, 26, 62), fill="#fffbe6")
+    return a
+
+
+KIT = {n: (1, 1, px.W, px.H, f, "phông nền kín khung") for n, f in px.PLATES.items()}
+def build_kit():
+    for z in "SML": c, r, w, h, f = _ant(z); KIT[f"ant_{z}"] = c, r, w, h, f, "Kiến. Hàng 1: 8 khung một chu kỳ bước, sáu chân. Hàng 2-4 không mũ, 5-7 đội mũ lưỡi trai xanh của chủ quầy; mỗi nhóm ba hàng: đứng thường, chân trước chỉ ngang, chân trước giơ cao. Cột: bình thản, đắc ý, lo, sốc, buồn, tức, ngủ, chớp mắt"
+    for n, r in BUGS.items(): c, k, w, h, f = _bug(r, 1.2, 3); KIT[f"bug_{n}_M"] = c, k, w, h, f, "Bọ cánh cứng đứng hai chân, khách hoặc chủ quầy. Cột: bình thản, lo, sốc, ngủ, chớp mắt, bước 1, bước 2. Hàng: thường, tay chỉ, ôm bao tiền"
+    for n in ("blue", "violet"): c, k, w, h, f = _bug(BUGS[n], 3.2, 2); KIT[f"bug_{n}_L"] = c, k, w, h, f, "Bọ cỡ cận cảnh, cùng cột. Hàng: thường, tay chỉ"
+    KIT["host_extra"] = 2, len(HOST_POSES), 80, 112, _host, "MASCOT của chủ kênh, tư thế mới dựa đúng sprite gốc. Cột: miệng khép, miệng mở. Hàng: "+", ".join(HOST_POSES)
+    for n, (w, h, f, m) in dict(bomb=(190, 330, lambda im: im.alpha_composite(px.bomb()), "Bom nguyên tử chúc mũi xuống, cánh đuôi ở trên, đai sọc vàng đen, ký hiệu phóng xạ"), jar=(52, 65, lambda im: px.put(im, px.jar(1.05), 26, 65), "Hũ đường nắp cam"), safe=(72, 68, lambda im: px.put(im, px.safe(1.08), 36, 68), "Két sắt đóng, núm đồng"), safe_open_L=(132, 124, lambda im: px.put(im, px.safe(2., 1), 66, 124), "Két sắt lớn mở, tiền xếp bên trong"),
+            sack=(30, 36, lambda im: px._sack(im, 15, 22, .9), "Bao tiền"), crate=(40, 26, _crate, "Thùng gỗ, để trống mặt trước cho nhãn số"), shutter=(148, 66, _shutter, "Cửa cuốn, trình dựng kéo xuống dần"), mouse_L=(232, 100, _mouse(1.7), "Chuột máy tính cận cảnh, nhìn ngang, con lăn cam"), mouse_S=(58, 26, _mouse(.42), "Chuột máy tính cỡ quả tạ"), plane=(94, 40, _plane, "Máy bay chở khách nhìn ngang, mũi hướng phải")).items(): KIT[n] = 1, 1, w, h, _draw(w, h, f), m
+    for n, r in BOOTHS.items(): KIT[f"booth_{n}"] = 1, 1, 176, 146, _booth(r), "Quầy đổi tiền có mái hiên. Mặt quầy cách đáy 46 px. Ô cửa từ y=33 tới y=99 để trống cho chủ quầy"
+    def _tiny(i, j):
+        im = _cell(15, 9); d = ImageDraw.Draw(im); A = px.ANT
+        for k, x in enumerate((4, 7, 10)): d.line((x, 5, x+((i+k) % 2)*2-1, 8), fill=A[1])
+        d.ellipse((0, 1, 5, 5), fill=A[2]); d.line((1, 2, 3, 1), fill=A[4]); d.rectangle((6, 3, 8, 5), fill=A[3]); d.ellipse((9, 1, 13, 5), fill=A[3]); d.point((12, 3), fill=px.INK); d.line((12, 1, 14, 0), fill=A[1]); return im
+    KIT["ant_tiny"] = 2, 1, 15, 9, lambda: _sheet(2, 1, 15, 9, _tiny), "Kiến tí hon cho cảnh cả đàn, 2 khung bước, không viền đen"
+    KIT["coin"] = 4, 1, 28, 28, lambda: _sheet(4, 1, 28, 28, _coin), "Đồng xu xoay 4 khung"; KIT["pound"] = 6, 1, 48, 48, lambda: _sheet(6, 1, 48, 48, _pound), "Đồng xu bảng Anh xoay 6 khung, dấu £"
+    KIT["fan"] = 4, 1, 64, 86, lambda: _sheet(4, 1, 64, 86, _fan), "Quạt bàn hỏng, cánh quay 4 khung, dán băng keo"; KIT["lantern"] = 2, 1, 46, 82, lambda: _sheet(2, 1, 46, 82, _lantern), "Đèn lồng, khung 1 tắt, khung 2 sáng"
+
+
+@lru_cache(None)
+def sheet(name):
+    c, r, w, h, f, _ = KIT[name]; p = ART/f"{name}.png"
+    if not p.exists(): return f().convert("RGBA")
+    im = Image.open(p).convert("RGBA"); assert im.size == (c*w, r*h), f"{p.name}: cần {c*w}x{r*h}, đang là {im.size}"; return im
+@lru_cache(4096)
+def cell(name, i=0, j=0, face=1):
+    c, r, w, h, *_ = KIT[name]; a = sheet(name).crop((i*w, j*h, i*w+w, j*h+h)); return a if face > 0 else a.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+def missing(): return [n for n in KIT if not (ART/f"{n}.png").exists()]
+def has(name): return (ART/f"{name}.png").exists()
+
+
+# ── hàm ghép, cùng tên và tham số với bản vẽ code để cảnh không phải đổi ──
+def put_ant(im, x, y, dist=0., s=1., face=1, mood="calm", t=0., arm=0, look=(1, 0), hat=False, shadow=True, **k):
+    z = "S" if s < 1.1 else "M" if s < 2.4 else "L"; s = ANT_SIZE[z]; n = int(dist/(18*s)*8) % 8
+    if dist and n and not hat and mood in ("calm", "smug"): i, j = n, 0
+    else: i, j = (7 if int(t*30) % 104 < 4 and mood not in ("shock", "sleep") else ANT_COLS.index(mood)), 1+ANT_ROWS.index((arm, hat))
+    if shadow: ImageDraw.Draw(im).ellipse((x-27*s, y-2*s, x+27*s, y+2.4*s), fill="#0a0d0b")
+    px.put(im, cell(f"ant_{z}", i, j, face), x, y+1)
+def bug(ramp=px.BLUE, s=1., mood="calm", blink=False, arm=0, face=1, step=0, sack=False):
+    n = next(k for k, v in BUGS.items() if v == ramp); z = "L" if s > 2 else "M"; i = 5 if step > 0 else 6 if step < 0 else 4 if blink and mood in ("calm", "smug", "worry") else BUG_COLS.index("calm" if mood in ("smug", "angry") else mood)
+    return cell(f"bug_{n}_{z}", i, 2 if sack and z == "M" else int(bool(arm)), face)
+def bomb(*_): return cell("bomb")
+def jar(s=1.): return cell("jar")
+def safe(s=1., opened=0, label=""): return cell("safe_open_L" if opened else "safe")
+def fan(im, x, y, t, speed=1., s=1.): px.put(im, cell("fan", int(t*24*speed) % 4), x, y+2)
+def coin(d, x, y, r=5, sq=1.):
+    a = cell("coin", 0 if sq > .85 else 1 if sq > .55 else 2 if sq > .25 else 3); r = 14 if r > 9 else 7; a = a if r == 14 else a.resize((14, 14), 0); px.put(d._image, a, x, y, "c")
+def pound(im, x, y, r=20, spin=0.): a = cell("pound", int(spin/math.pi*6) % 6); px.put(im, a if r > 12 else a.resize((24, 24), 0), x, y, "c")
+def _sack(im, x, y, s=.8, label=""): px.put(im, cell("sack"), x, y+13)
+def crate(im, x, y, n, s=1.): px.put(im, cell("crate"), x+20, y)
+def mouse(im, x, y, s=1., press=0): px.put(im, cell("mouse_L" if s > 1 else "mouse_S"), x, y+press)
+def booth(im, x, y, name="", ramp=px.ANT, w=150, lit=1., shut=0.):
+    a = cell("booth_"+next(k for k, v in BOOTHS.items() if v == ramp)); cx = x+w/2
+    if lit < 1: b = Image.blend(a, Image.new("RGBA", a.size, px.rgb("#0b1020")+(255,)), .5*(1-lit)); b.putalpha(a.getchannel("A")); a = b
+    px.put(im, a, cx, y+1)
+    if shut > 0: q = cell("shutter"); h = int(66*px.clamp(shut)); px.put(im, q.crop((0, 66-h, 148, 66)), cx-74, y-112, "n") if h else None
+
+
+build_kit()

@@ -70,7 +70,7 @@ def main():
     v = v[:int(total*SR)]; voice.write(OUT/"work/voice.wav", v)
     hop = SR//30; e = np.sqrt((v[:len(v)//hop*hop].reshape(-1, hop)**2).mean(1)); e = np.clip(e/np.percentile(e[e > .004], 92), 0, 1)
     tl = dict(total=total, end=round(end, 3), chapters=chaps, lines=[{k: r[k] for k in ("id", "text", "say", "start", "end")} for r in rows], subs=subs, energy=[round(float(q), 3) for q in e])
-    (OUT/"work/timeline.json").write_text(json.dumps(tl, ensure_ascii=False))
+    for f in (OUT/"work/timeline.json", build.root/"timeline.json"): f.write_text(json.dumps(tl, ensure_ascii=False))   # bản trong repo để Codex xem khung mà không cần sinh giọng
     (OUT/"subtitles.srt").write_text("\n".join(f"{i}\n{stamp(s['start'])} --> {stamp(s['end'])}\n"+"\n".join(s["lines"])+"\n" for i, s in enumerate(subs, 1)))
     (OUT/"chapters.txt").write_text("\n".join(f"{int(c['t'])//60:02}:{int(c['t'])%60:02} {c['name']}" for c in chaps)+"\n")
     print(f"{total/60:.2f} phút, {len(rows)} câu, {len(subs)} thẻ phụ đề"); print((OUT/"chapters.txt").read_text())

@@ -5,14 +5,6 @@ import sim
 G = 296                                                     # mặt đất chung của các cảnh có nhân vật
 
 
-def mouse(im, x, y, s=1., press=0):
-    """Chuột máy tính nhìn nghiêng: lưng cong, đáy phẳng, nút tách ở đầu phải, con lăn cam."""
-    w, h = int(136*s), int(60*s); lay = Image.new("RGBA", (w, h)); ball(lay, w*.47, h*.98, 60*s, h*.93, STEEL, (-.25, -.85)); d = ImageDraw.Draw(lay)
-    d.rectangle((0, h-round(9*s), w, h), fill=(0, 0, 0, 0)); d.line((w*.47-59*s, h-9*s, w*.47+59*s, h-9*s), fill=INK, width=2)
-    d.arc((w*.52, h*.06+press, w*.52+90*s, h*1.7), 178, 262, fill=INK, width=max(1, round(2*s))); d.line((w*.16, h*.62, w*.52, h*.62), fill=STEEL[1])
-    put(im, lay, x+.03*w, y); d = ImageDraw.Draw(im); d.rounded_rectangle((x+14*s, y-55*s+press, x+28*s, y-46*s+press), 3, fill=ORANGE, outline=INK); d.rounded_rectangle((x-58*s, y-9*s, x+60*s, y-3*s), 2, fill=STEEL[1], outline=INK); d.line((x-52*s, y-4*s, x+54*s, y-4*s), fill=ORANGE)
-
-
 def bomb_world(t, by=0, shake=0, dark=0.):
     im = plate("bomb_sky", math.sin(t*.25)*3)
     k = round(shake*math.sin(t*41)*2)
@@ -25,7 +17,7 @@ def bomb_world(t, by=0, shake=0, dark=0.):
 def a00(t, o):
     im = bomb_world(t, key(t, (0, -120), (E("0.0.0"), -44)), 0)
     dust(im, t, "#ffb27a", 40)
-    put_ant(im, 218, G, 0, 1.5, 1, "calm", t, look=(.7, -.9))
+    put_ant(im, 218, G, 0, 1.5, 1, "calm", t, look=(.7, -.9)); host.draw(im, 96, G, t, energy(t), "point")
     panel(im, 40, 48, 236, 122)
     o.t(158, 68, "Ai cập nhật báo giá trước?", 46, WHITE)
     for k, (a, b, c) in enumerate((("A", "Bạn bấm tay", ORANGE), ("B", "Máy tự động", MINT))):
@@ -41,6 +33,7 @@ def a01(t, o):
     im = bomb_world(t, key(q, (0, -44), (3.0, 12)), 1 if after(t, "0.1.0") < 0 else 0)
     dust(im, t, "#ffb27a", 40)
     sh = key(q, (0, 0), (3, .42)); im = shade(im, sh, "#0c0508")
+    host.draw(im, 96, G, t, energy(t), "surprise")
     put_ant(im, 218+round(math.sin(t*37)) if q > 1 else 218, G, 0, 1.5, 1, "shock" if q > 1.0 else "angry", t, 2 if q < 1. else 0, (.7, -.9))
     return im
 
@@ -135,15 +128,6 @@ def a07(t, o):
     return im
 
 
-def pound(im, x, y, r=20, spin=0.):
-    sq = max(.12, abs(math.cos(spin))); d = ImageDraw.Draw(im)
-    ball(im, x, y, r*sq, r, BRASS); d = ImageDraw.Draw(im); d.ellipse((x-r*sq*.78, y-r*.78, x+r*sq*.78, y+r*.78), outline=BRASS[1])
-    if sq > .45:
-        w = r*sq
-        d.arc((x-w*.2, y-r*.55, x+w*.5, y+r*.1), 170, 350, fill=INK, width=3); d.line((x-w*.18, y-r*.25, x-w*.18, y+r*.42), fill=INK, width=3)
-        d.line((x-w*.42, y+r*.45, x+w*.42, y+r*.45), fill=INK, width=3); d.line((x-w*.4, y+r*.06, x+w*.18, y+r*.06), fill=INK, width=3)
-
-
 def clock(im, t, minute=7):
     """Kim đồng hồ tháp. Giờ minh họa, ngay sau nửa đêm."""
     d = ImageDraw.Draw(im); x, y = 486, 107
@@ -201,7 +185,7 @@ def lever(im, k):
 @shot("1.0.0")
 def b00(t, o):
     im = plate("room"); k = 1-u(t, "1.0.0", .5, 1.2); candle_view(im); indicators(im, o, k); lever(im, 1-k)
-    host.draw(im, 62, G, t, energy(t), "point" if k > .05 else "idle"); q = u(t, "1.0.1", .8, .3)
+    host.draw(im, 62, G, t, energy(t), "lever" if k > .05 else "idle"); q = u(t, "1.0.1", .8, .3)
     if q > 0:
         w = 232*q; panel(im, 604-w, 30, w, 240, "#111d18", ORANGE, 1.)
         if q > .9: o.t(488, 150, "?", 300, ORANGE, op=.6+.4*math.sin(t*3)**2)
@@ -249,14 +233,7 @@ def b02(t, o):
     return im
 
 
-TINY = {}
-def tiny(step, face=1):
-    if (step, face) not in TINY:
-        im = Image.new("RGBA", (15, 9)); d = ImageDraw.Draw(im)
-        for k, x in enumerate((4, 7, 10)): d.line((x, 5, x+((step+k) % 2)*2-1, 8), fill=ANT[1])
-        d.ellipse((0, 1, 5, 5), fill=ANT[2]); d.line((1, 2, 3, 1), fill=ANT[4]); d.rectangle((6, 3, 8, 5), fill=ANT[3]); d.ellipse((9, 1, 13, 5), fill=ANT[3]); d.point((10, 2), fill=ANT[5]); d.point((12, 3), fill=INK); d.line((12, 1, 14, 0), fill=ANT[1])
-        TINY[step, face] = im if face > 0 else im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    return TINY[step, face]
+def tiny(step, face=1): return cell("ant_tiny", step % 2, 0, face)
 
 
 @shot("1.3.0")
@@ -287,7 +264,7 @@ def b04(t, o):
     o.t(300, 46, "Bạn chỉ thấy một con kiến", 46, WHITE, op=u(t, "1.5.1"))
     if q > 0:
         put(im, jar(.9), 160, 250, "b"); o.t(168, 166, "Hũ đường", 38, ORANGE); o.t(168, 181, "dời chỗ?", 38, ORANGE) ; fan(im, 520, 250, t, 1.2, 1.0); gust(im, t, .5, 480, 170, 240, 90); o.t(520, 154, "Hay gió mạnh?", 38, MINT, op=u(t, "1.5.3", .4, 1.6))
-    host.draw(im, 62, G, t, energy(t), "point"); chip(im, o, y=16)
+    host.draw(im, 62, G, t, energy(t), "think" if q > 0 else "point"); chip(im, o, y=16)
     return im
 
 
@@ -430,19 +407,13 @@ def ledger(im, o, eur, usd, x=38, y=44, flash=False):
     for j, (n, v, c) in enumerate((("EUR", eur, GOLD), ("USD", usd, MINT if usd >= 0 else RED))): o.t(x+10, y+40+j*28, n, 36, SUB, "l", 1); o.t(x+176, y+40+j*28, vn(v, 0, True), 42, c, "r", 1, w=140)
 
 
-def eur_sack(im, x, y, s=.8): 
-    from pixel_forex import _sack
-    _sack(im, x, y, s)
-
-
 UNITS = build.units; PAY = float(build.bid)*UNITS
 
 
 @shot("3.0.0")
 def d00(t, o):
     im = plate("airport"); d = ImageDraw.Draw(im); px = 60+since(t, "3.0.0")*16
-    d.polygon([(px, 226), (px+74, 226), (px+86, 219), (px+74, 214), (px+14, 214), (px+2, 200), (px-6, 200), (px-2, 216)], fill="#d9d3dc", outline=INK); d.polygon([(px+30, 222), (px+48, 222), (px+30, 234), (px+22, 234)], fill="#8c8496", outline=INK)
-    for k in range(7): d.point((px+20+k*7, 218), fill="#22304a")
+    put(im, cell("plane"), px+42, 236)
     for x in range(-10, W, 106): d.rectangle((x, 100, x+7, 262), fill="#12171c")
     booth(im, BX, G, "EUR", VIOLET, BW); keeper(im, BX, G, BW, t, VIOLET, "smug")
     x = key(t, (S("3.0.0"), -40), (E("3.0.0")+.2, 176)); put_ant(im, x, G, x, 1.35, 1, "calm" if since(t, "3.0.3") < 0 else "angry", t, look=(1, -.6))
