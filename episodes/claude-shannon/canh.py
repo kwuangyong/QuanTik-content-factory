@@ -48,12 +48,12 @@ def sach(t, o, mep=None, doc=0., mo=0.):
 # ── 1 · Claude trước khi có Claude AI ─────────────────────────────────────────
 @canh("1.0.0", -1.)
 def _(t, o):
-    im = nen_chat(t); s = go("Claude", (t-.15)/.9); o.t(TEN[0], TEN[1], s, TEN[2], WHITE, a="l", mono=1); con_tro(im, t, TEN[0]+rong(s, TEN[2])+3, TEN[1], 34, ORANGE); return im
+    im = nen_chat(t); logo_claude(o, 960, 194, 210, ease((t-.05)/.35)); s = go("Claude", (t-.15)/.9); o.t(TEN[0], TEN[1], s, TEN[2], WHITE, a="l", mono=1); con_tro(im, t, TEN[0]+rong(s, TEN[2])+3, TEN[1], 34, ORANGE); return im
 def nen_chat(t):
     im = N.nen("man_lon"); panel(im, 84, 112, 520, 96, "#10231f", "#3d6a5c"); d = ImageDraw.Draw(im); d.rectangle((574, 180, 594, 200), fill=ORANGE); d.line((584, 195, 584, 186), fill=INK, width=2); d.line((580, 189, 584, 185, 588, 189), fill=INK, width=2); d.ellipse((96, 184, 108, 196), outline="#5a8a7a"); d.line((102, 187, 102, 193), fill="#5a8a7a"); d.line((99, 190, 105, 190), fill="#5a8a7a"); return im
 @canh("1.1.0", -.35, "cat")
 def _(t, o):
-    q = ease((t-S("1.1.0")+.35)/.9); im = nen("giay_may"); im = dissolve(nen_chat(t), im, q) if q < 1 else im; o.t(TEN[0], TEN[1], "Claude", TEN[2], mix(WHITE, MUC, q), a="l", mono=1)
+    q = ease((t-S("1.1.0")+.35)/.9); im = nen("giay_may"); im = dissolve(nen_chat(t), im, q) if q < 1 else im; logo_claude(o, 960, 194, 210, 1-ease(q*1.6)); o.t(TEN[0], TEN[1], "Claude", TEN[2], mix(WHITE, MUC, q), a="l", mono=1)
     r = u(t, "1.1.0", .7); o.t(TEN[0], 196, "Theo lời kể trong nội bộ Anthropic", 34, XAM, a="l", op=r); o.t(TEN[0], 212, "The New Yorker, 2026", 34, XAM, a="l", op=r); return im
 def moc2(q): return S("1.2.0")+(E("1.2.0")-S("1.2.0"))*q
 CANH.append((S("1.2.0")-.15, lambda t, o: ho_so(t, o, "s1948", 0), "hoa"))

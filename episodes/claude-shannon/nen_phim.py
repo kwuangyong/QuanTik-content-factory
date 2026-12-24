@@ -55,6 +55,12 @@ def long_dung(im, x, dang, noi="phong_dem", y=296): N.dat(im, _long("body", dang
 def alisa_can(t, mat=0, mieng=0): return K.can_em(t, mat, mieng, ("", 300, 60))
 
 
+@lru_cache(2)
+def _logo_claude(h): a = Image.open(CHAN_DUNG.with_name("claude-logo.png")).convert("RGBA"); return a.resize((round(h*a.width/a.height), h), Image.Resampling.LANCZOS)
+def logo_claude(o, x, y, h, op=1.):
+    """Biểu tượng Claude AI trong ô chat. Giữ nguyên hình và màu. x, y là tâm, theo khung 1920x1080."""
+    if op <= .02: return
+    b = _logo_claude(h); b = b if op >= 1 else Image.merge("RGBA", (*b.split()[:3], b.getchannel("A").point(lambda v: int(v*op)))); o.q.append((b, round(x-b.width/2), round(y-b.height/2)))
 NGUON_ANH = "Ảnh: Bell Telephone Laboratories / Tekniska museet"
 # ── ảnh chân dung gốc: giữ tỷ lệ, luôn kèm nguồn ──────────────────────────────
 @lru_cache(8)
