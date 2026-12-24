@@ -144,6 +144,15 @@ def level(x):
 def stamp(t): ms = round(t*1000); return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
 
 
+def cat_phu_de(s, dai=86):
+    """Tách câu dài ở dấu câu gần giữa nhất. Không có dấu thì tách ở giữa. Bỏ ngoặc kép lẻ."""
+    if s.count("“") != s.count("”"): s = s.replace("“", "").replace("”", "")
+    if len(s) <= dai: return [s]
+    q = s.split(); dau = [k for k in range(3, len(q)-2) if q[k-1][-1] in ",.?!”"]
+    k = min(dau or range(3, len(q)-2), key=lambda k: abs(len(" ".join(q[:k]))-len(s)/2)); a, b = " ".join(q[:k]), " ".join(q[k:])
+    return cat_phu_de(a, dai)+cat_phu_de(b, dai)
+
+
 def mix():
     R, names = lines(); chosen = json.loads((OUT/"work/chon.json").read_text())
     buf, t, L, C = [np.zeros(SR, np.float32)], 1., [], []; used = set()
@@ -163,11 +172,7 @@ def mix():
     # Phụ đề: tách câu dài theo dấu câu, chia thời gian theo số tiếng
     S = []
     for l in L:
-        bits = [""]
-        for w in l["text"].split():
-            if len(bits[-1])+len(w) > 74 or (len(bits[-1]) > 34 and bits[-1][-1] in ".,?!”"): bits.append("")
-            bits[-1] = (bits[-1]+" "+w).strip()
-        if len(bits) > 1 and len(bits[-1].split()) < 3: last = bits.pop(); bits[-1] += " "+last
+        bits = cat_phu_de(l["text"])
         n = [len(b.split()) for b in bits]; a = l["start"]
         for b, k in zip(bits, n): e = a+(l["end"]-l["start"])*k/sum(n); S.append((a, e, b, l["who"])); a = e
     (OUT/"subtitles.srt").write_text("\n".join(f"{i}\n{stamp(a)} --> {stamp(e)}\n{'Alisa: ' if w == 'a' else ''}{b}\n" for i, (a, e, b, w) in enumerate(S, 1)))

@@ -34,3 +34,19 @@ Người kể dùng Xuân Vĩnh. Alisa nhái mẫu J từ [alisa-J-B.m4a](../../
 ## Hình
 
 Codex vẽ theo [lệnh giao ảnh](codex-bo-anh.md), lưu vào `art/`. Kiểm bằng `python3 episodes/quant-workflow-long/kiem_anh.py`. Phần còn lại dùng hình của phim Forex.
+
+Phòng làm việc dựng thêm bằng `phong_gs.py` theo ý chủ kênh: bàn nhỏ, nhiều màn hình biểu đồ, giấy nháp toán, bảng phấn. Công thức trên bảng là công thức của phim và được viết thêm theo mạch truyện.
+
+## Dựng phim
+
+```bash
+cd episodes/quant-workflow-long
+python3 voice_film.py mix          # lời, phụ đề, timeline
+python3 am_thanh.py                # nhạc, hiệu ứng, bản trộn
+python3 soat.py hinh               # chữ tràn, chữ chồng, cụm cấm
+python3 film.py render 0 1         # hoặc chia nhiều tiến trình: render k n
+python3 film.py join && python3 soat.py ban
+python3 anh_bia.py
+```
+
+Cảnh nằm trong `canh.py`, khung hình và nhân vật trong `khung.py`. Cần thêm `fonttools`, `matplotlib`, `scipy`. Tiêu đề, mô tả và thẻ tag ở `captions.md`. Bản dựng đầu ngày 24/12/2026, 7 phút 36 giây, chờ chủ kênh duyệt.
