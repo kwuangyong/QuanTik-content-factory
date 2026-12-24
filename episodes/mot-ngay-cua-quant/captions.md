@@ -21,7 +21,18 @@ Bạn sẽ hiểu
 • Lỗi nhìn trước dữ liệu: điều kiện nghe hợp lý nhưng lúc mở cửa chưa ai biết
 
 Chương
-@@CHUONG@@
+0:00 Câu hỏi trên bàn
+0:16 Quán dưới chân tòa nhà, 07:18
+0:48 Kiểm tra hôm qua, 07:45
+1:26 Mở cửa, 09:00
+1:56 Giá đã đi qua đâu?, 10:10
+2:58 Quán cơm, 11:38
+3:20 Một bước nhảy, 13:12
+4:11 Phát lại phiên hôm qua, 14:20
+5:04 Sau khi đóng cửa, 15:15
+5:26 Phần tôi muốn bỏ qua, 16:10
+6:54 Đến lượt Alisa, 16:45
+7:28 Quán dưới chân tòa nhà, 18:26
 
 Trong bản mô phỏng của bạn, ai quyết định một lệnh đã khớp? Kể ở phần bình luận nhé.
 
