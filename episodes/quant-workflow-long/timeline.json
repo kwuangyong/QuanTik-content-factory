@@ -1,6 +1,6 @@
 {
- "total": 455.86,
- "end": 447.86,
+ "total": 456.03,
+ "end": 448.03,
  "chapters": [
   {
    "c": 0,
@@ -54,12 +54,12 @@
   },
   {
    "c": 10,
-   "t": 394.927,
+   "t": 395.092,
    "name": "Trang cũ để ở đâu"
   },
   {
    "c": 11,
-   "t": 421.19,
+   "t": 421.355,
    "name": "Buổi sáng"
   }
  ],
@@ -998,205 +998,205 @@
   {
    "id": "9.1.1",
    "who": "n",
-   "text": "Lỗi này mới chỉ tốn tiền giả.",
+   "text": "Lỗi này mới chỉ tốn tiền mô phỏng.",
    "start": 368.72,
-   "end": 370.059
+   "end": 370.224
   },
   {
    "id": "9.2.0",
    "who": "n",
    "text": "Hết phiên, phần dư bị hủy.",
-   "start": 370.809,
-   "end": 372.316
+   "start": 370.974,
+   "end": 372.481
   },
   {
    "id": "9.2.1",
    "who": "n",
    "text": "Sổ ghi 600.",
-   "start": 372.616,
-   "end": 373.586
+   "start": 372.781,
+   "end": 373.751
   },
   {
    "id": "9.2.2",
    "who": "n",
    "text": "Giờ thì thiếu 200 thật, nhưng phiên đã đóng, nên hệ thống chỉ ghi lại và chờ quyết định mới.",
-   "start": 373.886,
-   "end": 378.847
+   "start": 374.051,
+   "end": 379.012
   },
   {
    "id": "9.3.0",
    "who": "n",
    "text": "Tôi nhìn lại bản mô phỏng của mình.",
-   "start": 379.597,
-   "end": 381.039
+   "start": 379.762,
+   "end": 381.204
   },
   {
    "id": "9.3.1",
    "who": "n",
    "text": "Trong đó, lúc nào lệnh cũng khớp đủ.",
-   "start": 381.339,
-   "end": 383.155
+   "start": 381.504,
+   "end": 383.32
   },
   {
    "id": "9.3.2",
    "who": "n",
    "text": "Ngoài đời, hôm giá chạy lên, lệnh mua giới hạn dễ khớp thiếu.",
-   "start": 383.455,
-   "end": 386.873
+   "start": 383.62,
+   "end": 387.038
   },
   {
    "id": "9.3.3",
    "who": "n",
    "text": "Hôm giá rơi, nó lại dễ khớp đủ.",
-   "start": 387.173,
-   "end": 389.16
+   "start": 387.338,
+   "end": 389.325
   },
   {
    "id": "9.3.4",
    "who": "n",
    "text": "Hai chiều ấy không tự bù cho nhau, nên mô phỏng thường đẹp hơn đời thật.",
-   "start": 389.46,
-   "end": 392.727
+   "start": 389.625,
+   "end": 392.892
   },
   {
    "id": "10.0.0",
    "who": "n",
    "text": "Tuần này tôi đã làm được gì?",
-   "start": 394.927,
-   "end": 396.248
+   "start": 395.092,
+   "end": 396.413
   },
   {
    "id": "10.0.1",
    "who": "n",
    "text": "Lần này tôi gõ liền một mạch.",
-   "start": 396.548,
-   "end": 397.729
+   "start": 396.713,
+   "end": 397.894
   },
   {
    "id": "10.0.2",
    "who": "n",
    "text": "“Ý tưởng chưa đủ bằng chứng.",
-   "start": 398.029,
-   "end": 399.233
+   "start": 398.194,
+   "end": 399.398
   },
   {
    "id": "10.0.3",
    "who": "n",
    "text": "Bộ lọc dùng dữ liệu tương lai.",
-   "start": 399.533,
-   "end": 400.879
+   "start": 399.698,
+   "end": 401.044
   },
   {
    "id": "10.0.4",
    "who": "n",
    "text": "Chúng tôi tìm ra lỗi đặt trùng lệnh và đã sửa.”",
-   "start": 401.179,
-   "end": 403.295
+   "start": 401.344,
+   "end": 403.46
   },
   {
    "id": "10.1.0",
    "who": "n",
    "text": "Đến chữ “chúng tôi”, tôi dừng lại.",
-   "start": 404.045,
-   "end": 405.516
+   "start": 404.21,
+   "end": 405.681
   },
   {
    "id": "10.2.0",
    "who": "n",
    "text": "Alisa này, cảm ơn em.",
-   "start": 406.266,
-   "end": 407.677
+   "start": 406.431,
+   "end": 407.842
   },
   {
    "id": "10.2.1",
    "who": "n",
    "text": "Lúc anh bảo để anh nói hết ấy, anh cứ tưởng em sẽ mở thêm một cái bảng.",
-   "start": 407.977,
-   "end": 411.634
+   "start": 408.142,
+   "end": 411.799
   },
   {
    "id": "10.3.0",
    "who": "a",
    "text": "Em cũng định thế.",
-   "start": 412.184,
-   "end": 413.16
+   "start": 412.349,
+   "end": 413.325
   },
   {
    "id": "10.4.0",
    "who": "a",
    "text": "Vậy trang cũ mình để ở đâu anh?",
-   "start": 414.56,
-   "end": 416.306
+   "start": 414.725,
+   "end": 416.471
   },
   {
    "id": "10.5.0",
    "who": "n",
    "text": "Để đầu tiên.",
-   "start": 418.306,
-   "end": 418.99
+   "start": 418.471,
+   "end": 419.155
   },
   {
    "id": "11.0.0",
    "who": "n",
    "text": "Sáng hôm sau, tôi vẫn hồi hộp.",
-   "start": 421.19,
-   "end": 422.806
+   "start": 421.355,
+   "end": 422.97
   },
   {
    "id": "11.0.1",
    "who": "n",
    "text": "Tôi nói, “Trang này ghi tôi thua chỉ số 7 điểm cơ bản.",
-   "start": 423.106,
-   "end": 425.949
+   "start": 423.27,
+   "end": 426.114
   },
   {
    "id": "11.0.2",
    "who": "n",
    "text": "Tối qua tôi đã ẩn nó đi.”",
-   "start": 426.249,
-   "end": 427.523
+   "start": 426.414,
+   "end": 427.688
   },
   {
    "id": "11.1.0",
    "who": "n",
    "text": "Có người xóa hai chữ “sắp chạy” trên bảng.",
-   "start": 430.523,
-   "end": 432.225
+   "start": 430.688,
+   "end": 432.39
   },
   {
    "id": "11.1.1",
    "who": "n",
    "text": "Tôi nhìn theo, vẫn thấy xót.",
-   "start": 432.525,
-   "end": 433.995
+   "start": 432.69,
+   "end": 434.16
   },
   {
    "id": "11.2.0",
    "who": "n",
    "text": "Rồi một đồng nghiệp bảo, “Cho mình xem cái ô trống ấy.”",
-   "start": 434.745,
-   "end": 437.551
+   "start": 434.91,
+   "end": 437.716
   },
   {
    "id": "11.2.1",
    "who": "n",
    "text": "Xem xong, người ấy mở máy mình ra.",
-   "start": 437.851,
-   "end": 439.743
+   "start": 438.016,
+   "end": 439.908
   },
   {
    "id": "11.2.2",
    "who": "n",
    "text": "“Chắc mình cũng có một file như thế.”",
-   "start": 440.043,
-   "end": 441.574
+   "start": 440.208,
+   "end": 441.738
   },
   {
    "id": "11.3.0",
    "who": "n",
    "text": "Còn bạn, nếu phải kể về một tuần làm việc như thế, bạn sẽ bắt đầu từ trang nào?",
-   "start": 442.324,
-   "end": 446.861
+   "start": 442.488,
+   "end": 447.026
   }
  ]
 }

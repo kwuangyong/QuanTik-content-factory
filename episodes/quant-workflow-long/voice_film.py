@@ -3,6 +3,7 @@
 python3 voice_film.py synth <worker> <workers>   sinh wav từng câu, bỏ qua câu đã có
 python3 voice_film.py check                      nghe lại bằng faster-whisper, đọc lại câu chưa rõ
 python3 voice_film.py soat                       soát bản ghép bằng mô hình nghe lớn, đọc lại câu còn sai, rồi chạy mix
+python3 voice_film.py soat <id> ...              thu lại đúng các câu vừa sửa lời, giữ nguyên mọi câu khác
 python3 voice_film.py mix                        ghép voice.wav, voice.mp3, timeline.json, subtitles.srt
 """
 import difflib, hashlib, json, re, subprocess, sys
@@ -108,7 +109,7 @@ def near(say, heard):
     return max(difflib.SequenceMatcher(None, a, c).ratio() for c in cuts)
 
 
-def soat():
+def soat(ids=()):
     """Nghe theo khối dài với mô hình lớn. Câu có tiếng sai được đọc thêm 5 lượt, chấm cùng bản đang dùng rồi giữ bản đúng nhất."""
     from faster_whisper import WhisperModel
     from scipy.signal import resample_poly
@@ -122,12 +123,18 @@ def soat():
         W = [(w.start, w.end, w.word.strip()) for s in seg for w in s.words]
         return {k: " ".join(w for a, b, w in W if u-.5 < (a+b)/2 < v+.5) for k, (u, v) in span.items()}
     R, _ = lines(); f = OUT/"work/chon.json"; chosen = json.loads(f.read_text())
+    if ids:
+        R = [r for r in R if r["id"] in ids]; assert len(R) == len(ids), ids
+        for r in R:
+            if not path(r, 0).exists(): say(r, 0)
+            chosen[r["id"]] = path(r, 0).name
     H = hear([(r["id"], WAVS/chosen[r["id"]]) for r in R]); bad = [r for r in R if near(r["say"], H[r["id"]]) < .999]
-    print("cần đọc lại", len(bad), flush=True)
+    bad = R if ids else bad; print("cần đọc lại", len(bad), flush=True)
     for r in bad:
         for k in range(10, 15):
             if not path(r, k).exists(): say(r, k)
-    G = hear([((r["id"], k), WAVS/chosen[r["id"]] if k < 0 else path(r, k)) for k in (-1, *range(10, 15)) for r in bad])
+    C = [((r["id"], k), WAVS/chosen[r["id"]] if k < 0 else path(r, k)) for k in (-1, *range(10, 15)) for r in bad]
+    G = {k: v for c in C for k, v in hear([c]).items()} if len(bad) < 6 else hear(C)      # ít câu thì nghe riêng, vì lời lặp lại làm máy nghe bỏ sót
     for r in bad:
         got = {k: near(r["say"], G[r["id"], k]) for k in (-1, *range(10, 15))}; k = max(got, key=lambda k: (got[k], k == -1))
         if k >= 0: chosen[r["id"]] = path(r, k).name
@@ -181,4 +188,4 @@ def mix():
 
 
 if __name__ == "__main__":
-    {"synth": lambda: synth(int(sys.argv[2]), int(sys.argv[3])), "check": check, "soat": soat, "mix": mix}[sys.argv[1]]()
+    {"synth": lambda: synth(int(sys.argv[2]), int(sys.argv[3])), "check": check, "soat": lambda: soat(sys.argv[2:]), "mix": mix}[sys.argv[1]]()

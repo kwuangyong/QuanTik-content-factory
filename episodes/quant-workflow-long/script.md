@@ -152,13 +152,13 @@ Alisa 04 ghi lại chuỗi thông báo. Tôi sửa code. Tua lại cùng một t
 
 > Tôi sửa cách tính, cả ở bước kiểm tra hạn mức. Alisa phát lại các thông báo theo đúng thứ tự cũ. {position} đang giữ, cộng {pending} đang chờ, vừa đủ {target}. Phiếu thứ hai không xuất hiện nữa.
 
-> Lần đầu trong tối ấy, tôi thấy nhẹ người. Lỗi này mới chỉ tốn tiền giả.
+> Lần đầu trong tối ấy, tôi thấy nhẹ người. Lỗi này mới chỉ tốn tiền mô phỏng.
 
 > Hết phiên, phần dư bị hủy. Sổ ghi {position}. Giờ thì thiếu {pending} thật, nhưng phiên đã đóng, nên hệ thống chỉ ghi lại và chờ quyết định mới.
 
 > Tôi nhìn lại bản mô phỏng của mình. Trong đó, lúc nào lệnh cũng khớp đủ. Ngoài đời, hôm giá chạy lên, lệnh mua giới hạn dễ khớp thiếu. Hôm giá rơi, nó lại dễ khớp đủ. Hai chiều ấy không tự bù cho nhau, nên mô phỏng thường đẹp hơn đời thật.
 
-## 06:34 · Trang cũ để ở đâu
+## 06:35 · Trang cũ để ở đâu
 
 Trở về dòng báo cáo bỏ trống. Alisa 04. Nhạc nhẹ vào sau tiếng gõ phím đầu tiên. Alisa 08 ở câu “Em cũng định thế”. Giữ một nhịp cười rồi tắt nhạc.
 
