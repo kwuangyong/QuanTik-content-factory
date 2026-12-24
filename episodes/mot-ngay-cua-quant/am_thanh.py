@@ -48,9 +48,9 @@ def nhac(kieu, d):
 
 # ── tiếng nền từng nơi ────────────────────────────────────────────────────────
 def _rai(d, n, f): x = np.zeros(int(d*SR)); [x.__setitem__(slice(i, i+len(y)), x[i:i+len(y)]+y[:len(x)-i]) for i, y in ((int(q*SR), f()) for q in np.sort(G_.uniform(0, max(.1, d-1.5), n)))]; return x
-def _xe(): d = G_.uniform(1.6, 2.6); t = T(d); f = np.linspace(118, 92, len(t))*G_.uniform(.8, 1.3); x = np.sign(np.sin(TAU*np.cumsum(f)/SR))*.4+filt(noise(d), 700)*.8; return filt(x[:len(t)], 900)*np.sin(np.pi*t/d)**2*.5
+def _xe(): d = G_.uniform(1.6, 2.6); t = T(d); f = np.linspace(118, 92, len(t))*G_.uniform(.8, 1.3); x = np.sign(np.sin(TAU*np.cumsum(f)/SR))*.4+filt(G_.normal(0, .4, len(t)), 700)*.8; return filt(x, 900)*np.sin(np.pi*t/d)**2*.5
 def _chim(): t = T(.22); f = G_.uniform(2600, 3800); return np.sin(TAU*np.cumsum(f+500*np.sin(TAU*18*t))/SR)*np.sin(np.pi*t/.22)*.14
-def _ro(): t = T(G_.uniform(.5, 1.1)); return filt(np.interp(t, t[::2400], G_.uniform(.2, 1, len(t[::2400])))*noise(len(t)/SR)[:len(t)], [250, 1300], "band")*.55
+def _ro(): t = T(G_.uniform(.5, 1.1)); return filt(np.interp(t, t[::2400], G_.uniform(.2, 1, len(t[::2400])))*G_.normal(0, .4, len(t)), [250, 1300], "band")*.55
 def _go(): x = np.zeros(int(1.2*SR)); [x.__setitem__(slice(i, i+len(k)), x[i:i+len(k)]+k) for i in (np.arange(G_.integers(4, 8))*.13*SR).astype(int) for k in (FX["key"]()*.35,)]; return x
 NEN = dict(pho=lambda d: filt(noise(d), 260)*.8+_rai(d, int(d/2.2)+1, _xe)+_rai(d, int(d/1.6)+1, _chim), phong=lambda d: filt(noise(d), 220)*.9+.05*np.sin(TAU*118*T(d))+_rai(d, int(d/6)+1, _go)*.5, san=lambda d: filt(noise(d), 300)*.7+_rai(d, int(d*2.2)+2, _ro)+_rai(d, int(d/1.5)+1, _go)*.6, may=lambda d: filt(noise(d), [90, 420], "band")*1.1+.16*np.sin(TAU*100*T(d))+.07*np.sin(TAU*201*T(d)),
            quan=lambda d: filt(noise(d), [900, 7000], "band")*.30+_rai(d, int(d*1.8)+2, _ro)*.8+_rai(d, int(d/1.3)+1, lambda: tone(G_.uniform(2300, 3300), .25, 22, (1, .6, .4))*.12), thang=lambda d: filt(noise(d), 160)*1.3+.12*np.sin(TAU*62*T(d)), hop=lambda d: filt(noise(d), 200)*.8, chieu=lambda d: filt(noise(d), 260)*.8+_rai(d, int(d/2.6)+1, _xe)*.8)
@@ -81,14 +81,14 @@ def main():
     noi = rms(np.concatenate([v[int(l["start"]*SR):int(l["end"]*SR)] for l in tl["lines"]]))
     # nhạc: chỗ để trống là ba quãng lặng có chủ ý (ô trống, tập nói, phòng họp chờ trả lời)
     doan = [("toan", 0, ch(1)-.4), ("pho", ch(1)-.4, E("1.0.2")+.2), ("sang", E("1.3.0")+.3, E("2.3.0")), ("lo", S("2.4.0")-.3, ch(3)-.3), ("sang", ch(3)-.3, S("3.4.0")-.2), ("toan", S("3.4.0")-.2, E("4.3.1")+.4), ("toan", E("4.6.0")+.2, ch(5)-.2), ("pho", ch(5)-.2, E("5.2.0")+1.6), ("tamsu", S("5.3.0")-.1, ch(6)-.2), ("toan", ch(6)-.2, ch(7)-.2), ("hethong", ch(7)-.2, ch(8)-.2), ("sang", ch(8)-.2, E("8.3.0")+.5), ("lo", ch(9)-.1, E("9.2.3")+.4), ("tamsu", S("9.6.0")-.2, E("9.10.0")+.2), ("hop", S("9.11.0")-.2, S("10.1.0")-.2), ("hop", S("10.2.2")+1.5, ch(11)-.3), ("am", ch(11)-.3, tot)]
-    for k, a, b in doan: x = nhac(k, b-a+.6); dat(bed, x/rms(x)*noi*10**(-9/20), a, 1., .7, .9)
+    for k, a, b in doan: x = nhac(k, b-a+.6); dat(bed, x/rms(x)*noi*10**(-7.5/20), a, 1., .7, .9)
     I = lambda c: ch(c) if c < 12 else het
     cho = [("may", 0, ch(1)-.8, .6), ("pho", ch(1)-.8, S("1.0.2")+2.2, 1.), ("thang", S("1.0.2")+2.1, S("1.1.0")-.1, 1.), ("phong", S("1.1.0")-.2, S("2.1.0")-.1, .8), ("may", S("2.1.0")-.1, S("2.2.0")-.2, .9), ("phong", S("2.2.0")-.2, ch(3)-1, .8), ("san", ch(3)-1, ch(4)-1, 1.), ("phong", ch(4)-1, S("4.7.0")-.1, .8), ("san", S("4.7.0")-.1, ch(5)-1, .8), ("quan", ch(5)-1, ch(6)-1, 1.1), ("phong", ch(6)-1, ch(7)-1, .8), ("may", ch(7)-1, ch(8)-1, .7), ("san", ch(8)-1, S("8.1.0")-.2, 1.), ("phong", S("8.1.0")-.2, ch(10)-1, .7), ("hop", ch(10)-1, ch(11)-1, .8), ("phong", ch(11)-1, S("11.2.0")-.2, .7), ("thang", S("11.2.0")-.2, S("11.4.0")-.3, 1.), ("chieu", S("11.4.0")-.3, het+1, 1.)]
     for k, a, b, g in cho: x = NEN[k](b-a+.5); dat(nen, x/rms(x)*noi*10**(-23/20)*g, a, 1., .4, .5)
     for c in tl["chapters"][1:]: dat(fx, FX["canh"](), c["t"]-2., .30*noi/.1)
-    for ten, i, off, g in DAU: x = FX[ten](); dat(fx, x/np.abs(x).max()*noi*10**(3/20), S(i)+off, g)
+    for ten, i, off, g in DAU: x = FX[ten](); dat(fx, x/np.abs(x).max()*noi*10**(6/20), S(i)+off, g)
     env = np.sqrt(filt(v**2, 6, n=1).clip(0)); env = (env/np.percentile(env[env > 1e-4], 70)).clip(0, 1); env = filt(np.maximum.reduce([env, np.roll(env, int(.12*SR)), np.roll(env, -int(.12*SR))]), 3, n=1).clip(0, 1)
-    b_, n_, f_ = bed*10**(-8*env/20), nen*10**(-4*env/20), fx*10**(-5*env/20); y = filt(v, 70, "high")+b_+n_+f_; voice.write(OUT/"work/mix_raw.wav", y/np.abs(y).max()*.92); X.master()
+    b_, n_, f_ = bed*10**(-10*env/20), nen*10**(-4*env/20), fx*10**(-5*env/20); y = filt(v, 70, "high")+b_+n_+f_; voice.write(OUT/"work/mix_raw.wav", y/np.abs(y).max()*.92); X.master()
     co = np.zeros(n, bool); [co.__setitem__(slice(int(l["start"]*SR), int(l["end"]*SR)), True) for l in tl["lines"]]; db = lambda x: 20*np.log10(rms(x)/noi)
     print(f"so với lời: nhạc khi có lời {db(b_[co]):.1f} dB, khi không lời {db(b_[~co]):.1f} dB | tiếng nền {db(n_[~co]):.1f} dB | hiệu ứng {db(f_[np.abs(f_) > noi*.05]):.1f} dB | {len(DAU)+11} hiệu ứng, nhạc phủ {sum(b-a for _, a, b in doan)/tot:.0%}")
 
