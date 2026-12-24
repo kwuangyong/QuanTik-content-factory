@@ -8,6 +8,8 @@ Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên v
 **Thumbnail** — Chân dung Claude Shannon chiếm hai phần ba ảnh. Một ô chat hiện đại chuyển dần thành giấy đánh máy, giữ nguyên vị trí chữ CLAUDE. Chữ lớn “CLAUDE TRƯỚC AI” Không thêm số liệu giao dịch.  
 **V4 • Bản đọc thử** — Chỉ đọc Long và Alisa. Giọng Long dùng Xuân Vĩnh. Mốc dựng ước tính, căn theo bản thu. Cảnh lịch sử vẽ lại bằng hi-bit pixel, ghi “Minh họa” ở lần đầu. Không tạo lời thoại cho người thật. Long và Alisa xuất hiện ở phòng dựng hiện đại.
 
+**Nhân vật** — Dùng [Long Outfit 01](../../../assets/characters/long/README.md) và Alisa nguyên bản. Chọn read khi mở hồ sơ, point khi giải thích, think khi đặt câu hỏi, adjust_glasses khi trở lại phòng máy. Dùng face.png cho cảnh cận và khẩu hình. Giữ nguyên ảnh tư liệu Shannon.
+
 ## 01 • Claude trước khi có Claude AI | 00:00
 
 *Phòng làm việc QuanTik. Cận màn hình. Trong ô nhập hiện chữ “Claude” và một con trỏ nhấp nháy. Không có lời chào hay logo mở màn.*

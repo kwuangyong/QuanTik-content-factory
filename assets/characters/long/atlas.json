@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "outfit": "01",
+  "columns": 4,
+  "body": {
+    "file": "body.png",
+    "tile": [
+      384,
+      512
+    ],
+    "frames": [
+      "idle",
+      "point",
+      "walk_left",
+      "walk_right",
+      "think",
+      "arms_crossed",
+      "adjust_glasses",
+      "read"
+    ]
+  },
+  "face": {
+    "file": "face.png",
+    "tile": [
+      362,
+      362
+    ],
+    "frames": [
+      "neutral",
+      "talk",
+      "talk_wide",
+      "blink",
+      "smile",
+      "laugh",
+      "surprise",
+      "worry",
+      "angry",
+      "skeptical",
+      "sad",
+      "think"
+    ]
+  }
+}
