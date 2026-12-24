@@ -9,33 +9,21 @@ Một ngày của Quant: giá đã chạm, lệnh có khớp chưa?
 ## Mô tả
 
 ```text
-Một ngày của Quant diễn ra thế nào? Giá đã chạm mức bạn đặt, vì sao lệnh giới hạn vẫn có thể chưa khớp?
+Giá đã chạm đúng mức bạn đặt. Vậy lệnh khớp chưa? Một ngày của Quant bắt đầu từ câu hỏi đó, và từ hai ly cà phê.
 
-Phim hoạt hình pixel kể một ngày làm việc của một quant (người làm giao dịch định lượng) và trợ lý Alisa, từ ly cà phê 7h18 đến lúc tan làm 18h26. Có dữ liệu về muộn, một lệnh bị đặt thừa, và một bản backtest đẹp nhờ đọc trước kết quả.
+Tuần trước, trước mặt cả nhóm, anh ấy lỡ nói một câu: “Sắp chạy được rồi.” Có người viết nó lên bảng. Chiều nay mọi người sẽ hỏi lại.
 
-Trong phim có gì
-• Quant làm gì trong một ngày, ngoài việc nhìn biểu đồ
-• Chạm giá khác khớp lệnh ở đâu, và vai trò của hàng đợi
-• Cầu Brown (Brownian bridge): biết giá đầu và giá cuối, đoán gì về đường đi ở giữa
-• Vì sao giá nhảy làm mô hình liên tục không còn đúng
-• Lỗi quên lệnh đang chờ khi tính số lượng đặt
-• Lỗi nhìn trước dữ liệu (look-ahead bias) trong backtest
+Trong khi đó:
+☕ Báo cáo sáng nay ghi “thành công”, còn dữ liệu bên trong là của hôm trước nữa.
+🔍 Sổ lệnh thiếu mất 200 đơn vị mà chưa ai biết vì sao.
+📄 Có một trang kết quả xấu đã bị ẩn đi từ tối qua.
+👩‍💻 Và Alisa, trợ lý mới, vừa hỏi đúng câu anh ấy không muốn nghe.
 
-Chương
-0:00 A hay B, đường nào khớp lệnh?
-0:16 Hai ly cà phê lúc 7h18
-0:48 Báo thành công, nhưng dữ liệu cũ
-1:26 Mở cửa, và cái bẫy tiếc tiền
-1:56 Giá đã lén đi đường nào?
-2:58 Bữa trưa và một lời đề nghị
-3:20 Khi giá nhảy cóc qua lệnh
-4:11 Truy tìm 200 đơn vị mất tích
-5:04 Tua ngược thời gian
-5:26 Trang báo cáo tôi đã giấu
-6:54 Khoảng lặng trong phòng họp
-7:28 Mai đến lượt em mua
+Không có siêu máy tính đoán trước thị trường. Chỉ có một quant, một tấm bảng phấn đầy công thức và rất nhiều lần tự hỏi: “Mình có đang tự lừa mình không?”
 
-Câu hỏi cho bạn: trong bản mô phỏng của bạn, ai quyết định một lệnh đã khớp? Viết ở phần bình luận nhé.
+Xem xong, bạn sẽ nhìn một bản backtest đẹp bằng con mắt khác. Bạn cũng sẽ hiểu vì sao chạm giá chưa phải là khớp lệnh, cầu Brown giúp gì khi chỉ biết giá đầu và giá cuối, và lỗi nhìn trước dữ liệu (look-ahead bias) lẻn vào giao dịch định lượng dễ đến mức nào.
+
+💬 Nếu là bạn, bạn có đưa trang kết quả xấu ra giữa phòng họp không? Kể mình nghe ở phần bình luận.
 
 Theo dõi QuanTik để học một kiến thức quant mỗi ngày: https://quantik.io.vn
 
