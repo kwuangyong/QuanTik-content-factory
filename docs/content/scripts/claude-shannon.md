@@ -1,16 +1,38 @@
-# HỒ SƠ QUANT 01 • Claude Shannon, người đo sự bất ngờ
+# HỒ SƠ QUANT 01 • Claude trước khi có Claude AI
 
-**Tiêu đề YouTube** — Claude Shannon đã đo sự bất ngờ như thế nào? | Hồ sơ Quant  
-**Thumbnail** — Chân dung Shannon thời Bell Labs chiếm nửa trái khung hình, mắt nhìn xuống Theseus. Nửa phải là mê cung kim loại nhìn xiên, một đường hổ phách nối con chuột gỗ với đích. Chữ lớn “ÔNG ĐO ĐƯỢC SỰ BẤT NGỜ?” Không đặt bảng giá hay số dư lên ảnh.  
-**V3 • Bản đọc thử** — Chỉ đọc Long và Alisa. Giọng Long dùng Xuân Vĩnh. Mốc dựng ước tính, căn theo bản thu. Cảnh lịch sử vẽ lại bằng hi-bit pixel, ghi “Minh họa” ở lần đầu. Không tạo lời thoại cho người thật. Long và Alisa xuất hiện ở phòng dựng hiện đại.
+**Tiêu đề YouTube** — Claude trước khi có Claude AI | Câu chuyện về Claude Shannon  
+**Thumbnail** — Chân dung Claude Shannon thời Bell Labs chiếm hai phần ba ảnh. Một ô chat hiện đại chuyển dần thành giấy đánh máy, giữ nguyên vị trí chữ CLAUDE. Chữ lớn “CLAUDE TRƯỚC AI” Không thêm số liệu giao dịch.  
+**V4 • Bản đọc thử** — Chỉ đọc Long và Alisa. Giọng Long dùng Xuân Vĩnh. Mốc dựng ước tính, căn theo bản thu. Cảnh lịch sử vẽ lại bằng hi-bit pixel, ghi “Minh họa” ở lần đầu. Không tạo lời thoại cho người thật. Long và Alisa xuất hiện ở phòng dựng hiện đại.
 
-## 01 • Con chuột của Claude Shannon | 00:00
+## 01 • Claude trước khi có Claude AI | 00:00
 
-*0–6 giây. Mở thẳng vào gương mặt Shannon nhìn xuống bàn. Chú thích nhỏ “Claude Shannon · Bell Labs · 1952”. Cắt theo ánh mắt ông xuống hai sợi râu bằng đồng.*
+*Phòng làm việc QuanTik. Cận màn hình. Trong ô nhập hiện chữ “Claude” và một con trỏ nhấp nháy. Không có lời chào hay logo mở màn.*
 
-**Long:** Năm một chín năm hai, trước máy quay của Bell Labs, Claude Shannon giới thiệu một con chuột do chính ông chế tạo. Ông đặt tên cho nó là Theseus.
+**Long:** Trước khi Claude trở thành một trong những cái tên quen thuộc nhất của ngành trí tuệ nhân tạo, thế giới từng biết đến một Claude khác.
 
-*6–22 giây. Góc máy cố định. Lượt đầu để lại vết mờ ở ngõ cụt. Lượt sau trở về cùng điểm xuất phát, cùng bố cục tường.*
+*Giữ chữ Claude đứng yên. Nền màn hình chuyển thành một trang giấy đánh máy. Hiện chú thích nhỏ “Theo lời kể trong nội bộ Anthropic, The New Yorker, 2026”.*
+
+**Long:** Một người đàn ông được cho là nguồn cảm hứng đằng sau cái tên ấy.
+
+*Lần lượt hiện bản thảo năm 1948, dãy rơ-le và bài báo của John Kelly. Máy quay dừng ở chân dung Shannon.*
+
+**Long:** Ông đặt nền móng cho lý thuyết thông tin, góp phần vào sự phát triển của khoa học máy tính và để lại những ảnh hưởng sâu sắc tới ngành tài chính định lượng.
+
+**Long:** Đây là câu chuyện về Claude Shannon.
+
+*Gõ thêm họ “Shannon” sau chữ “Claude”. Giữ chân dung và tên đầy đủ hai giây. Hạ máy xuống dòng chữ in bị một tấm bìa che mất phần cuối.*
+
+**Long:** Năm một chín năm mốt, Shannon công bố một thí nghiệm mà bạn có thể thử ngay với cuốn sách ở gần mình nhất. Che phần còn lại của một dòng. Đọc đến mép tấm bìa, rồi thử đoán chữ cái tiếp theo.
+
+**Alisa:** Nếu em đoán được thì sao?
+
+**Long:** Thì chữ ấy, khi được mở ra, có lẽ chẳng cho em biết thêm bao nhiêu. Shannon tìm được cách đo chính điều đó.
+
+*Rìa tấm bìa biến thành vách kim loại của mê cung. Bell Labs, 1952.*
+
+**Long:** Một năm sau, trước máy quay của Bell Labs, Shannon lại giới thiệu một con chuột do ông chế tạo. Ông đặt tên cho nó là Theseus.
+
+*Góc máy cố định. Lượt đầu để lại vết mờ ở ngõ cụt. Lượt sau trở về cùng điểm xuất phát, cùng bố cục tường.*
 
 **Long:** Lần đầu vào mê cung, nó rẽ nhầm. Râu chạm tường. Nó quay lại, thử một lối khác. Nhưng nhìn lần thứ hai này.
 
@@ -26,9 +48,7 @@
 
 **Long:** Mười lăm năm trước, cũng với những chiếc công tắc như thế, Shannon đã viết một luận văn về cách biến một lập luận thành mạch điện. Rồi ông tìm được cách đo một thứ còn khó hình dung hơn. Một tin tức có thể khiến ta bất ngờ đến mức nào?
 
-*Tên phim hiện trên nền bản thảo của Shannon. Không chèn lời chào kênh.*
-
-## 02 • Hai công tắc | 00:55
+## 02 • Hai công tắc | 01:25
 
 *MIT, 1937. Đặc tả tên Claude Elwood Shannon trên trang đầu luận văn. Hai công tắc A, B nối tiếp và một bóng đèn. Đây là mô hình giải thích của QuanTik.*
 
@@ -50,7 +70,7 @@
 
 **Long:** Đến năm một chín bốn tám, khi làm việc tại Bell Labs, ông công bố một công trình về truyền tin. Lần này, thứ có thể rút gọn lại nằm ngay trong câu bạn sắp đọc.
 
-## 03 • Một chữ đáng bao nhiêu? | 02:05
+## 03 • Một chữ đáng bao nhiêu? | 02:35
 
 *Đường dây tổng đài biến thành nét gạch dưới chữ còn thiếu.*
 
@@ -76,7 +96,7 @@
 
 **Long:** Shannon còn thử đi xa hơn. Nếu ta biết từ nào thường đi cùng từ nào, liệu ta có thể khiến một cuốn sách tự viết tiếp?
 
-## 04 • Một cỗ máy biết bất ngờ | 03:10
+## 04 • Một cỗ máy biết bất ngờ | 03:40
 
 *Dựng cuốn sách bằng sprite. Mỗi từ được chọn để lại vệt sáng nối sang trang khác.*
 
@@ -98,13 +118,11 @@
 
 **Long:** Máy thứ hai. Vì nó đã đặt quá ít niềm tin vào đáp án thật.
 
-**Long:** Có một chi tiết thú vị về cái tên Claude. Theo tờ New Yorker, trong nội bộ Anthropic có lời kể rằng cái tên ấy một phần là để tri ân Shannon.
-
 **Alisa:** Em thấy trong hồ sơ của Shannon có cả ảnh bàn roulette. Sao lại có sòng bạc ở đây?
 
 **Long:** Có một mùa hè, Shannon mang một chiếc máy tính vào sòng bạc.
 
-## 05 • Las Vegas, 1961 | 04:35
+## 05 • Las Vegas, 1961 | 05:05
 
 *Góc nhìn từ trên xuống. Vành roulette thay cho cuộn phim Bell Labs. Đặt tên hai người ngay khi xuất hiện.*
 
@@ -128,7 +146,7 @@
 
 **Long:** Nhưng có một thứ Shannon đưa cho Thorp còn theo ông lâu hơn chiếc máy ấy. Một bài báo của đồng nghiệp ở Bell Labs, John Kelly.
 
-## 06 • Một bài báo từ Bell Labs | 06:00
+## 06 • Một bài báo từ Bell Labs | 06:30
 
 *Trở về năm 1956. Hiện tên bài A New Interpretation of Information Rate. Đường dây từ tổng đài chạy xuyên qua trang giấy.*
 
@@ -168,7 +186,7 @@
 
 **Long:** Có đợt em còn mất tiền. Con số ấy mô tả tốc độ trung bình theo thang log khi chơi rất lâu. Nó đâu hẹn ngày trả tiền cho em.
 
-## 07 • Từ Shannon tới Phố Wall | 07:50
+## 07 • Từ Shannon tới Phố Wall | 08:20
 
 **Long:** Thorp sau này dùng tiêu chuẩn Kelly để tính mức đặt cược khi chơi blackjack. Rồi ông đồng sáng lập một quỹ đầu tư. Có một câu hỏi từ đường dây của Kelly mà ta vẫn gặp trên thị trường hôm nay.
 
@@ -178,25 +196,25 @@
 
 *Trở lại bàn mê cung. Vẽ chồng hai lộ trình lên nhau. Giữ chân dung Shannon trong khung hình.*
 
-## 08 • Trở lại mê cung | 08:25
+## 08 • Một cái tên | 08:55
 
-**Long:** Claude Shannon qua đời năm hai nghìn lẻ một. Trong những hình ảnh còn lại về ông, tôi thích nhất vài giây ở đầu đoạn phim này.
+**Long:** Claude Shannon qua đời năm hai nghìn lẻ một.
 
-*Chiếu lại đúng cú máy chỗ rẽ đầu phim. Dừng ngay trước khi Theseus đổi hướng.*
+*Trở lại đúng ô nhập ở cảnh đầu. Chỉ có chữ “Claude”. Con trỏ nhấp nháy.*
 
-**Long:** Lúc nãy, khi con chuột đi tới đây, bạn có biết nó sẽ rẽ bên nào không?
+**Long:** Lần đầu nhìn thấy cái tên này, bạn nghĩ đến ai?
 
-*Đợi hai giây rồi cho chuột rẽ. Không thêm chữ gợi ý.*
+*Giữ ba giây. Cắt sang trang giấy đánh máy, phần họ vẫn bị tấm bìa che.*
 
-**Long:** Còn bây giờ?
+**Long:** Bây giờ, nếu tôi kéo tấm bìa sang bên, bạn có đoán được chữ cái tiếp theo không?
 
-**Alisa:** Em biết rồi. Em vừa xem nó đi qua đây mà.
+*Hé chữ S. Alisa đọc khẽ trước khi phần còn lại hiện ra.*
 
-**Long:** Bánh xe vẫn lăn từng ấy vòng. Đoạn phim vẫn dài từng ấy giây. Nhưng lần này, nó cho mình ít thông tin hơn.
+**Alisa:** Shannon.
 
-*Rút máy ra. Shannon đứng bên bàn, nhìn xuống Theseus. Dừng ba giây.*
+**Long:** Lần này, có lẽ bạn đã đọc được tên ông trước cả khi tôi mở ra.
 
-**Long:** Hóa ra từ đầu đến giờ, chúng ta cũng đang học đường đi trong mê cung của Claude Shannon.
+*Chân dung Claude Shannon bên chiếc bàn mê cung. Giữ ba giây.*
 
 *Hết phim. Thẻ cuối tĩnh “Hồ sơ tiếp theo • Con quỷ của Shannon”.*
 
@@ -204,7 +222,7 @@
 
 ## Ghi chú sản xuất • Không đọc
 
-- Dựng lại cùng một góc máy ở đầu và cuối. Lần đầu người xem quan sát Theseus học, lần cuối họ nhận ra chính mình đã học. Ghi rõ phòng máy là cảnh minh họa, tránh giả dạng phim lưu trữ.
+- Giữ cùng kiểu chữ, vị trí con trỏ và nhịp máy ở đầu và cuối. Chỉ để lộ chữ S sau khi người xem có thời gian đoán.
 - Trò đồng xu giả định các ván độc lập, tín hiệu đối xứng, trả thưởng ngang nhau, không phí. Không áp mức cược sang roulette hay chứng khoán.
 - Đồ họa phụ cho Kelly chỉ xuất hiện trong chương 6. G(f) = 0,6 log₂(1+f) + 0,4 log₂(1−f). Tại f = 0,2 thì G ≈ 0,02905 lần nhân đôi mỗi ván. Tốc độ dài hạn không bảo đảm kết quả sau 34 ván.
 - Ba đoạn có thể cắt Shorts gồm Theseus, chữ Ê và phong bì, chiếc máy roulette. Giữ câu chuyện về Shannon trong cả ba.
