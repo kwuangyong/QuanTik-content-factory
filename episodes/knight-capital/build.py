@@ -25,5 +25,5 @@ def values():
     giay, khop, lo, lai, tran = 45*60, 4_000_000, 460, 115.2, 10_000
     v = dict(may=8, giay=giay, khop=khop, lo=lo, tran=tran, lenh=212, thu=97, moi_giay=khop/giay, nhay=tran/(khop/giay), nam_lai=lo/lai, nam=2012-2003, cuu=400, tran_nb=2_000_000)
     doc = KICH_BAN.read_text(); assert 6.5 < v["nhay"] < 7 and v["nam"] == 9 and 3.9 < v["nam_lai"] < 4
-    for s in ("bốn mươi lăm phút", "bốn trăm sáu mươi triệu", "Hai trăm mười hai lệnh", "hơn bốn triệu lượt mua bán", "Chưa tới bảy giây", "mười nghìn lượt mua bán", "nằm im chín năm", "gần bốn năm tiền lãi", "chín mươi bảy bức", "bốn trăm triệu đô", "hai triệu đô"): assert s in doc, s
+    for s in ("bốn mươi lăm phút", "bốn trăm sáu mươi triệu", "Hai trăm mười hai lệnh", "hơn bốn triệu lượt mua bán", "Chưa tới bảy giây", "mười nghìn lượt mua bán", "nằm im chín năm", "gần bốn năm tiền lãi", "chín mươi bảy bức", "bốn trăm triệu đô", "Hai triệu đô"): assert s in doc, s
     return v

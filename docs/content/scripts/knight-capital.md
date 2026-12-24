@@ -43,7 +43,7 @@
 
 *Tắt nhạc.*
 
-**Long:** Tệ hơn hẳn.
+**Long:** Mọi thứ tệ hơn hẳn.
 
 *Im một giây. Cận đèn cam, không để lộ bảy đèn kia.*
 
@@ -75,7 +75,7 @@
 
 **Long:** Bạn cứ hình dung thế này. Dưới hầm có những cỗ máy đời cũ. Chiếc công tắc kia từng dùng để bật chúng. Công ty thôi dùng từ năm hai nghìn lẻ ba, nhưng không dỡ đi.
 
-**Long:** Cài phần mềm mới nghĩa là đấu lại dây. Từ giờ bật công tắc thì máy mới chạy, không còn chạm tới căn hầm nữa.
+**Long:** Cài phần mềm mới nghĩa là đấu lại dây. Từ giờ, công tắc ấy bật chương trình mới, không bật căn hầm nữa.
 
 *Từng sợi dây xuống hầm được rút ra. Bảy sợi. Sợi còn lại nằm yên.*
 
@@ -277,7 +277,7 @@
 
 *Góc phòng máy. Trên tường có tờ giấy ghi con số. Bên dưới là khoảng tường trống.*
 
-**Long:** Tiếc nhất là chỗ này. Ở một tài khoản nội bộ, Knight từng đặt sẵn một mức trần, hai triệu đô.
+**Long:** Tiếc nhất là chỗ này. Knight có một tài khoản nội bộ, và từng đặt trần cho lượng hàng nó được ôm. Hai triệu đô.
 
 **Alisa:** Vượt thì sao ạ?
 
@@ -293,7 +293,7 @@
 
 *Đúng khung hình đầu phim. Tám chiếc đèn, bảy xanh, một cam. Nhãn “Căn phòng giả định”.*
 
-**Long:** Tìm lại chiếc đèn lạ nhé.
+**Long:** Tìm lại cái máy sai nhé.
 
 **Alisa:** Kia. Dễ ợt.
 
@@ -309,7 +309,7 @@
 
 *Góc phòng máy, bức tường có tờ giấy. Đồng hồ sắp chỉ 9:30.*
 
-**Long:** Sắp tới giờ mở cửa rồi. Bạn muốn trong phòng này có thêm thứ gì?
+**Long:** Sắp tới giờ mở cửa rồi. Theo bạn, căn phòng này còn thiếu thứ gì?
 
 *Im bốn giây. Alisa lắp một chiếc cầu dao vào khoảng tường trống, ngay dưới tờ giấy. Chuông reo. Đèn cam nháy, tiếng “tách” dồn dập. Cầu dao nhảy. Mọi đèn tắt.*
 
@@ -367,7 +367,7 @@ SEC chặn máy đọc tự động, nên các dòng dẫn SEC mới được đ
 | Lãi ròng năm 2011 là 115,2 triệu USD | [3] | Tốt |
 | Nhận khoảng 400 triệu USD trong tháng 8/2012 | [4] | Tốt |
 | 97 email từ khoảng 8 giờ, có dòng “Power Peg disabled”, không được thiết kế để báo động, nhân viên thường không xem ngay | [1], [2], [5] | Tốt |
-| Một tài khoản nội bộ có trần 2 triệu USD, không gắn với chốt tự động | [1] | Tốt. Đây không phải trần của cả công ty |
+| Một tài khoản nội bộ có trần 2 triệu USD cho tổng vị thế, không gắn với chốt tự động | [1] | Tốt, hai lượt tra độc lập cùng trích lệnh SEC. Đây không phải trần của cả công ty |
 
 1. [SEC, Lệnh hành chính 34-70694, 16/10/2013](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)
 2. [SEC, Thông cáo 2013-222](https://www.sec.gov/newsroom/press-releases/2013-222)

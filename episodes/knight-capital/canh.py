@@ -27,7 +27,7 @@ luc(S("1.1.0")+.75, lambda t, o: alisa_can(t, 4, 3), "cat")
 @canh("1.2.0", -.2)
 def _(t, o):
     q = ease((t-S("1.2.1"))/3.2); im = hang_den(t, DUNG); vong(im, COT[SAI], 89, 17, 1-q); o.zoom = (1+1.5*q, COT[SAI], 100+30*(1-q)); o.giu = True; chip(o, "Mỹ, 2012", op=u(t, "1.2.1", .2)); nhan(o, op=u(t, "1.2.1", .4))
-    o.t(320, 250, "Không ai soát lại", 76, WHITE, op=u(t, "1.2.2", .1), stroke=6); return im
+    o.t(320, 250, "Không có người thứ hai soát", 70, WHITE, op=u(t, "1.2.2", .1), stroke=6); return im
 @canh("1.3.0", -.25)
 def _(t, o):
     im = can_may(t, ease((t-(S("1.3.0")+E("1.3.0"))/2-1.0)/.5)); o.t(320, 250, "9 năm không ai dùng", 76, WHITE, op=u(t, "1.3.0", .9), stroke=6); nhan(o, y=40); return im
@@ -60,7 +60,7 @@ def _(t, o):
             if f < .97: d.rectangle((x+13, y-7, x+37, y+7), fill="#efe2c4", outline=INK); o.t(x+25, y, "lệnh", 24, MUC)
     chip(o, "Knight Capital, 2012", y=24, op=u(t, "2.0.0", .2)); nhan(o, y=43, op=u(t, "2.0.0", .3)); return im
 @canh("2.0.2", -.15)
-def _(t, o): im = nen("cong_tac_tat"); o.zoom = (1.+.028*(t-S("2.0.2")), 320, 150); o.giu = True; chip(o, "Có sẵn, bỏ không đã lâu", y=40, op=u(t, "2.1.0", .3)); return im
+def _(t, o): im = nen("cong_tac_tat"); o.zoom = (1.+.028*(t-S("2.0.2")), 320, 150); o.giu = True; chip(o, "Có sẵn, bỏ không đã lâu", y=40, op=u(t, "2.1.0", .3)); nhan(o, "Hình dung: một cờ bật tắt trong phần mềm", 262); return im
 @canh("2.2.0", -.15)
 def _(t, o): return alisa_can(t, 4, 3)
 @canh("2.3.0", -.15)
@@ -139,7 +139,7 @@ def _(t, o): im = alisa_can(t, 2, 0); dang_len(im, 1.5+1.5*(t-S("3.8.0"))); retu
 def _(t, o):
     im = cho(t, o, NGAN, "think"); do_trung(im, dong(520, 262, 330, 46)); return im
 @canh("3.9.1", -.1)
-def _(t, o): im = can_may(t, 1.); chip(o, "Sáng 1/8/2012", y=40, op=u(t, "3.9.1", .2)); return im
+def _(t, o): im = can_may(t, 1.); chip(o, "Sáng 1/8/2012", y=40, op=u(t, "3.9.1", .2)); nhan(o, y=58, op=u(t, "3.9.1", .2)); return im
 
 
 # ── 4 · Ghế trực ca ───────────────────────────────────────────────────────────
@@ -147,12 +147,13 @@ def _(t, o): im = can_may(t, 1.); chip(o, "Sáng 1/8/2012", y=40, op=u(t, "3.9.1
 def _(t, o): im = N.dong_ho(t, 9.5); o.t(320, 262, "1/8/2012  ·  9:30 sáng", 66, WHITE, op=u(t, "4.0.0", .4), stroke=6); return im
 MOLENH = S("4.0.2")+.8
 def lenh(im, o, t, tat=0.):
-    """Lệnh tự gửi kín dần màn hình trực."""
+    """Lệnh tự gửi kín dần màn hình trực. Mã và số lượng là bịa nên luôn kèm nhãn."""
+    nhan(o, y=25)
     n = int(max(0, t-MOLENH)**1.7*2.2)+(t > MOLENH); cuon = max(0, n-33)//3*3; mo_ = 1-.72*tat
     for k in range(cuon, min(n, cuon+33)):
         c, h = k % 3, (k-cuon)//3; x, y = 112+142*c, 42+15.6*h; m = (k*37) % 11 < 6; o.t(x, y, f"{'MUA' if m else 'BÁN'} 100  mã {(k*73) % 154+1:03}", 28, MINT if m else "#f0a090", a="l", mono=1, op=mo_)
 @canh("4.0.2", -.1)
-def _(t, o): im = nen("truc"); lenh(im, o, t); chip(o, "Bạn đang ngồi đây", y=18, op=u(t, "4.0.2", .1)*(t < MOLENH+.4)); return im
+def _(t, o): im = nen("truc"); lenh(im, o, t); chip(o, "Bạn đang ngồi đây", 378, 262, op=u(t, "4.0.2", .1)*(t < MOLENH+.4)); return im
 @canh("4.1.0", -.12)
 def _(t, o): return alisa_can(t, 0, 1)
 CAU4 = [i for i in LINE if i.startswith("4.2.")]
@@ -269,7 +270,7 @@ def pho_tat(t, a, b):
 def _(t, o):
     im = shade(pho_tat(t, S("5.9.0"), E("5.9.1")), .22); r = u(t, "5.9.1", .3); chip(o, "Tháng 8/2012", y=30); nhan(o, y=48)
     if r < .5:
-        [bar(im, 194+66*k, 178-round(54*ease((t-S("5.9.0")-.25-.22*k)/.3)), 54, round(54*ease((t-S("5.9.0")-.25-.22*k)/.3)), GOLD) for k in range(4)]; [o.t(221+66*k, 151, "1 năm", 32, INK, op=(1-2*r)*ease((t-S("5.9.0")-.5-.22*k)/.2)) for k in range(4)]; o.t(320, 98, "Gần 4 năm tiền lãi", 84, WHITE, op=1-2*r, stroke=6)
+        [bar(im, 194+66*k, 178-round(54*ease((t-S("5.9.0")-.25-.22*k)/.3)), 54, round(54*ease((t-S("5.9.0")-.25-.22*k)/.3)), GOLD) for k in range(4)]; [o.t(221+66*k, 151, "1 năm", 32, INK, op=(1-2*r)*ease((t-S("5.9.0")-.5-.22*k)/.2)) for k in range(4)]; o.t(320, 98, "Gần 4 năm tiền lãi", 84, WHITE, op=1-2*r, stroke=6); o.t(320, 194, "Theo lãi ròng năm 2011", 36, WHITE, op=1-2*r, stroke=4)
     else: o.t(320, 106, "Nhờ bên ngoài cứu", 64, WHITE, op=2*r-1, stroke=6); o.t(320, 150, f"{V['cuu']} TRIỆU ĐÔ", 140, ORANGE, op=2*r-1, stroke=8)
     return im
 @canh("5.10.0", -.15)
@@ -292,7 +293,7 @@ def _(t, o):
 @canh("6.1.0", -.12)
 def _(t, o): return alisa_can(t, 0, 1)
 @canh("6.2.0", -.15)
-def _(t, o): im = ban(t, o); n = dan(t, T6); o.t(110, 116, str(n), 170, ORANGE if n == 97 else WHITE, mono=1, stroke=7); o.t(110, 158, "bức thư", 46, WHITE, stroke=5); return im
+def _(t, o): im = ban(t, o); n = dan(t, T6); o.t(110, 116, str(n), 170, ORANGE if n == 97 else WHITE, mono=1, stroke=7); o.t(110, 158, "bức thư", 46, WHITE, stroke=5); nhan(o, y=30); return im
 @canh("6.3.0", -.12)
 def _(t, o): return alisa_can(t, 0, 1)
 @canh("6.4.0", -.15)
@@ -337,7 +338,7 @@ canh("7.5.0", -.2)(_tran)
 @canh("7.7.0", -.1)
 def _(t, o):
     im = san_khau(t, "idle", CHI); d = ImageDraw.Draw(im); q = ease((t-S("7.7.0"))/.5); r = ease((t-S("7.7.0")-1.0)/1.1); o.t(BX_, 48, "Ví dụ giả định, coi lệnh chạy đều", 34, MO_)
-    o.t(170, 84, "Có cầu dao: chưa tới 7 giây", 46, WHITE, a="l", op=q); d.rectangle((170, 98, 470, 114), fill="#0e2320"); d.rectangle((170, 98, 171, 114), fill=ORANGE); o.t(170, 150, "Sáng hôm ấy: 45 phút", 46, WHITE, a="l", op=r); d.rectangle((170, 164, 470, 180), fill="#0e2320"); bar(im, 170, 164, 300*r, 16, "#d8604a"); return im
+    o.t(170, 84, "Giả định có cầu dao: chưa tới 7 giây", 42, WHITE, a="l", op=q); d.rectangle((170, 98, 470, 114), fill="#0e2320"); d.rectangle((170, 98, 171, 114), fill=ORANGE); o.t(170, 150, "Thực tế: khoảng 45 phút", 42, WHITE, a="l", op=r); d.rectangle((170, 164, 470, 180), fill="#0e2320"); bar(im, 170, 164, 300*r, 16, "#d8604a"); return im
 def goc_phong(t, o, ten="phong_tuong", mau=(XANH, XANH, XANH), sang=(1, 1, 1), so_=True, toi=0., tat=False):
     im = tu_nhay(nen(ten), ten, t, tat); [den(im, x, 89, c, s) for x, c, s in zip((57, 122, 188), mau, sang)]; im = shade(im, toi) if toi else im
     if so_: o.t(440, 79, "MỨC TRẦN", 28, XAM, op=1-toi); o.t(440, 97, "2.000.000 USD", 34, MUC, mono=1, op=1-toi, w=88)
@@ -356,7 +357,7 @@ def _(t, o): return alisa_can(t, 0, 1)
 @canh("7.10.0", -.12)
 def _(t, o): return long_can(t, "sad")
 @canh("7.10.1", -.12)
-def _(t, o): q = ease((t-S("7.10.1")-.9)/.3); im = dung(goc_phong(t, o), t, em=HOI); o_trong(im, t, q); o.t(440, 174, "?", 150, GOLD, op=q, stroke=5); return im
+def _(t, o): q = ease((t-S("7.10.1")-.9)/.3); im = dung(goc_phong(t, o), t, em=HOI); o_trong(im, t, q); o.t(440, 174, "?", 150, GOLD, op=q, stroke=5); o.t(440, 230, "Không nối với chốt tự động nào", 36, GOLD, op=q, stroke=4); return im
 @canh("7.11.0", -.12)
 def _(t, o): return alisa_can(t, 2, 3)
 
@@ -386,7 +387,7 @@ def _(t, o):
     lap = t >= LAP; n = t >= CHOP; s = .5+.5*(dan(t, TICK8) % 2) if n else .5; im = goc_phong(t, o, "phong_tuong_cd" if lap else "phong_tuong", (XANH, XANH, CAM), (.85, .85, s)); lap or o_trong(im, t, u(t, "8.5.1", .3)); f = 1-(t-LAP)/.3; 0 < f < 1 and glow(im, 440, 174, 60, "#fff0c0", f*.8)
     dung(im, t, xa=round(BX8(t)), em=CHI if VAO+.9 < t < CHUONG else NGHE, dang="idle"); nhan(o, "Căn phòng giả định", 36); return im
 def ngat8(t, o):
-    f = 1-(t-NGAT)/.3; im = goc_phong(t, o, "phong_tuong_nhay", (TAT,)*3, (0, 0, 0), so_=False, tat=True); dung(im, t, xa=388, em=VUI if t > S("8.6.0")-.1 else NGHE); o.t(440, 79, "MỨC TRẦN", 28, XAM, op=.55); o.t(440, 97, "2.000.000 USD", 34, MUC, mono=1, op=.55, w=88); im = shade(im, .62); glow(im, 440, 176, 58, CAM, .75+max(0, f)*.6); ImageDraw.Draw(im).rectangle((433, 176, 447, 196), fill=CAM, outline=INK); return im
+    f = 1-(t-NGAT)/.3; im = goc_phong(t, o, "phong_tuong_nhay", (TAT,)*3, (0, 0, 0), so_=False, tat=True); dung(im, t, xa=388, em=VUI if t > S("8.6.0")-.1 else NGHE); o.t(440, 79, "MỨC TRẦN", 28, XAM, op=.55); o.t(440, 97, "2.000.000 USD", 34, MUC, mono=1, op=.55, w=88); nhan(o, "Căn phòng giả định", 36); im = shade(im, .62); glow(im, 440, 176, 58, CAM, .75+max(0, f)*.6); ImageDraw.Draw(im).rectangle((433, 176, 447, 196), fill=CAM, outline=INK); return im
 @canh("8.6.0", -.1)
 def _(t, o): im = ngat8(t, o); q = ease((t-E("8.6.0")-1.0)/.7); return shade(im, q) if q > 0 else im
 
