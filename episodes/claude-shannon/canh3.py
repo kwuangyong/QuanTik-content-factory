@@ -135,7 +135,7 @@ def _(t, o):
 # ── 8 · Một cái tên ───────────────────────────────────────────────────────────
 @canh("8.0.0", -.2)
 def _(t, o): im = Image.new("RGBA", (W, H), "#0b0f0e"); chan_dung(o, 960, 462, round(1130+6*(t-S("8.0.0")))//2*2); return im
-def _chat(t, o): im = nen_chat(t); logo_claude(o, 960, 194, 210, ease((t-E("8.0.0")-1.)/.3)); o.t(TEN[0], TEN[1], "Claude", TEN[2], WHITE, a="l", mono=1); con_tro(im, t, TEN[0]+rong("Claude", TEN[2])+3, TEN[1], 34, ORANGE); return im
+def _chat(t, o): im = nen_chat(t); logo_claude(o, 1032, 194, 210, ease((t-E("8.0.0")-1.)/.3)); o.t(TEN[0], TEN[1], "Claude", TEN[2], WHITE, a="l", mono=1); con_tro(im, t, TEN[0]+rong("Claude", TEN[2])+3, TEN[1], 34, ORANGE); return im
 CANH.append((E("8.0.0")+1.0, _chat, "hoa"))
 HO_X = 40+rong("Claude ", 92)
 def ten_giay(t, o, mep):
