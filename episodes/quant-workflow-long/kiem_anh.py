@@ -103,7 +103,7 @@ def xem():
     for mat, mieng in ((0, 1), (1, 0)):
         im = phong("cu_monitor", CU); im.alpha_composite(o("cu_alisa")); im.alpha_composite(o("cu_alisa_eyes", mat), (254, 134)); im.alpha_composite(o("cu_alisa_mouth", mieng), (318, 216))
     for mat, mieng in ((0, 0), (1, 2)):
-        im = phong("cu_monitor", CU); im.alpha_composite(o("cu_face", goc=CU)); im.alpha_composite(o("cu_eyes_mood", mat), (261, 128)); im.alpha_composite(o("cu_mouth_mood", mieng), (314, 224))
+        im = phong("cu_monitor", CU); im.alpha_composite(o("cu_face")); im.alpha_composite(o("cu_eyes_mood", mat), (261, 128)); im.alpha_composite(o("cu_mouth_mood", mieng), (314, 224))
     im = phong("cu_whiteboard"); im.alpha_composite(o("cu_hand_erase"), (380, 60))
     im = phong("office_dim"); [im.alpha_composite(o("lot", i), (212+34*i, 40)) for i in range(4)]; [im.alpha_composite(o("order_slip", i), (200+110*i-10, 70)) for i in range(3)]; dung(im, o("gate", 1), 560, 296); dung(im, o("chair"), 190, 296)
     im = phong("cu_clock")

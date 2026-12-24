@@ -53,6 +53,6 @@ Dùng `episodes/quant-workflow-long/art/cu_face.png` (RGBA 640×360) ở (0, 0),
 
 ## Không cần vẽ lại
 
-Lấy thẳng từ `episodes/forex-flash-crash/art/`: `cu_back`, `cu_monitor`, `cu_desk`, `cu_hand_mouse`, `cu_hand_keys`, `notebook`, `coffee`, `magnifier`, `nguoi_pro_a_M`, `nguoi_pro_b_M`, `nguoi_pro_c_M`, `host_extra`.
+Lấy thẳng từ `episodes/forex-flash-crash/art/`: `cu_monitor`, `cu_desk`, `cu_hand_mouse`, `cu_hand_keys`, `notebook`, `coffee`, `magnifier`, `nguoi_pro_a_M`, `nguoi_pro_b_M`, `nguoi_pro_c_M`, `host_extra`.
 
 Bảng số liệu, trang phiếu có chữ, đường giá, kim đồng hồ, con trỏ và mọi con số do code dựng.

@@ -69,7 +69,7 @@ Phim về một người giấu kết quả xấu rồi tự đưa nó ra. Đêm
 | `cu_alisa.png` | 640×360 | 1×1 ô, mỗi ô 640×360 | 0:21, 0:49, 3:30, 6:52 | CẬN MẶT ALISA, ngực tới tóc, cùng độ chi tiết với cu_face của phim Forex, quay mặt ba phần tư sang phải. Hai mắt tâm (306, 176) và (392, 176). Miệng quanh (352, 236). Vẽ mặt nền có da ở chỗ mắt và miệng để lớp rời đè lên |
 | `cu_alisa_eyes.png` | 950×84 | 5×1 ô, mỗi ô 190×84 | như trên | Lớp mắt và lông mày của cu_alisa, góc trên trái đặt ở (254, 134). Khung: nhìn thẳng dịu, cụp xuống, liếc sang bên, nhắm, cười híp mắt |
 | `cu_alisa_mouth.png` | 272×40 | 4×1 ô, mỗi ô 68×40 | như trên | Lớp miệng của cu_alisa, đặt ở (318, 216). Khung: mím, hé, mở, mỉm cười |
-| `cu_eyes_mood.png` | 900×100 | 5×1 ô, mỗi ô 180×100 | 0:26, 3:35, 3:44, 6:06 | Thêm biểu cảm mắt cho art/cu_face.png tập 02, đặt ở (261, 128), khớp tròng kính tập 02. Khung: lo nhìn xuống, mệt sụp mí, mở to sững lại, ngước nhìn lên, nhẹ nhõm |
+| `cu_eyes_mood.png` | 900×100 | 5×1 ô, mỗi ô 180×100 | 0:26, 3:35, 3:44, 6:06 | Thêm biểu cảm mắt cho cu_face của phim Forex, đặt ở (261, 128), khớp tròng kính như cu_eyes. Khung: lo nhìn xuống, mệt sụp mí, mở to sững lại, ngước nhìn lên, nhẹ nhõm |
 | `cu_mouth_mood.png` | 272×40 | 4×1 ô, mỗi ô 68×40 | như trên | Lớp miệng của cu_face, đặt ở (314, 224). Khung: mím chặt, trễ buồn, thở dài, cười nhẹ thật lòng |
 | `cu_hand_pen.png` | 440×200 | 2×1 ô, mỗi ô 220×200 | 1:08, 4:25 | Bàn tay mascot cầm bút chì viết, nhìn từ trên, tay áo be, cùng kiểu cu_hand_mouse. Khung: đặt bút, kéo nét |
 | `cu_hand_erase.png` | 520×220 | 2×1 ô, mỗi ô 260×220 | 7:10 | Bàn tay đồng nghiệp cầm cục lau bảng, tay áo xanh than, vươn vào từ mép phải ô. Khung: lau sang trái, lau sang phải |
@@ -98,6 +98,6 @@ Dùng `episodes/quant-workflow-long/art/cu_face.png` (RGBA 640×360) ở (0, 0),
 
 ## Không cần vẽ lại
 
-Lấy thẳng từ `episodes/forex-flash-crash/art/`: `cu_back`, `cu_monitor`, `cu_desk`, `cu_hand_mouse`, `cu_hand_keys`, `notebook`, `coffee`, `magnifier`, `nguoi_pro_a_M`, `nguoi_pro_b_M`, `nguoi_pro_c_M`, `host_extra`.
+Lấy thẳng từ `episodes/forex-flash-crash/art/`: `cu_monitor`, `cu_desk`, `cu_hand_mouse`, `cu_hand_keys`, `notebook`, `coffee`, `magnifier`, `nguoi_pro_a_M`, `nguoi_pro_b_M`, `nguoi_pro_c_M`, `host_extra`.
 
 Bảng số liệu, trang phiếu có chữ, đường giá, kim đồng hồ, con trỏ và mọi con số do code dựng.
