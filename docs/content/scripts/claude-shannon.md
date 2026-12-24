@@ -1,6 +1,6 @@
 # HỒ SƠ QUANT 01 • Claude trước khi có Claude AI
 
-**Tiêu đề YouTube** — Claude trước khi có Claude AI | Câu chuyện về Claude Shannon  
+**Tiêu đề YouTube** — Claude Shannon - Thiên Tài Đặt Nền Móng Cho Cả AI Và Quant  
 **Ảnh chân dung gốc** — [portrait.webp](assets/claude-shannon/portrait.webp) · Nguồn: Internet
 
 Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên và chân dung cuối phim. Giữ nguyên tỷ lệ và khuôn mặt, không vẽ lại thành pixel. Mỗi lần dùng ảnh, đặt dòng “Nguồn: Internet” ở góc trái dưới trong vùng an toàn, chữ trắng trên nền đen mờ. Giữ dòng nguồn suốt thời gian ảnh xuất hiện, không đọc thành tiếng. Nhãn “Minh họa” chỉ áp dụng cho cảnh tái dựng.
