@@ -1,0 +1,515 @@
+1
+00:00:01,000 --> 00:00:03,469
+Bạn có ba giây để tìm ra cái máy sắp khiến một
+
+2
+00:00:03,469 --> 00:00:05,527
+công ty mất hơn bốn trăm sáu mươi triệu đô.
+
+3
+00:00:08,927 --> 00:00:10,434
+Alisa: Cái màu cam! Dễ ợt.
+
+4
+00:00:10,984 --> 00:00:11,856
+Ở đây thì dễ.
+
+5
+00:00:12,156 --> 00:00:15,916
+Còn năm hai nghìn mười hai, bên Mỹ, nó bị bỏ sót lúc cập nhật phần mềm.
+
+6
+00:00:16,216 --> 00:00:17,486
+Không có người thứ hai soát lại.
+
+7
+00:00:18,486 --> 00:00:21,819
+Trong cái máy bị sót ấy, một chương trình nằm im chín năm bỗng tỉnh dậy.
+
+8
+00:00:22,119 --> 00:00:24,201
+Nó mua, nó bán, không biết lúc nào phải dừng.
+
+9
+00:00:25,001 --> 00:00:26,300
+Alisa: Thì mình sửa nó đi anh.
+
+10
+00:00:26,850 --> 00:00:27,616
+Họ sửa chứ.
+
+11
+00:00:27,916 --> 00:00:29,906
+Anh mà ở đó, chắc cũng sửa y như vậy.
+
+12
+00:00:30,456 --> 00:00:31,393
+Alisa: Rồi hết lỗi ạ?
+
+13
+00:00:31,943 --> 00:00:32,953
+Mọi thứ tệ hơn hẳn.
+
+14
+00:00:34,353 --> 00:00:37,628
+Khoảng bốn mươi lăm phút thôi, mà cả công ty phải nhờ người tới cứu.
+
+15
+00:00:38,428 --> 00:00:40,883
+Alisa: Khoan đã. Sửa kiểu gì mà lại tệ hơn?
+
+16
+00:00:45,083 --> 00:00:46,628
+Công ty ấy tên là Knight Capital.
+
+17
+00:00:46,928 --> 00:00:49,166
+Họ có tám cái máy chuyên gửi lệnh mua bán lên sàn.
+
+18
+00:00:49,466 --> 00:00:52,743
+Hôm cài phần mềm mới, họ cần một chiếc công tắc để bật nó lên.
+
+19
+00:00:53,493 --> 00:00:55,998
+Trong hệ thống có sẵn một chiếc, bỏ không đã lâu.
+
+20
+00:00:56,298 --> 00:00:57,309
+Họ lấy luôn chiếc đó.
+
+21
+00:00:58,209 --> 00:01:01,368
+Alisa: Nhà em cũng có một cái như thế. Bật lên chẳng thấy gì.
+
+22
+00:01:01,918 --> 00:01:03,126
+Thế dây của nó chạy đi đâu?
+
+23
+00:01:03,676 --> 00:01:05,690
+Alisa: Ừ nhỉ. Em chưa ngó bao giờ.
+
+24
+00:01:06,690 --> 00:01:07,812
+Bạn cứ hình dung thế này.
+
+25
+00:01:08,112 --> 00:01:09,705
+Dưới hầm có những cỗ máy đời cũ.
+
+26
+00:01:10,005 --> 00:01:11,747
+Chiếc công tắc kia từng dùng để bật chúng.
+
+27
+00:01:12,047 --> 00:01:14,734
+Công ty thôi dùng từ năm hai nghìn lẻ ba, nhưng không dỡ đi.
+
+28
+00:01:15,534 --> 00:01:17,134
+Cài phần mềm mới nghĩa là đấu lại dây.
+
+29
+00:01:17,434 --> 00:01:20,588
+Từ giờ, công tắc ấy bật chương trình mới, không bật căn hầm nữa.
+
+30
+00:01:23,188 --> 00:01:26,144
+Alisa: Bảy máy được đấu lại rồi. Còn cái máy bị quên...
+
+31
+00:01:26,694 --> 00:01:28,353
+Dây của nó vẫn chạy thẳng xuống hầm.
+
+32
+00:01:31,953 --> 00:01:34,913
+Alisa: Nó dậy rồi kìa. Mà nó định làm gì vậy anh?
+
+33
+00:01:35,463 --> 00:01:37,699
+Cả đời nó chỉ biết mỗi một việc. Đi chợ.
+
+34
+00:01:39,899 --> 00:01:41,086
+Em đóng vai cỗ máy nhé.
+
+35
+00:01:41,386 --> 00:01:44,559
+Ra chợ mua cho anh mười quả trứng, mỗi lượt chỉ được mua một quả.
+
+36
+00:01:47,359 --> 00:01:49,796
+Alisa: Tám, chín, mười. Xong, em về.
+
+37
+00:01:50,346 --> 00:01:51,228
+Sao em biết là xong?
+
+38
+00:01:51,778 --> 00:01:52,498
+Alisa: Thì em đếm.
+
+39
+00:01:53,048 --> 00:01:54,308
+Cỗ máy cũ cũng làm thế.
+
+40
+00:01:54,608 --> 00:01:57,104
+Khách nhờ mua bao nhiêu, nó chia nhỏ ra mua dần.
+
+41
+00:01:57,404 --> 00:01:59,071
+Vừa mua vừa đếm, đủ thì thôi.
+
+42
+00:02:00,071 --> 00:02:03,094
+Nhưng có một lần, công ty sửa hệ thống và dời cái đếm đi chỗ khác.
+
+43
+00:02:03,394 --> 00:02:05,129
+Cỗ máy dưới hầm không còn thấy nó nữa.
+
+44
+00:02:05,429 --> 00:02:08,001
+Chẳng ai để ý, vì có ai dùng máy đó nữa đâu.
+
+45
+00:02:09,601 --> 00:02:10,721
+Giờ em đi lại lần nữa.
+
+46
+00:02:11,021 --> 00:02:12,058
+Cái đếm anh cất rồi.
+
+47
+00:02:12,858 --> 00:02:15,009
+Alisa: Một quả. Một quả. Lại một quả.
+
+48
+00:02:17,609 --> 00:02:19,548
+Alisa: Anh ơi, bao giờ thì em được về?
+
+49
+00:02:19,848 --> 00:02:22,071
+Alisa: Боже мой, какой же ты... (Trời ơi, anh đúng là...)
+
+50
+00:02:24,271 --> 00:02:25,623
+Khi nào có người bảo em dừng.
+
+51
+00:02:25,923 --> 00:02:28,412
+Mà sáng hôm ấy, chưa ai biết cỗ máy đã dậy.
+
+52
+00:02:30,612 --> 00:02:32,111
+Mùng một tháng tám năm hai nghìn mười hai.
+
+53
+00:02:32,411 --> 00:02:34,208
+Chín giờ rưỡi sáng, sàn mở cửa.
+
+54
+00:02:34,508 --> 00:02:35,732
+Bạn ngồi vào ghế trực ca.
+
+55
+00:02:37,532 --> 00:02:39,161
+Alisa: Ơ, ai đặt lắm lệnh thế?
+
+56
+00:02:39,711 --> 00:02:40,779
+Máy đang tự gửi đấy.
+
+57
+00:02:41,079 --> 00:02:41,968
+Luật chơi thế này.
+
+58
+00:02:42,268 --> 00:02:43,535
+Bạn chưa biết máy nào hỏng.
+
+59
+00:02:43,835 --> 00:02:47,327
+Bạn chỉ biết tiền đang mất từng giây, và phần mềm thì vừa mới cài.
+
+60
+00:02:47,627 --> 00:02:48,626
+Bạn làm gì trước?
+
+61
+00:02:53,626 --> 00:02:56,462
+Alisa: Gỡ bản mới ra! Lúc chưa cài có sao đâu.
+
+62
+00:02:57,012 --> 00:02:57,569
+Chắc chưa?
+
+63
+00:02:58,119 --> 00:02:59,516
+Alisa: Chắc. Thế còn anh?
+
+64
+00:03:00,066 --> 00:03:00,687
+Anh cũng bấm.
+
+65
+00:03:01,287 --> 00:03:02,366
+Alisa: Осторожно... (Cẩn thận...)
+
+66
+00:03:03,266 --> 00:03:04,708
+Và ở Knight, họ đã gỡ thật.
+
+67
+00:03:12,108 --> 00:03:14,948
+Alisa: Khoan đã. Bảy máy này đang chạy đúng mà anh?
+
+68
+00:03:15,498 --> 00:03:19,008
+Đang đúng. Em nhớ lúc cài bản mới, họ làm gì với sợi dây không?
+
+69
+00:03:19,558 --> 00:03:20,695
+Alisa: Đấu sang chỗ mới.
+
+70
+00:03:21,245 --> 00:03:22,255
+Giờ gỡ bản mới ra.
+
+71
+00:03:22,555 --> 00:03:23,275
+Dây về đâu?
+
+72
+00:03:26,275 --> 00:03:27,811
+Alisa: Về chỗ cũ. Dưới hầm.
+
+73
+00:03:29,811 --> 00:03:31,117
+Mà công tắc thì vẫn đang bật.
+
+74
+00:03:34,117 --> 00:03:36,480
+Alisa: Mình vừa chữa bệnh cho bảy cái máy khỏe.
+
+75
+00:03:38,680 --> 00:03:40,530
+Alisa: Thế sao họ không tắt hết đi cho rồi?
+
+76
+00:03:41,080 --> 00:03:42,851
+Lúc ấy họ còn đang tìm xem hỏng ở đâu.
+
+77
+00:03:43,151 --> 00:03:45,719
+Công ty cũng không có sẵn quy trình cho một buổi sáng như thế.
+
+78
+00:03:46,269 --> 00:03:47,799
+Mà cỗ máy thì không chờ.
+
+79
+00:03:48,099 --> 00:03:51,304
+Hai trăm mười hai lệnh của khách đã thành hơn bốn triệu lượt mua bán.
+
+80
+00:03:52,904 --> 00:03:56,302
+Alisa: Nhưng mua nhiều thì mình có nhiều hàng. Sao lại mất tiền ạ?
+
+81
+00:03:56,852 --> 00:03:57,704
+Quay lại chợ nhé.
+
+82
+00:03:58,004 --> 00:04:00,532
+Em cứ mua liên tục như thế thì giá trứng sẽ ra sao?
+
+83
+00:04:01,082 --> 00:04:01,852
+Alisa: Tăng vù vù.
+
+84
+00:04:04,052 --> 00:04:06,425
+Giờ em có một nghìn quả trứng chẳng ai nhờ mua.
+
+85
+00:04:06,725 --> 00:04:07,533
+Em phải bán lại.
+
+86
+00:04:08,083 --> 00:04:10,201
+Alisa: Bán dồn một lúc thì ai trả giá ấy nữa.
+
+87
+00:04:12,401 --> 00:04:13,893
+Đấy, tiền mất ở chỗ đó.
+
+88
+00:04:14,193 --> 00:04:17,567
+Dọn xong mớ hàng không ai nhờ mua, Knight lỗ hơn bốn trăm sáu mươi triệu đô.
+
+89
+00:04:18,767 --> 00:04:20,679
+Bằng gần bốn năm tiền lãi của cả công ty.
+
+90
+00:04:20,979 --> 00:04:24,718
+Ngay trong tháng đó, họ phải nhận bốn trăm triệu đô từ bên ngoài để sống tiếp.
+
+91
+00:04:25,268 --> 00:04:27,330
+Alisa: Trước đó không có dấu hiệu gì hả anh?
+
+92
+00:04:27,880 --> 00:04:29,624
+Có chứ. Chín mươi bảy cái.
+
+93
+00:04:31,824 --> 00:04:35,760
+Khoảng tám giờ sáng, sàn còn chưa mở cửa, hệ thống bắt đầu tự gửi email.
+
+94
+00:04:36,060 --> 00:04:38,817
+Trong thư có một dòng báo lỗi, gọi đúng tên chương trình cũ.
+
+95
+00:04:39,817 --> 00:04:40,905
+Alisa: Gọi đúng tên luôn á?
+
+96
+00:04:41,455 --> 00:04:44,454
+Đúng tên. Tới giờ mở cửa thì đã có chín mươi bảy bức.
+
+97
+00:04:46,654 --> 00:04:47,578
+Alisa: Mà không ai đọc ạ?
+
+98
+00:04:48,128 --> 00:04:51,823
+Mấy thư ấy vốn không được làm ra để báo động, nên thường chẳng ai mở xem ngay.
+
+99
+00:04:52,373 --> 00:04:55,115
+Alisa: Hộp thư của em cũng có mấy trăm cái chưa đọc.
+
+100
+00:04:55,665 --> 00:04:57,966
+Thế thì phải nhờ một thứ không cần đọc thư.
+
+101
+00:05:00,166 --> 00:05:01,458
+Nhà em mà chập điện thì ai ngắt?
+
+102
+00:05:02,008 --> 00:05:04,148
+Alisa: Có ai đâu. Cầu dao nó tự nhảy.
+
+103
+00:05:04,948 --> 00:05:06,419
+Nó có biết chập ở chỗ nào không?
+
+104
+00:05:06,969 --> 00:05:09,523
+Alisa: Không. Nó chỉ biết là dòng điện lớn quá.
+
+105
+00:05:10,073 --> 00:05:10,974
+Thế là đủ rồi.
+
+106
+00:05:11,274 --> 00:05:12,701
+Cứ ngắt trước, tìm hiểu sau.
+
+107
+00:05:14,101 --> 00:05:15,455
+Mình thử lắp một cái cho Knight.
+
+108
+00:05:15,755 --> 00:05:17,348
+Cứ quá mười nghìn lượt mua bán là ngắt.
+
+109
+00:05:17,648 --> 00:05:19,725
+Bạn đoán xem, bao lâu thì nó nhảy?
+
+110
+00:05:27,625 --> 00:05:28,501
+Chưa tới bảy giây.
+
+111
+00:05:29,301 --> 00:05:31,624
+Alisa: Bảy giây. Bên kia là bốn mươi lăm phút.
+
+112
+00:05:32,624 --> 00:05:33,599
+Tiếc nhất là chỗ này.
+
+113
+00:05:33,899 --> 00:05:37,488
+Knight có một tài khoản nội bộ, và từng đặt trần cho lượng hàng nó được ôm.
+
+114
+00:05:37,788 --> 00:05:38,711
+Hai triệu đô.
+
+115
+00:05:39,261 --> 00:05:40,112
+Alisa: Vượt thì sao ạ?
+
+116
+00:05:40,662 --> 00:05:41,312
+Chẳng sao cả.
+
+117
+00:05:41,612 --> 00:05:43,121
+Con số ấy không nối với cái gì hết.
+
+118
+00:05:45,721 --> 00:05:48,041
+Alisa: Treo biển cấm vào, mà quên lắp cửa.
+
+119
+00:05:50,241 --> 00:05:51,335
+Tìm lại cái máy sai nhé.
+
+120
+00:05:51,885 --> 00:05:52,921
+Alisa: Kia. Dễ ợt.
+
+121
+00:05:55,321 --> 00:05:55,993
+Giờ thì sao?
+
+122
+00:05:59,193 --> 00:06:03,305
+Alisa: Hôm nay chắc em vẫn tìm ra. Nhưng kiểu gì cũng có ngày em nhìn sót.
+
+123
+00:06:03,855 --> 00:06:04,696
+Ai mà chẳng thế.
+
+124
+00:06:05,896 --> 00:06:07,161
+Sắp tới giờ mở cửa rồi.
+
+125
+00:06:07,461 --> 00:06:09,499
+Theo bạn, căn phòng này còn thiếu thứ gì?
+
+126
+00:06:19,899 --> 00:06:21,273
+Alisa: Giờ thì em được về rồi.
+
+127
+00:06:24,873 --> 00:06:27,672
+Alisa ơi, hôm nọ em mua bao nhiêu quả thế?
+
+128
+00:06:28,272 --> 00:06:31,426
+Alisa: Em có biết đâu. Anh cất cái đếm của em rồi còn gì.
+
+129
+00:06:31,726 --> 00:06:32,787
+Alisa: До встречи. (Hẹn gặp lại.)

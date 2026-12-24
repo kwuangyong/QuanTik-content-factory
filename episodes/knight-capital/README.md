@@ -1,6 +1,6 @@
 # Phim Knight Capital · Chiếc máy bị bỏ quên
 
-**Bản dựng chờ chủ kênh duyệt.** Lời đọc lấy thẳng từ [kịch bản](../../docs/content/scripts/knight-capital.md). Cảnh nằm trong `canh.py`, đồ vật chuyển động (đèn, dây, mắt máy, trứng, thư) trong `do_vat.py`, nơi chốn Blender trong `canh_3d.py`.
+**Bản dựng chờ chủ kênh duyệt, 6 phút 42 giây, 25/12/2026.** [Bản xem 480p](ban-duyet/knight-capital-480p.mp4), [phụ đề](ban-duyet/subtitles.srt), [mô tả và tiêu đề](captions.md). Lời đọc lấy thẳng từ [kịch bản](../../docs/content/scripts/knight-capital.md). Cảnh nằm trong `canh.py`, đồ vật chuyển động (đèn, dây, mắt máy, trứng, thư) trong `do_vat.py`, nơi chốn Blender trong `canh_3d.py`.
 
 ```bash
 bash .claude/skills/phim-pixel/scripts/chuan_bi.sh && pip install edge-tts
@@ -23,3 +23,6 @@ python3 ../../.claude/skills/hibit-pixel/scripts/xuat.py /tmp/r nen phong_may=.4
 - `COT` trong `canh_3d.py` và `do_vat.py` phải giống nhau, để máy trên khớp cỗ máy dưới hầm.
 - Cảnh kết cho cầu dao vào khung bằng ba nền cùng góc máy: `phong_tuong`, `phong_tuong_cd`, `phong_tuong_nhay`.
 - Trò cầu dao ở chương 7 chạy đúng 6,75 giây thật. Khoảng lặng của câu “Bạn đoán xem” trong `voice_film.py` phải dài hơn mức đó.
+- `ban-duyet/loi.mp3` là bản thu lời đang dùng. Thu lại bằng máy sẽ ra bản khác, nên muốn dựng đúng bản này thì đổi nó về `social-output/knight-capital/voice.wav`, bỏ qua các bước `synth`, `check`, `soat`, và chép `ban-duyet/subtitles.srt` sang cùng chỗ.
+- Chờ chủ kênh nghe các chỗ máy còn ngờ: 1:10 “chiếc công tắc kia”, 1:53 “cỗ máy cũ”, 2:35 “ghế trực ca”, 5:33 “tiếc nhất là chỗ này”.
+- Trước khi đăng, một người mở lệnh SEC 34-70694 đối chiếu phiếu sự thật trong kịch bản, vì SEC chặn máy đọc tự động.

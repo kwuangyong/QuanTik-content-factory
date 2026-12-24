@@ -12,7 +12,7 @@ def _nap(ten, tep): s = importlib.util.spec_from_file_location(ten, tep); m = im
 G = _nap("vf_goc", HERE.parent/"quant-workflow-long/voice_film.py"); BD = _nap("build_phim", HERE/"build.py"); NGA = _nap("giong_j", HERE.parents[1]/"assets/characters/alisa/voice/make_alisa_voice_j.py")
 G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 7.; G.DAT = .80
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
-G.LANG = {"Bạn có ba giây": 3.4, "Không có người thứ hai": 1.0, "Nó mua, nó bán": .8, "Mọi thứ tệ hơn": 1.4, "Khoảng bốn mươi lăm phút": .8, "Khoan đã. Sửa": 1.6,
+G.LANG = {"Bạn có ba giây": 3.4, "Không có người thứ hai": 1.0, "Nó mua, nó bán": .8, "Mọi thứ tệ hơn": 1.4, "Khoảng bốn mươi lăm phút": .8, "Khoan đã. Sửa": 3.4,
           "Họ lấy luôn": .9, "Ừ nhỉ": 1.0, "Công ty thôi dùng": .8, "Từ giờ, công tắc ấy": 2.6, "Dây của nó vẫn": 3.6, "Cả đời nó": 1.0,
           "Ra chợ mua cho anh": 2.8, "Vừa mua vừa đếm": 1.0, "Chẳng ai để ý": 1.6, "Cái đếm anh cất": .8, "Một quả. Một quả": 2.6, "Боже мой": 2.2, "Mà sáng hôm ấy": .6,
           "Bạn ngồi vào ghế": 1.8, "Bạn làm gì trước": 5.0, "Anh cũng bấm": .6, "Осторожно": .9, "Và ở Knight": 7.4, "Dây về đâu": 3.0, "Về chỗ cũ": 2.0, "Mà công tắc": 3.0, "Mình vừa chữa": 1.0,

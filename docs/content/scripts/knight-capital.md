@@ -53,7 +53,7 @@
 
 *Tối đen. Một tiếng “tách”. Tên phim.*
 
-## 02 • Căn hầm | 00:43
+## 02 • Căn hầm | 00:45
 
 ### Ý duy nhất: một chiếc công tắc bỏ không được dùng lại
 
@@ -89,7 +89,7 @@
 
 **Long:** Cả đời nó chỉ biết mỗi một việc. Đi chợ.
 
-## 03 • Mười quả trứng | 01:38
+## 03 • Mười quả trứng | 01:39
 
 ### Ý duy nhất: đếm đủ thì dừng
 
@@ -127,7 +127,7 @@
 
 **Long:** Khi nào có người bảo em dừng. Mà sáng hôm ấy, chưa ai biết cỗ máy đã dậy.
 
-## 04 • Ghế trực ca | 02:28
+## 04 • Ghế trực ca | 02:30
 
 ### Ý duy nhất: phản xạ hợp lý là gỡ bản mới
 
@@ -181,7 +181,7 @@
 
 **Alisa:** Mình vừa chữa bệnh cho bảy cái máy khỏe.
 
-## 05 • Nghìn quả trứng | 03:36
+## 05 • Nghìn quả trứng | 03:38
 
 ### Ý duy nhất: người thì đi tìm lỗi, máy thì không chờ
 
@@ -223,7 +223,7 @@
 
 **Long:** Có chứ. Chín mươi bảy cái.
 
-## 06 • Thư lúc tám giờ | 04:30
+## 06 • Thư lúc tám giờ | 04:31
 
 ### Ý duy nhất: có báo lỗi, nhưng không ai bị đánh thức
 
@@ -245,7 +245,7 @@
 
 **Long:** Thế thì phải nhờ một thứ không cần đọc thư.
 
-## 07 • Thứ tự ra tay | 04:58
+## 07 • Thứ tự ra tay | 05:00
 
 ### Ý duy nhất: ngắt trước, tìm hiểu sau
 
@@ -287,7 +287,7 @@
 
 **Alisa:** Treo biển cấm vào, mà quên lắp cửa.
 
-## 08 • Tìm lại | 05:48
+## 08 • Tìm lại | 05:50
 
 ### Ý duy nhất: rồi sẽ có ngày mình nhìn sót
 
@@ -317,7 +317,7 @@
 
 *Tối đen. Hết.*
 
-## 09 • Bonus | 06:23
+## 09 • Bonus | 06:24
 
 *Sau thẻ chữ “Bonus”. Bếp văn phòng QuanTik. Tủ lạnh mở, bên trong toàn trứng.*
 
