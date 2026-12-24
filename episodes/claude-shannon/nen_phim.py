@@ -1,0 +1,66 @@
+"""Nối bộ dựng hi-bit của quant-workflow-long với lời, mốc giờ và nơi chốn của phim này."""
+import importlib.util, json, sys
+from functools import lru_cache
+from pathlib import Path
+
+DAY = HERE = Path(__file__).resolve().parent; GOC = HERE.parent/"quant-workflow-long"
+sys.path[:0] = [str(GOC), str(HERE)]
+sys.modules.pop("build", None)
+import khung as K, noi as N, phong_gs as GS
+OUT = K.ROOT/"social-output/claude-shannon"; K.OUT = OUT; K.TL = json.loads((HERE/"timeline.json").read_text()); K.LINE = {r["id"]: r for r in K.TL["lines"]}
+import numpy as np
+from PIL import Image, ImageDraw
+from khung import *
+import me_cung as MC
+
+CHAN_DUNG = K.ROOT/"docs/content/scripts/assets/claude-shannon/portrait.webp"
+
+
+def nang(t, who):
+    """Độ to giọng lúc t. "n" là Long nói trong cảnh, "a" là Alisa."""
+    l = K.dang(t)
+    if not l or l["who"] != ("t" if who == "n" else who): return 0.
+    e = K._nang(); k = int(t*FPS); return float(e[k]) if k < len(e) else 0.
+K.nang = nang
+@lru_cache(16)
+def _nen(ten): return Image.open(DAY/f"nen/{ten}.png").convert("RGBA")
+def nen(ten): return _nen(ten).copy()
+def phong_dem(t): return N.phong(t, "dem", 0, 21.6)
+@lru_cache(32)
+def _mo(x, y, toi, k): return shade(phong_dem(k/3).crop((x, y, x+320, y+180)).resize((W, H), Image.Resampling.BOX), toi)
+K.mo = lambda n, x, y, toi=.26, t=0.: _mo(x, y, toi, int(t*3)).copy()
+def long_can(t, mat=None, mieng=0): return K.can_toi(t, mat, mieng, ("", 150, 70))
+def alisa_can(t, mat=0, mieng=0): return K.can_em(t, mat, mieng, ("", 300, 60))
+
+
+# ── ảnh chân dung gốc: giữ tỷ lệ, luôn kèm nguồn ──────────────────────────────
+@lru_cache(8)
+def _anh(w, vien):
+    a = Image.open(CHAN_DUNG).convert("RGB"); h = round(w*a.height/a.width); a = a.resize((w, h), Image.Resampling.LANCZOS)
+    b = Image.new("RGBA", (w+2*vien, h+2*vien), "#efe6d2"); b.paste(a, (vien, vien)); f = font(28, 0); s = "Nguồn: Internet"; k = Image.new("RGBA", (int(f.getlength(s))+20, 40), (0, 0, 0, 168)); ImageDraw.Draw(k).text((10, 20), s, font=f, fill="#ffffff", anchor="lm"); b.alpha_composite(k, (vien+10, vien+h-50)); return b
+def chan_dung(o, x, y, w, vien=10, op=1.):
+    """x, y là tâm và w là bề rộng ảnh, tính theo khung 1920x1080. Vẽ nét, không ép pixel."""
+    b = _anh(int(w), vien)
+    if op < 1: b = b.copy(); b.putalpha(b.getchannel("A").point(lambda v: int(v*op)))
+    o.q.append((b, round(x-b.width/2), round(y-b.height/2)))
+
+
+# ── Theseus ───────────────────────────────────────────────────────────────────
+@lru_cache(1)
+def _sau(): return np.load(DAY/"nen/me_cung_sau.npz")["z"].astype(np.float32)
+@lru_cache(16)
+def _chuot(k): return _nen("chuot").crop((k*64, 0, k*64+64, 50))
+def vi_tri(duong, q):
+    """Điểm và hướng trên đường ô, q từ 0 tới 1. Mỗi đoạn dành phần đầu để quay người."""
+    n = len(duong)-1; q = clamp(q)*n; i = min(int(q), n-1); f = q-i; g = lambda j: math.atan2(duong[j+1][1]-duong[j][1], duong[j+1][0]-duong[j][0]); a, b = g(max(0, i-1)), g(i)
+    d = (b-a+math.pi) % math.tau-math.pi; d = math.pi if abs(abs(d)-math.pi) < .01 else d; r = clamp(f/.3) if abs(d) > .01 else 1.; m = clamp((f-.22)/.78) if abs(d) > .01 else f; m = m if abs(d) > .01 else m
+    (x0, y0), (x1, y1) = MC.o(duong[i]), MC.o(duong[i+1]); return x0+(x1-x0)*m, y0+(y1-y0)*m, a+d*r
+def chuot(im, x, y, goc, t=0., chay=False):
+    px, py, d = MC.chieu(x, y); px, py = round(px), round(py)-(chay and int(t*14) % 2); sp = np.asarray(_chuot(round(goc/(math.tau/16)) % 16)); a = np.asarray(im).copy(); x0, y0 = px-32, py-34; z = _sau()[y0:y0+50, x0:x0+64]; m = (sp[..., 3] > 0) & (z > d-.34)
+    yy, xx = np.mgrid[0:50, 0:64]; b = (((xx-32)/19)**2+((yy-35)/7)**2 < 1) & (z > d-.34) & ~m; v = a[y0:y0+50, x0:x0+64]; v[b, :3] = v[b, :3]*.55; v[m] = sp[m]; return Image.fromarray(a)
+def vet(im, duong, q0, q1, c, day=5, op=1.):
+    """Dấu chấm trên sàn mê cung, khuất sau vách thì không vẽ."""
+    n = (len(duong)-1)*day; z = _sau(); d = ImageDraw.Draw(im)
+    for k in range(int(n*clamp(q0)), int(n*clamp(q1))+1):
+        i = min(k//day, len(duong)-2); f = k/day-i; (x0, y0), (x1, y1) = MC.o(duong[i]), MC.o(duong[i+1]); px, py, s = MC.chieu(x0+(x1-x0)*f, y0+(y1-y0)*f); px, py = round(px), round(py)
+        if z[py, px] > s-.2: d.rectangle((px-1, py-1, px+1, py+1), fill=mix("#8d9a9c", c, op))
