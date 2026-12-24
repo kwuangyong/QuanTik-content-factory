@@ -26,6 +26,8 @@ Chọn nhánh theo yêu cầu:
 | --- | --- | --- |
 | Làm tiếp Quant Edu hoặc làm một tập trong lộ trình 100 tập | [`QUANT_EDU.md`](QUANT_EDU.md) và [quy trình nhóm sản xuất](docs/quy-trinh-san-xuat-quant-edu.md) | Tra tập, tìm sprite mascot của chủ kênh và giao việc theo các mốc duyệt |
 | Video/carousel giải thích một mô hình, chỉ số, thuật ngữ quant | `SKILL.md` → `knowledge/`, `styles/` | `cd pipeline && python batch.py --topics <id> --styles <style>` |
+| **Phim dài 16:9** kể chuyện với Long và Alisa, kiểu phim Claude Shannon | [skill phim-pixel](.claude/skills/phim-pixel/SKILL.md) | `python3 .claude/skills/phim-pixel/scripts/tao_phim.py <mã-phim> "Tên phim"` |
+| Nền hoặc cảnh **hi-bit pixel** (Blender rồi ép pixel) | [skill hibit-pixel](.claude/skills/hibit-pixel/SKILL.md) | `render.py` → `xuat.py` → `ghep.py` |
 | Video "dark truth" tiếng Anh (tiền, địa vị, áp lực xã hội), hoạt hoạ không chart — trụ cột 5 | `pillars/dark-truth/PILLAR.md`, `styles/dark-story/spec.md` | `cd pipeline && python make.py escape-velocity --as dark-story,chart-story` |
 | Video **hướng dẫn dùng sản phẩm** (đăng ký, quét toàn sàn, phân tích Quant…) | `tutorial/README.md` | `bash tutorial/run.sh <workdir>` |
 | Tâm lý nhà đầu tư, thiên kiến, tài chính hành vi | `pillars/behavioral-finance/PILLAR.md`, `workers/` | `cd pipeline && python pillar.py scaffold behavioral-finance <topic>` → brief → fact-check → `python pillar.py make <episode>` |
@@ -64,11 +66,13 @@ Kiến trúc các trụ cột (1–4b + 5 dark-truth): `pillars/README.md`. Vai 
 
 - Python 3.10+, `pip install -r .claude/skills/quantik-video-factory/requirements.txt`, ffmpeg.
 - Video hướng dẫn cần thêm Node 20.9+ và Chromium cho Playwright.
-- Giọng mặc định tiếng Việt: Hải Đăng (nam miền Bắc), VieNeu-TTS v3 Turbo; lần chạy đầu tải mô hình từ Hugging Face. Giọng nữ tùy chọn (`--voice female`) và tập tiếng Anh dùng Edge TTS.
+- Giọng mặc định tiếng Việt: Xuân Vĩnh (nam miền Bắc), VieNeu-TTS v3 Turbo; lần chạy đầu tải mô hình từ Hugging Face. Giọng nữ tùy chọn (`--voice female`) và tập tiếng Anh dùng Edge TTS.
 - Mạng: `speech.platform.bing.com` (giọng đọc edge-tts), `quantik.io.vn`, `github.com` (clone `QuanTik---Design`),
   `trading.agr.vn` (dữ liệu thị trường cho trụ cột 3), `commons.wikimedia.org` + `upload.wikimedia.org` (ảnh có giấy phép mở;
   `thumb.wikimedia.org` nếu muốn tải trực tiếp, không bắt buộc).
   Không có mạng tới TTS thì pipeline lùi về gTTS → espeak → không giọng; phải báo người dùng.
+- Nền hi-bit pixel (đã chốt cho phim dài): xem [hướng dẫn dựng](episodes/quant-workflow-long/hibit/README.md). Ảnh có sẵn trong `episodes/quant-workflow-long/nen/`, chỉ cần Blender (`pip install bpy`) khi thêm nơi mới.
+- Alisa dùng [giọng J với tiếng Nga bản B đã duyệt](assets/characters/alisa/voice/VOICE-J-APPROVED.md). Giữ nguyên tiếng Việt.
 - Repo nguồn liên quan (chỉ đọc): `kwuangyong/QuanTik---Design` (web production, Next.js),
   `kwuangyong/QuanTik-website` (engine quant `backend/quant_engine/quant.py`; frontend React cũ, không dùng để quay).
 

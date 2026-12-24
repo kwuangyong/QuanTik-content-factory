@@ -9,3 +9,7 @@ Hai bộ PNG nền trong suốt cùng thứ tự 4 cột × 3 hàng. Đọc từ
 - Thư mục hd và pixel chứa từng tư thế từ 01.png đến 12.png. Khi đổi tư thế, neo giữa cạnh dưới của ô.
 
 Tạo hình bằng ImageGen theo mẫu chủ kênh chọn. Tách khung và căn chỉnh bằng ImageMagick cho QuanTik.
+
+## Giọng nói
+
+[Hướng dẫn dựng lời thoại Việt–Nga và mẫu nghe thử](voice/VOICE-J-APPROVED.md).

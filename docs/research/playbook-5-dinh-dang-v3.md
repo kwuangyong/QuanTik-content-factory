@@ -58,7 +58,7 @@ Sprite của chủ kênh giữ nguyên. Biểu cảm được vẽ chồng lên 
 - Nét vector vẽ trên lớp phóng 2 lần rồi thu nhỏ để khử răng cưa. Mô hình 3D tự chiếu bằng numpy, xoay liên tục.
 - Chuyển cảnh bằng zoom xuyên kết hợp crossfade 0,22 giây, không cắt cứng.
 - Nền kem xuyên suốt. Phụ đề chữ đậm trên nền mực, tối đa 2 dòng. Có thanh tiến độ mảnh ở đỉnh khung.
-- Giọng Hải Đăng (VieNeu), mỗi nhịp thu riêng và lưu cache. Chuẩn âm lượng khoảng −15,5 LUFS.
+- Giọng Xuân Vĩnh (VieNeu), mỗi nhịp thu riêng và lưu cache. Chuẩn âm lượng khoảng −15,5 LUFS.
 - Trước khi dựng video, chạy `--stills` để xem ảnh tĩnh tất cả các nhịp. Lần dựng đầu mất khoảng 45 phút trên máy cloud.
 
 ## 5. Compliance

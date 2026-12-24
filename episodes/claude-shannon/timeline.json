@@ -1,0 +1,1012 @@
+{
+ "total": 497.67,
+ "end": 490.67,
+ "chapters": [
+  {
+   "c": 1,
+   "t": 1.0,
+   "name": "Claude trước khi có Claude AI"
+  },
+  {
+   "c": 2,
+   "t": 91.438,
+   "name": "Hai công tắc"
+  },
+  {
+   "c": 3,
+   "t": 138.185,
+   "name": "Một chữ đáng bao nhiêu?"
+  },
+  {
+   "c": 4,
+   "t": 191.969,
+   "name": "Một cỗ máy biết bất ngờ"
+  },
+  {
+   "c": 5,
+   "t": 252.335,
+   "name": "Las Vegas, 1961"
+  },
+  {
+   "c": 6,
+   "t": 318.259,
+   "name": "Một bài báo từ Bell Labs"
+  },
+  {
+   "c": 7,
+   "t": 425.181,
+   "name": "Từ Shannon tới Phố Wall"
+  },
+  {
+   "c": 8,
+   "t": 448.825,
+   "name": "Một cái tên"
+  },
+  {
+   "c": 9,
+   "t": 475.586,
+   "name": "Bonus"
+  }
+ ],
+ "lines": [
+  {
+   "id": "1.0.0",
+   "who": "n",
+   "text": "Trước khi Claude trở thành một trong những cái tên quen thuộc nhất của ngành trí tuệ nhân tạo, thế giới từng biết đến một Claude khác.",
+   "start": 1.0,
+   "end": 6.761
+  },
+  {
+   "id": "1.1.0",
+   "who": "n",
+   "text": "Một người đàn ông được cho là nguồn cảm hứng đằng sau cái tên ấy.",
+   "start": 7.661,
+   "end": 10.188
+  },
+  {
+   "id": "1.2.0",
+   "who": "n",
+   "text": "Ông đặt nền móng cho lý thuyết thông tin, góp phần vào sự phát triển của khoa học máy tính và để lại những ảnh hưởng sâu sắc tới ngành tài chính định lượng.",
+   "start": 10.938,
+   "end": 18.027
+  },
+  {
+   "id": "1.3.0",
+   "who": "n",
+   "text": "Đây là câu chuyện về Claude Shannon.",
+   "start": 18.777,
+   "end": 20.487
+  },
+  {
+   "id": "1.4.0",
+   "who": "n",
+   "text": "Năm một chín năm mốt, Shannon công bố một thí nghiệm mà bạn có thể thử ngay với cuốn sách ở gần mình nhất.",
+   "start": 22.887,
+   "end": 27.774
+  },
+  {
+   "id": "1.4.1",
+   "who": "n",
+   "text": "Che phần còn lại của một dòng.",
+   "start": 28.074,
+   "end": 29.451
+  },
+  {
+   "id": "1.4.2",
+   "who": "n",
+   "text": "Đọc đến mép tấm bìa, rồi thử đoán chữ cái tiếp theo.",
+   "start": 29.751,
+   "end": 32.56
+  },
+  {
+   "id": "1.5.0",
+   "who": "a",
+   "text": "Nếu em đoán được thì sao?",
+   "start": 34.16,
+   "end": 35.584
+  },
+  {
+   "id": "1.6.0",
+   "who": "t",
+   "text": "Thì chữ ấy, khi được mở ra, có lẽ chẳng cho em biết thêm bao nhiêu.",
+   "start": 36.134,
+   "end": 39.574
+  },
+  {
+   "id": "1.6.1",
+   "who": "t",
+   "text": "Shannon tìm được cách đo chính điều đó.",
+   "start": 39.874,
+   "end": 41.664
+  },
+  {
+   "id": "1.7.0",
+   "who": "n",
+   "text": "Một năm sau, trước máy quay của Bell Labs, Shannon lại giới thiệu một con chuột do ông chế tạo.",
+   "start": 42.214,
+   "end": 46.83
+  },
+  {
+   "id": "1.7.1",
+   "who": "n",
+   "text": "Ông đặt tên cho nó là Theseus.",
+   "start": 47.13,
+   "end": 48.837
+  },
+  {
+   "id": "1.8.0",
+   "who": "n",
+   "text": "Lần đầu vào mê cung, nó rẽ nhầm.",
+   "start": 50.037,
+   "end": 51.873
+  },
+  {
+   "id": "1.8.1",
+   "who": "n",
+   "text": "Râu chạm tường.",
+   "start": 52.873,
+   "end": 53.678
+  },
+  {
+   "id": "1.8.2",
+   "who": "n",
+   "text": "Nó quay lại, thử một lối khác.",
+   "start": 54.478,
+   "end": 56.033
+  },
+  {
+   "id": "1.8.3",
+   "who": "n",
+   "text": "Nhưng nhìn lần thứ hai này.",
+   "start": 58.633,
+   "end": 59.704
+  },
+  {
+   "id": "1.9.0",
+   "who": "n",
+   "text": "Nó nhớ.",
+   "start": 64.904,
+   "end": 65.402
+  },
+  {
+   "id": "1.10.0",
+   "who": "a",
+   "text": "Khoan đã. Con chuột bằng gỗ ấy nhớ bằng cái gì?",
+   "start": 66.702,
+   "end": 69.381
+  },
+  {
+   "id": "1.11.0",
+   "who": "n",
+   "text": "Bí mật nằm dưới cả mê cung.",
+   "start": 70.381,
+   "end": 71.8
+  },
+  {
+   "id": "1.11.1",
+   "who": "n",
+   "text": "Những chiếc công tắc vốn được dùng trong tổng đài điện thoại đã ghi lại đường đi cho nó.",
+   "start": 72.6,
+   "end": 76.727
+  },
+  {
+   "id": "1.12.0",
+   "who": "n",
+   "text": "Mười lăm năm trước, cũng với những chiếc công tắc như thế, Shannon đã viết một luận văn về cách biến một lập luận thành mạch điện.",
+   "start": 77.477,
+   "end": 83.549
+  },
+  {
+   "id": "1.12.1",
+   "who": "n",
+   "text": "Rồi ông tìm được cách đo một thứ còn khó hình dung hơn.",
+   "start": 84.249,
+   "end": 86.752
+  },
+  {
+   "id": "1.12.2",
+   "who": "n",
+   "text": "Một tin tức có thể khiến ta bất ngờ đến mức nào?",
+   "start": 87.052,
+   "end": 89.238
+  },
+  {
+   "id": "2.0.0",
+   "who": "n",
+   "text": "Năm một chín ba bảy, ở MIT, Shannon nhìn thấy điểm chung giữa hai thứ vốn nằm ở hai lớp học khác nhau.",
+   "start": 91.438,
+   "end": 96.55
+  },
+  {
+   "id": "2.0.1",
+   "who": "n",
+   "text": "Một bên là cách người ta nối dây điện.",
+   "start": 96.85,
+   "end": 98.363
+  },
+  {
+   "id": "2.0.2",
+   "who": "n",
+   "text": "Bên kia là môn logic.",
+   "start": 98.663,
+   "end": 99.811
+  },
+  {
+   "id": "2.1.0",
+   "who": "t",
+   "text": "Alisa, em thử đóng công tắc bên trái đi.",
+   "start": 100.361,
+   "end": 102.858
+  },
+  {
+   "id": "2.2.0",
+   "who": "a",
+   "text": "Đèn vẫn tắt.",
+   "start": 104.158,
+   "end": 104.815
+  },
+  {
+   "id": "2.3.0",
+   "who": "t",
+   "text": "Giờ đóng thêm cái bên phải.",
+   "start": 105.365,
+   "end": 106.57
+  },
+  {
+   "id": "2.4.0",
+   "who": "a",
+   "text": "Sáng rồi. Phải đóng cả hai à?",
+   "start": 107.77,
+   "end": 109.529
+  },
+  {
+   "id": "2.5.0",
+   "who": "t",
+   "text": "Ừ. Điều kiện “A và B”, anh có thể vẽ ra bằng hai công tắc mắc nối tiếp.",
+   "start": 110.079,
+   "end": 114.321
+  },
+  {
+   "id": "2.5.1",
+   "who": "t",
+   "text": "Còn muốn chỉ cần một trong hai là đủ, mình mắc chúng song song.",
+   "start": 114.621,
+   "end": 117.372
+  },
+  {
+   "id": "2.6.0",
+   "who": "n",
+   "text": "Shannon dùng đại số Boole để phân tích những mạch có rất nhiều công tắc như vậy.",
+   "start": 117.922,
+   "end": 121.676
+  },
+  {
+   "id": "2.6.1",
+   "who": "n",
+   "text": "Người kỹ sư có thể rút gọn một biểu thức trên giấy, rồi từ đó bớt đi những bộ phận thừa trong mạch.",
+   "start": 121.976,
+   "end": 126.733
+  },
+  {
+   "id": "2.7.0",
+   "who": "n",
+   "text": "Đến năm một chín bốn tám, khi làm việc tại Bell Labs, ông công bố một công trình về truyền tin.",
+   "start": 127.483,
+   "end": 132.272
+  },
+  {
+   "id": "2.7.1",
+   "who": "n",
+   "text": "Lần này, thứ có thể rút gọn lại nằm ngay trong câu bạn sắp đọc.",
+   "start": 132.572,
+   "end": 135.985
+  },
+  {
+   "id": "3.0.0",
+   "who": "a",
+   "text": "Thế thử cái này nhé. Em sẽ gửi anh đúng một chữ cái. Anh đoán xem.",
+   "start": 138.185,
+   "end": 142.35
+  },
+  {
+   "id": "3.1.0",
+   "who": "t",
+   "text": "Ê. Cà phê.",
+   "start": 144.95,
+   "end": 145.69
+  },
+  {
+   "id": "3.2.0",
+   "who": "a",
+   "text": "Bây giờ em vẫn gửi đúng một chữ. A hoặc B. Một trong hai phong bì có tiền. Em vừa tung đồng xu để chọn chỗ giấu.",
+   "start": 146.24,
+   "end": 153.742
+  },
+  {
+   "id": "3.3.0",
+   "who": "t",
+   "text": "À. Chữ này thì anh cần.",
+   "start": 155.142,
+   "end": 156.589
+  },
+  {
+   "id": "3.4.0",
+   "who": "a",
+   "text": "Hai tin nhắn dài bằng nhau đấy.",
+   "start": 157.139,
+   "end": 158.72
+  },
+  {
+   "id": "3.5.0",
+   "who": "t",
+   "text": "Với chữ Ê, tôi gần như đã biết trước đáp án.",
+   "start": 159.27,
+   "end": 161.918
+  },
+  {
+   "id": "3.5.1",
+   "who": "t",
+   "text": "Còn với hai phong bì, một chữ của Alisa loại được hẳn một trong hai khả năng ngang nhau.",
+   "start": 162.218,
+   "end": 166.539
+  },
+  {
+   "id": "3.5.2",
+   "who": "t",
+   "text": "Lượng tin tôi nhận được trong trường hợp ấy là một bit.",
+   "start": 166.839,
+   "end": 168.743
+  },
+  {
+   "id": "3.6.0",
+   "who": "n",
+   "text": "Năm một chín năm mốt, Shannon công bố một ví dụ rất giống trò đoán chữ vừa rồi.",
+   "start": 169.293,
+   "end": 173.406
+  },
+  {
+   "id": "3.6.1",
+   "who": "n",
+   "text": "Trong một đoạn gồm một trăm hai mươi chín chữ cái, người chơi đoán trúng ngay lần đầu tới tám mươi chín chữ.",
+   "start": 173.706,
+   "end": 178.566
+  },
+  {
+   "id": "3.7.0",
+   "who": "a",
+   "text": "Nếu mình đoán được chữ tiếp theo, liệu có đoán được cả từ tiếp theo không anh?",
+   "start": 179.116,
+   "end": 183.203
+  },
+  {
+   "id": "3.8.0",
+   "who": "n",
+   "text": "Shannon còn thử đi xa hơn.",
+   "start": 183.753,
+   "end": 185.138
+  },
+  {
+   "id": "3.8.1",
+   "who": "n",
+   "text": "Nếu ta biết từ nào thường đi cùng từ nào, liệu ta có thể khiến một cuốn sách tự viết tiếp?",
+   "start": 185.438,
+   "end": 189.769
+  },
+  {
+   "id": "4.0.0",
+   "who": "n",
+   "text": "Trong bài báo năm một chín bốn tám, Shannon còn mô tả cách tạo ra một đoạn văn bằng một cuốn sách.",
+   "start": 191.969,
+   "end": 196.687
+  },
+  {
+   "id": "4.0.1",
+   "who": "n",
+   "text": "Chọn một từ.",
+   "start": 196.987,
+   "end": 197.702
+  },
+  {
+   "id": "4.0.2",
+   "who": "n",
+   "text": "Mở sang chỗ khác, tìm lại từ ấy, rồi chép lấy từ đứng ngay sau nó.",
+   "start": 198.002,
+   "end": 201.686
+  },
+  {
+   "id": "4.0.3",
+   "who": "n",
+   "text": "Lặp lại với từ vừa chép.",
+   "start": 201.986,
+   "end": 203.118
+  },
+  {
+   "id": "4.1.0",
+   "who": "a",
+   "text": "Để em thử bằng tiếng Việt. Tôi đi học bài hát ru con mèo ngủ.",
+   "start": 203.668,
+   "end": 207.52
+  },
+  {
+   "id": "4.2.0",
+   "who": "t",
+   "text": "Đi học. Học bài. Bài hát. Hát ru.",
+   "start": 208.52,
+   "end": 210.199
+  },
+  {
+   "id": "4.2.1",
+   "who": "t",
+   "text": "Từng cặp nghe đều ổn.",
+   "start": 210.499,
+   "end": 211.522
+  },
+  {
+   "id": "4.2.2",
+   "who": "t",
+   "text": "Đến cuối câu thì anh chẳng biết ai đang ru ai nữa.",
+   "start": 211.822,
+   "end": 214.072
+  },
+  {
+   "id": "4.3.0",
+   "who": "a",
+   "text": "Nếu cho máy nhìn cả đoạn trước thì sao?",
+   "start": 214.622,
+   "end": 216.689
+  },
+  {
+   "id": "4.4.0",
+   "who": "t",
+   "text": "Đó cũng là một bài tập khi huấn luyện nhiều mô hình ngôn ngữ ngày nay.",
+   "start": 217.239,
+   "end": 219.894
+  },
+  {
+   "id": "4.4.1",
+   "who": "t",
+   "text": "Từ phần văn bản đã có, máy gán xác suất cho từng mẩu tiếp theo.",
+   "start": 220.194,
+   "end": 223.505
+  },
+  {
+   "id": "4.4.2",
+   "who": "t",
+   "text": "Người ta gọi những mẩu ấy là token.",
+   "start": 223.805,
+   "end": 225.298
+  },
+  {
+   "id": "4.5.0",
+   "who": "n",
+   "text": "Giả sử đáp án đúng là chữ Ê.",
+   "start": 225.848,
+   "end": 227.363
+  },
+  {
+   "id": "4.5.1",
+   "who": "n",
+   "text": "Một máy cho nó cơ hội một phần hai.",
+   "start": 227.663,
+   "end": 229.295
+  },
+  {
+   "id": "4.5.2",
+   "who": "n",
+   "text": "Máy kia chỉ cho một phần tám.",
+   "start": 229.595,
+   "end": 230.972
+  },
+  {
+   "id": "4.5.3",
+   "who": "n",
+   "text": "Theo thang đo của Shannon, máy đầu bất ngờ một bit.",
+   "start": 231.272,
+   "end": 233.764
+  },
+  {
+   "id": "4.5.4",
+   "who": "n",
+   "text": "Máy sau bất ngờ ba bit.",
+   "start": 234.064,
+   "end": 235.126
+  },
+  {
+   "id": "4.6.0",
+   "who": "a",
+   "text": "Vậy máy nào bị phạt nặng hơn?",
+   "start": 235.676,
+   "end": 237.299
+  },
+  {
+   "id": "4.7.0",
+   "who": "t",
+   "text": "Máy thứ hai.",
+   "start": 237.849,
+   "end": 238.533
+  },
+  {
+   "id": "4.7.1",
+   "who": "t",
+   "text": "Vì nó đã đặt quá ít niềm tin vào đáp án thật.",
+   "start": 238.833,
+   "end": 240.843
+  },
+  {
+   "id": "4.8.0",
+   "who": "a",
+   "text": "Em thấy trong hồ sơ của Shannon có cả ảnh bàn roulette. Sao lại có sòng bạc ở đây?",
+   "start": 241.393,
+   "end": 246.4
+  },
+  {
+   "id": "4.9.0",
+   "who": "n",
+   "text": "Có một mùa hè, Shannon mang một chiếc máy tính vào sòng bạc.",
+   "start": 246.95,
+   "end": 250.135
+  },
+  {
+   "id": "5.0.0",
+   "who": "n",
+   "text": "Ý tưởng ban đầu đến từ nhà toán học Ed Thorp.",
+   "start": 252.335,
+   "end": 254.595
+  },
+  {
+   "id": "5.0.1",
+   "who": "n",
+   "text": "Ông muốn biết liệu có thể dự đoán viên bi roulette sẽ rơi vào vùng nào trước khi nhà cái ngừng nhận cược.",
+   "start": 254.895,
+   "end": 259.294
+  },
+  {
+   "id": "5.0.2",
+   "who": "n",
+   "text": "Tại MIT, Thorp tìm được một người sẵn lòng cùng ông thử. Claude Shannon.",
+   "start": 259.594,
+   "end": 263.736
+  },
+  {
+   "id": "5.1.0",
+   "who": "n",
+   "text": "Tháng sáu năm một chín sáu mốt, trong phòng thí nghiệm ở tầng hầm nhà Shannon, họ thử phiên bản máy tính có thể mang theo người.",
+   "start": 264.486,
+   "end": 270.902
+  },
+  {
+   "id": "5.1.1",
+   "who": "n",
+   "text": "Chiếc máy chỉ cỡ một bao thuốc lá.",
+   "start": 271.202,
+   "end": 272.81
+  },
+  {
+   "id": "5.2.0",
+   "who": "n",
+   "text": "Người bấm giờ dùng ngón chân nhấn công tắc trong giày.",
+   "start": 273.56,
+   "end": 275.641
+  },
+  {
+   "id": "5.2.1",
+   "who": "n",
+   "text": "Máy ước tính chuyển động của bánh xe và viên bi, rồi truyền tín hiệu đến tai người đặt cược.",
+   "start": 275.941,
+   "end": 280.059
+  },
+  {
+   "id": "5.3.0",
+   "who": "a",
+   "text": "Họ nghe được con số sắp trúng à?",
+   "start": 280.609,
+   "end": 282.414
+  },
+  {
+   "id": "5.4.0",
+   "who": "t",
+   "text": "Chỉ một vùng trên bánh xe thôi.",
+   "start": 282.964,
+   "end": 284.274
+  },
+  {
+   "id": "5.4.1",
+   "who": "t",
+   "text": "Theo Thorp, trong thử nghiệm, nếu đặt vào vùng máy đánh giá cao nhất, lợi thế kỳ vọng lên tới bốn mươi bốn phần trăm.",
+   "start": 284.574,
+   "end": 290.958
+  },
+  {
+   "id": "5.5.0",
+   "who": "a",
+   "text": "Thế ở Las Vegas, họ mang về bao nhiêu?",
+   "start": 291.508,
+   "end": 294.084
+  },
+  {
+   "id": "5.6.0",
+   "who": "t",
+   "text": "Thorp không cho ta một con số như thế trong bài viết này.",
+   "start": 295.884,
+   "end": 298.286
+  },
+  {
+   "id": "5.6.1",
+   "who": "t",
+   "text": "Ông kể rằng dây nối tới loa cứ đứt.",
+   "start": 298.586,
+   "end": 300.168
+  },
+  {
+   "id": "5.6.2",
+   "who": "t",
+   "text": "Mỗi lần như vậy họ lại phải tháo ra, sửa, rồi luồn lại dây trên người.",
+   "start": 300.468,
+   "end": 304.104
+  },
+  {
+   "id": "5.6.3",
+   "who": "t",
+   "text": "Họ không thể đặt cược lớn như dự định.",
+   "start": 304.404,
+   "end": 306.032
+  },
+  {
+   "id": "5.6.4",
+   "who": "t",
+   "text": "Và sau chuyến đi, cả hai cũng không tiếp tục dự án cùng nhau.",
+   "start": 306.332,
+   "end": 309.564
+  },
+  {
+   "id": "5.7.0",
+   "who": "n",
+   "text": "Nhưng có một thứ Shannon đưa cho Thorp còn theo ông lâu hơn chiếc máy ấy.",
+   "start": 310.114,
+   "end": 313.061
+  },
+  {
+   "id": "5.7.1",
+   "who": "n",
+   "text": "Một bài báo của đồng nghiệp ở Bell Labs, John Kelly.",
+   "start": 313.361,
+   "end": 316.059
+  },
+  {
+   "id": "6.0.0",
+   "who": "n",
+   "text": "Năm năm trước chuyến đi Las Vegas, Kelly đã tưởng tượng ra một đường dây báo trước kết quả cho người đặt cược.",
+   "start": 318.259,
+   "end": 323.537
+  },
+  {
+   "id": "6.0.1",
+   "who": "n",
+   "text": "Thỉnh thoảng đường dây truyền sai.",
+   "start": 323.837,
+   "end": 325.113
+  },
+  {
+   "id": "6.0.2",
+   "who": "n",
+   "text": "Kelly đặt ra một câu hỏi rất cụ thể.",
+   "start": 325.413,
+   "end": 327.613
+  },
+  {
+   "id": "6.0.3",
+   "who": "n",
+   "text": "Một đường dây như thế giúp số vốn tăng nhanh đến đâu?",
+   "start": 327.913,
+   "end": 330.123
+  },
+  {
+   "id": "6.1.0",
+   "who": "a",
+   "text": "Tức là biết nó thỉnh thoảng sai, mình vẫn tính được nên tin nó đến mức nào?",
+   "start": 330.673,
+   "end": 334.957
+  },
+  {
+   "id": "6.2.0",
+   "who": "t",
+   "text": "Thử một ví dụ nhé.",
+   "start": 335.507,
+   "end": 336.411
+  },
+  {
+   "id": "6.2.1",
+   "who": "t",
+   "text": "Một đồng xu công bằng.",
+   "start": 336.711,
+   "end": 337.752
+  },
+  {
+   "id": "6.2.2",
+   "who": "t",
+   "text": "Mỗi ván, đường dây mách đúng với xác suất sáu mươi phần trăm, dù kết quả là sấp hay ngửa.",
+   "start": 338.052,
+   "end": 342.749
+  },
+  {
+   "id": "6.2.3",
+   "who": "t",
+   "text": "Cược một đồng, đúng thì lãi một, sai thì mất một.",
+   "start": 343.049,
+   "end": 345.488
+  },
+  {
+   "id": "6.3.0",
+   "who": "a",
+   "text": "Nếu em tin tuyệt đối rồi đặt hết thì sao?",
+   "start": 346.038,
+   "end": 348.26
+  },
+  {
+   "id": "6.4.0",
+   "who": "t",
+   "text": "Chỉ cần đường dây sai một lần là em hết vốn.",
+   "start": 348.81,
+   "end": 351.219
+  },
+  {
+   "id": "6.5.0",
+   "who": "a",
+   "text": "À. Nó đúng sáu lần trong mười. Mình lại cược như thể nó đúng cả mười.",
+   "start": 351.769,
+   "end": 356.446
+  },
+  {
+   "id": "6.6.0",
+   "who": "t",
+   "text": "Trong trò đồng xu của mình, với mỗi đồng đặt xuống, ta có sáu mươi phần trăm cơ hội lãi một đồng và bốn mươi phần trăm nguy cơ mất một đồng.",
+   "start": 358.046,
+   "end": 364.514
+  },
+  {
+   "id": "6.6.1",
+   "who": "t",
+   "text": "Với tỷ lệ trả thưởng ngang nhau, công thức Kelly lấy sáu mươi trừ bốn mươi.",
+   "start": 364.814,
+   "end": 368.361
+  },
+  {
+   "id": "6.6.2",
+   "who": "t",
+   "text": "Ra hai mươi phần trăm vốn hiện có.",
+   "start": 368.661,
+   "end": 370.333
+  },
+  {
+   "id": "6.7.0",
+   "who": "a",
+   "text": "Nếu em chỉ đúng năm mươi lăm phần trăm thì sao?",
+   "start": 370.883,
+   "end": 373.513
+  },
+  {
+   "id": "6.8.0",
+   "who": "t",
+   "text": "Năm mươi lăm trừ bốn mươi lăm.",
+   "start": 374.063,
+   "end": 375.274
+  },
+  {
+   "id": "6.8.1",
+   "who": "t",
+   "text": "Còn mười phần trăm.",
+   "start": 375.574,
+   "end": 376.384
+  },
+  {
+   "id": "6.9.0",
+   "who": "a",
+   "text": "Thế con số sáu mươi ban đầu, anh lấy ở đâu?",
+   "start": 376.934,
+   "end": 379.636
+  },
+  {
+   "id": "6.10.0",
+   "who": "t",
+   "text": "Đấy mới là câu khó.",
+   "start": 381.436,
+   "end": 382.447
+  },
+  {
+   "id": "6.10.1",
+   "who": "t",
+   "text": "Trong trò chơi, người viết luật cho sẵn độ chính xác.",
+   "start": 382.747,
+   "end": 385.3
+  },
+  {
+   "id": "6.10.2",
+   "who": "t",
+   "text": "Ngoài thị trường, mình phải ước lượng nó.",
+   "start": 385.6,
+   "end": 387.535
+  },
+  {
+   "id": "6.10.3",
+   "who": "t",
+   "text": "Có khi vừa ước lượng xong, thị trường đã thay đổi.",
+   "start": 387.835,
+   "end": 390.191
+  },
+  {
+   "id": "6.11.0",
+   "who": "n",
+   "text": "Nhưng trong bài toán của Kelly còn một phát hiện đẹp hơn.",
+   "start": 390.741,
+   "end": 393.145
+  },
+  {
+   "id": "6.11.1",
+   "who": "n",
+   "text": "Các bạn nhớ đồng xu ban đầu chứ?",
+   "start": 393.445,
+   "end": 394.907
+  },
+  {
+   "id": "6.11.2",
+   "who": "n",
+   "text": "Trước khi nghe lời mách, ta thiếu một bit để biết kết quả.",
+   "start": 395.207,
+   "end": 397.761
+  },
+  {
+   "id": "6.11.3",
+   "who": "n",
+   "text": "Sau khi nghe một tín hiệu đúng sáu mươi phần trăm, ta vẫn còn gần nguyên sự bất định ấy.",
+   "start": 398.061,
+   "end": 402.395
+  },
+  {
+   "id": "6.12.0",
+   "who": "n",
+   "text": "Trung bình, lời mách chỉ giúp bớt đi khoảng không phẩy không hai chín bit mỗi ván.",
+   "start": 403.145,
+   "end": 407.023
+  },
+  {
+   "id": "6.12.1",
+   "who": "n",
+   "text": "Và khi Kelly tính tốc độ tăng vốn tối đa theo số lần nhân đôi, ông cũng tìm thấy đúng con số ấy.",
+   "start": 407.323,
+   "end": 412.206
+  },
+  {
+   "id": "6.13.0",
+   "who": "a",
+   "text": "Nghĩa là cứ ba mươi tư ván em lại nhân đôi tiền?",
+   "start": 412.756,
+   "end": 415.573
+  },
+  {
+   "id": "6.14.0",
+   "who": "t",
+   "text": "Có đợt em còn mất tiền.",
+   "start": 416.123,
+   "end": 417.341
+  },
+  {
+   "id": "6.14.1",
+   "who": "t",
+   "text": "Con số ấy mô tả tốc độ trung bình theo thang log khi chơi rất lâu.",
+   "start": 417.641,
+   "end": 421.127
+  },
+  {
+   "id": "6.14.2",
+   "who": "t",
+   "text": "Nó đâu hẹn ngày trả tiền cho em.",
+   "start": 421.427,
+   "end": 422.981
+  },
+  {
+   "id": "7.0.0",
+   "who": "n",
+   "text": "Thorp sau này dùng tiêu chuẩn Kelly để tính mức đặt cược khi chơi blackjack.",
+   "start": 425.181,
+   "end": 428.638
+  },
+  {
+   "id": "7.0.1",
+   "who": "n",
+   "text": "Rồi ông đồng sáng lập một quỹ đầu tư.",
+   "start": 428.938,
+   "end": 430.61
+  },
+  {
+   "id": "7.0.2",
+   "who": "n",
+   "text": "Có một câu hỏi từ đường dây của Kelly mà ta vẫn gặp trên thị trường hôm nay.",
+   "start": 430.91,
+   "end": 434.699
+  },
+  {
+   "id": "7.1.0",
+   "who": "a",
+   "text": "Nếu có một tín hiệu tốt thì nên đặt bao nhiêu tiền vào nó?",
+   "start": 435.249,
+   "end": 438.418
+  },
+  {
+   "id": "7.2.0",
+   "who": "t",
+   "text": "Ừ. Và trước cả câu ấy, mình phải hỏi điều mà Shannon đã dành bao nhiêu công sức để đo.",
+   "start": 438.968,
+   "end": 443.465
+  },
+  {
+   "id": "7.2.1",
+   "who": "t",
+   "text": "Sau khi nhận tín hiệu, ta thực sự biết thêm được bao nhiêu?",
+   "start": 443.765,
+   "end": 446.625
+  },
+  {
+   "id": "8.0.0",
+   "who": "n",
+   "text": "Claude Shannon qua đời năm hai nghìn lẻ một.",
+   "start": 448.825,
+   "end": 450.793
+  },
+  {
+   "id": "8.1.0",
+   "who": "n",
+   "text": "Lần đầu nhìn thấy cái tên này, bạn nghĩ đến ai?",
+   "start": 452.993,
+   "end": 455.022
+  },
+  {
+   "id": "8.2.0",
+   "who": "n",
+   "text": "Bây giờ, nếu tôi kéo tấm bìa sang bên, bạn có đoán được chữ cái tiếp theo không?",
+   "start": 458.222,
+   "end": 462.183
+  },
+  {
+   "id": "8.3.0",
+   "who": "a",
+   "text": "Shannon.",
+   "start": 464.383,
+   "end": 465.017
+  },
+  {
+   "id": "8.4.0",
+   "who": "n",
+   "text": "Lần này, có lẽ bạn đã đọc được tên ông trước cả khi tôi mở ra.",
+   "start": 466.617,
+   "end": 470.386
+  },
+  {
+   "id": "9.0.0",
+   "who": "a",
+   "text": "Khoan đã anh. Phim trước anh còn mặc sơ mi cơ mà.",
+   "start": 475.586,
+   "end": 478.72
+  },
+  {
+   "id": "9.1.0",
+   "who": "t",
+   "text": "Nâng cấp rồi.",
+   "start": 479.72,
+   "end": 480.421
+  },
+  {
+   "id": "9.1.1",
+   "who": "t",
+   "text": "Anh là con người hip hop, fan Eminem từ lâu rồi.",
+   "start": 480.721,
+   "end": 483.367
+  },
+  {
+   "id": "9.2.0",
+   "who": "a",
+   "text": "Vậy mà trước giờ anh giấu em. Thôi, mình quay lại làm quant đi.",
+   "start": 486.767,
+   "end": 490.666
+  }
+ ]
+}

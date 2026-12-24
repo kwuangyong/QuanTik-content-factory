@@ -62,6 +62,11 @@ tất tay
 làm giàu nhanh
 siêu cổ phiếu
 lợi nhuận khủng
+kiếm tiền dễ dàng
+thu nhập thụ động đảm bảo
+cam kết thu nhập
+bí mật làm giàu
+không cần làm gì vẫn có tiền
 ```
 
 ## Câu miễn trừ
@@ -83,8 +88,20 @@ Số không do code tính (ví dụ LTCM lỗ bao nhiêu) phải nằm trong `fa
 - Dùng hình, nhạc, footage và giọng có quyền sử dụng. Ghi nguồn và điều kiện giấy phép. Với hình hoặc âm thanh tổng hợp giống thật, kiểm tra yêu cầu khai báo của nền tảng và dùng tùy chọn khai báo gốc khi thuộc diện áp dụng. Ghi rõ “Giọng đọc tổng hợp” trong caption khi dùng TTS của QuanTik.
 - Nếu có tài trợ, affiliate, quảng bá sản phẩm hoặc chạy quảng cáo, kiểm tra mục khai báo thương mại và chính sách quảng cáo tài chính áp dụng cho đúng thị trường trước khi đăng.
 
+### Chuẩn riêng cho YouTube
+
+Tra cứu ngày 24/12/2026 qua kết quả tìm kiếm của trang trợ giúp YouTube, chưa mở được trang gốc. Đối chiếu lại trước khi bật kiếm tiền.
+
+- **Nhân vật AI nói về tài chính.** Kênh dùng nhân vật do AI tạo để đưa thông tin về chủ đề nhạy cảm, gồm hướng dẫn tài chính và mẹo đầu tư, có thể không được kiếm tiền. Vì vậy người kể và Alisa không được tự nhận là chuyên gia tư vấn, không khuyên người xem làm gì với tiền của họ. Ghi rõ nhân vật hư cấu trên thẻ cuối và trong mô tả. Ưu tiên có giọng hoặc hình người thật của QuanTik ở một phần nội dung của kênh.
+- **Nội dung sản xuất hàng loạt.** Mỗi video cần câu chuyện, ví dụ và cách trình bày riêng. Không thay chủ đề vào cùng một khuôn rồi đăng liên tục.
+- **Tiêu đề, ảnh bìa, mô tả.** Chỉ hứa điều video có thật. Tránh con số lời lãi, hình tiền, biểu cảm hoảng loạn không liên quan nội dung.
+- **Thẻ tag.** Đặt trong ô Thẻ. Không dán danh sách tag vào mô tả, không dùng tag không liên quan.
+- **Khai báo AI.** Dùng mục AI use khi giọng hoặc hình giống thật. Theo YouTube, khai báo không làm giảm phạm vi hiển thị hay khả năng kiếm tiền.
+- **Đối tượng xem.** Phim hoạt hình pixel dành cho người lớn phải chọn không dành cho trẻ em.
+
 ### Nguồn chính thức để đối chiếu
 
+- YouTube: [Chính sách kiếm tiền](https://support.google.com/youtube/answer/1311392) · [Hình thu nhỏ](https://support.google.com/youtube/answer/9229980) · [Thẻ tag](https://support.google.com/youtube/answer/146402) · [Nội dung thân thiện với nhà quảng cáo](https://support.google.com/youtube/answer/6162278)
 - TikTok áp dụng quy định về lừa đảo, hành vi gây hiểu lầm và ghi nhãn nội dung AI có hình ảnh hoặc âm thanh giống thật. [Lừa đảo và gian lận](https://newsroom.tiktok.com/how-tiktok-protects-our-community-from-frauds-and-scams?lang=en) · [Khai báo nội dung AI](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content) · [Khai báo nội dung thương mại](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service)
 - YouTube áp dụng chính sách về hành vi lừa đảo, tiêu đề và ảnh bìa gây hiểu lầm. Kiểm tra mục **AI use** trong Studio cho nội dung tổng hợp có tính chân thực thuộc diện khai báo. [Spam và lừa đảo](https://support.google.com/youtube/answer/2801973) · [Khai báo AI](https://support.google.com/youtube/answer/14328491)
 - Facebook và Instagram áp dụng Tiêu chuẩn cộng đồng của Meta. Dùng công cụ khai báo khi đăng video chân thực hoặc âm thanh nghe như thật được tạo hay chỉnh sửa bằng công cụ số theo hướng dẫn của Meta. [Tiêu chuẩn cộng đồng](https://transparency.meta.com/policies/community-standards/) · [Chính sách ghi nhãn AI](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/)

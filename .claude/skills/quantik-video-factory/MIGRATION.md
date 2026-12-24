@@ -102,8 +102,8 @@ python images.py search "<tên>"; python images.py fetch "File:…" --id <id> --
 
 ## Giọng và hình (bổ sung)
 
-- Giọng mặc định tiếng Việt là **Hải Đăng** (nam miền Bắc, VieNeu-TTS v3 Turbo) cho mọi lệnh. Giọng Edge nam trầm
-  (NamMinh) đã bỏ; `--voice male` hoặc `male-deep` ở tập tiếng Việt cũng ra Hải Đăng. Giọng nữ: `--voice female`.
+- Giọng mặc định tiếng Việt là **Xuân Vĩnh** (nam miền Bắc, VieNeu-TTS v3 Turbo) cho mọi lệnh. Giọng Edge nam trầm
+  (NamMinh) đã bỏ; `--voice male` hoặc `male-deep` ở tập tiếng Việt cũng ra Xuân Vĩnh. Giọng nữ: `--voice female`.
 - Mọi video (cả style cũ): phụ đề karaoke, chuyển cảnh mờ dần. Style trụ cột mới: biểu tượng cho cảnh chữ, chữ hiện từng
   từ, chấm tiến trình chương (`pipeline/pictos.py`, `pillar_scenes.py`).
 
