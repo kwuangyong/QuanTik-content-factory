@@ -12,7 +12,7 @@ Lời, compliance và giọng đọc vẫn theo skill `quantik-video-factory`.
 ## Trước khi render
 
 1. Tìm nền có sẵn: `episodes/quant-workflow-long/nen/` (phòng nghiên cứu, sàn làm việc, phố, bếp, phòng họp, phòng máy chủ, cận màn hình, mặt bàn) và `episodes/claude-shannon/nen/` (mê cung, rơ-le, Bell Labs 1952, máy đánh chữ, trang sách, bàn hồ sơ). Dùng lại được thì không cần Blender.
-2. Nhân vật: `assets/characters/alisa/` và sprite trong `episodes/quant-workflow-long/art/`. Nhân vật mới có mặt nhìn rõ thì đặt vẽ sprite riêng. Bóng dáng phụ nhìn từ sau thì dùng hàm `nguoi` của bộ này.
+2. Nhân vật: `assets/characters/long/` (Outfit 01, cách dùng ở `long_can` và `long_dung` trong `episodes/claude-shannon/nen_phim.py`), `assets/characters/alisa/` và sprite Alisa trong `episodes/quant-workflow-long/art/`. Nhân vật mới có mặt nhìn rõ thì đặt vẽ sprite riêng. Bóng dáng phụ nhìn từ sau thì dùng hàm `nguoi` của bộ này.
 3. Ảnh chụp người thật giữ nguyên, không ép pixel.
 
 ## Ba bước

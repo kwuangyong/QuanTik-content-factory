@@ -215,6 +215,12 @@ def put(im, sp, x, y, anchor="b"):
     im.alpha_composite(sp, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
 
 
+def thu_nho(im, h):
+    """Shrink a hard-edged sprite to h logical pixels without blending the background into its outline."""
+    w = round(im.width*h/im.height); a = np.asarray(im).astype(np.float32); m = (a[..., 3:] > 127).astype(np.float32); box = lambda x: np.asarray(Image.fromarray(x).resize((w, h), Image.Resampling.BOX))
+    c = np.dstack([box(a[..., i]*m[..., 0]) for i in range(3)]); k = box(m[..., 0]); return Image.fromarray(np.dstack([(c/np.maximum(k, 1e-3)[..., None]).clip(0, 255), (k > .45)*255]).astype(np.uint8))
+
+
 class Host:
     """The channel mascot. Uses the original sprite sheet of episode 02 through PixelHost, at 96 logical pixels."""
     def __init__(self, path):
@@ -225,6 +231,7 @@ class Host:
             red = (a[..., 0] > 150) & (a[..., 1] < 60) & (a[..., 2] < 60)
             a[..., 3] = np.where((a[..., 3] > 140) & ~red, 255, 0)
             im = Image.fromarray(a, "RGBA")
+            if im.height != 96: im = thu_nho(im, 96)      # Outfit 01 sheet comes in full resolution
             self.f[k] = im, anchor
             self.f[k+(-1,)] = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT), 1-anchor
 

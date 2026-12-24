@@ -77,14 +77,16 @@ def _(t, o):
 @canh("1.5.0", -.2)
 def _(t, o): return alisa_can(t, 0, 3)
 @canh("1.6.0", -.2)
-def _(t, o): return long_can(t, 4, 3)
+def _(t, o): return long_can(t, "smile")
 def _mo_chu(t, o):
     a = S("1.6.0")+1.35; q = ease((t-a)/.6); w = rong("ờ", CO, 0); im = sach(t, o, MEP+(w+3)*q, 1.)
     if q > .95: ImageDraw.Draw(im).rectangle((MEP+1, CHU_Y-13, MEP+w+2, CHU_Y+11), outline=ORANGE, width=2);
-    if t > S("1.6.1")-.2:
-        r = u(t, "1.6.1", -.1, .6); panel(im, 334, 226, 252, 50, "#14211d", "#3d6a5c", .95*r) if r > .4 else None; o.t(342, 240, "Lượng tin mới", 34, WHITE, a="l", op=r); ImageDraw.Draw(im).rectangle((342, 254, 572, 264), outline="#5a8a7a"); bar(im, 343, 255, 18*r, 9, ORANGE); o.t(572, 240, "rất ít", 34, ORANGE, a="r", op=r)
+    if t > a+.75:
+        r = ease((t-a-.75)/.5); panel(im, 334, 226, 252, 50, "#14211d", "#3d6a5c", .95*r) if r > .4 else None; o.t(342, 240, "Lượng tin mới", 34, WHITE, a="l", op=r); ImageDraw.Draw(im).rectangle((342, 254, 572, 264), outline="#5a8a7a"); bar(im, 343, 255, 18*r, 9, ORANGE); o.t(572, 240, "rất ít", 34, ORANGE, a="r", op=r)
     return im
 CANH.append((S("1.6.0")+1.15, _mo_chu, "cat"))
+@canh("1.6.1", -.12, "cat")
+def _(t, o): return long_can(t, "smile")
 
 
 # Bell Labs và Theseus
@@ -148,7 +150,7 @@ def _(t, o): im = Image.new("RGBA", (W, H), "#0b0f0e"); chan_dung(o, 960, 462, r
 CANH.append((S("1.12.0")+2.3, lambda t, o: ho_so(t, o, "s1937", 0), "hoa"))
 @canh("1.12.1", -.15)
 def _(t, o):
-    im = phong_dem(t); N.dat(im, ar("host_sit", cot(t, "n", 0), NGA), 190, 296, "phong_dem", 0); N.dat(im, arl("alisa_act", cot(t, "a", 1), NGHE), 540, 296, "phong_dem", 17); o.zoom = (1.12+.02*(t-S("1.12.1")), 350, 200); return im
+    im = phong_dem(t); long_dung(im, 372, "think"); N.dat(im, arl("alisa_act", cot(t, "a", 1), NGHE), 470, 296, "phong_dem", 17); o.zoom = (1.5+.03*(t-S("1.12.1")), 410, 222); return im
 @canh("1.12.2", -.15)
 def _(t, o): im = sach(t, o, MEP, 1.); o.t(MEP+12, CHU_Y, "?", 84, "#fff3d8", op=u(t, "1.12.2", .8), stroke=3); return im
 

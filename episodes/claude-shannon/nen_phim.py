@@ -11,6 +11,7 @@ OUT = K.ROOT/"social-output/claude-shannon"; K.OUT = OUT; K.TL = json.loads((HER
 import numpy as np
 from PIL import Image, ImageDraw
 from khung import *
+from pixel_forex import thu_nho
 import me_cung as MC
 
 CHAN_DUNG = K.ROOT/"docs/content/scripts/assets/claude-shannon/portrait.webp"
@@ -29,7 +30,18 @@ def phong_dem(t): return N.phong(t, "dem", 0, 21.6)
 @lru_cache(32)
 def _mo(x, y, toi, k): return shade(phong_dem(k/3).crop((x, y, x+320, y+180)).resize((W, H), Image.Resampling.BOX), toi)
 K.mo = lambda n, x, y, toi=.26, t=0.: _mo(x, y, toi, int(t*3)).copy()
-def long_can(t, mat=None, mieng=0): return K.can_toi(t, mat, mieng, ("", 150, 70))
+
+
+# ── Long Outfit 01: assets/characters/long ────────────────────────────────────
+LONG = K.ROOT/"assets/characters/long"; _A = json.loads((LONG/"atlas.json").read_text())
+@lru_cache(32)
+def _long(bang, ten, cao=0):
+    q = _A[bang]; w, h = q["tile"]; k = q["frames"].index(ten); im = Image.open(LONG/q["file"]).convert("RGBA").crop((k % 4*w, k//4*h, k % 4*w+w, k//4*h+h)); a = np.asarray(im).copy(); a[..., 3] = (a[..., 3] > 127)*255; im = Image.fromarray(a)
+    return thu_nho(im.crop(im.getbbox()), cao) if cao else im
+def long_can(t, nghi="neutral"):
+    """Cận mặt Long. nghi là nét mặt lúc không nói. Miệng chạy theo âm lượng, mắt chớp lúc nghỉ."""
+    im = K.mo("", 150, 70, t=t); e = nang(t, "n"); ten = "talk_wide" if e > .8 else "talk" if e > .3 else "blink" if chop(t) else nghi; put(im, _long("face", ten), 26, 12+round(1.2*math.sin(t*1.3)+.8), "n"); return im
+def long_dung(im, x, dang, noi="phong_dem", y=296): N.dat(im, _long("body", dang, 108), x, y, noi)
 def alisa_can(t, mat=0, mieng=0): return K.can_em(t, mat, mieng, ("", 300, 60))
 
 
