@@ -1,0 +1,25 @@
+# Phim Knight Capital · Chiếc máy bị bỏ quên
+
+**Bản dựng chờ chủ kênh duyệt.** Lời đọc lấy thẳng từ [kịch bản](../../docs/content/scripts/knight-capital.md). Cảnh nằm trong `canh.py`, đồ vật chuyển động (đèn, dây, mắt máy, trứng, thư) trong `do_vat.py`, nơi chốn Blender trong `canh_3d.py`.
+
+```bash
+bash .claude/skills/phim-pixel/scripts/chuan_bi.sh && pip install edge-tts
+cd episodes/knight-capital
+python3 voice_film.py nga                                        # câu Nga của Alisa: Svetlana, hạ 3 bán âm theo bản B
+python3 voice_film.py synth 0 1 && python3 voice_film.py check   # Long giọng Xuân Vĩnh, Alisa mẫu J
+python3 voice_film.py soat                                       # nghe lại bằng mô hình lớn, ra timeline.json và phụ đề
+python3 am_thanh.py
+python3 soat.py /tmp/soat                                        # bảng khung hình, lỗi tràn và chồng chữ
+python3 film.py xuat                                             # ra social-output/knight-capital/knight-capital.mp4
+```
+
+Nền đã có trong `nen/`, dựng phim không cần Blender. Muốn sửa nền: `pip install bpy==5.3.1`, rồi
+
+```bash
+python3 ../../.claude/skills/hibit-pixel/scripts/render.py canh_3d.py /tmp/r 64 <nơi ...>
+python3 ../../.claude/skills/hibit-pixel/scripts/xuat.py /tmp/r nen phong_may=.4:.3 mat_cat=.35:0 cong_tac_tat=.2:0 cong_tac_bat=.2:0 ham=.3:0 cho=.12:.35 truc=.3:.2 truc_bam=.3:.2 may_dem=.25:0 ban_thu=.35:.2 cau_dao=.2:0 cau_dao_nhay=.2:0 phong_tuong=.35:.35 phong_tuong_cd=.35:.35 phong_tuong_nhay=.35:.35 tu_trung=.3:.2
+```
+
+- `COT` trong `canh_3d.py` và `do_vat.py` phải giống nhau, để máy trên khớp cỗ máy dưới hầm.
+- Cảnh kết cho cầu dao vào khung bằng ba nền cùng góc máy: `phong_tuong`, `phong_tuong_cd`, `phong_tuong_nhay`.
+- Trò cầu dao ở chương 7 chạy đúng 6,75 giây thật. Khoảng lặng của câu “Bạn đoán xem” trong `voice_film.py` phải dài hơn mức đó.

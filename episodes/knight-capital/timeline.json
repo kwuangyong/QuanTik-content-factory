@@ -1,0 +1,942 @@
+{
+ "total": 385.56,
+ "end": 378.56,
+ "chapters": [
+  {
+   "c": 1,
+   "t": 1.0,
+   "name": "Ba giây"
+  },
+  {
+   "c": 2,
+   "t": 42.196,
+   "name": "Căn hầm"
+  },
+  {
+   "c": 3,
+   "t": 96.431,
+   "name": "Mười quả trứng"
+  },
+  {
+   "c": 4,
+   "t": 144.594,
+   "name": "Ghế trực ca"
+  },
+  {
+   "c": 5,
+   "t": 208.605,
+   "name": "Nghìn quả trứng"
+  },
+  {
+   "c": 6,
+   "t": 261.377,
+   "name": "Thư lúc tám giờ"
+  },
+  {
+   "c": 7,
+   "t": 288.638,
+   "name": "Thứ tự ra tay"
+  },
+  {
+   "c": 8,
+   "t": 336.246,
+   "name": "Tìm lại"
+  },
+  {
+   "c": 9,
+   "t": 369.846,
+   "name": "Bonus"
+  }
+ ],
+ "lines": [
+  {
+   "id": "1.0.0",
+   "who": "n",
+   "text": "Bạn có ba giây để tìm ra cái máy sắp khiến một công ty mất hơn bốn trăm sáu mươi triệu đô.",
+   "start": 1.0,
+   "end": 5.681
+  },
+  {
+   "id": "1.1.0",
+   "who": "a",
+   "text": "Cái màu cam! Dễ ợt.",
+   "start": 9.081,
+   "end": 10.145
+  },
+  {
+   "id": "1.2.0",
+   "who": "n",
+   "text": "Ở đây thì dễ.",
+   "start": 10.695,
+   "end": 11.546
+  },
+  {
+   "id": "1.2.1",
+   "who": "n",
+   "text": "Còn năm hai nghìn mười hai, bên Mỹ, nó bị bỏ sót lúc cập nhật phần mềm.",
+   "start": 11.846,
+   "end": 15.463
+  },
+  {
+   "id": "1.2.2",
+   "who": "n",
+   "text": "Không có người thứ hai soát lại.",
+   "start": 15.763,
+   "end": 17.252
+  },
+  {
+   "id": "1.3.0",
+   "who": "n",
+   "text": "Trong cái máy bị sót ấy, một chương trình nằm im chín năm bỗng tỉnh dậy.",
+   "start": 18.252,
+   "end": 21.656
+  },
+  {
+   "id": "1.3.1",
+   "who": "n",
+   "text": "Nó mua, nó bán, không biết lúc nào phải dừng.",
+   "start": 21.956,
+   "end": 24.084
+  },
+  {
+   "id": "1.4.0",
+   "who": "a",
+   "text": "Thì mình sửa nó đi anh.",
+   "start": 24.884,
+   "end": 26.161
+  },
+  {
+   "id": "1.5.0",
+   "who": "t",
+   "text": "Họ sửa chứ.",
+   "start": 26.711,
+   "end": 27.411
+  },
+  {
+   "id": "1.5.1",
+   "who": "t",
+   "text": "Anh mà ở đó, chắc cũng sửa y như vậy.",
+   "start": 27.711,
+   "end": 29.838
+  },
+  {
+   "id": "1.6.0",
+   "who": "a",
+   "text": "Rồi hết lỗi ạ?",
+   "start": 30.388,
+   "end": 31.239
+  },
+  {
+   "id": "1.7.0",
+   "who": "t",
+   "text": "Tệ hơn hẳn.",
+   "start": 31.789,
+   "end": 32.489
+  },
+  {
+   "id": "1.8.0",
+   "who": "n",
+   "text": "Khoảng bốn mươi lăm phút thôi, mà cả công ty phải nhờ người tới cứu.",
+   "start": 33.889,
+   "end": 37.081
+  },
+  {
+   "id": "1.9.0",
+   "who": "a",
+   "text": "Khoan đã. Sửa kiểu gì mà lại tệ hơn?",
+   "start": 37.881,
+   "end": 39.796
+  },
+  {
+   "id": "2.0.0",
+   "who": "n",
+   "text": "Công ty ấy tên là Knight Capital.",
+   "start": 42.196,
+   "end": 43.685
+  },
+  {
+   "id": "2.0.1",
+   "who": "n",
+   "text": "Họ có tám cái máy chuyên gửi lệnh mua bán lên sàn.",
+   "start": 43.985,
+   "end": 46.538
+  },
+  {
+   "id": "2.0.2",
+   "who": "n",
+   "text": "Hôm cài phần mềm mới, họ cần một chiếc công tắc để bật nó lên.",
+   "start": 46.838,
+   "end": 50.03
+  },
+  {
+   "id": "2.1.0",
+   "who": "n",
+   "text": "Trong hệ thống có sẵn một chiếc, bỏ không đã lâu.",
+   "start": 50.78,
+   "end": 53.12
+  },
+  {
+   "id": "2.1.1",
+   "who": "n",
+   "text": "Họ lấy luôn chiếc đó.",
+   "start": 53.42,
+   "end": 54.484
+  },
+  {
+   "id": "2.2.0",
+   "who": "a",
+   "text": "Nhà em cũng có một cái như thế. Bật lên chẳng thấy gì.",
+   "start": 55.384,
+   "end": 58.15
+  },
+  {
+   "id": "2.3.0",
+   "who": "t",
+   "text": "Thế dây của nó chạy đi đâu?",
+   "start": 58.7,
+   "end": 60.189
+  },
+  {
+   "id": "2.4.0",
+   "who": "a",
+   "text": "Ừ nhỉ. Em chưa ngó bao giờ.",
+   "start": 60.739,
+   "end": 62.229
+  },
+  {
+   "id": "2.5.0",
+   "who": "n",
+   "text": "Bạn cứ hình dung thế này.",
+   "start": 63.229,
+   "end": 64.505
+  },
+  {
+   "id": "2.5.1",
+   "who": "n",
+   "text": "Dưới hầm có những cỗ máy đời cũ.",
+   "start": 64.805,
+   "end": 66.507
+  },
+  {
+   "id": "2.5.2",
+   "who": "n",
+   "text": "Chiếc công tắc kia từng dùng để bật chúng.",
+   "start": 66.807,
+   "end": 68.722
+  },
+  {
+   "id": "2.5.3",
+   "who": "n",
+   "text": "Công ty thôi dùng từ năm hai nghìn lẻ ba, nhưng không dỡ đi.",
+   "start": 69.022,
+   "end": 72.001
+  },
+  {
+   "id": "2.6.0",
+   "who": "n",
+   "text": "Cài phần mềm mới nghĩa là đấu lại dây.",
+   "start": 72.801,
+   "end": 74.716
+  },
+  {
+   "id": "2.6.1",
+   "who": "n",
+   "text": "Từ giờ bật công tắc thì máy mới chạy, không còn chạm tới căn hầm nữa.",
+   "start": 75.016,
+   "end": 78.42
+  },
+  {
+   "id": "2.7.0",
+   "who": "a",
+   "text": "Bảy máy được đấu lại rồi. Còn cái máy bị quên...",
+   "start": 81.02,
+   "end": 83.361
+  },
+  {
+   "id": "2.8.0",
+   "who": "n",
+   "text": "Dây của nó vẫn chạy thẳng xuống hầm.",
+   "start": 83.911,
+   "end": 85.613
+  },
+  {
+   "id": "2.9.0",
+   "who": "a",
+   "text": "Nó dậy rồi kìa. Mà nó định làm gì vậy anh?",
+   "start": 89.213,
+   "end": 91.553
+  },
+  {
+   "id": "2.10.0",
+   "who": "t",
+   "text": "Cả đời nó chỉ biết mỗi một việc. Đi chợ.",
+   "start": 92.103,
+   "end": 94.231
+  },
+  {
+   "id": "3.0.0",
+   "who": "t",
+   "text": "Em đóng vai cỗ máy nhé.",
+   "start": 96.431,
+   "end": 97.707
+  },
+  {
+   "id": "3.0.1",
+   "who": "t",
+   "text": "Ra chợ mua cho anh mười quả trứng, mỗi lượt chỉ được mua một quả.",
+   "start": 98.007,
+   "end": 101.199
+  },
+  {
+   "id": "3.1.0",
+   "who": "a",
+   "text": "Tám, chín, mười. Xong, em về.",
+   "start": 103.999,
+   "end": 105.276
+  },
+  {
+   "id": "3.2.0",
+   "who": "t",
+   "text": "Sao em biết là xong?",
+   "start": 105.826,
+   "end": 106.889
+  },
+  {
+   "id": "3.3.0",
+   "who": "a",
+   "text": "Thì em đếm.",
+   "start": 107.439,
+   "end": 108.139
+  },
+  {
+   "id": "3.4.0",
+   "who": "n",
+   "text": "Cỗ máy cũ cũng làm thế.",
+   "start": 108.689,
+   "end": 109.966
+  },
+  {
+   "id": "3.4.1",
+   "who": "n",
+   "text": "Khách nhờ mua bao nhiêu, nó chia nhỏ ra mua dần.",
+   "start": 110.266,
+   "end": 112.606
+  },
+  {
+   "id": "3.4.2",
+   "who": "n",
+   "text": "Vừa mua vừa đếm, đủ thì thôi.",
+   "start": 112.906,
+   "end": 114.396
+  },
+  {
+   "id": "3.5.0",
+   "who": "n",
+   "text": "Nhưng có một lần, công ty sửa hệ thống và dời cái đếm đi chỗ khác.",
+   "start": 115.396,
+   "end": 118.8
+  },
+  {
+   "id": "3.5.1",
+   "who": "n",
+   "text": "Cỗ máy dưới hầm không còn thấy nó nữa.",
+   "start": 119.1,
+   "end": 121.015
+  },
+  {
+   "id": "3.5.2",
+   "who": "n",
+   "text": "Chẳng ai để ý, vì có ai dùng máy đó nữa đâu.",
+   "start": 121.315,
+   "end": 123.868
+  },
+  {
+   "id": "3.6.0",
+   "who": "t",
+   "text": "Giờ em đi lại lần nữa.",
+   "start": 125.468,
+   "end": 126.745
+  },
+  {
+   "id": "3.6.1",
+   "who": "t",
+   "text": "Cái đếm anh cất rồi.",
+   "start": 127.045,
+   "end": 128.109
+  },
+  {
+   "id": "3.7.0",
+   "who": "a",
+   "text": "Một quả. Một quả. Lại một quả.",
+   "start": 128.909,
+   "end": 130.398
+  },
+  {
+   "id": "3.8.0",
+   "who": "a",
+   "text": "Anh ơi, bao giờ thì em được về?",
+   "start": 132.998,
+   "end": 134.7
+  },
+  {
+   "id": "3.8.9",
+   "who": "a",
+   "text": "Боже мой, какой же ты... (Trời ơi, anh đúng là...)",
+   "start": 135.0,
+   "end": 136.064
+  },
+  {
+   "id": "3.9.0",
+   "who": "t",
+   "text": "Khi nào có người bảo em dừng.",
+   "start": 138.264,
+   "end": 139.753
+  },
+  {
+   "id": "3.9.1",
+   "who": "t",
+   "text": "Mà sáng hôm ấy, chưa ai biết cỗ máy đã dậy.",
+   "start": 140.053,
+   "end": 142.394
+  },
+  {
+   "id": "4.0.0",
+   "who": "n",
+   "text": "Mùng một tháng tám năm hai nghìn mười hai.",
+   "start": 144.594,
+   "end": 146.509
+  },
+  {
+   "id": "4.0.1",
+   "who": "n",
+   "text": "Chín giờ rưỡi sáng, sàn mở cửa.",
+   "start": 146.809,
+   "end": 148.298
+  },
+  {
+   "id": "4.0.2",
+   "who": "n",
+   "text": "Bạn ngồi vào ghế trực ca.",
+   "start": 148.598,
+   "end": 149.874
+  },
+  {
+   "id": "4.1.0",
+   "who": "a",
+   "text": "Ơ, ai đặt lắm lệnh thế?",
+   "start": 151.674,
+   "end": 152.951
+  },
+  {
+   "id": "4.2.0",
+   "who": "n",
+   "text": "Máy đang tự gửi đấy.",
+   "start": 153.501,
+   "end": 154.565
+  },
+  {
+   "id": "4.2.1",
+   "who": "n",
+   "text": "Luật chơi thế này.",
+   "start": 154.865,
+   "end": 155.716
+  },
+  {
+   "id": "4.2.2",
+   "who": "n",
+   "text": "Bạn chưa biết máy nào hỏng.",
+   "start": 156.016,
+   "end": 157.293
+  },
+  {
+   "id": "4.2.3",
+   "who": "n",
+   "text": "Bạn chỉ biết tiền đang mất từng giây, và phần mềm thì vừa mới cài.",
+   "start": 157.593,
+   "end": 160.784
+  },
+  {
+   "id": "4.2.4",
+   "who": "n",
+   "text": "Bạn làm gì trước?",
+   "start": 161.084,
+   "end": 161.935
+  },
+  {
+   "id": "4.3.0",
+   "who": "a",
+   "text": "Gỡ bản mới ra! Lúc chưa cài có sao đâu.",
+   "start": 166.935,
+   "end": 169.063
+  },
+  {
+   "id": "4.4.0",
+   "who": "t",
+   "text": "Chắc chưa?",
+   "start": 169.613,
+   "end": 170.313
+  },
+  {
+   "id": "4.5.0",
+   "who": "a",
+   "text": "Chắc. Thế còn anh?",
+   "start": 170.863,
+   "end": 171.714
+  },
+  {
+   "id": "4.6.0",
+   "who": "t",
+   "text": "Anh cũng bấm.",
+   "start": 172.264,
+   "end": 172.964
+  },
+  {
+   "id": "4.7.0",
+   "who": "a",
+   "text": "Осторожно... (Cẩn thận...)",
+   "start": 173.564,
+   "end": 174.264
+  },
+  {
+   "id": "4.8.0",
+   "who": "n",
+   "text": "Và ở Knight, họ đã gỡ thật.",
+   "start": 175.164,
+   "end": 176.653
+  },
+  {
+   "id": "4.9.0",
+   "who": "a",
+   "text": "Khoan đã. Bảy máy này đang chạy đúng mà anh?",
+   "start": 184.053,
+   "end": 186.181
+  },
+  {
+   "id": "4.10.0",
+   "who": "t",
+   "text": "Đang đúng. Em nhớ lúc cài bản mới, họ làm gì với sợi dây không?",
+   "start": 186.731,
+   "end": 189.922
+  },
+  {
+   "id": "4.11.0",
+   "who": "a",
+   "text": "Đấu sang chỗ mới.",
+   "start": 190.472,
+   "end": 191.323
+  },
+  {
+   "id": "4.12.0",
+   "who": "t",
+   "text": "Giờ gỡ bản mới ra.",
+   "start": 191.873,
+   "end": 192.937
+  },
+  {
+   "id": "4.12.1",
+   "who": "t",
+   "text": "Dây về đâu?",
+   "start": 193.237,
+   "end": 193.937
+  },
+  {
+   "id": "4.13.0",
+   "who": "a",
+   "text": "Về chỗ cũ. Dưới hầm.",
+   "start": 196.937,
+   "end": 198.001
+  },
+  {
+   "id": "4.14.0",
+   "who": "n",
+   "text": "Mà công tắc thì vẫn đang bật.",
+   "start": 200.001,
+   "end": 201.49
+  },
+  {
+   "id": "4.15.0",
+   "who": "a",
+   "text": "Mình vừa chữa bệnh cho bảy cái máy khỏe.",
+   "start": 204.49,
+   "end": 206.405
+  },
+  {
+   "id": "5.0.0",
+   "who": "a",
+   "text": "Thế sao họ không tắt hết đi cho rồi?",
+   "start": 208.605,
+   "end": 210.52
+  },
+  {
+   "id": "5.1.0",
+   "who": "t",
+   "text": "Lúc ấy họ còn đang tìm xem hỏng ở đâu.",
+   "start": 211.07,
+   "end": 213.198
+  },
+  {
+   "id": "5.1.1",
+   "who": "t",
+   "text": "Công ty cũng không có sẵn quy trình cho một buổi sáng như thế.",
+   "start": 213.498,
+   "end": 216.477
+  },
+  {
+   "id": "5.2.0",
+   "who": "n",
+   "text": "Mà cỗ máy thì không chờ.",
+   "start": 217.027,
+   "end": 218.303
+  },
+  {
+   "id": "5.2.1",
+   "who": "n",
+   "text": "Hai trăm mười hai lệnh của khách đã thành hơn bốn triệu lượt mua bán.",
+   "start": 218.603,
+   "end": 221.795
+  },
+  {
+   "id": "5.3.0",
+   "who": "a",
+   "text": "Nhưng mua nhiều thì mình có nhiều hàng. Sao lại mất tiền ạ?",
+   "start": 223.395,
+   "end": 226.161
+  },
+  {
+   "id": "5.4.0",
+   "who": "t",
+   "text": "Quay lại chợ nhé.",
+   "start": 226.711,
+   "end": 227.562
+  },
+  {
+   "id": "5.4.1",
+   "who": "t",
+   "text": "Em cứ mua liên tục như thế thì giá trứng sẽ ra sao?",
+   "start": 227.862,
+   "end": 230.628
+  },
+  {
+   "id": "5.5.0",
+   "who": "a",
+   "text": "Tăng vù vù.",
+   "start": 231.178,
+   "end": 231.878
+  },
+  {
+   "id": "5.6.0",
+   "who": "t",
+   "text": "Giờ em có một nghìn quả trứng chẳng ai nhờ mua.",
+   "start": 234.078,
+   "end": 236.418
+  },
+  {
+   "id": "5.6.1",
+   "who": "t",
+   "text": "Em phải bán lại.",
+   "start": 236.718,
+   "end": 237.569
+  },
+  {
+   "id": "5.7.0",
+   "who": "a",
+   "text": "Bán dồn một lúc thì ai trả giá ấy nữa.",
+   "start": 238.119,
+   "end": 240.247
+  },
+  {
+   "id": "5.8.0",
+   "who": "n",
+   "text": "Đấy, tiền mất ở chỗ đó.",
+   "start": 242.447,
+   "end": 243.723
+  },
+  {
+   "id": "5.8.1",
+   "who": "n",
+   "text": "Dọn xong mớ hàng không ai nhờ mua, Knight lỗ hơn bốn trăm sáu mươi triệu đô.",
+   "start": 244.023,
+   "end": 247.64
+  },
+  {
+   "id": "5.9.0",
+   "who": "n",
+   "text": "Bằng gần bốn năm tiền lãi của cả công ty.",
+   "start": 248.84,
+   "end": 250.968
+  },
+  {
+   "id": "5.9.1",
+   "who": "n",
+   "text": "Ngay trong tháng đó, họ phải nhận bốn trăm triệu đô từ bên ngoài để sống tiếp.",
+   "start": 251.268,
+   "end": 254.885
+  },
+  {
+   "id": "5.10.0",
+   "who": "a",
+   "text": "Trước đó không có dấu hiệu gì hả anh?",
+   "start": 255.435,
+   "end": 257.35
+  },
+  {
+   "id": "5.11.0",
+   "who": "n",
+   "text": "Có chứ. Chín mươi bảy cái.",
+   "start": 257.9,
+   "end": 259.177
+  },
+  {
+   "id": "6.0.0",
+   "who": "n",
+   "text": "Khoảng tám giờ sáng, sàn còn chưa mở cửa, hệ thống bắt đầu tự gửi email.",
+   "start": 261.377,
+   "end": 264.781
+  },
+  {
+   "id": "6.0.1",
+   "who": "n",
+   "text": "Trong thư có một dòng báo lỗi, gọi đúng tên chương trình cũ.",
+   "start": 265.081,
+   "end": 267.847
+  },
+  {
+   "id": "6.1.0",
+   "who": "a",
+   "text": "Gọi đúng tên luôn á?",
+   "start": 268.847,
+   "end": 269.911
+  },
+  {
+   "id": "6.2.0",
+   "who": "n",
+   "text": "Đúng tên. Tới giờ mở cửa thì đã có chín mươi bảy bức.",
+   "start": 270.461,
+   "end": 273.227
+  },
+  {
+   "id": "6.3.0",
+   "who": "a",
+   "text": "Mà không ai đọc ạ?",
+   "start": 275.427,
+   "end": 276.49
+  },
+  {
+   "id": "6.4.0",
+   "who": "t",
+   "text": "Mấy thư ấy vốn không được làm ra để báo động, nên thường chẳng ai mở xem ngay.",
+   "start": 277.04,
+   "end": 280.87
+  },
+  {
+   "id": "6.5.0",
+   "who": "a",
+   "text": "Hộp thư của em cũng có mấy trăm cái chưa đọc.",
+   "start": 281.42,
+   "end": 283.761
+  },
+  {
+   "id": "6.6.0",
+   "who": "t",
+   "text": "Thế thì phải nhờ một thứ không cần đọc thư.",
+   "start": 284.311,
+   "end": 286.438
+  },
+  {
+   "id": "7.0.0",
+   "who": "t",
+   "text": "Nhà em mà chập điện thì ai ngắt?",
+   "start": 288.638,
+   "end": 290.34
+  },
+  {
+   "id": "7.1.0",
+   "who": "a",
+   "text": "Có ai đâu. Cầu dao nó tự nhảy.",
+   "start": 290.89,
+   "end": 292.593
+  },
+  {
+   "id": "7.2.0",
+   "who": "t",
+   "text": "Nó có biết chập ở chỗ nào không?",
+   "start": 293.393,
+   "end": 295.095
+  },
+  {
+   "id": "7.3.0",
+   "who": "a",
+   "text": "Không. Nó chỉ biết là dòng điện lớn quá.",
+   "start": 295.645,
+   "end": 297.56
+  },
+  {
+   "id": "7.4.0",
+   "who": "t",
+   "text": "Thế là đủ rồi.",
+   "start": 298.11,
+   "end": 298.961
+  },
+  {
+   "id": "7.4.1",
+   "who": "t",
+   "text": "Cứ ngắt trước, tìm hiểu sau.",
+   "start": 299.261,
+   "end": 300.537
+  },
+  {
+   "id": "7.5.0",
+   "who": "n",
+   "text": "Mình thử lắp một cái cho Knight.",
+   "start": 301.937,
+   "end": 303.427
+  },
+  {
+   "id": "7.5.1",
+   "who": "n",
+   "text": "Cứ quá mười nghìn lượt mua bán là ngắt.",
+   "start": 303.727,
+   "end": 305.641
+  },
+  {
+   "id": "7.5.2",
+   "who": "n",
+   "text": "Bạn đoán xem, bao lâu thì nó nhảy?",
+   "start": 305.941,
+   "end": 307.644
+  },
+  {
+   "id": "7.6.0",
+   "who": "n",
+   "text": "Chưa tới bảy giây.",
+   "start": 315.544,
+   "end": 316.395
+  },
+  {
+   "id": "7.7.0",
+   "who": "a",
+   "text": "Bảy giây. Bên kia là bốn mươi lăm phút.",
+   "start": 317.195,
+   "end": 319.11
+  },
+  {
+   "id": "7.8.0",
+   "who": "n",
+   "text": "Tiếc nhất là chỗ này.",
+   "start": 320.11,
+   "end": 321.173
+  },
+  {
+   "id": "7.8.1",
+   "who": "n",
+   "text": "Ở một tài khoản nội bộ, Knight từng đặt sẵn một mức trần, hai triệu đô.",
+   "start": 321.473,
+   "end": 324.878
+  },
+  {
+   "id": "7.9.0",
+   "who": "a",
+   "text": "Vượt thì sao ạ?",
+   "start": 325.428,
+   "end": 326.279
+  },
+  {
+   "id": "7.10.0",
+   "who": "t",
+   "text": "Chẳng sao cả.",
+   "start": 326.829,
+   "end": 327.529
+  },
+  {
+   "id": "7.10.1",
+   "who": "t",
+   "text": "Con số ấy không nối với cái gì hết.",
+   "start": 327.829,
+   "end": 329.744
+  },
+  {
+   "id": "7.11.0",
+   "who": "a",
+   "text": "Treo biển cấm vào, mà quên lắp cửa.",
+   "start": 332.344,
+   "end": 334.046
+  },
+  {
+   "id": "8.0.0",
+   "who": "n",
+   "text": "Tìm lại chiếc đèn lạ nhé.",
+   "start": 336.246,
+   "end": 337.522
+  },
+  {
+   "id": "8.1.0",
+   "who": "a",
+   "text": "Kia. Dễ ợt.",
+   "start": 338.072,
+   "end": 338.772
+  },
+  {
+   "id": "8.2.0",
+   "who": "n",
+   "text": "Giờ thì sao?",
+   "start": 341.172,
+   "end": 341.872
+  },
+  {
+   "id": "8.3.0",
+   "who": "a",
+   "text": "Hôm nay chắc em vẫn tìm ra. Nhưng kiểu gì cũng có ngày em nhìn sót.",
+   "start": 345.072,
+   "end": 348.477
+  },
+  {
+   "id": "8.4.0",
+   "who": "t",
+   "text": "Ai mà chẳng thế.",
+   "start": 349.027,
+   "end": 349.878
+  },
+  {
+   "id": "8.5.0",
+   "who": "n",
+   "text": "Sắp tới giờ mở cửa rồi.",
+   "start": 351.078,
+   "end": 352.354
+  },
+  {
+   "id": "8.5.1",
+   "who": "n",
+   "text": "Bạn muốn trong phòng này có thêm thứ gì?",
+   "start": 352.654,
+   "end": 354.569
+  },
+  {
+   "id": "8.6.0",
+   "who": "a",
+   "text": "Giờ thì em được về rồi.",
+   "start": 364.969,
+   "end": 366.246
+  },
+  {
+   "id": "9.0.0",
+   "who": "t",
+   "text": "Alisa ơi, hôm nọ em mua bao nhiêu quả thế?",
+   "start": 369.846,
+   "end": 372.399
+  },
+  {
+   "id": "9.1.0",
+   "who": "a",
+   "text": "Em có biết đâu. Anh cất cái đếm của em rồi còn gì.",
+   "start": 372.999,
+   "end": 375.765
+  },
+  {
+   "id": "9.1.9",
+   "who": "a",
+   "text": "До встречи. (Hẹn gặp lại.)",
+   "start": 376.065,
+   "end": 376.765
+  }
+ ]
+}
