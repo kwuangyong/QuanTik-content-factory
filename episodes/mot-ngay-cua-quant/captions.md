@@ -32,7 +32,7 @@ Chương
 4:11 Truy tìm 200 đơn vị mất tích
 5:04 Tua ngược thời gian
 5:26 Trang báo cáo tôi đã giấu
-6:54 Ba giây im lặng trong phòng họp
+6:54 Khoảng lặng trong phòng họp
 7:28 Mai đến lượt em mua
 
 Câu hỏi cho bạn: trong bản mô phỏng của bạn, ai quyết định một lệnh đã khớp? Viết ở phần bình luận nhé.
