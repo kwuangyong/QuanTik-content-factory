@@ -116,17 +116,18 @@ def _(t, o):
 def _(t, o):
     im = nen("trang_sach"); d = ImageDraw.Draw(im); n, k = V["chu"], V["trung"]; q = clamp((t-S("3.6.1")-.3)/3.2); m = round(n*clamp((t-S("3.6.0")-1.)/2.4)); h = round(k*q)
     for j in range(n): x, y = 94+(j % 22)*18, 70+(j//22)*22; j < m and d.rectangle((x, y, x+12, y+14), fill=ORANGE if j < h else "#cdbb98", outline="#8a7a60")
-    o.t(92, 42, "Shannon, 1951", 54, "#574a36", a="l"); m and o.t(92, 232, f"{h if h else m}", 130, "#b3541e" if h else MUC, a="l"); o.t(180, 228, f"trên {n} chữ" if h else "chữ cái", 46, MUC, a="l", op=1. if m else 0.); o.t(180, 246, "đoán trúng ngay lần đầu", 42, "#574a36", a="l", op=1. if h else 0.); return im
+    o.t(92, 42, "Shannon, 1951", 54, "#574a36", a="l"); m and o.t(92, 232, f"{h if h else m}", 130, "#b3541e" if h else MUC, a="l"); o.t(180, 228, f"trên {n} ký tự" if h else "ký tự, tính cả dấu cách", 46, MUC, a="l", op=1. if m else 0.); o.t(180, 246, "đoán trúng ngay lần đầu", 42, "#574a36", a="l", op=1. if h else 0.); return im
 @canh("3.7.0", -.2)
 def _(t, o): return alisa_can(t, 0, 1)
 TRANG_CHU = ["Sáng nay tôi đi học muộn.", "Nam ngồi học bài một mình.", "Đài phát bài hát cũ.", "Bà vẫn hát ru cháu.", "Mẹ ru con mỗi tối.", "Ngoài sân, con mèo ngủ."]
 CAP = [(0, "đi", "học"), (1, "học", "bài"), (2, "bài", "hát"), (3, "hát", "ru"), (4, "ru", "con"), (5, "con", "mèo")]
 def _cho(j, tu): s = TRANG_CHU[j]; w = s.split(); i = next(k for k, x in enumerate(w) if x.strip(".,") == tu); a = rong(" ".join(w[:i])+(" " if i else ""), 54, 0); return 100+a, 48+j*40, rong(tu, 54, 0)
-def trang_chu(t, o, buoc, noi_=0.):
+def trang_chu(t, o, buoc, ca_cap=False):
     """buoc: số lần chép đã xong. Từ đang dùng tô cam, từ vừa chép tô vàng."""
     im = nen("trang_sach"); d = ImageDraw.Draw(im); B = CAP[:max(0, math.ceil(buoc))]
     for j, a, b in B:
         for tu, c in ((a, "#ffb070"), (b, "#ffd870")):
+            if tu == a and j == 0 and not ca_cap: continue      # bước đầu chỉ chọn một từ
             if tu == b and j == B[-1][0] and buoc-(len(B)-1) < .55: continue
             x, y, w = _cho(j, tu); d.rectangle((x-2, y-11, x+w+2, y+11), fill=c)
         if j: x, y, w = _cho(j-1, a); x1, y1, w1 = _cho(j, a); f = clamp((buoc-j)/.4) if j == B[-1][0] else 1.; P = [(x+w+4+(1-(2*k/12-1)**2)*30+(x1+w1-x-w)*k/12, y+(y1-y)*k/12) for k in range(13)][:max(2, round(13*f))]; d.line(P, fill="#c85a1e", width=2)
@@ -134,7 +135,7 @@ def trang_chu(t, o, buoc, noi_=0.):
     return im
 @canh("3.8.0", -.2)
 def _(t, o): return trang_chu(t, o, 0)
-CANH.append((S("3.8.1")+1.2, lambda t, o: trang_chu(t, o, clamp((t-S("3.8.1")-1.2)/1.4)), "cat"))
+CANH.append((S("3.8.1")+1.2, lambda t, o: trang_chu(t, o, clamp((t-S("3.8.1")-1.2)/1.4), True), "cat"))
 
 
 # ── 4 · Một cỗ máy biết bất ngờ ───────────────────────────────────────────────
@@ -225,8 +226,9 @@ def _(t, o): im = nguoi_ten(t, o, ("Claude Shannon", ease((t-E("5.0.2")+1.1)/.4)
 @canh("5.1.0", -.2)
 def _(t, o): im = nen("tang_ham"); o.t(236, 172, "Shannon", 42, WHITE, stroke=4, op=u(t, "5.1.0", .8)); o.t(396, 172, "Thorp", 42, WHITE, stroke=4, op=u(t, "5.1.0", .8)); nhan_minh_hoa(o, "Tháng 6 năm 1961"); return im
 def day_loa(im, dut=0., t=0.):
-    """Dây từ hộp máy tới loa tai. dut là độ hở ở giữa."""
-    P = [(262+258*k/40, 244+12*math.sin(k/40*math.pi)-128*(k/40)**5) for k in range(41)]; c = "#d8a050"; g = round(5*dut)
+    """Dây từ máy thu vô tuyến của người đặt cược tới loa tai. dut là độ hở ở giữa."""
+    q = np.asarray(im).astype(np.float32).copy(); q[..., :3] *= (1-.58*np.clip((410-np.arange(W))/110, 0, 1))[None, :, None]; im.paste(Image.fromarray(q.astype(np.uint8))); d = ImageDraw.Draw(im); d.rectangle((413, 187, 461, 219), fill="#160c08"); d.rectangle((410, 183, 458, 215), fill="#5e6a6e", outline=INK); d.rectangle((415, 188, 453, 210), fill="#a8683a"); [d.ellipse((419+12*j, 194, 426+12*j, 201), fill="#dfe5e6", outline=INK) for j in range(3)]
+    P = [(446+74*k/40, 183-67*(k/40)**2-14*math.sin(k/40*math.pi)*-1) for k in range(41)]; c = "#e8b860"; g = round(5*dut)
     a, b = P[:22-g], P[22+g:]; b = [(x, y+6*dut) for x, y in b]; [day(im, q, c, 2) for q in (a, b)]
     if dut > .3 and int(t*9) % 3 == 0: x, y = a[-1]; d = ImageDraw.Draw(im); [d.line((x, y, x+8*math.cos(q), y+8*math.sin(q)), fill=GOLD, width=1) for q in np.linspace(0, math.tau, 6)[:-1]]
 @canh("5.1.1", -.2)
@@ -252,13 +254,13 @@ def _(t, o):
     im = shade(ban_quay(t, (.55*t+.4, BUOC8), (-t*2.2, 126), 1.), .55); q = ease((t-E("5.4.1")+1.7)/.4); o.t(320, 100, "Theo Thorp, trong thử nghiệm", 50, WHITE, stroke=4); o.t(320, 154, f"+{V['thorp']*100:.0f}%", 230, ORANGE, op=q, stroke=6); o.t(320, 206, "lợi thế kỳ vọng ở vùng tốt nhất", 48, WHITE, op=q, stroke=4); o.t(320, 230, "không phải kết quả ở sòng bạc", 40, SUB, op=q, stroke=4); return im
 @canh("5.5.0", -.2)
 def _(t, o): return alisa_can(t, 2, 3)
-def _day_dut(t, o): im = nen("may_tinh"); day_loa(im, ease((t-E("5.5.0")-.5)/.12), t); return im
+def _day_dut(t, o): im = nen("may_tinh"); day_loa(im, ease((t-E("5.5.0")-.5)/.12), t); o.t(434, 230, "Máy thu", 40, WHITE, stroke=4); o.t(520, 92, "Loa tai", 40, WHITE, stroke=4); return im
 CANH.append((E("5.5.0")+.2, _day_dut, "cat"))
 @canh("5.6.0", -.15, "cat")
-def _(t, o): return long_can(t, "sad")
+def _(t, o): r = u(t, "5.6.0", .3); o.t(608, 40, "Edward O. Thorp", 44, GOLD, a="r", stroke=5, op=r); o.t(608, 58, "The Invention of the First Wearable Computer", 32, WHITE, a="r", stroke=4, op=r); return long_can(t, "sad")
 @canh("5.6.1", -.15)
 def _(t, o):
-    q = (t-S("5.6.1")-.6) % 2.4; dut = clamp(q/.12) if q < 1.5 else 1-ease((q-1.5)/.5); im = nen("may_tinh"); day_loa(im, dut if t > S("5.6.1")+.6 else 0., t); o.t(320, 40, "Dây loa đứt, sửa, rồi lại đứt", 48, WHITE, stroke=4, op=u(t, "5.6.1", 1.)); return im
+    q = (t-S("5.6.1")-.6) % 2.4; dut = clamp(q/.12) if q < 1.5 else 1-ease((q-1.5)/.5); im = nen("may_tinh"); day_loa(im, dut if t > S("5.6.1")+.6 else 0., t); o.t(434, 230, "Máy thu", 40, WHITE, stroke=4); o.t(520, 92, "Loa tai", 40, WHITE, stroke=4); o.t(320, 40, "Dây loa đứt, sửa, rồi lại đứt", 48, WHITE, stroke=4, op=u(t, "5.6.1", 1.)); return im
 @canh("5.6.3", -.2)
 def _(t, o): im = nen("casino"); o.zoom = (1.35-.03*(t-S("5.6.3")), 250, 225); return im
 @canh("5.6.4", -.2)

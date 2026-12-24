@@ -17,11 +17,11 @@ def rong(s, size, mono=1): return font(size, mono).getlength(s)/3
 
 
 # ── tài liệu ──────────────────────────────────────────────────────────────────
-HO_SO = dict(s1948=("ho_so1", "The Bell System Technical Journal", ["A Mathematical", "Theory of", "Communication"], "C. E. SHANNON", "1948"), k1956=("ho_so2", "The Bell System Technical Journal", ["A New", "Interpretation of", "Information Rate"], "J. L. KELLY, JR.", "1956"), s1937=("ho_so1", "Massachusetts Institute of Technology", ["A Symbolic Analysis", "of Relay and", "Switching Circuits"], "CLAUDE E. SHANNON", "1937"))
+HO_SO = dict(s1948=("ho_so1", "The Bell System Technical Journal", ["A Mathematical", "Theory of", "Communication"], "C. E. SHANNON", "1948"), k1956=("ho_so2", "The Bell System Technical Journal", ["A New", "Interpretation of", "Information Rate"], "J. L. KELLY, JR.", "1956"), s1937=("ho_so1", "Massachusetts Institute of Technology", ["A Symbolic Analysis", "of Relay and", "Switching Circuits"], "CLAUDE ELWOOD SHANNON", "1937"))
 def ho_so(t, o, k, a):
     noi, dau, ten, tac, nam = HO_SO[k]; im = nen(noi); d = ImageDraw.Draw(im); o.t(320, 32, dau, 28, XAM, w=250); d.line((206, 44, 434, 44), fill="#8a7a60")
     for j, s in enumerate(ten): o.t(320, 68+19*j, s, 54, MUC, w=244)
-    o.t(320, 132, tac, 36, MUC); g = random_dong(k)
+    o.t(320, 132, tac, 36, MUC, w=244); g = random_dong(k)
     for j, (x0, x1) in enumerate(g): d.line((x0, 160+8*j, x1, 160+8*j), fill="#b3a68c")
     chip(o, nam, 606, 40, ORANGE); o.t(606, 60, "Minh họa", 30, WHITE, a="r", stroke=4); return im
 @lru_cache(4)

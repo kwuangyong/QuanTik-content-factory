@@ -32,7 +32,7 @@ def _(t, o):
     for j, m in enumerate(_MUOI):
         r = ease((t-b-1.2-.22*j)/.25)
         if r > .3: x, y = 158+36*j, 140; c = MINT if m else RED; d = ImageDraw.Draw(im); d.rectangle((x-13, y-16, x+13, y+16), fill="#efe3c6", outline=INK); d.line([(x-7, y), (x-2, y+6), (x+8, y-7)] if m else [(x-6, y-6), (x+6, y+6)], fill="#2f8a5a" if m else "#c8382c", width=3); m or d.line([(x+6, y-6), (x-6, y+6)], fill="#c8382c", width=3)
-    r = u(t, "6.2.2", 3.6); o.t(320, 180, f"đúng {P_*100:.0f}%", 90, WHITE, op=r, stroke=5); c = S("6.2.3"); o.t(220, 224, "Đúng: lãi 1", 60, MINT, op=ease((t-c-1.)/.4), stroke=4); o.t(420, 224, "Sai: mất 1", 60, "#ff9a9a", op=ease((t-c-2.4)/.4), stroke=4); return im
+    r = u(t, "6.2.2", 3.6); o.t(606, 40, "Ví dụ giả định", 32, WHITE, a="r", stroke=4); o.t(320, 180, f"đúng {P_*100:.0f}%", 90, WHITE, op=r, stroke=5); c = S("6.2.3"); o.t(220, 224, "Đúng: lãi 1", 60, MINT, op=ease((t-c-.7)/.4), stroke=4); o.t(420, 224, "Sai: mất 1", 60, "#ff9a9a", op=ease((t-c-1.5)/.4), stroke=4); return im
 @canh("6.3.0", -.2)
 def _(t, o): return alisa_can(t, 4, 3)
 def chong(im, x, y, n, c):
@@ -53,7 +53,7 @@ def _nhu_the(t, o):
 CANH.append((S("6.5.0")+1.5, _nhu_the, "cat"))
 def kelly(t, o, p, a, long="point", r=(1, 1, 1), hoi=False, em=NGHE):
     """Bảng Kelly: thanh đúng và sai, rồi phép trừ. r là độ hiện của từng phần."""
-    im = san_khau(t, long, em); x0, w = 170, 300; o.t(BX, 50, "Trả thưởng ngang nhau", 40, MO_)
+    im = san_khau(t, long, em); x0, w = 170, 300; o.t(BX, 50, "Ví dụ giả định, trả thưởng ngang nhau", 40, MO_)
     if r[0] > .03: k = round(w*p*r[0]); bar(im, x0, 72, k, 30, "#3f9a72"); bar(im, x0+k+2, 72, (w-k-2)*r[0], 30, "#b0504a"); o.t(x0+w*p/2, 87, f"đúng {p*100:.0f}%" if not hoi else "đúng ?", 52, WHITE, op=r[0]); o.t(x0+w*(1+p)/2, 87, f"sai {100-p*100:.0f}%" if not hoi else "sai ?", 52, WHITE, op=r[0])
     if not hoi: o.t(BX, 138, f"{p*100:.0f} − {100-p*100:.0f}", 104, TRANG, op=r[1]); o.t(BX, 186, f"= {(2*p-1)*100:.0f}%", 130, ORANGE, op=r[2]); o.t(BX, 221, "vốn hiện có", 46, TRANG, op=r[2])
     else: o.t(BX, 160, "?", 300, GOLD)
@@ -86,7 +86,7 @@ def _(t, o): im = nen("ni"); dong_xu(im, 320, 140, (t*3.2) if t < S("6.11.1") el
 def can_kelly(t, o, b): im = nen("can"); dong_xu(im, 320, 64, 0, 22, mat="?", o=o); can_(im, o, b); return im
 @canh("6.11.2", -.2)
 def _(t, o):
-    q = ease((t-S("6.11.3")-3.)/1.2); b = ease((t-S("6.11.2")-1.)/.8)-(1-V["con"])*q; im = can_kelly(t, o, b); r = u(t, "6.11.2", 1.8); o.t(494, 128, "Còn thiếu", 44, WHITE, op=r, stroke=4); s = f"{1-(1-V['con'])*q:.3f}".replace(".", ","); o.t(494, 164, "1" if q < .02 else s, 130, ORANGE, op=r, stroke=5); o.t(494, 194, "bit", 56, ORANGE, op=r, stroke=4); return im
+    q = ease((t-S("6.11.3")-3.)/1.2); b = ease((t-S("6.11.2")-1.)/.8)-(1-V["con"])*q; im = can_kelly(t, o, b); o.t(606, 40, "Ví dụ giả định", 32, WHITE, a="r", stroke=4); r = u(t, "6.11.2", 1.8); o.t(494, 128, "Còn thiếu", 44, WHITE, op=r, stroke=4); s = f"{1-(1-V['con'])*q:.3f}".replace(".", ","); o.t(494, 164, "1" if q < .02 else s, 130, ORANGE, op=r, stroke=5); o.t(494, 194, "bit", 56, ORANGE, op=r, stroke=4); return im
 @canh("6.12.0", -.2)
 def _(t, o):
     im = san_khau(t, "point", NGHE); a = S("6.12.0"); x0, w = 170, 300; r = ease((t-a-1.6)/.8); k = V["bot"]; o.t(BX, 50, "Trước lời mách: 1 bit", 44, TRANG); bar(im, x0, 64, w, 18, "#5a9a8a"); o.t(BX, 98, f"Sau lời mách: {V['con']:.3f} bit".replace(".", ","), 44, TRANG); bar(im, x0, 112, w*V["con"], 18, "#5a9a8a"); bar(im, x0+w*V["con"], 112, w*k, 18, ORANGE)
@@ -109,7 +109,7 @@ def _(t, o):
     im = N.nen("man_lon"); s = _duong_von(); lo, hi = math.floor(s.min()-.2), math.ceil(s.max()+.2); g = bieu(im, 78, 246, (lo, hi), (), o, str, 150); d = ImageDraw.Draw(im); X_ = 150+np.arange(VAN+1)/VAN*436; q = clamp((t-S("6.14.0"))/(E("6.14.1")-S("6.14.0")-1.2))
     for v, k in ((1, "gấp đôi"), (0, "vốn đầu"), (-1, "một nửa")): d.line((150, g(v), 590, g(v)), fill="#5a8a7a" if v == 0 else "#1f3c38"); o.t(144, g(v), k, 32, WHITE if v == 0 else SUB, a="r")
     for j, y in enumerate(s): duong(im, list(zip(X_, [g(v) for v in y])), ("#e07a7a", "#c8a05a", "#7ab4e0", "#67d6a5", "#b8e0a0")[j], 2, q)
-    r = u(t, "6.14.1", .4); r > .3 and duong(im, [(150, g(0)), (586, g(V["g"]*VAN))], ORANGE, 3); x = X_[34]; [d.line((x, k, x, k+3), fill="#8fb0a6") for k in range(78, 246, 7)]; o.t(x+4, 66, "ván 34", 34, SUB, a="l"); o.t(588, 44, "Tốc độ trung bình dài hạn", 40, ORANGE, a="r", op=r); o.t(130, 44, "5 lượt chơi mô phỏng", 40, WHITE, a="l"); o.t(588, 268, "Mỗi ván cược 20% vốn", 32, SUB, a="r"); return im
+    r = u(t, "6.14.1", .4); r > .3 and duong(im, [(150, g(0)), (586, g(V["g"]*VAN))], ORANGE, 3); x = X_[34]; [d.line((x, k, x, k+3), fill="#8fb0a6") for k in range(78, 246, 7)]; o.t(x+4, 66, "ván 34", 34, SUB, a="l"); o.t(588, 44, "Tốc độ trung bình dài hạn", 40, ORANGE, a="r", op=r); o.t(130, 44, "5 trong 400 lượt mô phỏng", 40, WHITE, a="l"); o.t(588, 268, "Mỗi ván cược 20% vốn", 32, SUB, a="r"); return im
 @canh("6.14.2", -.15, "cat")
 def _(t, o): return long_can(t, "smile")
 
@@ -173,7 +173,7 @@ def _(t, o): return alisa_can(t, 2, 0)
 
 
 def the_cuoi(t, o):
-    q = ease((t-TL["end"])/.5); im = shade(nen("tang_ham"), .74); o.t(320, 120, "Hồ sơ tiếp theo", 50, ORANGE, op=q); o.t(320, 156, "Con quỷ của Shannon", 110, WHITE, op=q, stroke=4); o.t(320, 232, "Long và Alisa là nhân vật dẫn chuyện hư cấu. Cảnh lịch sử là hình minh họa.", 34, SUB, op=q); o.t(320, 250, "Nội dung giáo dục, không phải khuyến nghị đầu tư.", 34, SUB, op=q); return im
+    q = ease((t-TL["end"])/.5); im = shade(nen("tang_ham"), .74); o.t(320, 120, "Hồ sơ tiếp theo", 50, ORANGE, op=q); o.t(320, 156, "Con quỷ của Shannon", 110, WHITE, op=q, stroke=4); [o.t(320, y, k, 32, SUB, op=q) for y, k in ((222, "Long và Alisa là nhân vật dẫn chuyện hư cấu. Giọng đọc tổng hợp, hình minh họa có dùng AI."), (238, "Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán."), (254, "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai."))]; return im
 
 
 # ── thẻ chương ────────────────────────────────────────────────────────────────
