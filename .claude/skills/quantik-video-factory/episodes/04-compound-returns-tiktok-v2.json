@@ -1,6 +1,6 @@
 {
   "id": "04-compound-returns-tiktok-v2",
-  "voice": "Hải Đăng",
+  "voice": "Xuân Vĩnh",
   "host_sprite_sheet": "episodes/02-testable-hypothesis/host-pixel-sprites.png",
   "title": "Tăng {rate} rồi giảm {rate}, vốn còn bao nhiêu?",
   "question": "Vốn {start} còn bao nhiêu?",

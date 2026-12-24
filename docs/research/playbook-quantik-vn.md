@@ -1,6 +1,6 @@
 # QuanTik · Nghiên cứu thị trường và rủi ro (tra cứu ngày 2026-11-29)
 
-Phạm vi: video ngắn tiếng Việt về quant finance, TikTok / Facebook Reels / YouTube Shorts. Bối cảnh repo đã đọc: `README.md` (8 style, 8 mô hình, code Python chạy thật, giọng Hải Đăng) và `QUANT_EDU.md` (lộ trình 100 tập, tập 01 đã bàn giao, tập 02 kế tiếp).
+Phạm vi: video ngắn tiếng Việt về quant finance, TikTok / Facebook Reels / YouTube Shorts. Bối cảnh repo đã đọc: `README.md` (8 style, 8 mô hình, code Python chạy thật, giọng nam miền Bắc) và `QUANT_EDU.md` (lộ trình 100 tập, tập 01 đã bàn giao, tập 02 kế tiếp).
 
 Lưu ý chung: phần lớn nguồn là blog marketing hoặc trang tổng hợp. Chỗ nào là ước đoán hoặc chưa kiểm chứng được ghi rõ bằng nhãn **[chưa xác minh]**.
 

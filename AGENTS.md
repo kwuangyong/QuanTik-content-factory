@@ -41,7 +41,9 @@ Chọn nhánh theo yêu cầu:
 
 - Python 3.10+, `pip install -r .claude/skills/quantik-video-factory/requirements.txt`, ffmpeg.
 - Video hướng dẫn cần thêm Node 20.9+ và Chromium cho Playwright.
-- Giọng mặc định: Hải Đăng (nam miền Bắc), VieNeu-TTS v3 Turbo. Lần chạy đầu tải mô hình từ Hugging Face. Edge TTS theo tùy chọn cần `speech.platform.bing.com`. Video sản phẩm dùng `quantik.io.vn` và `github.com` để lấy frontend.
+- Giọng mặc định: Xuân Vĩnh (nam miền Bắc), VieNeu-TTS v3 Turbo. Lần chạy đầu tải mô hình từ Hugging Face. Edge TTS theo tùy chọn cần `speech.platform.bing.com`. Video sản phẩm dùng `quantik.io.vn` và `github.com` để lấy frontend.
+- Nền hi-bit pixel (đã chốt cho phim dài): xem [hướng dẫn dựng](episodes/quant-workflow-long/hibit/README.md). Ảnh có sẵn trong `episodes/quant-workflow-long/nen/`, chỉ cần Blender (`pip install bpy`) khi thêm nơi mới.
+- Alisa dùng [giọng J với tiếng Nga bản B đã duyệt](assets/characters/alisa/voice/VOICE-J-APPROVED.md). Giữ nguyên tiếng Việt.
 - Repo nguồn liên quan (chỉ đọc): `kwuangyong/QuanTik---Design` (web production, Next.js),
   `kwuangyong/QuanTik-website` (engine quant `backend/quant_engine/quant.py`; frontend React cũ, không dùng để quay).
 
