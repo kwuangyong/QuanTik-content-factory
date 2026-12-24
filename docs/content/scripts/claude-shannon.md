@@ -222,6 +222,24 @@ Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên v
 
 *Từ bàn mê cung chuyển sang ảnh chân dung gốc của Claude Shannon. Nguồn: Internet. Giữ ba giây.*
 
+## 09 • Bonus | 09:15
+
+*Sau thẻ chữ “Bonus”. Phòng làm việc QuanTik. Long của phim trước, áo sơ mi, đứng cạnh bàn. Một vệt sáng quét qua, thành Long Outfit 01.*
+
+**Alisa:** Khoan đã anh. Phim trước anh còn mặc sơ mi cơ mà.
+
+**Long:** Nâng cấp rồi. Giờ anh theo hip hop.
+
+**Alisa:** Có cả dây chuyền nữa. Thế anh rap thử một câu đi.
+
+*Đèn phòng đổi màu theo nhịp trống. Long nhún theo nhạc.*
+
+**Long:** Đồng xu tung lên, sấp ngửa chia đôi. Em mách một bit, là anh biết rồi.
+
+*Nhạc tắt phụt. Đèn về như cũ. Im một nhịp.*
+
+**Alisa:** Thôi, anh quay lại làm quant đi.
+
 *Hết phim. Thẻ cuối tĩnh “Hồ sơ tiếp theo • Con quỷ của Shannon”.*
 
 ---

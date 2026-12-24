@@ -1,6 +1,8 @@
 """Cảnh chương 6 tới 8."""
 from canh2 import *
 
+import nen_phim as _NP
+M_LONG = lambda dang: _NP._long("body", dang, 108)
 P_, F_ = V["p"], V["f"]
 
 
@@ -146,12 +148,38 @@ def _(t, o): return ten_giay(t, o, HO_X-2+(CHU1+2)*ease((t-MO1)/.5)+400*ease((t-
 CANH.append((E("8.4.0")+.35, lambda t, o: (chan_dung(o, 960, 486, round(1230+5*(t-E("8.4.0")))//2*2), Image.new("RGBA", (W, H), "#0b0f0e"))[1], "cat"))
 
 
+# ── 9 · Bonus ─────────────────────────────────────────────────────────────────
+DOI = E("9.0.0")+.12                                             # lúc sơ mi cũ thành hoodie
+NHIP = 60/92
+def _san_bonus(t, long, em, zoom=1.55, dy=0): im = phong_dem(t); N.dat(im, long, 372, 296+dy, "phong_dem"); N.dat(im, arl("alisa_act", cot(t, "a", 1), em), 470, 296, "phong_dem", 17); return im
+@canh("9.0.0", -.3, "cat")
+def _(t, o):
+    q = clamp((t-DOI)/.55); cu, moi_ = ar("host_feel", 0, 0), M_LONG("adjust_glasses"); im = _san_bonus(t, cu, HOI)
+    if q > 0:                                                    # vệt sáng quét từ đầu xuống chân
+        k = _san_bonus(t, moi_, HOI); y = round(178+128*q); im.paste(k.crop((0, 0, W, y)), (0, 0)); d = ImageDraw.Draw(im); q < 1 and (glow(im, 372, y, 46, GOLD, .9, squash=.35), d.line((338, y, 406, y), fill=WHITE, width=2)); g = np.random.default_rng(int(t*15)); [d.point((372+int(g.normal(0, 26)), y+int(g.normal(0, 16))), fill=GOLD) for _ in range(26 if q < 1 else 0)]
+    o.zoom = (1.6, 412, 224); return im
+@canh("9.1.0", -.1, "cat")
+def _(t, o): return long_can(t, "smile")
+@canh("9.2.0", -.2, "cat")
+def _(t, o): return alisa_can(t, 4, 3)
+RAP0, RAP1 = E("9.2.0")+.25, E("9.3.1")+.15
+def _rap(t, o):
+    b = (t-RAP0)/NHIP; f = b % 1; k = int(b); nhun = round(4*(1-ease(f/.45))) if f < .45 else 0; can = S("9.3.1")-.1 <= t < E("9.3.1")
+    if can: im = long_can(t, "smile"); im = Image.fromarray(np.roll(np.asarray(im), 0, 0))
+    else: im = _san_bonus(t, M_LONG(("arms_crossed", "point", "adjust_glasses", "point")[(k//2) % 4]), VUI if k % 4 < 2 else NGHE, dy=nhun)
+    a = np.asarray(im).astype(np.float32).copy(); c = np.array(((255, 96, 170), (90, 200, 255), (255, 190, 80), (150, 110, 255))[k % 4], np.float32)/255; w = .30+.25*(1-f); yy, xx = np.mgrid[0:H, 0:W]; tia = np.clip(1-np.abs((xx-320)-(yy+60)*math.tan(.55*math.sin(b*1.57)))/70, 0, 1)*.5; a[..., :3] = np.clip(a[..., :3]*(1-w+w*c*1.5)*(1+tia[..., None]*c), 0, 255); im = Image.fromarray(a.astype(np.uint8)); o.zoom = (1.6+.05*(1-f), 412, 222) if not can else (1.02+.03*(1-f), 320, 180); return im
+CANH.append((RAP0, _rap, "cat"))
+CANH.append((RAP1, lambda t, o: (setattr(o, "zoom", (1.6, 412, 224)), _san_bonus(t, M_LONG("point"), NGAN))[1], "cat"))
+@canh("9.4.0", -.1, "cat")
+def _(t, o): return alisa_can(t, 2, 0)
+
+
 def the_cuoi(t, o):
     q = ease((t-TL["end"])/.5); im = shade(nen("tang_ham"), .74); o.t(320, 120, "Hồ sơ tiếp theo", 50, ORANGE, op=q); o.t(320, 156, "Con quỷ của Shannon", 110, WHITE, op=q, stroke=4); o.t(320, 232, "Long và Alisa là nhân vật dẫn chuyện hư cấu. Cảnh lịch sử là hình minh họa.", 34, SUB, op=q); o.t(320, 250, "Nội dung giáo dục, không phải khuyến nghị đầu tư.", 34, SUB, op=q); return im
 
 
 # ── thẻ chương ────────────────────────────────────────────────────────────────
-NEN_THE = {2: "mit_1937", 3: "can", 4: "hai_may", 5: "casino", 6: "duong_day", 7: "pho_wall", 8: "giay_may"}
-KHE = [(max(l["end"] for l in TL["lines"] if l["end"] <= c["t"]+.01)+.55, c["t"]-.2, c) for c in TL["chapters"][1:]]
-def the_chuong(g, t, o): a, b, c = g; q = ease((t-a)/.25)*ease((b-t)/.2); im = shade(nen(NEN_THE[c["c"]]), .62); o.t(320, 124, f"{c['c']:02}", 150, ORANGE, mono=1, op=q, stroke=5); o.t(320, 176, c["name"], 84, WHITE, op=q, stroke=4); return im
+NEN_THE = {2: "mit_1937", 3: "can", 4: "hai_may", 5: "casino", 6: "duong_day", 7: "pho_wall", 8: "giay_may", 9: "tang_ham"}
+KHE = [(max(l["end"] for l in TL["lines"] if l["end"] <= c["t"]+.01)+.55 if c["c"] < 9 else c["t"]-1.6, c["t"]-.2, c) for c in TL["chapters"][1:]]
+def the_chuong(g, t, o): a, b, c = g; q = ease((t-a)/.25)*ease((b-t)/.2); im = shade(nen(NEN_THE[c["c"]]), .62); (o.t(320, 150, "Bonus", 170, ORANGE, op=q, stroke=5) if c["c"] == 9 else (o.t(320, 124, f"{c['c']:02}", 150, ORANGE, mono=1, op=q, stroke=5), o.t(320, 176, c["name"], 84, WHITE, op=q, stroke=4))); return im
 CANH.sort(key=lambda c: c[0])

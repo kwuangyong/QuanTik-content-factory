@@ -7,8 +7,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 KICH_BAN = ROOT/"docs/content/scripts/claude-shannon.md"
-CHUONG = (1, 2, 3, 4, 5, 6, 7, 8)
-TRONG_CANH = set("1.6 2.1 2.3 2.5 3.1 3.3 3.5 4.2 4.4 4.7 5.4 5.6 6.2 6.4 6.6 6.8 6.10 6.14 7.2".split())
+CHUONG = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+TRONG_CANH = set("1.6 2.1 2.3 2.5 3.1 3.3 3.5 4.2 4.4 4.7 5.4 5.6 6.2 6.4 6.6 6.8 6.10 6.14 7.2 9.1 9.3".split())
 #                                           # đoạn Long nói trong cảnh, có cử động miệng. Còn lại là lời dẫn
 
 
