@@ -1,7 +1,11 @@
 # HỒ SƠ QUANT 01 • Claude trước khi có Claude AI
 
 **Tiêu đề YouTube** — Claude trước khi có Claude AI | Câu chuyện về Claude Shannon  
-**Thumbnail** — Chân dung Claude Shannon thời Bell Labs chiếm hai phần ba ảnh. Một ô chat hiện đại chuyển dần thành giấy đánh máy, giữ nguyên vị trí chữ CLAUDE. Chữ lớn “CLAUDE TRƯỚC AI” Không thêm số liệu giao dịch.  
+**Ảnh chân dung gốc** — [portrait.webp](assets/claude-shannon/portrait.webp) · Nguồn: Internet
+
+Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên và chân dung cuối phim. Giữ nguyên tỷ lệ và khuôn mặt, không vẽ lại thành pixel. Mỗi lần dùng ảnh, đặt dòng “Nguồn: Internet” ở góc trái dưới trong vùng an toàn, chữ trắng trên nền đen mờ. Giữ dòng nguồn suốt thời gian ảnh xuất hiện, không đọc thành tiếng. Nhãn “Minh họa” chỉ áp dụng cho cảnh tái dựng.
+
+**Thumbnail** — Chân dung Claude Shannon chiếm hai phần ba ảnh. Một ô chat hiện đại chuyển dần thành giấy đánh máy, giữ nguyên vị trí chữ CLAUDE. Chữ lớn “CLAUDE TRƯỚC AI” Không thêm số liệu giao dịch.  
 **V4 • Bản đọc thử** — Chỉ đọc Long và Alisa. Giọng Long dùng Xuân Vĩnh. Mốc dựng ước tính, căn theo bản thu. Cảnh lịch sử vẽ lại bằng hi-bit pixel, ghi “Minh họa” ở lần đầu. Không tạo lời thoại cho người thật. Long và Alisa xuất hiện ở phòng dựng hiện đại.
 
 ## 01 • Claude trước khi có Claude AI | 00:00
@@ -214,7 +218,7 @@
 
 **Long:** Lần này, có lẽ bạn đã đọc được tên ông trước cả khi tôi mở ra.
 
-*Chân dung Claude Shannon bên chiếc bàn mê cung. Giữ ba giây.*
+*Từ bàn mê cung chuyển sang ảnh chân dung gốc của Claude Shannon. Nguồn: Internet. Giữ ba giây.*
 
 *Hết phim. Thẻ cuối tĩnh “Hồ sơ tiếp theo • Con quỷ của Shannon”.*
 
