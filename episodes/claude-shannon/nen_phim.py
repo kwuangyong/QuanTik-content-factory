@@ -35,10 +35,19 @@ K.mo = lambda n, x, y, toi=.26, t=0.: _mo(x, y, toi, int(t*3)).copy()
 
 # ── Long Outfit 01: assets/characters/long ────────────────────────────────────
 LONG = K.ROOT/"assets/characters/long"; _A = json.loads((LONG/"atlas.json").read_text())
+def _diu(im, sang=0.):
+    """Đưa Long về cùng tông với Alisa: nâng đen thành nâu tím, giảm tương phản, thêm khối sáng tối nhẹ. Độ trong giữ nguyên."""
+    a = np.asarray(im).astype(np.float32).copy(); c = a[..., :3]; L = c.mean(-1, keepdims=True); k = np.clip(1-L/95, 0, 1); c = c+np.array((27, 17, 31), np.float32)*k; da = (c[..., 0] > 200) & (c[..., 0]-c[..., 2] > 62); c[da] = c[da]*(1.0, .955, .95)
+    if sang:                                                     # làm rõ mắt và gọng kính sau khi gộp ô
+        from scipy.ndimage import gaussian_filter as mo_; al = (a[..., 3:] > 0).astype(np.float32); n = np.maximum(mo_(al, (1.1, 1.1, 0)), .05); c = c+(c-mo_(c*al, (1.1, 1.1, 0))/n)*.55
+    if sang: yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]; g = (xx/c.shape[1]-.5)*.9-(yy/c.shape[0]-.45)*.7; c = c*(1+sang*g)[..., None]
+    a[..., :3] = c.clip(0, 255); return Image.fromarray(a.astype(np.uint8))
+O_LUOI = 4                                                       # cỡ ô pixel của cận mặt Alisa
 @lru_cache(32)
 def _long(bang, ten, cao=0):
     q = _A[bang]; w, h = q["tile"]; k = q["frames"].index(ten); im = Image.open(LONG/q["file"]).convert("RGBA").crop((k % 4*w, k//4*h, k % 4*w+w, k//4*h+h)); a = np.asarray(im).copy(); a[..., 3] = (a[..., 3] > 127)*255; im = Image.fromarray(a)
-    return thu_nho(im.crop(im.getbbox()), cao) if cao else im
+    if cao: return _diu(thu_nho(im.crop(im.getbbox()), cao))
+    n = Image.new("RGBA", (-(-w//O_LUOI)*O_LUOI,)*2); n.paste(im); n = _diu(thu_nho(n, n.height//O_LUOI), .16); return n.resize((n.width*O_LUOI, n.height*O_LUOI), Image.Resampling.NEAREST)
 def long_can(t, nghi="neutral"):
     """Cận mặt Long. nghi là nét mặt lúc không nói. Miệng chạy theo âm lượng, mắt chớp lúc nghỉ."""
     im = K.mo("", 150, 70, t=t); e = nang(t, "n"); ten = "talk_wide" if e > .8 else "talk" if e > .3 else "blink" if chop(t) else nghi; put(im, _long("face", ten), 26, 12+round(1.2*math.sin(t*1.3)+.8), "n"); return im
