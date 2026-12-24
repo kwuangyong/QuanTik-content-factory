@@ -160,17 +160,15 @@ def _(t, o):
     o.zoom = (1.6, 412, 224); return im
 @canh("9.1.0", -.1, "cat")
 def _(t, o): return long_can(t, "smile")
-@canh("9.2.0", -.2, "cat")
-def _(t, o): return alisa_can(t, 4, 3)
-RAP0, RAP1 = E("9.2.0")+.25, E("9.3.1")+.15
+RAP0, RAP1 = S("9.1.1")-.12, E("9.1.1")+2.5
 def _rap(t, o):
-    b = (t-RAP0)/NHIP; f = b % 1; k = int(b); nhun = round(4*(1-ease(f/.45))) if f < .45 else 0; can = S("9.3.1")-.1 <= t < E("9.3.1")
-    if can: im = long_can(t, "smile"); im = Image.fromarray(np.roll(np.asarray(im), 0, 0))
+    b = (t-RAP0)/NHIP; f = b % 1; k = int(b); nhun = round(4*(1-ease(f/.45))) if f < .45 else 0; can = t < E("9.1.1")+.05
+    if can: im = long_can(t, "smile")
     else: im = _san_bonus(t, M_LONG(("arms_crossed", "point", "adjust_glasses", "point")[(k//2) % 4]), VUI if k % 4 < 2 else NGHE, dy=nhun)
     a = np.asarray(im).astype(np.float32).copy(); c = np.array(((255, 96, 170), (90, 200, 255), (255, 190, 80), (150, 110, 255))[k % 4], np.float32)/255; w = .30+.25*(1-f); yy, xx = np.mgrid[0:H, 0:W]; tia = np.clip(1-np.abs((xx-320)-(yy+60)*math.tan(.55*math.sin(b*1.57)))/70, 0, 1)*.5; a[..., :3] = np.clip(a[..., :3]*(1-w+w*c*1.5)*(1+tia[..., None]*c), 0, 255); im = Image.fromarray(a.astype(np.uint8)); o.zoom = (1.6+.05*(1-f), 412, 222) if not can else (1.02+.03*(1-f), 320, 180); return im
 CANH.append((RAP0, _rap, "cat"))
 CANH.append((RAP1, lambda t, o: (setattr(o, "zoom", (1.6, 412, 224)), _san_bonus(t, M_LONG("point"), NGAN))[1], "cat"))
-@canh("9.4.0", -.1, "cat")
+@canh("9.2.0", -.1, "cat")
 def _(t, o): return alisa_can(t, 2, 0)
 
 

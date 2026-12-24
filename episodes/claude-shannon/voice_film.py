@@ -13,8 +13,8 @@ G.HERE, G.OUT = HERE, G.ROOT/"social-output/claude-shannon"; G.WAVS = G.OUT/"wor
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
 G.LANG = {"Trước khi Claude": .9, "Đây là câu chuyện": 2.4, "Đọc đến mép": 1.6, "Ông đặt tên cho nó": 1.2, "Lần đầu vào mê cung": 1.0, "Râu chạm tường": .8, "Nó quay lại": 2.6, "Nhưng nhìn lần": 5.2, "Nó nhớ": 1.3, "Khoan đã": 1.0, "Bí mật nằm dưới": .8, "Mười lăm năm trước": .7,
           "Alisa, em thử đóng": 1.3, "Giờ đóng thêm": 1.2, "Thế thử cái này": 2.6, "Bây giờ em vẫn gửi": 1.4, "Để em thử bằng": 1.0, "Thế ở Las Vegas": 1.8, "À. Nó đúng sáu": 1.6, "Thế con số sáu mươi": 1.8,
-          "Claude Shannon qua đời": 2.2, "Lần đầu nhìn thấy": 3.2, "Bây giờ, nếu tôi": 2.2, "Shannon.": 1.6, "Lần này, có lẽ": 4.4, "Khoan đã anh": .7, "Có cả dây chuyền": 1.9, "Em mách một bit": 1.7}
-DOC = {"hip hop": "híp hóp", "rap thử": "ráp thử"}                                                         # cách đọc riêng cho phim này, chỉ đổi lời gửi vào máy đọc
+          "Claude Shannon qua đời": 2.2, "Lần đầu nhìn thấy": 3.2, "Bây giờ, nếu tôi": 2.2, "Shannon.": 1.6, "Lần này, có lẽ": 4.4, "Khoan đã anh": .7, "Anh là con người": 3.4}
+DOC = {"hip hop": "híp hóp", "Eminem": "Em mi nem"}                                                         # cách đọc riêng cho phim này, chỉ đổi lời gửi vào máy đọc
 
 
 def doc(s):

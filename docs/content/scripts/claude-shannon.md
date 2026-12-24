@@ -228,17 +228,11 @@ Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên v
 
 **Alisa:** Khoan đã anh. Phim trước anh còn mặc sơ mi cơ mà.
 
-**Long:** Nâng cấp rồi. Giờ anh theo hip hop.
+**Long:** Nâng cấp rồi. Anh là con người hip hop, fan Eminem từ lâu rồi.
 
-**Alisa:** Có cả dây chuyền nữa. Thế anh rap thử một câu đi.
+*Trống vào, đèn phòng đổi màu, Long nhún theo nhịp hai giây. Nhạc tắt phụt. Nhạc nền tự soạn, không dùng nhạc hay hình của Eminem.*
 
-*Đèn phòng đổi màu theo nhịp trống. Long nhún theo nhạc.*
-
-**Long:** Đồng xu tung lên, sấp ngửa chia đôi. Em mách một bit, là anh biết rồi.
-
-*Nhạc tắt phụt. Đèn về như cũ. Im một nhịp.*
-
-**Alisa:** Thôi, anh quay lại làm quant đi.
+**Alisa:** Vậy mà trước giờ anh giấu em. Thôi, mình quay lại làm quant đi.
 
 *Hết phim. Thẻ cuối tĩnh “Hồ sơ tiếp theo • Con quỷ của Shannon”.*
 
