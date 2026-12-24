@@ -21,6 +21,7 @@ Chọn nhánh theo yêu cầu:
 | --- | --- | --- |
 | Làm tiếp Quant Edu hoặc làm một tập trong lộ trình 100 tập | [`QUANT_EDU.md`](QUANT_EDU.md) và [quy trình nhóm sản xuất](docs/quy-trinh-san-xuat-quant-edu.md) | Tra tập, tìm sprite mascot của chủ kênh và giao việc theo các mốc duyệt |
 | Video/carousel giải thích một mô hình, chỉ số, thuật ngữ quant | `SKILL.md` → `knowledge/`, `styles/` | `cd pipeline && python batch.py --topics <id> --styles <style>` |
+| Nền hoặc cảnh **hi-bit pixel** (Blender rồi ép pixel) | [skill hibit-pixel](.claude/skills/hibit-pixel/SKILL.md) | `render.py` → `xuat.py` → `ghep.py` |
 | Video **hướng dẫn dùng sản phẩm** (đăng ký, quét toàn sàn, phân tích Quant…) | `tutorial/README.md` | `bash tutorial/run.sh <workdir>` |
 
 (đường dẫn tính từ `.claude/skills/quantik-video-factory/`)
