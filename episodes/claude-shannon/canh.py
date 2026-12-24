@@ -1,4 +1,4 @@
-"""Các cảnh của phim Claude Shannon, theo mã câu trong timeline.json. Hiện có chương 1."""
+"""Các cảnh của phim Claude Shannon, theo mã câu trong timeline.json. Chương 1."""
 from nen_phim import *
 
 CANH = []
@@ -153,8 +153,4 @@ def _(t, o):
     im = phong_dem(t); long_dung(im, 372, "think"); N.dat(im, arl("alisa_act", cot(t, "a", 1), NGHE), 470, 296, "phong_dem", 17); o.zoom = (1.5+.03*(t-S("1.12.1")), 410, 222); return im
 @canh("1.12.2", -.15)
 def _(t, o): im = sach(t, o, MEP, 1.); o.t(MEP+12, CHU_Y, "?", 84, "#fff3d8", op=u(t, "1.12.2", .8), stroke=3); return im
-
-
-def the_cuoi(t, o):
-    q = ease((t-TL["end"])/.5); im = Image.new("RGBA", (W, H), BG); o.t(320, 128, "Hồ sơ Quant 01", 44, ORANGE, op=q); o.t(320, 158, "Claude Shannon", 104, WHITE, mono=1, op=q); o.t(320, 200, "Bản dựng thử chương 1", 44, WHITE, op=q); o.t(320, 222, "Tiếp theo: Hai công tắc", 40, SUB, op=q); o.t(320, 262, "Nội dung giáo dục, không phải khuyến nghị đầu tư", 32, SUB, op=q); return im
 CANH.sort(key=lambda c: c[0])

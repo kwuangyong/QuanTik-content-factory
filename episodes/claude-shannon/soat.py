@@ -4,6 +4,9 @@ from concurrent.futures import ProcessPoolExecutor
 import film as F
 
 
+def t_c(t): return str(max([1]+[c['c'] for c in F.TL['chapters'] if c['t'] <= t+.7]))
+
+
 def mot(a):
     k, t = a
     try: im, o, sub = F.khung(t)
@@ -16,8 +19,8 @@ def mot(a):
 
 if __name__ == "__main__":
     ra = F.Path(F.sys.argv[1]); ra.mkdir(parents=True, exist_ok=True); M = []
-    for k, c in enumerate(F.CANH): b = F.CANH[k+1][0] if k+1 < len(F.CANH) else F.TL["end"]; M += [(k, c[0]+(b-c[0])*q) for q in ((.3, .62, .95) if b-c[0] > 4 else (.5, .95))]
-    M.append((99, F.TL["end"]+2.5)); M = [(k, max(0., t)) for k, t in M]
+    for k, c in enumerate(F.CANH): b = F.CANH[k+1][0] if k+1 < len(F.CANH) else F.TL["end"]; M += [(k, c[0]+(b-c[0])*q) for q in ((.3, .62, .95) if b-c[0] > 4 else (.5, .95)) if F.sys.argv[2:] == [] or t_c(c[0]) in F.sys.argv[2:]]
+    M += [(90+j, (x[0]+x[1])/2) for j, x in enumerate(F.KHE)]+[(99, F.TL["end"]+2.5)]; M = [(k, max(0., t)) for k, t in M]
     with ProcessPoolExecutor(4) as p: V = list(p.map(mot, M))
     for k, t, im, L in V: L and print(k, round(t, 1), L)
     for i in range(0, len(V), 20):

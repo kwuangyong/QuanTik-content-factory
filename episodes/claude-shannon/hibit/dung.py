@@ -4,7 +4,7 @@ python dung.py <thư mục render> <mẫu> <nơi ...>      chạy bằng Python 
 """
 import importlib.util, json, math, os, random, sys, time
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent))
+HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parent)]
 _s = importlib.util.spec_from_file_location("dung_goc", HERE.parents[1]/"quant-workflow-long/hibit/dung.py"); D = importlib.util.module_from_spec(_s); _s.loader.exec_module(D)
 import bpy, numpy as np
 from mathutils import Vector
@@ -17,6 +17,7 @@ def GO(c="#7a4c32"): return vl(c, .42, van=.36, co=2.6, keo=(.6, 6, 6))
 def vat_lieu():
     global NHOM, THEP, DONG, DEN_, GIAY
     NHOM, THEP, DONG, DEN_, GIAY = vl("#c4ccd0", .34, .7), vl("#39434a", .45, .7), vl("#d98a4a", .3, .8), vl("#1c2126", .45), vl("#efe3c6", .9, van=.05, co=5)
+    vars(dung2).update(NHOM=NHOM, THEP=THEP, DONG=DONG, DEN_=DEN_, GIAY=GIAY)
 
 
 # ── Theseus ───────────────────────────────────────────────────────────────────
@@ -66,7 +67,7 @@ def ro_le():
 # ── Bell Labs ─────────────────────────────────────────────────────────────────
 def nguoi(x, y, z, ao, toc, tl):
     """Người đứng nhìn từ sau, lấy từ hông lên."""
-    m, da, t = vl(ao, .85, van=.14, co=9, go=.25), vl("#dca07c", .6), vl(toc, .55, van=.4, co=14, go=.6); g = lambda q: q*tl; R_ = random.Random(5)
+    m, da, t = vl(ao, .85, van=.10, co=9/tl, go=.2/tl**2), vl("#dca07c", .6), vl(toc, .55, van=.4, co=14/tl, go=.6/tl); g = lambda q: q*tl; R_ = random.Random(5)
     a = cau(x, y, z+g(.72), g(.27), m, 1, 3); a.scale = (1.0, .6, 1.25); b = cau(x, y, z+g(.36), g(.23), m, 1, 3); b.scale = (1., .7, 1.35); tru(x, y, z+g(.10), g(.235), g(.62), m, g(.24)).scale = (1, .62, 1)
     for s_ in (-1, 1): tru(x+s_*g(.11), y, .06, g(.075), z+g(.2), vl("#2a3040", .85), g(.115)); q = cau(x+s_*g(.12), y-.03, .05, g(.09), vl("#1a1412", .3), .6, 2); q.scale = (.9, 1.5, .6)
     for s_ in (-1, 1): q = cau(x+s_*g(.23), y, z+g(.88), g(.10), m, 1, 2); ong([(x+s_*g(.25), y, z+g(.88)), (x+s_*g(.33), y+.05, z+g(.58)), (x+s_*g(.27), y+.5, z+g(.62))], g(.07), m); cau(x+s_*g(.26), y+.56, z+g(.63), g(.055), da)
@@ -122,12 +123,13 @@ def ban_ho_so(k):
 
 
 NOI = dict(me_cung=me_cung, ro_le=ro_le, bell_labs=bell_labs, giay_may=giay_may, trang_sach=trang_sach, ho_so1=lambda: ban_ho_so(1), ho_so2=lambda: ban_ho_so(2))
-PHOI = dict(giay_may=-.2)
+PHOI = dict(giay_may=-.2, casino=-.45, duong_day=.25, hai_nguoi=-.1)
+import dung2; NOI.update(dung2.NOI)
 if __name__ == "__main__":
     ra, mau_ = sys.argv[1], int(sys.argv[2]); Path(ra).mkdir(parents=True, exist_ok=True); luong = int(os.environ.get("LUONG", 4))
     def ve(s, f, m): s.cycles.samples = m; s.render.threads_mode = "FIXED"; s.render.threads = luong; s.render.filepath = f; bpy.ops.render.render(write_still=True)
     for ten in sys.argv[3:]:
-        t = time.time(); D._VL.clear(); LED.clear()
+        t = time.time(); D._VL.clear(); LED.clear(); dung2.nap(globals())
         if ten == "chuot":
             for k in range(16): D._VL.clear(); s = chuot(k*math.tau/16); s.render.image_settings.color_mode = "RGBA"; ve(s, f"{ra}/chuot/{k:02}.png", max(16, mau_//2))
         else:

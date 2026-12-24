@@ -6,7 +6,8 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent; sys.path[:0] = [str(HERE.parent), str(HERE.parents[1]/"quant-workflow-long/hibit")]
 import pixel as P, me_cung as MC
 NEN = HERE.parent/"nen"; NEN.mkdir(exist_ok=True); thu = Path(sys.argv[1])
-SO = dict(me_cung=dict(quang=.18, em=0., sang=1.), ro_le=dict(quang=.2, em=0.), bell_labs=dict(quang=.3, em=.4), giay_may=dict(quang=.05, em=0.), trang_sach=dict(quang=.05, em=0.), ho_so1=dict(quang=.08, em=0.), ho_so2=dict(quang=.08, em=0.))
+SO = dict(me_cung=dict(quang=.18, em=0., sang=1.), ro_le=dict(quang=.2, em=0.), bell_labs=dict(quang=.3, em=.4), giay_may=dict(quang=.05, em=0.), trang_sach=dict(quang=.05, em=0.), ho_so1=dict(quang=.08, em=0.), ho_so2=dict(quang=.08, em=0.),
+          xuong=dict(quang=.2, em=.45), mit_1937=dict(quang=.22, em=.3), can=dict(quang=.12, em=0.), hai_may=dict(quang=.15, em=0.), roulette=dict(quang=.08, em=0.), tang_ham=dict(quang=.25, em=.35), hai_nguoi=dict(quang=.1, em=.3), casino=dict(quang=.25, em=.35), may_tinh=dict(quang=.08, em=0.), duong_day=dict(quang=.3, em=.2), pho_wall=dict(quang=.2, em=.35), ni=dict(quang=.08, em=0.))
 for ten in sys.argv[2:] or [*SO, "chuot"]:
     if ten == "chuot":
         x, y, _ = MC.chieu(0, 2.35); x, y = round(x), round(y); A = [np.asarray(Image.open(thu/f"chuot/{k:02}.png").convert("RGBA")).astype(float)[y-34:y+16, x-32:x+32] for k in range(16)]; m = [a[..., 3] > 110 for a in A]; B = P.bang_mau(np.vstack([a[q][:, :3] for a, q in zip(A, m)]), 28); o = np.zeros((50, 64*16, 4), np.uint8)

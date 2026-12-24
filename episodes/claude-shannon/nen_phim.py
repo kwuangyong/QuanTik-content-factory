@@ -14,6 +14,7 @@ from khung import *
 from pixel_forex import thu_nho
 import me_cung as MC
 
+_s = importlib.util.spec_from_file_location("build_shannon", DAY/"build.py"); BD = importlib.util.module_from_spec(_s); _s.loader.exec_module(BD); V = BD.values()
 CHAN_DUNG = K.ROOT/"docs/content/scripts/assets/claude-shannon/portrait.webp"
 
 

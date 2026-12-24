@@ -1,17 +1,19 @@
 """Dựng phim.  python3 film.py render <k> <n> | join | anh <giây> <tệp>"""
 import subprocess
-from canh import *
+from canh3 import *
 
 
 def the_gioi(t, o):
     if t >= TL["end"]: return the_cuoi(t, o)
+    g = next((x for x in KHE if x[0] <= t < x[1]), None)
+    if g: return the_chuong(g, t, o)
     return CANH[max([0]+[j for j, c in enumerate(CANH) if t >= c[0]])][1](t, o)
 
 
 def khung(t, phu=True):
     o = O(); im = the_gioi(t, o); k = max([0]+[j for j, c in enumerate(CANH) if t >= c[0]]); a = CANH[k][0]
     if t < TL["end"]:
-        if k and 0 <= t-a < .2 and CANH[k][2] == "hoa":
+        if k and 0 <= t-a < .2 and CANH[k][2] == "hoa" and not any(x[0] <= t-.2 < x[1]+.05 for x in KHE):
             p = O(); cu = CANH[k-1][1](a-.02, p)
             if not o.zoom and not p.zoom: im = dissolve(cu, im, (t-a)/.2)
     elif t-TL["end"] < .4: im = shade(im, 1-(t-TL["end"])/.4)
@@ -36,4 +38,4 @@ if __name__ == "__main__":
         print("xong", k)
     if lenh == "join":
         (OUT/"work/list.txt").write_text("".join(f"file '{p}'\n" for p in sorted(P.glob("[0-9][0-9][0-9].mp4"))))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(OUT/"work/list.txt"), "-i", str(OUT/"work/mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-metadata:s:a:0", "language=vie", "-t", f"{TL['total']:.3f}", "-movflags", "+faststart", str(OUT/"claude-shannon-chuong1.mp4")], check=True); print(OUT/"claude-shannon-chuong1.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(OUT/"work/list.txt"), "-i", str(OUT/"work/mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-metadata:s:a:0", "language=vie", "-t", f"{TL['total']:.3f}", "-movflags", "+faststart", str(OUT/"claude-shannon.mp4")], check=True); print(OUT/"claude-shannon.mp4")
