@@ -29,7 +29,7 @@ Nếu phải kể về một tuần làm việc như thế, bạn sẽ bắt đ�
 Bailey và cộng sự, The Probability of Backtest Overfitting: https://doi.org/10.21314/JCF.2016.322
 Perold, The Implementation Shortfall: https://doi.org/10.3905/jpm.1988.409150
 
-Tình huống hư cấu, dữ liệu mô phỏng. Giọng đọc tổng hợp, hình minh họa có dùng AI.
+Phim hoạt hình kể chuyện. Người kể và Alisa là nhân vật hư cấu, không phải chuyên gia tư vấn và không đưa lời khuyên đầu tư. Dữ liệu là mô phỏng. Kịch bản do QuanTik biên soạn và duyệt, giọng đọc tổng hợp, hình minh họa có dùng AI.
 quantik.io.vn
 
 #Quant #QuanTik #QuantEdu
@@ -40,5 +40,12 @@ Nội dung giáo dục về phương pháp định lượng, không phải khuy�
 ## Thẻ tag
 
 ```text
-quant, quant là gì, một quant làm gì, giao dịch định lượng, quant trading, backtest, backtest là gì, look ahead bias, overfitting, dữ liệu tương lai, kiểm định chiến lược, khớp lệnh, lệnh giới hạn, quản lý vị thế, chứng khoán, python tài chính, học quant, quantik
+quant, quant là gì, một quant làm gì, giao dịch định lượng, quant trading, backtest, backtest là gì, look ahead bias, overfitting, dữ liệu tương lai, kiểm định chiến lược, khớp lệnh, lệnh giới hạn, quản lý vị thế, học quant, quantik
 ```
+
+## Cài đặt khi đăng
+
+- AI use: chọn Có. Phim hoạt hình có thể không bắt buộc, nhưng giọng đọc tổng hợp nghe như thật nên khai cho chắc.
+- Đối tượng xem: không dành cho trẻ em. Phim hoạt hình dễ bị nhận nhầm.
+- Danh mục: Giáo dục. Ngôn ngữ: tiếng Việt. Tải kèm `subtitles.srt`.
+- Thẻ tag chỉ đặt trong ô Thẻ, không dán vào phần mô tả.

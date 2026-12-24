@@ -518,6 +518,6 @@ def _(t, o):
 def the_cuoi(t, o):
     im = shade(van_phong(t, toi_=GO, em=NGHE), .78); q = ease((t-TL["end"])/.5)
     o.t(320, 92, "Thả tim và theo dõi QuanTik", 68, WHITE, op=q); o.t(320, 122, "để học một kiến thức quant mỗi ngày", 50, ORANGE, op=q); o.t(320, 150, "quantik.io.vn", 40, MINT, mono=1, op=q)
-    for k, s in enumerate(("Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán.", "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.", "Tình huống hư cấu, dữ liệu mô phỏng, giọng đọc tổng hợp, hình minh họa có dùng AI.")): o.t(320, 306+13*k, s, 30, WHITE if k < 2 else SUB, op=q)
+    for k, s in enumerate(("Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán.", "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.", "Nhân vật và tình huống hư cấu, dữ liệu mô phỏng. Giọng đọc tổng hợp, hình minh họa có dùng AI.")): o.t(320, 306+13*k, s, 30, WHITE if k < 2 else SUB, op=q)
     return im
 CANH.sort(key=lambda c: c[0])
