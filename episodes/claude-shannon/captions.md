@@ -44,7 +44,7 @@ Thorp, The Invention of the First Wearable Computer: https://escholarship.org/uc
 Thorp, The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market: https://sites.oxy.edu/lengyel/M330/thorp/paper.htm
 The New Yorker, nguồn gốc tên Claude theo lời kể trong công ty, 2026: https://www.newyorker.com/magazine/2026/02/16/what-is-claude-anthropic-doesnt-know-either
 
-Hình ảnh lịch sử trong phim được minh họa bằng AI. Ảnh chân dung Claude Shannon: nguồn Internet. Long và Alisa là nhân vật dẫn chuyện hư cấu, không đưa lời khuyên đầu tư. Giọng đọc tổng hợp. Các trò đoán chữ, đồng xu và phong bì là ví dụ minh họa.
+Hình ảnh lịch sử trong phim được minh họa bằng AI. Ảnh chân dung Claude Shannon: Bell Telephone Laboratories / Tekniska museet. Long và Alisa là nhân vật dẫn chuyện hư cấu, không đưa lời khuyên đầu tư. Giọng đọc tổng hợp. Các trò đoán chữ, đồng xu và phong bì là ví dụ minh họa.
 
 Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán. Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.
 

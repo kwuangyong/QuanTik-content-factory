@@ -1,9 +1,9 @@
 # HỒ SƠ QUANT 01 • Claude trước khi có Claude AI
 
 **Tiêu đề YouTube** — Claude Shannon - Thiên Tài Đặt Nền Móng Cho Cả AI Và Quant  
-**Ảnh chân dung gốc** — [portrait.webp](assets/claude-shannon/portrait.webp) · Nguồn: Internet
+**Ảnh chân dung gốc** — [portrait.webp](assets/claude-shannon/portrait.webp) · Ảnh: Bell Telephone Laboratories / Tekniska museet
 
-Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên và chân dung cuối phim. Giữ nguyên tỷ lệ và khuôn mặt, không vẽ lại thành pixel. Mỗi lần dùng ảnh, đặt dòng “Nguồn: Internet” ở góc trái dưới trong vùng an toàn, chữ trắng trên nền đen mờ. Giữ dòng nguồn suốt thời gian ảnh xuất hiện, không đọc thành tiếng. Nhãn “Minh họa” chỉ áp dụng cho cảnh tái dựng.
+Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên và chân dung cuối phim. Giữ nguyên tỷ lệ và khuôn mặt, không vẽ lại thành pixel. Mỗi lần dùng ảnh, đặt dòng “Ảnh: Bell Telephone Laboratories / Tekniska museet” ở góc trái dưới trong vùng an toàn, chữ trắng trên nền đen mờ. Giữ dòng nguồn suốt thời gian ảnh xuất hiện, không đọc thành tiếng. Nhãn “Minh họa” chỉ áp dụng cho cảnh tái dựng.
 
 **Thumbnail** — Chân dung Claude Shannon chiếm hai phần ba ảnh. Một ô chat hiện đại chuyển dần thành giấy đánh máy, giữ nguyên vị trí chữ CLAUDE. Chữ lớn “CLAUDE TRƯỚC AI” Không thêm số liệu giao dịch.  
 **V4 • Bản đọc thử** — Chỉ đọc Long và Alisa. Giọng Long dùng Xuân Vĩnh. Mốc dựng ước tính, căn theo bản thu. Cảnh lịch sử vẽ lại bằng hi-bit pixel, ghi “Minh họa” ở lần đầu. Không tạo lời thoại cho người thật. Long và Alisa xuất hiện ở phòng dựng hiện đại.
@@ -220,7 +220,7 @@ Dùng đúng ảnh đen trắng này cho thumbnail, cảnh giới thiệu tên v
 
 **Long:** Lần này, có lẽ bạn đã đọc được tên ông trước cả khi tôi mở ra.
 
-*Từ bàn mê cung chuyển sang ảnh chân dung gốc của Claude Shannon. Nguồn: Internet. Giữ ba giây.*
+*Từ bàn mê cung chuyển sang ảnh chân dung gốc của Claude Shannon. Ảnh: Bell Telephone Laboratories / Tekniska museet. Giữ ba giây.*
 
 ## 09 • Bonus | 09:15
 

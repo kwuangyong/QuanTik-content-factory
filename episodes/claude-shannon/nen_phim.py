@@ -55,11 +55,14 @@ def long_dung(im, x, dang, noi="phong_dem", y=296): N.dat(im, _long("body", dang
 def alisa_can(t, mat=0, mieng=0): return K.can_em(t, mat, mieng, ("", 300, 60))
 
 
+NGUON_ANH = "Ảnh: Bell Telephone Laboratories / Tekniska museet"
 # ── ảnh chân dung gốc: giữ tỷ lệ, luôn kèm nguồn ──────────────────────────────
 @lru_cache(8)
 def _anh(w, vien):
     a = Image.open(CHAN_DUNG).convert("RGB"); h = round(w*a.height/a.width); a = a.resize((w, h), Image.Resampling.LANCZOS)
-    b = Image.new("RGBA", (w+2*vien, h+2*vien), "#efe6d2"); b.paste(a, (vien, vien)); f = font(28, 0); s = "Nguồn: Internet"; k = Image.new("RGBA", (int(f.getlength(s))+20, 40), (0, 0, 0, 168)); ImageDraw.Draw(k).text((10, 20), s, font=f, fill="#ffffff", anchor="lm"); b.alpha_composite(k, (vien+10, vien+h-50)); return b
+    b = Image.new("RGBA", (w+2*vien, h+2*vien), "#efe6d2"); b.paste(a, (vien, vien)); L = [NGUON_ANH] if w > 760 else NGUON_ANH.replace(" / ", " /\n").split("\n"); c = 28
+    while max(font(c, 0).getlength(q) for q in L) > w-40: c -= 1
+    f = font(c, 0); k = Image.new("RGBA", (int(max(map(f.getlength, L)))+20, round(c*1.3*len(L))+8), (0, 0, 0, 168)); [ImageDraw.Draw(k).text((10, 4+c*1.3*(j+.5)), q, font=f, fill="#ffffff", anchor="lm") for j, q in enumerate(L)]; b.alpha_composite(k, (vien+10, vien+h-10-k.height)); return b
 def chan_dung(o, x, y, w, vien=10, op=1.):
     """x, y là tâm và w là bề rộng ảnh, tính theo khung 1920x1080. Vẽ nét, không ép pixel."""
     b = _anh(int(w), vien)
