@@ -1,5 +1,7 @@
 # HỒ SƠ QUANT 01 • Claude trước khi có Claude AI
 
+**Đã duyệt: chủ kênh duyệt bản dựng 8:17 ngày 24/12/2026, chưa ghi nhận ngày đăng.** Dựng lại theo [hướng dẫn](../../../episodes/claude-shannon/README.md).
+
 **Tiêu đề YouTube** — Claude Shannon - Thiên Tài Đặt Nền Móng Cho Cả AI Và Quant  
 **Ảnh chân dung gốc** — [portrait.webp](assets/claude-shannon/portrait.webp) · Ảnh: Bell Telephone Laboratories / Tekniska museet
 
