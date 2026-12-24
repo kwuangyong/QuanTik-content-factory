@@ -11,7 +11,7 @@ Một ngày của Quant: giá đã chạm, lệnh có khớp chưa?
 ```text
 Một ngày của Quant diễn ra thế nào? Giá đã chạm mức bạn đặt, vì sao lệnh giới hạn vẫn có thể chưa khớp?
 
-Phim hoạt hình pixel kể một ngày làm việc của một quant (người làm giao dịch định lượng) và trợ lý Alisa, từ ly cà phê 07:18 đến lúc tan làm 18:26. Có dữ liệu về muộn, một lệnh bị đặt thừa, và một bản backtest đẹp nhờ đọc trước kết quả.
+Phim hoạt hình pixel kể một ngày làm việc của một quant (người làm giao dịch định lượng) và trợ lý Alisa, từ ly cà phê 7h18 đến lúc tan làm 18h26. Có dữ liệu về muộn, một lệnh bị đặt thừa, và một bản backtest đẹp nhờ đọc trước kết quả.
 
 Trong phim có gì
 • Quant làm gì trong một ngày, ngoài việc nhìn biểu đồ
@@ -23,17 +23,17 @@ Trong phim có gì
 
 Chương
 0:00 Đường giá A hay B?
-0:16 07:18 Quán dưới chân tòa nhà
-0:48 07:45 Kiểm tra dữ liệu đêm qua
-1:26 09:00 Mở cửa
-1:56 10:10 Cầu Brown: giá đã đi qua đâu?
-2:58 11:38 Quán cơm
-3:20 13:12 Khi giá nhảy
-4:11 14:20 Lỗi quên lệnh đang chờ
-5:04 15:15 Sau khi đóng cửa
-5:26 16:10 Lỗi nhìn trước dữ liệu
-6:54 16:45 Phòng họp, đến lượt Alisa
-7:28 18:26 Tan làm
+0:16 7h18 Quán dưới chân tòa nhà
+0:48 7h45 Kiểm tra dữ liệu đêm qua
+1:26 9h00 Mở cửa
+1:56 10h10 Cầu Brown: giá đã đi qua đâu?
+2:58 11h38 Quán cơm
+3:20 13h12 Khi giá nhảy
+4:11 14h20 Lỗi quên lệnh đang chờ
+5:04 15h15 Sau khi đóng cửa
+5:26 16h10 Lỗi nhìn trước dữ liệu
+6:54 16h45 Phòng họp, đến lượt Alisa
+7:28 18h26 Tan làm
 
 Câu hỏi cho bạn: trong bản mô phỏng của bạn, ai quyết định một lệnh đã khớp? Viết ở phần bình luận nhé.
 
