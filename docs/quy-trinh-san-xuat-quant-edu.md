@@ -10,7 +10,7 @@ Tra số tập và trạng thái trong [lộ trình Quant Edu](../QUANT_EDU.md).
 
 ## Mascot của chủ kênh
 
-Dùng [sprite sheet pixel art gốc](../.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) từ tập 02. Mascot có kính tròn, tóc side part và áo khoác sáng. Giữ nhận diện đó khi thêm tư thế. Khi phóng sprite, dùng nearest-neighbor để giữ nét pixel. [Storyboard mẫu của tập 02](../.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
+Dùng [Long Outfit 01](../assets/characters/long/README.md) và [bảng 4 tư thế cho PixelHost](../.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png). Giữ kính tròn, tóc đen rẽ ngôi, hoodie kem, áo đen, dây chuyền bạc, quần baggy và giày trắng khi thêm tư thế. Khi phóng sprite, dùng nearest-neighbor để giữ nét pixel. [Storyboard mẫu của tập 02](../.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
 Đặt mascot ở những lúc có ích cho lời kể, như chỉ lựa chọn, đánh dấu mốc trên chart hoặc phản ứng khi đáp án hiện. Chừa khoảng trống cho phụ đề, công thức và số liệu. Thu nhỏ hoặc cho mascot ra khỏi khung ở cảnh cần đọc kỹ. Căn khẩu hình với âm thanh giọng đọc khi mascot xuất hiện như người dẫn.
 
