@@ -82,7 +82,7 @@ def _(t, o): return long_can(t, "smile")
 CANH.append((E("3.1.0")-.25, lambda t, o: (lambda im: (cau_ca_phe(im, o, t, 1.), im)[1])(san_khau(t, "arms_crossed", VUI)), "cat"))
 def phong_bi(im, o, x, y, ten, tien=0., mo=0., k=1.):
     w, h = 84*k, 54*k; box = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(box); d.rectangle((x-w/2, y-h/2, x+w/2, y+h/2), fill="#e8d4a8", outline=INK); d.line([(x-w/2, y-h/2), (x, y+h*.08), (x+w/2, y-h/2)], fill="#8a7048", width=2); d.line([(x-w/2, y+h/2), (x-w*.12, y-h*.02)], fill="#c0a878"); d.line([(x+w/2, y+h/2), (x+w*.12, y-h*.02)], fill="#c0a878")
-    if tien: d.rectangle((x-w*.36, y-h/2-14*tien, x+w*.36, y-h/2), fill="#67a878", outline=INK); d.ellipse((x-6, y-h/2-13*tien, x+6, y-h/2-1), outline="#d8f0d8")
+    if tien > .15: d.rectangle((x-w*.36, y-h/2-14*tien, x+w*.36, y-h/2), fill="#67a878", outline=INK); d.ellipse((x-6, y-h/2-13*tien, x+6, y-h/2-1), outline="#d8f0d8")
     if mo: a = np.asarray(box).copy(); a[..., 3] = (a[..., 3]*(1-.8*mo)).astype(np.uint8); box = Image.fromarray(a)
     im.alpha_composite(box); o.t(x, y+h*.26, ten, int(60*k), MUC, op=1-.8*mo)
 def dong_xu(im, x, y, goc, r=18, ngua=False, mat=None, o=None):

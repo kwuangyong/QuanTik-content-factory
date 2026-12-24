@@ -1,6 +1,6 @@
 # Phim Claude Shannon
 
-Lời đọc lấy thẳng từ [kịch bản chính thức](../../docs/content/scripts/claude-shannon.md). Hiện dựng chương 1, chọn chương ở `CHUONG` trong `build.py` và viết cảnh mới trong `canh.py`.
+Lời đọc lấy thẳng từ [kịch bản chính thức](../../docs/content/scripts/claude-shannon.md). Cả phim 8:17, gồm 8 chương và đoạn bonus. Chọn chương ở `CHUONG` trong `build.py`. Cảnh nằm trong `canh.py` (chương 1), `canh2.py` (2 tới 5), `canh3.py` (6 tới 9).
 
 ```bash
 cd episodes/claude-shannon
