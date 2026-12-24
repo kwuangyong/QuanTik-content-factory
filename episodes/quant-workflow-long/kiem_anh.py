@@ -100,7 +100,7 @@ def xem():
     for n, h, a in (("office_night", 0, 0), ("office_dim", 2, 0), ("office_day", 3, 2)):
         im = phong(n); dung(im, o("lamp", int(n != "office_night")), 262, 244); dung(im, o("host_sit", 1, h), 190, 296); dung(im, lat(o("alisa_act", 1, a)), 544, 296)
     im = phong("meeting"); dung(im, o("host_feel", 1, 0), 405, 296); im.alpha_composite(o("meeting_backs"), (0, 214))
-    for mat, mieng in ((0, 1), (1, 0)):
+    for mat, mieng in ((0, 1), (1, 0), (2, 0), (3, 0), (4, 3)):
         im = phong("cu_monitor", CU); im.alpha_composite(o("cu_alisa")); im.alpha_composite(o("cu_alisa_eyes", mat), (254, 134)); im.alpha_composite(o("cu_alisa_mouth", mieng), (318, 216))
     for mat, mieng in ((0, 0), (1, 2)):
         im = phong("cu_monitor", CU); im.alpha_composite(o("cu_face")); im.alpha_composite(o("cu_eyes_mood", mat), (261, 128)); im.alpha_composite(o("cu_mouth_mood", mieng), (314, 224))

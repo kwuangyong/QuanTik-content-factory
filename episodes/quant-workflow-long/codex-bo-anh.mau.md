@@ -1,23 +1,41 @@
 # Lệnh giao Codex · Hình cho phim “Trang bị giấu”
 
-Codex vẽ hình, Claude ghép và render. Cần vẽ mới @@SO@@ ảnh. Tệp này sinh từ `kiem_anh.py`, sửa danh sách ở đó.
+Codex vẽ hình, Claude ghép và render. Tệp này sinh từ `kiem_anh.py`, sửa danh sách ở đó.
+
+Bộ @@SO@@ ảnh đã đủ. Khối dưới là 3 ảnh vẽ lại.
 
 ```text
 Làm trên nhánh claude/ecstatic-clarke-7oeaot, kéo bản mới nhất về trước.
 
-Đọc AGENTS.md, episodes/quant-workflow-long/storyboard.md và episodes/quant-workflow-long/codex-bo-anh.md.
-Vẽ đủ @@SO@@ ảnh trong codex-bo-anh.md, lưu vào episodes/quant-workflow-long/art/, đúng tên, cỡ, lưới và tọa độ.
-Cùng phong cách với episodes/forex-flash-crash/art/. Mở các tệp room.png, nguoi_pro_c_M.png ở đó làm chuẩn.
+Vẽ lại ĐÚNG 3 ảnh dưới đây, ghi đè lên tệp cũ trong episodes/quant-workflow-long/art/.
+Giữ nguyên tên, kích thước, số khung và thứ tự khung. Ảnh khác giữ nguyên, trừ phần cho phép ở mục 2.
 
-Vẽ theo ba đợt, mỗi đợt một commit để chủ kênh xem sớm:
-  Đợt 1: office_night, host_sit, alisa_act, cu_alisa, cu_alisa_eyes, cu_alisa_mouth
-  Đợt 2: các phông còn lại, cu_eyes_mood, cu_mouth_mood, host_feel, pro_c_sit, meeting_backs
-  Đợt 3: bàn tay, đạo cụ, ảnh bìa
+1. thumb_host.png (300x340, 1 khung). Lỗi: cánh tay trái là một khúc rời, gập sai khớp, nét mảnh hơn thân, nằm đè trên tờ giấy.
+   - Vẽ lại tay liền từ vai: bắp tay áp sát thân, khuỷu đưa ra sau, cẳng tay khuất hẳn sau lưng. Không cần thấy bàn tay.
+   - Tờ giấy nằm SAU thân người, chỉ thò ra khoảng một phần ba ở bên trái, thấy góc quăn và kẹp cam.
+   - Hai mắt liếc hẳn sang phải, lông mày hơi nhíu, miệng mím gượng. Giữ một giọt mồ hôi nhưng đặt ở thái dương, không đè lên tai.
+   - Khối pixel của tay và giấy to bằng khối pixel của mặt và thân. Giữ mặt, tóc, áo theo sprite tập 02.
+
+2. cu_alisa_eyes.png (950x84, 5 khung 190x84, đặt ở (254, 134) trên cu_alisa.png).
+   Lỗi: mắt trái nâu, mắt phải xám xanh. Khung 4 và 5 là hai miếng da tròn dán lên mặt, thấy rõ viền, nét mắt mảnh kiểu khác.
+   - Hai mắt cùng màu nâu ấm như assets/characters/alisa/alisa-hd.png, cùng hướng nhìn, cùng điểm sáng.
+   - Khung 1 nhìn thẳng dịu, 2 cụp xuống, 3 liếc sang bên, 4 nhắm, 5 cười híp mắt. Khung 1 và 3 phải khác nhau rõ khi xem ở cỡ thật.
+   - Mí, lông mi và lông mày vẽ cùng cỡ khối pixel, cùng độ đậm nhạt với khuôn mặt. Da quanh mắt lấy đúng màu tại chỗ của cu_alisa.png để không lộ mép.
+   - Được sửa cu_alisa.png ở đúng vùng da quanh mũi và miệng, vì đang có một mảng phẳng lộ cạnh dưới mũi. Phần còn lại của khuôn mặt giữ nguyên.
+
+3. cu_hand_erase.png (520x220, 2 khung 260x220). Lỗi: cục lau to như quyển sách, bàn tay xòe úp lên trên chứ không cầm.
+   - Cục lau bảng nhỏ nằm ngang, khoảng 84x36 px, lưng gỗ cam đất, mặt nỉ xanh than.
+   - Bàn tay nắm lấy lưng cục lau: bốn ngón vòng qua cạnh trên, ngón cái giữ cạnh dưới. Thấy đủ năm ngón, đúng tỷ lệ.
+   - Cổ tay và tay áo xanh than vươn vào từ mép phải ô, không bị cắt hở ở mép.
+   - Khung 2 dịch cục lau sang phải khoảng 20 px và nghiêng cổ tay nhẹ, để hai khung nối thành động tác lau.
+   - Cùng kiểu với cu_hand_pen.png.
+
+Quy cách cũ vẫn áp dụng: RGBA, alpha chỉ 0 hoặc 255, không khử răng cưa, không chữ, không số, không logo.
 
 Chạy "python3 episodes/quant-workflow-long/kiem_anh.py" phải đạt @@SO@@/@@SO@@.
-Chạy "python3 episodes/quant-workflow-long/kiem_anh.py xem" rồi tự nhìn ảnh ghép. Mắt, miệng phải khít mặt. Người ngồi đúng bàn.
-Ghi art/nguon.csv gồm tên tệp, công cụ, ngày, quyền sử dụng.
-Không sửa tệp .py và kịch bản. Không mở pull request.
+Chạy "python3 episodes/quant-workflow-long/kiem_anh.py xem", phóng to rồi tự xem: đủ 5 khung mắt trên mặt Alisa không lộ mép,
+tay cầm được cục lau, tay mascot liền với vai. Chưa đạt thì vẽ tiếp, đừng chỉ dựa vào bộ kiểm.
+Cập nhật art/nguon.csv. Không sửa tệp .py và kịch bản. Một commit, đẩy lên cùng nhánh, không mở pull request.
 ```
 
 ## Không khí chung
