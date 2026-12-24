@@ -95,7 +95,15 @@ def cho(t, o, em=NGHE, dang="idle", long=True):
 def bo_dem(im, o, n, x=XA_, y=172, op=1.):
     if op < .05: return
     panel(im, x-34, y-22, 68, 40, "#14211d", GOLD, .95*op); o.t(x, y-13, "ĐẾM", 24, GOLD, op=op); o.t(x, y+5, str(n), 74, WHITE, mono=1, op=op)
-T10 = [E("3.0.1")+.25+.34*k for k in range(7)]+[S("3.1.0")+.02, S("3.1.0")+.42, S("3.1.0")+.85]
+def tieng(i, n, mac_dinh):
+    """Lúc bắt đầu n tiếng đầu của câu i, dò theo âm lượng bản thu, để trứng rơi đúng tiếng đếm."""
+    if not (OUT/"voice.wav").exists(): return mac_dinh
+    e = K._nang(); a, b = int(S(i)*FPS), int(E(i)*FPS); ra = []; thap = True
+    for k in range(a, min(b, len(e))):
+        if thap and e[k] > .34: ra.append(k/FPS); thap = False
+        elif e[k] < .16: thap = True
+    return ra[:n] if len(ra) >= n else mac_dinh
+T10 = [E("3.0.1")+.25+.34*k for k in range(7)]+[a-.2 for a in tieng("3.1.0", 3, [S("3.1.0")+x for x in (.2, .7, 1.2)])]
 P10 = dong(10, 256)
 @canh("3.0.0", -.25)
 def _(t, o): im = cho(t, o, NGHE, "point"); bo_dem(im, o, dan(t, [a+.26 for a in T10]), op=u(t, "3.0.1", .2)); bay_trung(im, t, T10, P10); return im
@@ -123,7 +131,7 @@ CAT = S("3.6.1")+.7
 def dang_len(im, h):
     """Trứng dâng lên từ mép dưới khung, h hàng."""
     h = min(h, 8.5); P_ = [(i*11.5+(j % 2)*5.7, 366-9*j-3*math.sin(i*.7+j)) for j in range(int(h)+1) for i in range(57) if j < int(h) or (i*37) % 57 < 57*(h % 1)]; do_trung(im, P_)
-T37 = [S("3.7.0")+.05+x for x in np.cumsum(np.concatenate([[0], np.geomspace(.42, .018, 230)]))]      # nhịp mua nhanh dần
+T37 = [S("3.7.0")+.05+(E("3.7.0")+2.35-S("3.7.0"))*(k/230)**.42 for k in range(231)]      # nhịp mua dồn dần
 P37 = dong(231, 262, 306)
 @canh("3.6.0", -.15)
 def _(t, o):
