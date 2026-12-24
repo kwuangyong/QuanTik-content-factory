@@ -10,7 +10,7 @@ Quiz và triple hook mở đầu. Thẻ tư liệu lịch sử đứng riêng, s
 
 ## Kịch bản và edit dự kiến
 
-| Đoạn | Lời đọc Hải Đăng | Hình ảnh và chuyển động |
+| Đoạn | Lời đọc Xuân Vĩnh | Hình ảnh và chuyển động |
 | --- | --- | --- |
 | Quiz mở đầu | “Sau cú bật, mốc nào còn dương?” | Mascot người dẫn bước vào và mở câu hỏi. Hai lựa chọn hiện ngay từ khung đầu. **A · Phiên sau**, **B · Sau 5 phiên**. Nhãn “Dữ liệu giả lập”. |
 | Context | “Khi nghe ‘tăng tiếp’, người này nghĩ đến phiên sau, người kia nghĩ xa hơn.” | Cận tay người thật viết hai mốc ra sổ. Cắt về hoạt hình khi người dẫn chỉ vào hai mốc trên bảng. |
@@ -33,4 +33,4 @@ Quiz và triple hook mở đầu. Thẻ tư liệu lịch sử đứng riêng, s
 - Nếu cần thêm một nhịp bối cảnh, dùng ảnh tư liệu sàn NYSE, ghi rõ là ảnh tư liệu trên màn hình. [Wikimedia Commons · NYPL](https://commons.wikimedia.org/wiki/File:Stockexchange.jpg)
 - Clip Pexels và ảnh Wikimedia đang ở bước duyệt cảnh. Bản xem trước dùng thẻ dẫn nguồn tạp chí cho đoạn lịch sử. Proxy chưa cho tải hai tệp gốc vào container.
 - Tập 02 có hai kết quả trên cùng một thang lợi suất, nên chọn chart 2D. Mô hình 3D dành cho tập có chiều thứ ba cần minh họa, ví dụ bề mặt rủi ro thay đổi theo hai tham số.
-- Giữ nền kem sáng, chart và code trên các cảnh cần giải thích, 30 fps và phụ đề theo từng câu Hải Đăng. [Log thời điểm và động tác](preview.json)
+- Giữ nền kem sáng, chart và code trên các cảnh cần giải thích, 30 fps và phụ đề theo từng câu Xuân Vĩnh. [Log thời điểm và động tác](preview.json) `preview.mp4` đang lưu dùng giọng cũ, cần dựng lại với Xuân Vĩnh trước khi phát hành.

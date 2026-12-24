@@ -6,7 +6,9 @@ Lộ trình nội dung tiếng Việt về tài chính và giao dịch định l
 
 Đã bàn giao video và thumbnail cho tập **01**. Tập **02** có bản dựng duyệt 30 fps với một mascot pixel dẫn chuyện, thẻ lịch sử Jegadeesh, chart, code Python thực thi và CTA. Mascot ra khỏi khung ở cảnh lịch sử và minh họa độc lập. Còn chờ ghép footage Pexels và ảnh Wikimedia trước khi phát hành bản cuối. [Bản dựng duyệt](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/preview.mp4) · [Storyboard và nguồn](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/storyboard.md)
 
-Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100 tăng 20% rồi giảm 20% thì còn 96, và vì sao cùng tỷ lệ $r$ cho hai lượt thì phần hụt là $r^2$. Video dùng mascot pixel art của chủ kênh và giọng Hải Đăng. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2/storyboard.md)
+Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100 tăng 20% rồi giảm 20% thì còn 96, và vì sao cùng tỷ lệ $r$ cho hai lượt thì phần hụt là $r^2$. Video dùng mascot pixel art của chủ kênh và giọng nam mặc định trước đây. [Storyboard, nguồn và lệnh dựng lại](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok-v2/storyboard.md)
+
+Tập **07** (đọc CSV với pandas, đặt ngày làm chỉ mục) có bản kể chuyện theo quy chuẩn v3, dài 60,8 giây, 60 fps, chờ duyệt. Chưa có thumbnail. [Kịch bản và tham số](.claude/skills/quantik-video-factory/episodes/07-pandas-csv-date-index.json)
 
 ## Tiếp tục series
 
@@ -16,9 +18,11 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
 
 ## Chuẩn dựng video Quant Edu
 
+- Từ tập 07, dựng theo **[quy chuẩn Quant Edu v3](docs/research/playbook-5-dinh-dang-v3.md)**: kịch bản là một câu chuyện ghép từ [7 cách mở video](.claude/skills/quantik-video-factory/knowledge/hooks.md#7-cách-mở-video). Mascot ngồi bàn học dẫn chuyện và có biểu cảm. Cảnh chart, công thức, 3D và code không có mascot và chiếm toàn khung. Khung hình 1080×1920, 60 fps. Tập mẫu là tập 07.
+- **Video dài YouTube 16:9** (kênh long-form): theo [kế hoạch cuối](docs/research/youtube-long-quant-edu/ke-hoach-cuoi.md) và [phong cách hi-bit pixel](docs/research/youtube-long-quant-edu/phong-cach-hi-bit.md). Khác với chuẩn v3 dọc ở trên. Pilot là tập 02, đăng unlisted trước, chỉ công khai khi đủ điều kiện ở mục E của kế hoạch.
 - Theo [quy trình nhóm sản xuất và các mốc duyệt](docs/quy-trinh-san-xuat-quant-edu.md). Dùng [sprite mascot pixel art của chủ kênh](.claude/skills/quantik-video-factory/episodes/02-testable-hypothesis/host-pixel-sprites.png) cho cảnh người dẫn.
 - Đọc [quy trình và luật nội dung](docs/luat-noi-dung.md) cùng [quy định nội dung và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md) trước khi viết kịch bản.
-- Dùng preset mặc định **Hải Đăng** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
+- Dùng preset mặc định **Xuân Vĩnh** (giọng nam miền Bắc) qua VieNeu-TTS v3 Turbo. Kiểm tra đúng giọng trên bản xuất trước khi bàn giao.
 - Khi chọn tông kem cho video, dùng nền kem xuyên suốt các cảnh đồ họa, biểu đồ và thẻ cuối. Cắt B-roll, ảnh thật và ảnh minh họa tràn khung dọc 9:16 khi chủ thể đọc rõ. Mở hoạt họa tự vẽ ra toàn bố cục, giữ chữ trong vùng an toàn. Ghi nguồn từng clip Pexels trong kịch bản tập.
 - Chọn biểu đồ 2D, mô hình 3D hoặc code theo nội dung từng tập. Dùng 2D khi cần đọc số hoặc so sánh, dùng 3D khi trục thứ ba giúp hiểu mô hình, hiện code khi người xem cần thấy cách tính. Tập thiên về trực giác có thể kể bằng hoạt họa, hình ảnh và B-roll.
 - Dành thêm thời gian ở các đoạn có phép tính hoặc nhiều bước. Canh phụ đề theo lời đọc, giữ giọng rõ và nổi trên nhạc nền. Kiểm tra độ dễ đọc, cảnh chuyển động, số liệu và âm thanh trên bản xuất trước khi bàn giao.
@@ -35,7 +39,8 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
   - Dựng lại bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_04_tiktok_v2.py` trong môi trường đã cài VieNeu. Video, thumbnail, phụ đề, caption TikTok và phiếu QA xuất vào `social-output/04-compound-returns-tiktok-v2/`. [Storyboard bản cột](.claude/skills/quantik-video-factory/episodes/04-compound-returns-tiktok/storyboard.md)
 - [ ] **05** Khi nào dùng lợi suất đơn và khi nào dùng lợi suất log?
 - [ ] **06** Một chiến lược lãi 12% có thực sự thắng thị trường?
-- [ ] **07** Bán khống tạo ra lãi và lỗ như thế nào?
+- [ ] **07** Đọc CSV với pandas và đặt ngày giao dịch làm chỉ mục · [Kịch bản và tham số](.claude/skills/quantik-video-factory/episodes/07-pandas-csv-date-index.json)
+  - Dựng bằng `python .claude/skills/quantik-video-factory/pipeline/render_quant_edu_07.py` (định dạng v3, 60 fps). Video, phụ đề, caption và số liệu xuất vào `social-output/07-pandas-csv-date-index/`.
 - [ ] **08** Đọc giá bid, giá ask và tính chi phí từ chênh lệch mua bán
 - [ ] **09** Bấm mua ngay thì lệnh thực sự khớp ở giá nào?
 - [ ] **10** Dùng đòn bẩy 2x, một phiên giảm 5% ảnh hưởng đến vốn ra sao?
@@ -45,7 +50,7 @@ Tập **04** có bản TikTok chứng minh bằng hình vuông vì sao vốn 100
 Dùng Python và pandas để lấy, làm sạch, ghép và tái tạo dữ liệu. Xử lý cổ tức, chia tách, thời điểm công bố thông tin và thiên lệch sống sót.
 
 - [ ] **11** Lấy bộ dữ liệu giá đầu tiên bằng Python
-- [ ] **12** Đọc CSV với pandas và đặt ngày giao dịch làm chỉ mục
+- [ ] **12** Bán khống tạo ra lãi và lỗ như thế nào?
 - [ ] **13** Xử lý dòng trùng, dữ liệu thiếu và mức giá bất thường
 - [ ] **14** Ghép dữ liệu của nhiều tài sản có lịch giao dịch khác nhau
 - [ ] **15** Giá điều chỉnh xử lý cổ tức và chia tách cổ phiếu ra sao?

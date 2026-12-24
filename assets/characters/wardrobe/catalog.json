@@ -1,0 +1,134 @@
+{
+  "defaultOutfits": [
+    "L00",
+    "A00"
+  ],
+  "assets": [
+    {
+      "path": "duo/L01-A07-poses.png",
+      "title": "L01 × A07 · Đỏ rượu và navy",
+      "desc": "Bản mới nhất dùng mặt Alisa từ repo. Bốn cảnh gồm chào, giải thích, nghiên cứu và thảo luận.",
+      "sha": "10ec5296b3dfae2feae9bef10335f87ec230ce69"
+    },
+    {
+      "path": "duo/L01-A07-expressions.png",
+      "title": "Biểu cảm đối thoại",
+      "desc": "Long đeo kính, Alisa không kính.",
+      "sha": "bf656092e16096bfbbb1797ee4a57629ac0254cd"
+    },
+    {
+      "path": "defaults/L00.png",
+      "title": "L00 · Hoodie kem",
+      "desc": "Áo thun đen, dog tag bạc, quần baggy và sneaker trắng.",
+      "sha": "492d968d110aad9fec3c60371abdf74b079a133b"
+    },
+    {
+      "path": "defaults/A00.png",
+      "title": "A00 · Blazer kem",
+      "desc": "Nơ navy, váy xếp ly, quần tất trắng và sổ cam. Đây là mẫu gốc để đối chiếu khuôn mặt.",
+      "sha": "b82c3441b077d22099f64dedb0f02380cbf750ee"
+    },
+    {
+      "path": "long/L01-L06.png",
+      "title": "L01–L06 · Hip-hop",
+      "desc": "Từ trái sang phải — L01 varsity đỏ · L02 áo khoác đen và mũ ngược · L03 jacket olive · L04 jersey vàng · L05 beanie xám · L06 hoodie đen.",
+      "sha": "346854f57c6912ff8f0acfc3df30519c513c0732"
+    },
+    {
+      "path": "long/L00-L05-L07.png",
+      "title": "L00 · L05 · L07",
+      "desc": "Bản phác đầu tiên. L07 là sơ mi khoác kem, mũ lưỡi trai ngược và sổ tay.",
+      "sha": "b39423ab5c3a3037c8f99717fa3002cd110a6ba0"
+    },
+    {
+      "path": "long/L08.png",
+      "title": "L08 · Sơ mi khoác kem",
+      "desc": "Phương án thư sinh, không mũ, phong cách cinematic.",
+      "sha": "37105e43cdc823ee2342dd9dde881007b2c97b36"
+    },
+    {
+      "path": "long/L01-L03-L05.png",
+      "title": "L01 · L03 · L05 — Dáng dẫn chuyện",
+      "desc": "Biểu cảm tiết chế cho các cảnh phân tích.",
+      "sha": "b0b15cf39429f5adac3bf02fd130c6362c31d124"
+    },
+    {
+      "path": "long/L01.png",
+      "title": "L01 · Dáng thân thiện",
+      "desc": "Bốn tư thế và bốn biểu cảm.",
+      "sha": "f3c4454e25111d6e4c9ffd7779e0d2f2718cdd51"
+    },
+    {
+      "path": "long/L03.png",
+      "title": "L03 · Dáng thân thiện",
+      "desc": "Bốn tư thế và bốn biểu cảm.",
+      "sha": "32030e08628799513a9e40f2321cc37754246310"
+    },
+    {
+      "path": "long/L05.png",
+      "title": "L05 · Dáng thân thiện",
+      "desc": "Bốn tư thế và bốn biểu cảm.",
+      "sha": "6750cf8eac410a676f2c6b45158c35b86e493040"
+    },
+    {
+      "path": "alisa/A01-A06.png",
+      "title": "A01–A06 · Sáu phong cách",
+      "desc": "A01 varsity đỏ · A02 blazer kẻ nâu · A03 jacket olive · A04 suit đen · A05 beanie và tai nghe · A06 cardigan xanh. Kính của A02 chỉ có trong bản thử.",
+      "sha": "f2230f9100335e69ca4137d3d876db927b18c06e"
+    },
+    {
+      "path": "alisa/A01-A06-variants.png",
+      "title": "A01–A06 · Biến thể váy, quần short và tất",
+      "desc": "Giữ mã theo áo khoác để so sánh với bảng trên.",
+      "sha": "d293acce7dacadeb5041d458a5f5a58e86be4226"
+    },
+    {
+      "path": "alisa/A07.png",
+      "title": "A07 · City Varsity",
+      "desc": "Áo varsity navy và tất trắng trơn. Các số dưới ảnh là mã phối tất riêng của bảng.",
+      "sha": "bf9591fe83a3e0754a048d65b038af69ec380bd9"
+    },
+    {
+      "path": "alisa/S01-S06.png",
+      "title": "S01–S06 · Bảng đối chiếu chất liệu",
+      "desc": "Chỉ tham khảo phần tất. S01 đen + trắng trên gối · S02 da + trắng cổ ngắn · S03 trắng + dệt cao · S04 đen + trắng nhún · S05 da bóng + trắng trên gối · S06 trắng + cổ ngắn. Dùng kính của Long như bảng đầu khi dựng.",
+      "sha": "bd2ff26f9ed9d61f82aaa98a9a45c897459f4ba6"
+    },
+    {
+      "path": "alisa/A07-sport.png",
+      "title": "Biến thể thể thao",
+      "desc": "Tất trắng kẻ sọc navy với ba màu quần tất.",
+      "sha": "1e154544c276a843bde65ab5c1b6d314f7b918a2"
+    },
+    {
+      "path": "archive/A00-concept.png",
+      "title": "Alisa · Cinematic",
+      "desc": "Biến thể blazer kem.",
+      "sha": "7f409cc26a9f73cc1d2cf61c1991b6d8266c1556"
+    },
+    {
+      "path": "archive/duo-glasses.png",
+      "title": "Varsity · Cả hai đeo kính",
+      "desc": "Thử phụ kiện.",
+      "sha": "e291230ef674de58e9d2fbd78b8b20180bbaeebf"
+    },
+    {
+      "path": "archive/eyewear-1.png",
+      "title": "Alisa · Kính 01",
+      "desc": "",
+      "sha": "c8705c5f0b3fc7b0ad406c16f97cf5b3469f7c69"
+    },
+    {
+      "path": "archive/eyewear-2.png",
+      "title": "Alisa · Kính 02",
+      "desc": "",
+      "sha": "209e0b6d5c17758e57580688e5880b0b50bf782f"
+    },
+    {
+      "path": "archive/eyewear-3.png",
+      "title": "Alisa · Kính 03",
+      "desc": "",
+      "sha": "19440030730c3e688be0e0433f8f5361b3630d55"
+    }
+  ]
+}

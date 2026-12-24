@@ -5,7 +5,7 @@ Ví dụ giả lập đi từ 100 lên 120 rồi xuống 96. Câu hỏi A/B xu�
 | Mốc dựng | Lời và hình |
 | --- | --- |
 | 0–5 s | Mở ngay với vốn 100, hai tỷ lệ +20% và −20%, A · 100 và B · 96 cùng màu. Mascot bước vào, chỉ sang hai lựa chọn và chừa một nhịp để đoán. |
-| 5–11 s | Đặt cột 100 trên thang chung. Hải Đăng nêu dự đoán hòa vốn, vẫn giữ đáp án mở. |
+| 5–11 s | Đặt cột 100 trên thang chung. Người kể nêu dự đoán hòa vốn, vẫn giữ đáp án mở. |
 | 11–17 s | Chuyển câu hỏi sang vốn ngay trước mỗi lượt. Mascot đổi vị trí để chuẩn bị chỉ vào mốc mới. |
 | 17–25 s | Cột thứ hai tăng từ 100 lên 120. Thẻ phép tính hiện 100 + 20 = 120. Hỏi lượt lỗ tính trên vốn đầu hay vốn mới. |
 | 25–29,4 s | Viền mốc 120 và nối tay mascot với cột đó. Hiện 20% × 120 = 24 trước khi trừ. |
@@ -18,7 +18,7 @@ Mốc thực tế và số khung của từng cảnh nằm trong `timing.json` c
 ## Nguồn và quyền sử dụng
 
 - Mascot QuanTik dựa trên hình tham chiếu của tác giả, tái sử dụng đúng ảnh sprite tập 02 và bộ tư thế đứng, chỉ, bước. Hai tập dùng chung mã tạo chớp mắt và khẩu hình. [Sprite tập 02](../02-testable-hypothesis/host-pixel-sprites.png) · [Storyboard tập 02](../02-testable-hypothesis/storyboard.md)
-- Giọng Hải Đăng là preset giọng tổng hợp VieNeu-TTS v3 Turbo. Model card ghi giấy phép Apache 2.0 và quyền sử dụng thương mại đối với các preset đi kèm cùng âm thanh tạo ra. Caption ghi “Giọng đọc tổng hợp”. [Model card chính thức](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo)
+- Bản đã dựng dùng giọng nam mặc định trước đây, một preset giọng tổng hợp VieNeu-TTS v3 Turbo. Model card ghi giấy phép Apache 2.0 và quyền sử dụng thương mại đối với các preset đi kèm cùng âm thanh tạo ra. Caption ghi “Giọng đọc tổng hợp”. [Model card chính thức](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo)
 - Đồ họa, chuyển động biểu đồ và ảnh bìa dựng từ mã nguồn QuanTik. Bản dựng dùng giọng tổng hợp và đồ họa nội bộ.
 
 ## Duyệt và dựng lại
