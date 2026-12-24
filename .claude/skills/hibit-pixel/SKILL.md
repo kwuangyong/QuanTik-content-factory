@@ -7,7 +7,7 @@ description: Dựng cảnh và hoạt hình kiểu hi-bit pixel cho video QuanTi
 
 Kiểu hình đã chốt với chủ kênh là **hi-bit êm**: ánh sáng 3D thật, cảnh xa dịu dần, nguồn sáng giữ độ rực, mọi hình nằm trên lưới 640×360 phóng 3 lần bằng NEAREST. Chữ vẽ sau ở 1080p. Nhân vật là sprite có sẵn của kênh, không dựng 3D.
 
-Lời, compliance và giọng đọc vẫn theo skill `quantik-video-factory`.
+Làm trọn một phim dài thì bắt đầu từ skill `phim-pixel`. Compliance theo skill `quantik-video-factory`.
 
 ## Trước khi render
 
