@@ -31,16 +31,22 @@ CT = dict(tb=r"\bar{x}=\frac{1}{n}\sum_{t=1}^{n}(r_t-m_t-c)", t=r"t=\frac{\bar{x
 NHAP = [CT["tb"], CT["s"], CT["t"], CT["lo"], r"r_t=\frac{P_t}{P_{t-1}}-1", r"\sigma_p^2=w^T\Sigma w"]
 
 
-def bang_phan(im, x0, y0, x1, y1, muc):
-    d = ImageDraw.Draw(im); d.rectangle((x0-5, y0-5, x1+5, y1+5), fill=WOOD[2], outline=INK); d.rectangle((x0-3, y0-3, x1+3, y1+3), outline=WOOD[4]); d.rectangle((x0, y0, x1, y1), fill="#16352c")
-    r = np.random.default_rng(4)
-    for _ in range(26): a, b = r.integers(x0+4, x1-40), r.integers(y0+4, y1-6); d.line((a, b, a+int(r.integers(14, 38)), b+int(r.integers(-3, 4))), fill="#1c4036")      # vệt lau cũ
+def chu_bang(im, x0, y0, x1, y1, muc):
+    """Chỉ phần chữ phấn, để viết lên bảng đã vẽ sẵn."""
+    d = ImageDraw.Draw(im)
     c = "#dfeee4"; P = lambda s, x, y, h, m=c: im.alpha_composite(cong_thuc(s, h, m), (x, y))
     P(CT["tb"], x0+8, y0+7, 30); P(CT["t"], x0+10, y0+46, 27); P(CT["s"], x0+82, y0+54, 14, "#a9d8c0"); P(CT["lo"], x0+8, y0+84, 25); P(CT["dq"], x0+9, y0+119, 11, "#ffd08a")
     if muc >= 1: P(CT["c"], x0+130, y0+84, 11, "#f0b0b4"); d.arc((x0+123, y0+78, x0+181, y0+101), 0, 360, fill="#f0b0b4")
     if muc >= 2: k = cong_thuc(CT["dq"], 11, "#ffd08a").width; P(CT["w"], x0+13+k, y0+119, 10, ORANGE); d.line((x0+13+k, y0+133, x0+36+k, y0+133), fill=ORANGE)
     # đường giá nguệch ngoạc ở góc
     q = [(x0+112+k*4, y1-12-int(9*math.sin(k*.5)+k*.5)) for k in range(16)]; d.line((x0+108, y1-6, x1-6, y1-6), fill="#7fae98"); d.line((x0+108, y1-34, x0+108, y1-6), fill="#7fae98"); d.line(q, fill=c)
+
+
+def bang_phan(im, x0, y0, x1, y1, muc):
+    d = ImageDraw.Draw(im); d.rectangle((x0-5, y0-5, x1+5, y1+5), fill=WOOD[2], outline=INK); d.rectangle((x0-3, y0-3, x1+3, y1+3), outline=WOOD[4]); d.rectangle((x0, y0, x1, y1), fill="#16352c")
+    r = np.random.default_rng(4)
+    for _ in range(26): a, b = r.integers(x0+4, x1-40), r.integers(y0+4, y1-6); d.line((a, b, a+int(r.integers(14, 38)), b+int(r.integers(-3, 4))), fill="#1c4036")      # vệt lau cũ
+    chu_bang(im, x0, y0, x1, y1, muc); d = ImageDraw.Draw(im)
     d.rectangle((x0+20, y1+5, x1-20, y1+8), fill=WOOD[3], outline=INK); [d.rectangle((x0+a, y1+3, x0+a+7, y1+4), fill=m) for a, m in ((40, WHITE), (54, "#f0b0b4"), (68, "#ffd08a"))]; d.rectangle((x1-52, y1+1, x1-36, y1+5), fill="#3b5a7a", outline=INK)
 
 

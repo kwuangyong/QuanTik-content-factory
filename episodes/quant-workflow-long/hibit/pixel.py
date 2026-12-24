@@ -31,7 +31,7 @@ def pixel(ten, thu, n=88, sang=1., dam=1., quang=.5, em=0.):
     for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)): q = np.roll(Z, (dy, dx), (0, 1)); xa = np.maximum(xa, (q-Z)/Z)
     ngoai = np.clip((xa-.035)*14, 0, 1); canh = np.clip((N[..., 2]-np.roll(N[..., 2], -1, 0))*1.4, 0, 1)*(np.arange(360)[:, None] < 262)*(np.abs(np.roll(Z, -1, 0)-Z)/Z < .03)
     # vật tự sáng không bị viền tối
-    ro = np.clip((L-170)/60, 0, 1); a = a*(1-.52*dam*(ngoai*(1-ro))[..., None]); a = a+(26+.34*a)*(.8*dam*canh*(1-ro))[..., None]
+    ro = np.clip((L-170)/60, 0, 1); a = a*(1-.52*dam*(ngoai*(1-ro))[..., None]); a = a+(26+.34*a)*(.42*dam*canh*(1-ro))[..., None]
     s = a+(a-G(a, (1.1, 1.1, 0)))*.55                                   # làm nét chi tiết
     h = np.clip(a-150, 0, None); s = s+quang*(G(h, (3, 3, 0))*.9+G(h, (10, 10, 0))*1.1+G(h, (28, 28, 0))*.9)
     s = 255*(1-np.exp(-np.clip(s, 0, None)/255*1.5))/(1-np.exp(-1.5)); t = np.array([1.03, 1., .985]); s = np.clip(s*t, 0, 255); m = s.mean(-1, keepdims=True); s = np.clip(m+(s-m)*1.18, 0, 255)
