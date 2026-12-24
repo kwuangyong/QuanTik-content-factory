@@ -3,7 +3,7 @@
 ## Tiêu đề
 
 ```text
-Một ngày của Quant: giá đã chạm, lệnh có khớp chưa?
+Một ngày làm Quant: trang báo cáo tôi đã giấu
 ```
 
 ## Mô tả
