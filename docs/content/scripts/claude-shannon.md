@@ -1,54 +1,58 @@
-# HỒ SƠ QUANT 01 • Claude Shannon và cái giá của một lời mách đúng
+# HỒ SƠ QUANT 01 • Claude Shannon, người đo sự bất ngờ
 
-**Tiêu đề YouTube** — Cùng thắng 60 lần, vì sao một người mất 97% vốn? | Hồ sơ Claude Shannon  
-**Thumbnail** — Hai nhân vật gốc QuanTik và Alisa nhìn cùng một phiếu kết quả. Giữa ảnh là dòng “CÙNG THẮNG 60/100”. Dưới mỗi người là số dư 3,34 TRIỆU và 749 TRIỆU. Dùng hai màu hổ phách và xanh ngọc, chữ lớn trên nền phòng máy tối.  
-**Bản đọc thử V2** — Chỉ đọc các đoạn có nhãn Long hoặc Alisa. Long dùng giọng Xuân Vĩnh. Mốc dựng dự kiến cho nhịp khoảng 170 tiếng/phút kèm khoảng nghỉ, căn lại theo bản thu. Những đoạn in nghiêng dành cho người dựng. Nhân vật và trò chơi là hư cấu. Các cảnh lịch sử là minh họa hi-bit pixel, không gán thoại cho người thật.
+**Tiêu đề YouTube** — Claude Shannon đã đo sự bất ngờ như thế nào? | Hồ sơ Quant  
+**Thumbnail** — Chân dung Shannon thời Bell Labs chiếm nửa trái khung hình, mắt nhìn xuống Theseus. Nửa phải là mê cung kim loại nhìn xiên, một đường hổ phách nối con chuột gỗ với đích. Chữ lớn “ÔNG ĐO ĐƯỢC SỰ BẤT NGỜ?” Không đặt bảng giá hay số dư lên ảnh.  
+**V3 • Bản đọc thử** — Chỉ đọc Long và Alisa. Giọng Long dùng Xuân Vĩnh. Mốc dựng ước tính, căn theo bản thu. Cảnh lịch sử vẽ lại bằng hi-bit pixel, ghi “Minh họa” ở lần đầu. Không tạo lời thoại cho người thật. Long và Alisa xuất hiện ở phòng dựng hiện đại.
 
-## 01 • Hai biên lai | 00:00
+## 01 • Con chuột của Claude Shannon | 00:00
 
-*Máy in nhiệt nhả hai tờ giấy. Tấm bên trái bị ngón tay Long che số dư. Cả hai đều ghi 60 thắng, 40 thua. Không mở bằng logo.*
+*0–6 giây. Mở thẳng vào gương mặt Shannon nhìn xuống bàn. Chú thích nhỏ “Claude Shannon · Bell Labs · 1952”. Cắt theo ánh mắt ông xuống hai sợi râu bằng đồng.*
 
-**Long:** Tôi với Alisa vừa chơi một trăm ván. Mỗi người có một trăm triệu tiền ảo. Cô ấy thắng sáu mươi ván. Tôi cũng thế.
+**Long:** Năm một chín năm hai, trước máy quay của Bell Labs, Claude Shannon giới thiệu một con chuột do chính ông chế tạo. Ông đặt tên cho nó là Theseus.
 
-**Alisa:** Anh còn bao nhiêu?
+*6–22 giây. Góc máy cố định. Lượt đầu để lại vết mờ ở ngõ cụt. Lượt sau trở về cùng điểm xuất phát, cùng bố cục tường.*
 
-**Long:** Ba triệu ba.
+**Long:** Lần đầu vào mê cung, nó rẽ nhầm. Râu chạm tường. Nó quay lại, thử một lối khác. Nhưng nhìn lần thứ hai này.
 
-**Alisa:** Em còn gần bảy trăm năm mươi triệu.
+*Để người xem thấy nó bỏ qua ngõ cụt. Nghỉ hai giây.*
 
-*Giữ hình hai giây. Long áp hai biên lai lên đèn. Các hàng thắng thua trùng khít.*
+**Long:** Nó nhớ.
 
-**Long:** Khoan. Ván nào em thắng, anh cũng thắng. Ván nào em thua, anh cũng thua. Thế tiền của anh đi đâu?
+**Alisa:** Khoan đã. Con chuột bằng gỗ ấy nhớ bằng cái gì?
 
-**Alisa:** Anh nhìn nhầm cột rồi.
+*Hạ máy xuống dưới mặt bàn. Thấy từng hàng rơ-le. Trở lại khuôn mặt Shannon.*
 
-*Gấp giấy che cột tiền cược. Một vòng tròn trên số 0 biến thành bánh xe roulette.*
+**Long:** Bí mật nằm dưới cả mê cung. Những chiếc công tắc vốn được dùng trong tổng đài điện thoại đã ghi lại đường đi cho nó.
 
-## 02 • Sợi dây | 00:35
+**Long:** Mười lăm năm trước, cũng với những chiếc công tắc như thế, Shannon đã viết một luận văn về cách biến một lập luận thành mạch điện. Rồi ông tìm được cách đo một thứ còn khó hình dung hơn. Một tin tức có thể khiến ta bất ngờ đến mức nào?
 
-**Long:** Mùa hè năm một chín sáu mốt. Las Vegas. Hai nhà toán học mang vào sòng bạc một chiếc máy tính nhỏ cỡ bao thuốc lá.
+*Tên phim hiện trên nền bản thảo của Shannon. Không chèn lời chào kênh.*
 
-**Long:** Công tắc nằm trong giày. Dùng ngón chân bấm đúng lúc, họ có thể đo chuyển động của bánh xe và viên bi. Máy tính sẽ báo qua tai nghe xem vùng nào trên bánh xe đáng đặt tiền nhất.
+## 02 • Hai công tắc | 00:55
 
-**Alisa:** Thế là họ đoán được đúng số à?
+*MIT, 1937. Đặc tả tên Claude Elwood Shannon trên trang đầu luận văn. Hai công tắc A, B nối tiếp và một bóng đèn. Đây là mô hình giải thích của QuanTik.*
 
-**Long:** Cả một vùng cơ. Thế đã đủ để họ mang thiết bị từ phòng thí nghiệm tới tận Las Vegas. Nhưng có một chi tiết mà tôi muốn bạn nhìn thật kỹ.
+**Long:** Năm một chín ba bảy, ở MIT, Shannon nhìn thấy điểm chung giữa hai thứ vốn nằm ở hai lớp học khác nhau. Một bên là cách người ta nối dây điện. Bên kia là môn logic.
 
-*Lần theo sợi dây mảnh tới sát tai. Dừng hình trước khi nó đứt.*
+**Long:** Alisa, em thử đóng công tắc bên trái đi.
 
-**Long:** Sợi dây này. Lát nữa ta sẽ quay lại xem nó đáng giá bao nhiêu.
+**Alisa:** Đèn vẫn tắt.
 
-**Long:** Hai người trong câu chuyện là Ed Thorp và Claude Shannon. Mười ba năm trước chuyến đi ấy, Shannon đã công bố một công trình về cách truyền tin. Một trong những câu hỏi của ông nghe rất đơn giản. Một tin nhắn chứa bao nhiêu tin?
+**Long:** Giờ đóng thêm cái bên phải.
 
-## 03 • Một chữ đáng bao nhiêu? | 01:35
+**Alisa:** Sáng rồi. Phải đóng cả hai à?
 
-*Bell Labs. Vẽ lại Theseus trên bàn mê cung, với cơ cấu điều khiển bên dưới. Chuyển từ đường đi của chuột sang đường dây điện thoại.*
+**Long:** Ừ. Điều kiện “A và B”, anh có thể vẽ ra bằng hai công tắc mắc nối tiếp. Còn muốn chỉ cần một trong hai là đủ, mình mắc chúng song song.
 
-**Long:** Shannon thích làm ra những thứ có thể chơi được. Ông từng chế một con chuột máy tên là Theseus. Lần đầu vào mê cung, nó phải mò đường. Lần sau, hệ thống đã nhớ được lối đi.
+*Alisa đổi cách nối. Một nhánh hở mà đèn vẫn sáng. Hiện VÀ và HOẶC đúng lúc thay mạch.*
 
-**Alisa:** Vậy nếu em đã biết đường, anh còn cần chỉ cho em mấy lần rẽ?
+**Long:** Shannon dùng đại số Boole để phân tích những mạch có rất nhiều công tắc như vậy. Người kỹ sư có thể rút gọn một biểu thức trên giấy, rồi từ đó bớt đi những bộ phận thừa trong mạch.
 
-**Long:** Chắc chẳng lần nào.
+**Long:** Đến năm một chín bốn tám, khi làm việc tại Bell Labs, ông công bố một công trình về truyền tin. Lần này, thứ có thể rút gọn lại nằm ngay trong câu bạn sắp đọc.
+
+## 03 • Một chữ đáng bao nhiêu? | 02:05
+
+*Đường dây tổng đài biến thành nét gạch dưới chữ còn thiếu.*
 
 **Alisa:** Thế thử cái này nhé. Em sẽ gửi anh đúng một chữ cái. Anh đoán xem.
 
@@ -68,11 +72,11 @@
 
 **Long:** Năm một chín năm mốt, Shannon công bố một ví dụ rất giống trò đoán chữ vừa rồi. Trong một đoạn gồm một trăm hai mươi chín chữ cái, người chơi đoán trúng ngay lần đầu tới tám mươi chín chữ.
 
-**Alisa:** Vậy nếu bỏ hết những chữ họ đoán được, anh nghĩ mình còn đọc nổi đoạn văn ấy không?
+**Alisa:** Nếu mình đoán được chữ tiếp theo, liệu có đoán được cả từ tiếp theo không anh?
 
-**Long:** Để thử, ta cần một người nhận cũng giỏi đoán như người gửi. Và hai bên phải thống nhất cách báo cho nhau biết mỗi khi đoán sai.
+**Long:** Shannon còn thử đi xa hơn. Nếu ta biết từ nào thường đi cùng từ nào, liệu ta có thể khiến một cuốn sách tự viết tiếp?
 
-## 04 • Một cỗ máy biết bất ngờ | 03:00
+## 04 • Một cỗ máy biết bất ngờ | 03:10
 
 *Dựng cuốn sách bằng sprite. Mỗi từ được chọn để lại vệt sáng nối sang trang khác.*
 
@@ -92,61 +96,55 @@
 
 **Alisa:** Vậy máy nào bị phạt nặng hơn?
 
-**Long:** Máy thứ hai. Vì nó đã đặt quá ít niềm tin vào đáp án thật. Còn nếu người đặt niềm tin là tôi, và thứ đem ra chấm điểm là tiền thì sao?
+**Long:** Máy thứ hai. Vì nó đã đặt quá ít niềm tin vào đáp án thật.
 
-## 05 • Cột bị che | 04:15
+**Long:** Có một chi tiết thú vị về cái tên Claude. Theo tờ New Yorker, trong nội bộ Anthropic có lời kể rằng cái tên ấy một phần là để tri ân Shannon.
 
-*Đặt lại hai biên lai. Khán giả được thấy luật trước khi chọn. Đồng xu công bằng, các ván độc lập. Tín hiệu có cùng độ chính xác 60% ở cả hai mặt. Ăn 1, thua 1. Không phí.*
+**Alisa:** Em thấy trong hồ sơ của Shannon có cả ảnh bàn roulette. Sao lại có sòng bạc ở đây?
 
-**Alisa:** Mỗi ván, em nhận được một lời mách về mặt đồng xu. Lời mách có sáu mươi phần trăm cơ hội đúng. Hai đứa mình cùng theo nó. Đặt mười đồng, đúng thì lãi mười, sai thì mất mười. Anh đặt bao nhiêu?
+**Long:** Có một mùa hè, Shannon mang một chiếc máy tính vào sòng bạc.
 
-**Long:** Thử một ván riêng nhé. Anh đặt hết.
+## 05 • Las Vegas, 1961 | 04:35
 
-**Alisa:** Đúng.
+*Góc nhìn từ trên xuống. Vành roulette thay cho cuộn phim Bell Labs. Đặt tên hai người ngay khi xuất hiện.*
 
-**Long:** Gấp đôi. Đặt hết tiếp.
+**Long:** Ý tưởng ban đầu đến từ nhà toán học Ed Thorp. Ông muốn biết liệu có thể dự đoán viên bi roulette sẽ rơi vào vùng nào trước khi nhà cái ngừng nhận cược. Tại MIT, Thorp tìm được một người sẵn lòng cùng ông thử. Claude Shannon.
 
-**Alisa:** Lại đúng.
+**Long:** Tháng sáu năm một chín sáu mốt, trong phòng thí nghiệm ở tầng hầm nhà Shannon, họ thử phiên bản máy tính có thể mang theo người. Chiếc máy chỉ cỡ một bao thuốc lá.
 
-**Long:** Gấp bốn. Tiếp.
+*Hình cắt lớp. Hộp máy ở thắt lưng, công tắc trong giày, tín hiệu vô tuyến sang tai nghe. Không vẽ dây nối giữa hai người.*
 
-*Đồng xu rơi. Xóa sạch chồng tiền. Ngừng thoại hai giây.*
+**Long:** Người bấm giờ dùng ngón chân nhấn công tắc trong giày. Máy ước tính chuyển động của bánh xe và viên bi, rồi truyền tín hiệu đến tai người đặt cược.
 
-**Long:** Ơ. Em bảo sáu trên mười cơ mà?
+**Alisa:** Họ nghe được con số sắp trúng à?
 
-**Alisa:** Em đúng sáu trên mười. Anh cược như thể em đúng cả mười.
+**Long:** Chỉ một vùng trên bánh xe thôi. Theo Thorp, trong thử nghiệm, nếu đặt vào vùng máy đánh giá cao nhất, lợi thế kỳ vọng lên tới bốn mươi bốn phần trăm.
 
-**Long:** Rồi. Quay lại một trăm ván đầu phim. Lần ấy anh đã chừa lại một nửa cơ mà.
+**Alisa:** Thế ở Las Vegas, họ mang về bao nhiêu?
 
-*Lật nếp gấp. Cột bị che hiện ra. Long 50% vốn còn lại mỗi ván. Alisa 20%.*
+*Dừng ở sợi dây nối loa. Cận cảnh bàn tay phải nối lại dây.*
 
-**Alisa:** Anh thử lấy đúng hai dòng đầu. Một thắng, một thua.
+**Long:** Thorp không cho ta một con số như thế trong bài viết này. Ông kể rằng dây nối tới loa cứ đứt. Mỗi lần như vậy họ lại phải tháo ra, sửa, rồi luồn lại dây trên người. Họ không thể đặt cược lớn như dự định. Và sau chuyến đi, cả hai cũng không tiếp tục dự án cùng nhau.
 
-**Long:** Tôi có một trăm. Thắng năm mươi, lên một trăm năm mươi. Rồi mất một nửa của một trăm năm mươi. Còn bảy mươi lăm.
+**Long:** Nhưng có một thứ Shannon đưa cho Thorp còn theo ông lâu hơn chiếc máy ấy. Một bài báo của đồng nghiệp ở Bell Labs, John Kelly.
 
-**Alisa:** Em từ một trăm lên một trăm hai mươi. Sau đó mất hai mươi bốn. Còn chín mươi sáu.
+## 06 • Một bài báo từ Bell Labs | 06:00
 
-**Long:** Cùng thắng một, thua một. Tôi hụt hai mươi lăm. Alisa chỉ hụt bốn. Và trong hai tờ giấy này có tới bốn mươi cặp như thế.
+*Trở về năm 1956. Hiện tên bài A New Interpretation of Information Rate. Đường dây từ tổng đài chạy xuyên qua trang giấy.*
 
-## 06 • Xếp lại một trăm ván | 05:40
+**Long:** Năm năm trước chuyến đi Las Vegas, Kelly đã tưởng tượng ra một đường dây báo trước kết quả cho người đặt cược. Thỉnh thoảng đường dây truyền sai. Kelly đặt ra một câu hỏi rất cụ thể. Một đường dây như thế giúp số vốn tăng nhanh đến đâu?
 
-*Xếp 40 cặp xanh đỏ và 20 ô xanh riêng. Chú thích “Nhóm lại để tính số dư cuối”. Không dùng thứ tự đã xếp để vẽ diễn biến tài khoản.*
+**Alisa:** Tức là biết nó thỉnh thoảng sai, mình vẫn tính được nên tin nó đến mức nào?
 
-**Long:** Ta thử xếp lại cho dễ nhìn. Ghép mỗi ván thua với một ván thắng. Còn dư hai mươi ván thắng. Vì mỗi người luôn cược một tỷ lệ cố định của số tiền đang có, đổi thứ tự phép nhân vẫn cho cùng số dư cuối.
+**Long:** Thử một ví dụ nhé. Một đồng xu công bằng. Mỗi ván, đường dây mách đúng với xác suất sáu mươi phần trăm, dù kết quả là sấp hay ngửa. Cược một đồng, đúng thì lãi một, sai thì mất một.
 
-**Alisa:** Bốn mươi cặp của anh, mỗi cặp chỉ giữ lại ba phần tư. Hai mươi ván thắng dư ra liệu có bù đủ không?
+**Alisa:** Nếu em tin tuyệt đối rồi đặt hết thì sao?
 
-*Đợi hai giây. Chạy hai phép tính song song. Giữ kết quả tối thiểu bốn giây.*
+**Long:** Chỉ cần đường dây sai một lần là em hết vốn.
 
-**Long:** Không đủ. Sau đúng một trăm ván, tôi còn ba triệu ba trăm bốn mươi nghìn đồng, làm tròn. Alisa có gần bảy trăm bốn mươi chín triệu.
+**Alisa:** À. Nó đúng sáu lần trong mười. Mình lại cược như thể nó đúng cả mười.
 
-**Long:** Câu hỏi bây giờ là vì sao em chọn hai mươi phần trăm? Em xem trước tập kết quả rồi chọn à?
-
-**Alisa:** Em chọn trước ván đầu. Anh tìm thử một bài báo năm một chín năm sáu. Tác giả cũng làm ở Bell Labs.
-
-## 07 • Đường dây của Kelly | 06:35
-
-**Long:** John Kelly tưởng tượng có một đường dây báo trước kết quả cho người đặt cược. Đường dây ấy đôi lúc truyền sai. Kelly muốn biết, nếu chơi đi chơi lại rất nhiều lần, làm thế nào để vốn tăng nhanh nhất về dài hạn?
+*Giữ một nhịp. Quay lại chiếc cân ở chương 3. Đây là ví dụ đồng xu độc lập với roulette.*
 
 **Long:** Trong trò đồng xu của mình, với mỗi đồng đặt xuống, ta có sáu mươi phần trăm cơ hội lãi một đồng và bốn mươi phần trăm nguy cơ mất một đồng. Với tỷ lệ trả thưởng ngang nhau, công thức Kelly lấy sáu mươi trừ bốn mươi. Ra hai mươi phần trăm vốn hiện có.
 
@@ -170,87 +168,47 @@
 
 **Long:** Có đợt em còn mất tiền. Con số ấy mô tả tốc độ trung bình theo thang log khi chơi rất lâu. Nó đâu hẹn ngày trả tiền cho em.
 
-## 08 • Món đồ rẻ nhất trên bàn | 08:15
+## 07 • Từ Shannon tới Phố Wall | 07:50
 
-*Quay về đúng khung hình sợi dây ở chương 2. Bánh xe tiếp tục quay.*
+**Long:** Thorp sau này dùng tiêu chuẩn Kelly để tính mức đặt cược khi chơi blackjack. Rồi ông đồng sáng lập một quỹ đầu tư. Có một câu hỏi từ đường dây của Kelly mà ta vẫn gặp trên thị trường hôm nay.
 
-**Long:** Ed Thorp kể rằng chính Shannon đã giới thiệu cho ông bài báo của Kelly. Thorp sau đó ứng dụng cách tính tiền cược vào trò blackjack, rồi đồng sáng lập một quỹ đầu tư.
+**Alisa:** Nếu có một tín hiệu tốt thì nên đặt bao nhiêu tiền vào nó?
 
-**Alisa:** Còn chiếc máy roulette ở Las Vegas? Hai người kiếm được bao nhiêu?
+**Long:** Ừ. Và trước cả câu ấy, mình phải hỏi điều mà Shannon đã dành bao nhiêu công sức để đo. Sau khi nhận tín hiệu, ta thực sự biết thêm được bao nhiêu?
 
-**Long:** Theo Thorp, khi đặt vào vùng máy đánh giá cao nhất, lợi thế kỳ vọng trong thử nghiệm lên tới bốn mươi bốn phần trăm.
+*Trở lại bàn mê cung. Vẽ chồng hai lộ trình lên nhau. Giữ chân dung Shannon trong khung hình.*
 
-**Alisa:** Em hỏi họ mang về bao nhiêu cơ.
+## 08 • Trở lại mê cung | 08:25
 
-*Con số 44% thu nhỏ vào cột “Kỳ vọng”. Cột “Tiền mang về” để dấu hỏi.*
+**Long:** Claude Shannon qua đời năm hai nghìn lẻ một. Trong những hình ảnh còn lại về ông, tôi thích nhất vài giây ở đầu đoạn phim này.
 
-**Long:** Tôi không có con số ấy. Nhưng trong bài viết của Thorp có ghi lại chuyện gì đã xảy ra với sợi dây này.
+*Chiếu lại đúng cú máy chỗ rẽ đầu phim. Dừng ngay trước khi Theseus đổi hướng.*
 
-*Dây đứt. Bánh xe vẫn quay. Đèn trên thiết bị vẫn nháy.*
+**Long:** Lúc nãy, khi con chuột đi tới đây, bạn có biết nó sẽ rẽ bên nào không?
 
-**Long:** Dây nối tới loa cứ đứt. Mỗi lần như thế họ lại phải tháo ra, nối lại, đi lại dây trên người. Cuối cùng họ chẳng thể đặt cược lớn như dự định. Sau chuyến đi, hai người cũng không tiếp tục dự án cùng nhau.
+*Đợi hai giây rồi cho chuột rẽ. Không thêm chữ gợi ý.*
 
-**Alisa:** Máy vẫn biết nên chọn vùng nào. Chỉ có người cầm tiền là chẳng nghe thấy gì.
+**Long:** Còn bây giờ?
 
-**Long:** Đúng. Và với người đang đứng bên bàn, một dự báo đến sau khi đã hết giờ đặt cược thì đáng bao nhiêu?
+**Alisa:** Em biết rồi. Em vừa xem nó đi qua đây mà.
 
-## 09 • Lá thư cuối | 09:25
+**Long:** Bánh xe vẫn lăn từng ấy vòng. Đoạn phim vẫn dài từng ấy giây. Nhưng lần này, nó cho mình ít thông tin hơn.
 
-*Trở về phòng máy. Alisa mở cửa sổ soạn tin. Đặt hai tờ biên lai cạnh nhau.*
+*Rút máy ra. Shannon đứng bên bàn, nhìn xuống Theseus. Dừng ba giây.*
 
-**Long:** Claude Shannon qua đời năm hai nghìn lẻ một. Nếu bạn từng nghe nói chatbot Claude được đặt tên một phần để tri ân ông, đó là câu chuyện được báo chí thuật lại.
+**Long:** Hóa ra từ đầu đến giờ, chúng ta cũng đang học đường đi trong mê cung của Claude Shannon.
 
-**Long:** Còn tôi thích nhớ đến Shannon qua một trò rất nhỏ. Alisa, gửi lại anh cái tin nhắn chỉ có một chữ đi.
-
-**Alisa:** Anh muốn chữ Ê hay vị trí phong bì?
-
-**Long:** Lần này cho anh tự chọn. Anh chọn A.
-
-*Long mở A. Phong bì rỗng. Tin nhắn “B” tới sau khi đã mở. Giữ tĩnh hai giây.*
-
-**Alisa:** Em mách đúng đấy nhé.
-
-**Long:** Ừ. Muộn đúng một giây.
-
-*Máy quay rút ra. Dây tai nghe, dây điện thoại và dây nối màn hình cùng chạy qua khung hình. Hạ sáng. Không thêm lời bình.*
-
-**Alisa:** Tập sau anh thử một cổ phiếu nhé? Giá cuối năm bằng đúng giá đầu năm.
-
-**Long:** Thế có gì để xem?
-
-**Alisa:** Số dư của em.
-
-*Cắt đen. HỒ SƠ 02 • CON QUỶ CỦA SHANNON.*
+*Hết phim. Thẻ cuối tĩnh “Hồ sơ tiếp theo • Con quỷ của Shannon”.*
 
 ---
 
 ## Ghi chú sản xuất • Không đọc
 
-- Cảnh cuối chỉ mở một phong bì, một lần lựa chọn. Khi A đã mở và rỗng, B vừa hết giá trị hành động vừa trở nên hiển nhiên. Dùng lại chính hai phong bì chương 3.
-- Ba ván cược hết là ví dụ riêng. Đổi màu nền, gắn nhãn “Chơi thử” rồi trở về “Hồ sơ 100 ván”. Hai nhân vật dùng chung tín hiệu và chung kết quả. Đừng ghép cảnh roulette với công thức trả thưởng 1:1.
-- Đường vốn minh họa có thể dùng chuỗi cố định sau. Các khối chỉ để dễ đếm. Ghép khối theo thứ tự dưới đây. T là thắng, B là bại. Không gắn nhãn dữ liệu thật hay mô phỏng ngẫu nhiên. Không làm tròn số dư trung gian.
-
-```text
-TBTTTTBTBT TTBTTTBTTB TTBBTBTBTB BBTBBTTBTT TTTBBBTTBT TTTTTBTTTB BBBBTBTBTB TTTTTTTTBB BBBTTBTTBB TTBTTTBTTB
-```
-
-- Công thức đồ họa cho vốn tính bằng triệu đồng, f là tỷ lệ vốn hiện có. W = 100 × (1 − f²)⁴⁰ × (1 + f)²⁰. Bảng kiểm tính lại theo 60 thắng và 40 thua.
-
-| f | Vốn cuối, triệu đồng |
-|---:|---:|
-| 0% | 100,00 |
-| 5% | 240,05 |
-| 10% | 450,05 |
-| 20% | 748,99 |
-| 30% | 437,04 |
-| 40% | 78,29 |
-| 50% | 3,34 |
-| 100% | 0,00 |
-
-- Nếu cần hiện công thức ở chương 7, dùng G(f) = 0,6 log₂(1+f) + 0,4 log₂(1−f). Tại f = 0,2 thì G = 1 − H₂(0,6) ≈ 0,02905 lần nhân đôi mỗi ván. Số này bằng thông tin tương hỗ tính bằng bit mỗi ván trong mô hình đã nêu. Độ bất ngờ của một kết quả là −log₂ p. Entropy là độ bất ngờ trung bình. Tốc độ tăng trưởng log tối ưu khác lợi nhuận kỳ vọng.
-- Đoạn sách là minh họa tiếng Việt tự viết. Phần mô hình ngôn ngữ dùng mất mát log cơ số 2 để minh họa. Không gán hai xác suất cho một chatbot thật.
-- Ba điểm cắt Shorts độc lập gồm hai biên lai và cặp thắng thua, hai phong bì và một bit, máy roulette và sợi dây đứt. Giữ lời giải trong mỗi đoạn.
-- Mô tả video cần ghi rõ các cảnh lịch sử được minh họa bằng AI, các nhân vật dẫn chuyện là hư cấu, tiền trong ví dụ là tiền ảo, kết quả được chọn để giải thích toán học. Không dùng tỷ lệ cược làm khuyến nghị đầu tư.
+- Dựng lại cùng một góc máy ở đầu và cuối. Lần đầu người xem quan sát Theseus học, lần cuối họ nhận ra chính mình đã học. Ghi rõ phòng máy là cảnh minh họa, tránh giả dạng phim lưu trữ.
+- Trò đồng xu giả định các ván độc lập, tín hiệu đối xứng, trả thưởng ngang nhau, không phí. Không áp mức cược sang roulette hay chứng khoán.
+- Đồ họa phụ cho Kelly chỉ xuất hiện trong chương 6. G(f) = 0,6 log₂(1+f) + 0,4 log₂(1−f). Tại f = 0,2 thì G ≈ 0,02905 lần nhân đôi mỗi ván. Tốc độ dài hạn không bảo đảm kết quả sau 34 ván.
+- Ba đoạn có thể cắt Shorts gồm Theseus, chữ Ê và phong bì, chiếc máy roulette. Giữ câu chuyện về Shannon trong cả ba.
+- Mô tả video ghi rõ hình ảnh lịch sử được minh họa bằng AI, Long và Alisa là nhân vật dẫn chuyện hư cấu. Nội dung giáo dục.
 
 ## Nguồn đối chiếu
 
@@ -261,3 +219,7 @@ TBTTTTBTBT TTBTTTBTTB TTBBTBTBTB BBTBBTTBTT TTTBBBTTBT TTTTTBTTTB BBBBTBTBTB TTT
 5. [Thorp • The Invention of the First Wearable Computer](https://escholarship.org/uc/item/8342j4k0)
 6. [Thorp • The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market](https://sites.oxy.edu/lengyel/M330/thorp/paper.htm)
 7. [The New Yorker • Nguồn gốc tên Claude theo lời kể trong công ty](https://www.newyorker.com/magazine/2026/02/16/what-is-claude-anthropic-doesnt-know-either)
+
+8. [MIT Technology Review • Theseus trong phim Bell Labs năm 1952](https://www.technologyreview.com/2018/12/19/138508/mighty-mouse/)
+9. [ZKM • Cơ chế rơ-le bên dưới mê cung](https://zkm.de/en/artwork/theseus-mouse-with-a-memory)
+10. [MIT • Luận văn của Claude Shannon ký năm 1937](https://fab.cba.mit.edu/classes/862.16/notes/computation/Shannon-1937.pdf)
