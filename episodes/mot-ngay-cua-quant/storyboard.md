@@ -1,5 +1,7 @@
 # Một ngày của Quant · Cái ghế bên cạnh
 
+**Đã duyệt: chủ kênh duyệt bản dựng 7:54, chưa ghi nhận ngày đăng.** Dựng lại bằng `build.py`, `voice_film.py`, `am_thanh.py`, `film.py`.
+
 Phim kể chuyện 16:9. Giờ trên tiêu đề cảnh là giờ trong truyện. Nhân vật và lịch làm việc hư cấu, dữ liệu mô phỏng, không có lệnh thật. Dòng có nhãn Alisa hoặc Tôi là thoại trong cảnh, dòng không nhãn là lời kể. Bỏ nhãn khi thu. Dựa trên [bản nháp](../quant-workflow-long/mot-ngay-cua-quant.draft.md) và [đọc duyệt](../quant-workflow-long/mot-ngay-cua-quant.review.md).
 
 ## Câu hỏi trên bàn
