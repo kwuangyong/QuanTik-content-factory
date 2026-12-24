@@ -1,5 +1,6 @@
 """Các cảnh của phim, xếp theo mã câu trong timeline.json. Mỗi hàm vẽ một khung lúc t, chữ đưa vào lớp o."""
 from khung import *
+import boi_canh as BC
 
 CANH = []
 def canh(i, off=0., cat="hoa"):
@@ -68,6 +69,120 @@ def khoi(im, o, t, mau_, x=100, y=236, cot_=5, vach=True, hien=99, xien=None):
 def gia_lap(im, o, t): nhan(im, o, "MÔ PHỎNG • KHÔNG GỬI RA SÀN", 347, 30, ORANGE, 28)
 
 
+def tam(im, toi=.5):
+    """Đặt bảng nội dung nổi trên một nơi chốn, nơi đó vẫn thấy ở phía sau."""
+    im = shade(im, toi); panel(im, 72, 16, 550, 272, "#07100d", EDGE, .72); return im
+def he(t): return tam(BC.may_chu(t), .25)
+_DANG = ("surprise", "think", "phone", "lever", "shrug", "cheer")
+@lru_cache(32)
+def _toi(k, c): return ar("host_extra", 0, 0, 1).crop((c*80, k*112, c*80+80, k*112+112))
+def toi_dung(im, t, x, dang_=None, y=296):
+    """Tôi đứng. dang_ là số thì lấy host_feel, là tên thì lấy tư thế của phim Forex."""
+    ImageDraw.Draw(im).ellipse((x-20, y-3, x+20, y+2), fill="#0a0d0b"); put(im, _toi(_DANG.index(dang_), int(nang(t, "n") > .32)) if isinstance(dang_, str) else ar("host_feel", cot(t, "n", 0), dang_ or 0), x, y)
+
+
+# ── 20 · Một ngày của tôi ─────────────────────────────────────────────────────
+MOC = [("20.0.1", "07:15", "Đến công ty"), ("20.1.0", "07:30", "Kiểm dữ liệu"), ("20.2.0", "08:30", "Họp nhanh"), ("20.3.0", "09:00", "Thị trường mở"), ("20.4.0", "12:00", "Cơm trưa"), ("20.5.0", "13:30", "Nghiên cứu"), ("20.6.0", "15:00", "Đối soát"), ("20.7.0", "18:30", "Ở lại")]
+@lru_cache(8)
+def _the(w, h):
+    im = Image.new("RGBA", (w, h), rgb("#07100d")+(255,)); ImageDraw.Draw(im).rectangle((0, 0, w-1, h-1), outline=ORANGE); return im
+def dong_ho_ngay(o, t):
+    """Thẻ giờ và thanh tiến độ của ngày, đứng yên trên khung."""
+    k = max([j for j, m in enumerate(MOC) if t >= S(m[0])-.25] or [-1]); o.giu = True
+    if k < 0: return
+    _, gio, viec = MOC[k]; w = round(font(34, 0).getlength(viec)/3+font(44, 1).getlength(gio)/3+26); o.tranh(_the(w, 22), 58, 16); o.t(66, 27, gio, 44, ORANGE, a="l", mono=1); o.t(58+w-8, 27, viec, 34, WHITE, a="r")
+    for j in range(len(MOC)): x = 494+j*16; o.tranh(_cham(j < k, j == k), x-4, 23)
+@lru_cache(4)
+def _cham(qua, nay_): im = Image.new("RGBA", (9, 9)); ImageDraw.Draw(im).ellipse((0, 0, 8, 8) if nay_ else (2, 2, 6, 6), fill=ORANGE if nay_ else GOLD if qua else "#4a5f66", outline=INK); return im
+def tich(o, x, y, dung=True):
+    c = MINT if dung else ORANGE
+    if dung: o.line(x-4, y, x-1, y+4, c, 7); o.line(x-1, y+4, x+6, y-5, c, 7)
+    else: o.t(x, y, "!", 50, c, mono=1)
+def hop_sang(t, o, chu=False, dang_=0, noi=None):
+    """Phòng họp buổi sáng, màn chiếu trống, một đồng nghiệp đứng hỏi."""
+    im = phong("meeting"); d = ImageDraw.Draw(im)
+    if chu: a = Image.new("L", (150, 40)); ImageDraw.Draw(a).text((75, 20), "Sắp chạy", font=font(26, 0), fill=255, anchor="mm"); im.paste(rgb("#33405e")+(255,), (440, 92), a.point(lambda v: 255*(v > 110)))
+    if noi is not None: d.ellipse((462, 293, 498, 298), fill="#0a0d0b"); put(im, BC.nguoi(1, 1 if int(t*9) % 2 and noi else 0, 1 if noi else 0, True), 480, 296)
+    d.ellipse((386, 293, 424, 298), fill="#0a0d0b"); put(im, ar("host_feel", cot(t, "n", 0), 0), 405, 296) if dang_ == 0 else put(im, CHU_KENH.f[("point", False, 0, -1)][0], 398, 296)
+    put(im, ar("meeting_backs"), 0, 214, "n"); return im
+
+
+@canh("20.0.0", -.2)
+def _(t, o):
+    im = van_phong(t, "office_day", toi_=GO, em=None); o.giu = True; q = t-S("20.0.0"); o.zoom = (1.45, 290, 200)
+    for k in range(9):                                          # hình dung thường gặp
+        a = q-.9-.34*k
+        if 0 < a < 1.: x, y = 306+(k*61) % 210, 178-26*a-(k*29) % 62; o.t(x, y, ("MUA", "BÁN")[k % 2], 54, (MINT, RED)[k % 2], op=clamp((1-a)*2.5), stroke=6)
+    return im
+@canh("20.0.1", -.1)
+def _(t, o):
+    im = BC.pho(t); q = t-S("20.0.1"); x = 40+66*q; ImageDraw.Draw(im).ellipse((x-20, 292, x+20, 297), fill="#6c6358"); CHU_KENH.draw(im, x, 295, t, 0, dist=x); o.zoom = (1.3, 150+x*.6, 210); dong_ho_ngay(o, t); return im
+@canh("20.1.0", -.15)
+def _(t, o):
+    im = BC.may_chu(t); toi_dung(im, t, 236, "phone"); dong_ho_ngay(o, t); q = t-S("20.1.1")
+    if q > -.1:
+        panel(im, 336, 96, 256, 126, "#07100d", EDGE, .9); o.t(464, 111, "Dữ liệu đêm qua", 32, SUB)
+        for k, (s, g) in enumerate((("Giá đóng cửa", .3), ("Khối lượng", .8), ("Cổ tức, chia tách", 1.3), ("Lịch nghỉ lễ", 1.8))): y = 134+22*k; p = clamp((q-g)*5); o.t(352, y, s, 36, WHITE, a="l", op=.35+.65*p); p > .5 and tich(o, 572, y, not (k == 1 and t > S("20.1.2")))
+        if t > S("20.1.2"): ImageDraw.Draw(im).rectangle((342, 146, 586, 167), outline=ORANGE, width=2); o.t(540, 156, "thiếu 1 dòng", 28, ORANGE, a="r", op=u(t, "20.1.2", .1))
+    return im
+@canh("20.2.0", -.15)
+def _(t, o): im = hop_sang(t, o, noi=False); dong_ho_ngay(o, t); o.zoom = (1.15, 380, 200); return im
+@canh("20.2.1", -.1)
+def _(t, o): im = hop_sang(t, o, noi=.8 < t-S("20.2.1") < 2.9); dong_ho_ngay(o, t); o.zoom = (1.5, 430, 220); return im
+@canh("20.2.2", -.1)
+def _(t, o): return can_toi(t, None if t < E("20.2.2") else 0, 3 if t < E("20.2.2") else 0, ("meeting", 260, 90), noi=2) if t < E("20.2.2")+.45 else _viet(t, o)
+def _viet(t, o): im = hop_sang(t, o, chu=True, noi=False); dong_ho_ngay(o, t); o.zoom = (1.7, 500, 150); return im
+@canh("20.3.0", -.2)
+def _(t, o):
+    im = BC.san(t, 9); BC.di(im, 0, 660, -40, t, S("20.3.0")+.4, S("20.3.0")+7.5, 290); q = t-S("20.3.0"); x = 330+22*min(q, 3.4); ImageDraw.Draw(im).ellipse((x-20, 293, x+20, 298), fill="#0a0d0b"); CHU_KENH.draw(im, x, 296, t, 0, dist=x if q < 3.4 else None); dong_ho_ngay(o, t); o.zoom = (1.12, 330, 190); return im
+@canh("20.3.1", -.1)
+def _(t, o):
+    im = tam(BC.san(t, 9.25), .40); dong_ho_ngay(o, t); o.t(347, 62, "Mô hình đã duyệt", 40, SUB); la = t > S("20.3.2")+1.3
+    for k in range(4):
+        y = 84+42*k; v = .42+.12*k+.05*math.sin(t*1.3+k*2); v = min(.93, v+.30) if la and k == 2 else v; c = ORANGE if v > .85 else MINT; panel(im, 110, y, 474, 34, mix(PANEL, c, .10), c if c == ORANGE else EDGE); o.t(124, y+17, f"Mô hình {'ABCD'[k]}", 38, WHITE, a="l"); ImageDraw.Draw(im).rectangle((256, y+11, 456, y+23), outline=EDGE); bar(im, 257, y+12, 199*v, 11, c); o.t(572, y+17, "cư xử lạ" if c == ORANGE else "trong hạn mức", 30, c, a="r")
+    return im
+@canh("20.4.0", -.2)
+def _(t, o): im = BC.bep(t); put(im, ar("host_sit", cot(t, "n", 0), VIET if int(t*.8) % 3 else NHIN), 392, 296); dong_ho_ngay(o, t); o.zoom = (1.35, 440, 200); return im
+@canh("20.4.1", -.1)
+def _(t, o):
+    im = tam(BC.bep(t), .45); dong_ho_ngay(o, t)
+    for k in range(3):
+        q = clamp((t-S("20.4.1")-.22*k)*4); p = GS.to_nhap(k+2, 126, 160, (-4, 2, 5)[k]); put(im, p, 178+168*k, 150+30*(1-q), "c") if q > 0 else None
+        if k and t > S("20.4.1")+1.0+.35*k: o.t(178+168*k, 150, "?", 300, "#b3343f", mono=1, stroke=8)
+    return im
+@canh("20.5.0", -.2)
+def _(t, o): im = van_phong(t, "office_day", toi_=GO, em=GHI); dong_ho_ngay(o, t); o.zoom = (1.3, 340, 200); return im
+@canh("20.5.1", -.1)
+def _(t, o):
+    im = man_hinh(); dong_ho_ngay(o, t); q = t-S("20.5.1"); D = ["def thu(y_tuong):", "    kq = kiem_dinh(y_tuong)", "    kq = tru_chi_phi(kq)", "    return kq  # tin chưa?"]
+    panel(im, 84, 62, 526, 92, "#0a1210", EDGE); n = q*34
+    for k, s in enumerate(D): o.t(98, 78+20*k, go(s, (n-sum(map(len, D[:k])))/len(s)), 38, ORANGE if k == 3 else WHITE, a="l", mono=1)
+    for k, s in enumerate(("Do may mắn?", "Do phí?", "Do lỗi dữ liệu?")): o.t(170+177*k, 200, s, 44, GOLD, op=clamp((q-1.6-.5*k)*4))
+    o.t(347, 240, "Tìm lý do để không tin", 40, SUB, op=clamp((q-1.4)*3)); return im
+@canh("20.5.2", -.1)
+def _(t, o):
+    im = BC.bang_lon().copy(); dong_ho_ngay(o, t); q = t-S("20.5.2"); o.t(320, 64, "Ý tưởng trong tháng", 40, "#dfeee4")
+    for k in range(8):
+        x, y = 128+128*(k % 4), 122+72*(k//4); o.t(x, y, f"Ý tưởng {k+1}", 46, "#dfeee4", op=1 if k == 5 else 1-.45*clamp((q-.2-.17*k)*5)); g = clamp((q-.2-.17*k)*5)
+        if k != 5 and g > 0: o.line(x-46, y+2, x-46+92*g, y-2, "#f0b0b4", 9)
+    if q > 1.7: ImageDraw.Draw(im).arc((128+128-56, 194-22, 128+128+56, 194+22), 0, 360, fill="#ffd08a", width=2); o.t(256, 228, "còn phải thử tiếp", 32, "#ffd08a")
+    return im
+SO_LENH = [(f"QT{c}", int(v)*100) for c, v in zip("AVMK", np.random.default_rng(12).integers(4, 40, 4))]
+@canh("20.6.0", -.2)
+def _(t, o):
+    q = t-S("20.6.0"); im = BC.san(t, 15+2.2*clamp(q/7)); dong_ho_ngay(o, t)
+    if q < 1.5: toi_dung(im, t, 405, "phone"); o.zoom = (1.1, 340, 190); return im
+    im = tam(im, .38); o.t(230, 62, "Sổ của tôi", 38, SUB); o.t(480, 62, "Sổ vận hành", 38, SUB); lech = t > S("20.6.1")
+    for k, (m, v) in enumerate(SO_LENH):
+        y = 92+38*k; p = clamp((q-1.8-.55*k)*4); w = v-1 if k == 2 else v; x = k == 2 and lech; panel(im, 110, y-15, 474, 32, mix(PANEL, ORANGE if x else MINT, .10), ORANGE if x else EDGE); o.t(124, y, m, 40, WHITE, a="l", mono=1, op=p); o.t(290, y, str(v), 44, WHITE, a="r", mono=1, op=p); o.t(528, y, str(w), 44, ORANGE if x else WHITE, a="r", mono=1, op=p); p > .5 and (k != 2 or lech) and tich(o, 560, y, k != 2)
+    o.t(347, 250, "Lệch 1 đơn vị", 48, ORANGE, op=u(t, "20.6.1", .3)); return im
+@canh("20.7.0", -.2)
+def _(t, o):
+    q = t-S("20.7.0"); im = BC.san(t, 18.5+.75*clamp(q/3), (), clamp((q-.4)/3)); [BC.di(im, k, a, b, t, S("20.7.0")-.6+.7*k, S("20.7.0")+5+.7*k, 292+2*k) for k, a, b in ((0, 250, 690), (1, 120, 690), (2, 330, -60))]; toi_dung(im, t, 405, 0); dong_ho_ngay(o, t); o.zoom = (1.08, 330, 185); return im
+@canh("20.7.1", 1.0)
+def _(t, o): im = van_phong(t, toi_=NHIN, em=None); dong_ho_ngay(o, t); o.zoom = (1.35+.03*(t-S("20.7.1")), 290, 200); return im
+
+
 # ── 0 · Hai báo cáo ───────────────────────────────────────────────────────────
 @canh("0.0.0", -1.2)
 def _(t, o):
@@ -100,14 +215,15 @@ def _(t, o):
 
 # ── 1 · Để anh nói hết đã ─────────────────────────────────────────────────────
 @canh("1.0.0", -.2)
-def _(t, o): return can_toi(t, None, 0)
+def _(t, o):
+    im = hop_sang(t, o, chu=False, dang_=1 if int(t*1.2) % 3 else 0); a = GS.cong_thuc(GS.CT["tb"], 44, "#33405e"); put(im, a, 220, 96, "c"); put(im, GS.cong_thuc(GS.CT["t"], 40, "#33405e"), 168, 160, "c")
+    if t > S("1.0.0")+2.2: d = ImageDraw.Draw(im); q = clamp((t-S("1.0.0")-2.2)/.5); d.line((112, 70, 112+216*q, 70+126*q), fill="#b3343f", width=4); q > .5 and d.line((328, 70, 328-216*(q-.5)*2, 70+126*(q-.5)*2), fill="#b3343f", width=4)
+    return im
 @canh("1.0.1")
-def _(t, o): im = van_phong(t, em=None); o.zoom = (1.5-.02*(t-S("1.0.1")), 270, 200); return im
-@canh("1.0.2")
 def _(t, o):
     im = man_hinh(); panel(im, 110, 40, 472, 200, "#f3ead7", "#b89f7a", 1.); o.t(130, 66, "BÁO CÁO TUẦN", 44, "#4a2c1c", a="l")
-    if t > S("1.0.3")-.1: o.t(130, 104, go("Tuần này tôi đã làm được gì?", (t-S("1.0.3")+.1)/1.3), 50, "#4a2c1c", a="l")
-    s = ("Tôi đã hoàn thành", "Tôi gần như", "Tôi"); q = (t-S("1.0.2"))*.62; k = int(q) % 3; f = q % 1; g = go(s[k], f/.4 if f < .4 else 1 if f < .6 else 1-(f-.6)/.35)
+    if t > S("1.0.2")-.1: o.t(130, 104, go("Tuần này tôi đã làm được gì?", (t-S("1.0.2")+.1)/1.3), 50, "#4a2c1c", a="l")
+    s = ("Tôi đã hoàn thành", "Tôi gần như", "Tôi"); q = (t-S("1.0.1"))*.62; k = int(q) % 3; f = q % 1; g = go(s[k], f/.4 if f < .4 else 1 if f < .6 else 1-(f-.6)/.35)
     o.t(130, 150, g, 46, "#8a6a4e", a="l"); x = 130+font(46, 0).getlength(g)/3+3
     if int(t*2.5) % 2: ImageDraw.Draw(im).rectangle((x, 143, x+1, 157), fill="#4a2c1c")
     return im
@@ -115,6 +231,9 @@ def _(t, o):
 def _(t, o): return can_em(t, 0, 0)
 @canh("1.2.0")
 def _(t, o): im = van_phong(t, toi_=NGA, em=NGHE); o.zoom = (1.3, 350, 210); return im
+@canh("1.2.1", .9)
+def _(t, o):
+    im = hop_sang(t, o, chu=True); g = Image.blend(im, im.convert("L").convert("RGBA"), .75); return shade(g, .12, "#5a4632")
 @canh("1.2.2", -.1)
 def _(t, o): return can_toi(t, 0, 1)
 @canh("1.3.0", -.2)
@@ -145,10 +264,10 @@ def hai_phien(im, o, t, q1=1., q2=1., vung=0., con=0.):
     if q2 > 0: [d.line((300+(k*6), 132-(k*6)*34/72, 303+(k*6), 132-(k*6+3)*34/72), fill=SUB) for k in range(12)]; duong(im, list(zip(X2, HOM_NAY)), ORANGE, 2, q2)
     o.t(200, 236, "Hôm qua", 32, SUB); o.t(480, 236, "Hôm nay", 32, SUB, op=q2)
 @canh("2.0.0", -.2)
-def _(t, o): im = van_phong(t, "office_day", toi_=NHIN, em=None); o.zoom = (1.3, 280, 190); return im
+def _(t, o): im = BC.pho(t); toi_dung(im, t, 356, "phone"); o.zoom = (1.25+.03*(t-S("2.0.0")), 400, 230); return im
 @canh("2.0.1")
 def _(t, o):
-    im = man_hinh(); q = (t-S("2.0.1"))/1.7; hai_phien(im, o, t, clamp(q), clamp(q-1.05)); o.t(346, 38, "Đường giá minh họa", 28, SUB)
+    im = tam(BC.pho(t)); q = (t-S("2.0.1"))/1.7; hai_phien(im, o, t, clamp(q), clamp(q-1.05)); o.t(346, 38, "Đường giá minh họa", 28, SUB)
     if t > S("2.0.2"): o.t(300, 60, "Tôi đứng ngoài", 46, ORANGE, op=u(t, "2.0.2"))
     return im
 @canh("2.0.3")
@@ -163,7 +282,7 @@ def _(t, o):
     if t > S("2.1.0")+1.8: return _do(t, o)
     im = van_phong(t, "office_day", toi_=NHIN, em=CHI); o.zoom = (1.3, 430, 200); return im
 def _do(t, o):
-    im = man_hinh(); hai_phien(im, o, t, vung=u(t, "2.1.0", 2.0, 1.4), con=u(t, "2.2.1", .3, .8))
+    im = tam(BC.pho(t)); hai_phien(im, o, t, vung=u(t, "2.1.0", 2.0, 1.4), con=u(t, "2.2.1", .3, .8))
     if t > S("2.1.0")+3.4: o.t(229, 92, "Đã đi hết rồi" if t > S("2.2.0") else "Đã đi hết chưa?", 42, RED, op=u(t, "2.1.0", 3.4))
     if t > S("2.2.1"): o.t(482, 80, "Phần còn lại", 42, MINT, op=u(t, "2.2.1", .5))
     return im
@@ -171,7 +290,7 @@ def _do(t, o):
 def _(t, o): return _do(t, o)
 @canh("2.3.0")
 def _(t, o):
-    im = man_hinh(); d = ImageDraw.Draw(im); q = u(t, "2.3.1"); d.line((110, 150, 582, 150), fill=SUB)
+    im = tam(BC.san(t, 9+6*clamp((t-S("2.3.0"))/9))); d = ImageDraw.Draw(im); q = u(t, "2.3.1"); d.line((110, 150, 582, 150), fill=SUB)
     for x, a, b, p in ((170, "Hôm trước", "đóng cửa", 1.), (370, "Hôm sau", "mở cửa", q), (540, "Hôm sau", "đóng cửa", u(t, "2.3.1", 1.6))):
         if p > 0: d.ellipse((x-5, 145, x+5, 155), fill=mix(BG, ORANGE, p), outline=INK); o.t(x, 170, a, 30, SUB, op=p); o.t(x, 183, b, 34, WHITE, op=p)
     panel(im, 100, 84, 140, 40, mix(PANEL, GOLD, .15), GOLD); o.t(170, 97, "Biết lúc nào?", 28, GOLD); o.t(170, 113, f"Tăng ít nhất {V['pct']}%", 34, WHITE, op=u(t, "2.3.0", 1))
@@ -224,7 +343,7 @@ def _(t, o):
 # ── 4 · Một câu chuyện rất hợp lý ─────────────────────────────────────────────
 @canh("4.0.0", -.2)
 def _(t, o):
-    im = van_phong(t, toi_=NHIN, em=NGHE); q = u(t, "4.0.0", .6)
+    im = BC.bep(t, True, False); toi_dung(im, t, 296, "think"); q = u(t, "4.0.0", .6)
     if q > .1: panel(im, 236, 32, 204, 74, PANEL, MINT); o.t(338, 52, "Cả thị trường cùng tăng", 42, WHITE, op=q); o.t(338, 73, "thì đà tăng mới kéo dài?", 42, WHITE, op=q); o.t(338, 93, "Nghe xuôi tai", 32, ORANGE, op=u(t, "4.0.1", .1))
     return im
 @canh("4.0.2")
@@ -281,7 +400,7 @@ def _(t, o):
     q = ease((t-S("5.3.0"))/2.0); im = dong_ho(t, 9+6*q); o.t(320, 24, "Mở cửa" if q < .5 else "Đóng cửa", 48, MINT if q < .5 else GOLD); return im
 @canh("5.3.1")
 def _(t, o):
-    im = man_hinh(); q = u(t, "5.3.2", .3, 1.4); a, b = 290-150*q, 404+150*q; d = ImageDraw.Draw(im); o.t(347, 60, "Trong tập tin lịch sử" if q < .3 else "Ngoài đời", 40, SUB if q < .3 else ORANGE)
+    q = u(t, "5.3.2", .3, 1.4); im = tam(BC.san(t, 9+6*q), .46); a, b = 290-150*q, 404+150*q; d = ImageDraw.Draw(im); o.t(347, 60, "Trong tập tin lịch sử" if q < .3 else "Ngoài đời", 40, SUB if q < .3 else ORANGE)
     if q > 0: d.line((a+54, 130, b-54, 130), fill=ORANGE, width=2); o.t(347, 118, "cả một phiên giao dịch", 40, ORANGE, op=clamp(q*2-1))
     for x, s, c in ((a, "Mở cửa", MINT), (b, "Đóng cửa", GOLD)): panel(im, x-54, 100, 108, 60, mix(PANEL, c, .14), c); o.t(x, 130, s, 40, c)
     if q < .3: o.t(347, 184, "cách nhau một cột", 38, WHITE, op=u(t, "5.3.1", 2.2)*(1-q*3))
@@ -300,8 +419,10 @@ def _(t, o): im = van_phong(t, toi_=CHONG, em=LOI); put(im, ar("report_page", 0)
 def _(t, o): im = van_phong(t, "office_dim", toi_=CHONG, em=LOI); o.zoom = (1.2, 340, 200); return im
 @canh("6.1.0", -.2)
 def _(t, o): return can_em(t, 0, 3, ("office_dim", 320, 40))
-@canh("6.1.0", 2.0)
+@canh("6.1.0", E("6.1.0")-S("6.1.0")+.3)
 def _(t, o): im = van_phong(t, "office_dim", toi_=None, em=NGHE, ghe=True); o.zoom = (1.2, 340, 200); return im
+@canh("6.1.0", E("6.1.0")-S("6.1.0")+1.5)
+def _(t, o): im = BC.thuong(t); toi_dung(im, t, 330, 1); o.zoom = (1.5-.09*(t-E("6.1.0")-1.5), 370, 190); return im
 @canh("6.2.0", .1)
 def _(t, o): im = van_phong(t, toi_=NHIN, em=GHI); o.zoom = (1.3, 370, 205); return im
 @canh("6.3.0", -.2)
@@ -311,7 +432,7 @@ def _(t, o): return can_toi(t, 0, 1, noi=2)
 @canh("6.5.0", -.2)
 def _(t, o):
     from itertools import combinations
-    im = man_hinh(); e = [c for c, d in zip(CHENH, DAT) if d]; B = sorted(((sum(e[k] for k in range(5) if k not in bo)/V["kept"], bo) for bo in combinations(range(5), V["removed"])), key=lambda q: q[0])
+    im = BC.bang_lon().copy(); e = [c for c, d in zip(CHENH, DAT) if d]; B = sorted(((sum(e[k] for k in range(5) if k not in bo)/V["kept"], bo) for bo in combinations(range(5), V["removed"])), key=lambda q: q[0])
     assert len(B) == V["ways"] and abs(B[-1][0]-V["pretty"]) < 1e-9
     o.t(347, 34, f"{V['ways']} cách bỏ {V['removed']} trong {V['count']} dòng", 40, WHITE); d = ImageDraw.Draw(im); d.line((84, 128, 610, 128), fill=SUB); m = t > S("6.5.1")
     for k, (v, bo) in enumerate(B):
@@ -330,7 +451,7 @@ def _(t, o):
     return im
 @canh("6.6.3")
 def _(t, o):
-    im = man_hinh(); d = ImageDraw.Draw(im); s = 9*math.sin((t-S("6.6.3"))*1.5)*math.exp(-(t-S("6.6.3"))*.35); d.polygon([(347, 150), (333, 196), (361, 196)], fill=GOLD, outline=INK)
+    im = BC.bang_lon().copy(); d = ImageDraw.Draw(im); s = 9*math.sin((t-S("6.6.3"))*1.5)*math.exp(-(t-S("6.6.3"))*.35); d.polygon([(347, 150), (333, 196), (361, 196)], fill=GOLD, outline=INK)
     d.line((187, 150+s, 507, 150-s), fill=INK, width=8); d.line((187, 150+s, 507, 150-s), fill=WHITE, width=5)
     for x, a, y, c, i in ((207, "Ý tưởng hay", 150+s*.87, MINT, 0.), (487, "Ý tưởng dở", 150-s*.87, RED, 1.9)): panel(im, x-64, y-52, 128, 44, mix(PANEL, c, .14), c); o.t(x, y-30, a, 38, c); o.t(x, 218, "chưa đủ bằng chứng", 32, SUB, op=u(t, "6.6.3", i+.6))
     o.t(347, 262, f"{V['count']} dòng", 60, GOLD, mono=0); return im
@@ -347,6 +468,9 @@ def _(t, o): im = van_phong(t, toi_=VIET, em=GHI); o.zoom = (1.35, 260, 205); re
 def _(t, o): im = van_phong(t, toi_=VOI if t > S("6.8.0")+.5 else VIET, em=NGHE); o.zoom = (1.5, 260, 205); return im
 @canh("6.8.1", -.1)
 def _(t, o): return can_toi(t, 3, 0)
+@canh("6.8.1", 1.9)
+def _(t, o):
+    im = BC.may_chu(t); q = clamp((t-S("6.8.1")-1.9)/2.2); z = 1-.86*q; p = ar("order_slip", 0); put(im, p.resize((max(8, round(p.width*z)), max(6, round(p.height*z))), 0), 320, 226-74*q, "c"); return im
 @canh("6.9.0", -.2)
 def _(t, o): return can_em(t, 0, 3)
 
@@ -354,14 +478,14 @@ def _(t, o): return can_em(t, 0, 3)
 # ── 7 · Trên phiếu ghi bao nhiêu? ─────────────────────────────────────────────
 @canh("7.0.0", -.2)
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); o.t(347, 62, "Mã giả QTA", 52, WHITE, op=u(t, "7.0.0", .3))
+    im = he(t); gia_lap(im, o, t); o.t(347, 62, "Mã giả QTA", 52, WHITE, op=u(t, "7.0.0", .3))
     for k, (a, b, i, q) in enumerate((("Trần cho mã này", f"{V['budget']} triệu đồng", "7.0.1", .9), ("Giá giới hạn", f"{V['limit']} nghìn đồng", "7.0.2", .2), ("Mỗi lô", f"{V['lot']} đơn vị", "7.0.2", 1.9), ("Phí", "để riêng", "7.0.3", .1))):
         p = u(t, i, q)
         if p > .1: panel(im, 130, 82+44*k, 434, 36); o.t(146, 100+44*k, a, 38, SUB, a="l", op=p); o.t(548, 100+44*k, b, 46, WHITE if k else ORANGE, a="r", op=p)
     return im
 @canh("7.1.0")
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); n = V["target"]//V["lot"]; q = (t-S("7.1.0"))*3.2; g = min(n, max(0, int(q)+1)); khoi(im, o, t, [1]*n, 110, 214, 4, hien=q)
+    im = he(t); gia_lap(im, o, t); n = V["target"]//V["lot"]; q = (t-S("7.1.0"))*3.2; g = min(n, max(0, int(q)+1)); khoi(im, o, t, [1]*n, 110, 214, 4, hien=q)
     d = ImageDraw.Draw(im); X, W0 = 300, 280; tr = lambda v: X+W0*v/(V["budget"]*1.2); o.t(X, 92, "Tiền theo giá giới hạn", 32, SUB, a="l"); d.rectangle((X, 106, X+W0, 126), outline=EDGE); m = V["cost"]/n*min(g, n); bar(im, X, 107, tr(m)-X, 19, GOLD)
     d.line((tr(V["budget"]), 98, tr(V["budget"]), 134), fill=ORANGE, width=2); o.t(tr(V["budget"]), 144, f"trần {V['budget']} triệu", 30, ORANGE)
     o.t(X, 178, f"{g*V['lot']} đơn vị", 64, WHITE, a="l"); o.t(X, 204, f"{round(m)} triệu đồng", 46, GOLD, a="l")
@@ -370,14 +494,14 @@ def _(t, o):
     return im
 @canh("7.2.0")
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); n, h = V["target"]//V["lot"], V["held"]//V["lot"]; khoi(im, o, t, [0]*h+[2]*(n-h), 110, 144, 4)
+    im = he(t); gia_lap(im, o, t); n, h = V["target"]//V["lot"], V["held"]//V["lot"]; khoi(im, o, t, [0]*h+[2]*(n-h), 110, 144, 4)
     so_lenh(im, o, V["held"], 0, V["target"], 300, 70, mo_cho=True, dam=0 if t < S("7.2.1") else 1 if t > S("7.2.2") else None)
     o.t(196, 192, f"cần thêm {V['order']}", 52, ORANGE, op=u(t, "7.2.1", .6)); ma(im, o, 224, ["can_dat = muc_tieu - dang_giu", "# không có lệnh chờ, bỏ qua"], op=u(t, "7.2.2", .8)) if t > S("7.2.2")+.8 else None
     return im
 def phieu(im, o, k, x, y, n, ten=""): put(im, ar("order_slip", k), x, y, "n"); o.t(x+54, y+34, str(n), 60, "#4a2c1c", mono=1); o.t(x+54, y+56, ten or "đơn vị QTA", 26, "#7a5a42")
 @canh("7.3.0")
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); q = t-S("7.3.0"); r = 5.4; x = 84+150*ease(q/1.2)+(300*ease((q-r)/.8) if q > r else 0); put(im, ar("gate", 1 if q > 4.6 else 0), 372, 268)
+    im = he(t); gia_lap(im, o, t); q = t-S("7.3.0"); r = 5.4; x = 84+150*ease(q/1.2)+(300*ease((q-r)/.8) if q > r else 0); put(im, ar("gate", 1 if q > 4.6 else 0), 372, 268)
     phieu(im, o, 0, x, 176, V["order"]) if q < r+.05 or x < 470 else None
     o.t(347, 62, "Kiểm tra hạn mức", 40, SUB); o.t(347, 90, f"{V['held']} + {V['order']} = {V['target']} đơn vị", 62, WHITE, op=clamp((q-1.8)*3)); o.t(347, 120, f"{V['cost']} triệu, dưới trần {V['budget']} triệu", 42, MINT, op=clamp((q-3.6)*3)); return im
 
@@ -388,11 +512,11 @@ def san(im, o, t, giu, cho, dau=1, thua=0, dam=None, mo_cho=False):
     gia_lap(im, o, t); L = V["lot"]; khoi(im, o, t, [0]*(giu//L)+[1]*(cho//L)+[2]*((V["target"]-giu-cho)//L)+[3]*(thua//L), 110, 144, 4); so_lenh(im, o, giu, cho, V["target"], 300, 70, mo_cho, dam)
 @canh("8.0.0", -.2)
 def _(t, o):
-    im = man_hinh(); san(im, o, t, V["held"], V["order"], dam=0 if S("8.0.1") < t < S("8.0.3") else None); k = int(t > S("8.0.0")+.3); phieu(im, o, k, 104, 190, V["order"])
+    im = he(t); san(im, o, t, V["held"], V["order"], dam=0 if S("8.0.1") < t < S("8.0.3") else None); k = int(t > S("8.0.0")+.3); phieu(im, o, k, 104, 190, V["order"])
     o.t(240, 212, "Đã nhận", 50, GOLD, a="l", op=u(t, "8.0.0", .3)); o.t(240, 236, "Nhận chưa phải là khớp" if t > S("8.0.3") else "", 38, WHITE, a="l"); o.t(240, 256, "Còn chờ người bán ở giá phù hợp" if t > S("8.0.4") else "", 32, SUB, a="l"); return im
 @canh("8.1.0")
 def _(t, o):
-    im = man_hinh(); L = V["lot"]; q = clamp((t-S("8.1.1"))/1.2); f = int(round(V["filled"]//L*q))*L; san(im, o, t, V["held"]+f, V["order"]-f, dam=0 if t > S("8.1.1") else None)
+    im = he(t); L = V["lot"]; q = clamp((t-S("8.1.1"))/1.2); f = int(round(V["filled"]//L*q))*L; san(im, o, t, V["held"]+f, V["order"]-f, dam=0 if t > S("8.1.1") else None)
     panel(im, 104, 186, 280, 26, mix(PANEL, MINT, .15), MINT); o.t(116, 199, f"Khớp một phần: {V['filled']}" if t > S("8.1.1") else "Có thông báo mới", 38, MINT, a="l")
     if t > S("8.1.3"): ma(im, o, 220, ["can_dat = muc_tieu - dang_giu", f"        = {V['target']} - {V['position']}"], op=1) if t < S("8.1.4")+.3 else None
     if t > S("8.1.4")+.3: p = out_back((t-S("8.1.4")-.3)/.35); phieu(im, o, 0, 440, round(300-106*p), V["pending"], "phiếu mới")
@@ -402,14 +526,14 @@ def _(t, o):
     if t > S("8.2.0")+1.0: return can_em(t, 0, 0)
     im = van_phong(t, toi_=GO, em=NGAN); o.zoom = (1.25, 380, 208); return im
 @canh("8.2.0", 2.4)
-def _(t, o): im = man_hinh(); san(im, o, t, V["position"], V["pending"], dam=1); phieu(im, o, 0, 440, 194, V["pending"], "phiếu mới"); o.t(270, 226, f"Còn {V['pending']} đang chờ", 48, GOLD); return im
+def _(t, o): im = he(t); san(im, o, t, V["position"], V["pending"], dam=1); phieu(im, o, 0, 440, 194, V["pending"], "phiếu mới"); o.t(270, 226, f"Còn {V['pending']} đang chờ", 48, GOLD); return im
 @canh("8.3.0")
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); ma(im, o, 92, ["def tinh_phieu(muc_tieu, dang_giu, dang_cho):", "    can_dat = muc_tieu - dang_giu", "    return can_dat"], 1 if t > S("8.3.1") else None)
+    im = he(t); gia_lap(im, o, t); ma(im, o, 92, ["def tinh_phieu(muc_tieu, dang_giu, dang_cho):", "    can_dat = muc_tieu - dang_giu", "    return can_dat"], 1 if t > S("8.3.1") else None)
     o.t(347, 186, "dang_cho", 56, GOLD, mono=1, op=u(t, "8.3.1", .6)); o.t(347, 214, "có đó, nhưng không ai đọc", 40, SUB, op=u(t, "8.3.1", 1.)); return im
 @canh("8.4.0")
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); L = V["lot"]; du = t > S("8.4.2"); q = u(t, "8.4.2", 1.2)
+    im = he(t); gia_lap(im, o, t); L = V["lot"]; du = t > S("8.4.2"); q = u(t, "8.4.2", 1.2)
     khoi(im, o, t, [0]*(V["position"]//L)+[1 if not du else 0]*(V["pending"]//L)+[3]*(V["pending"]//L), 100, 200, 5)
     if S("8.4.1") < t < S("8.4.2"): put(im, ar("gate", 1), 470, 214); o.t(440, 232, f"{V['position']} + {V['pending']} = {V['target']}", 46, WHITE, mono=1); o.t(440, 252, "cho qua", 40, MINT)
     if t < S("8.4.1"): phieu(im, o, 0, 400, 100, V["pending"], "gửi thêm")
@@ -422,29 +546,29 @@ def _(t, o):
 # ── 9 · Phần chưa từng sở hữu ─────────────────────────────────────────────────
 @canh("9.0.0", -.2)
 def _(t, o):
-    im = man_hinh(); gia_lap(im, o, t); q = (t-S("9.0.0")-.3)/1.2
+    im = he(t); gia_lap(im, o, t); q = (t-S("9.0.0")-.3)/1.2
     ma(im, o, 74, ["can_dat = muc_tieu - dang_giu"+go(" - dang_cho", q)], 0); ma(im, o, 122, ["tong = dang_giu"+go(" + dang_cho", (t-S("9.0.0")-1.4)/.8)+" + phieu_moi", "cho_qua = tong * gia <= tran"], 0 if q > 1 else None)
     o.t(347, 196, "Sửa cả hai chỗ", 48, MINT, op=u(t, "9.0.0", 1.6)); o.t(347, 232, "Phát lại đúng thứ tự cũ", 44, WHITE, op=u(t, "9.0.1", .3)); return im
 @canh("9.0.2")
 def _(t, o):
-    im = man_hinh(); san(im, o, t, V["position"], V["pending"], dam=0 if t < S("9.0.2")+1.2 else 1 if t < S("9.0.2")+2.6 else 2); o.t(347, 206, f"{V['position']} + {V['pending']} = {V['target']}", 72, WHITE, mono=1, op=u(t, "9.0.2", 1.4))
+    im = he(t); san(im, o, t, V["position"], V["pending"], dam=0 if t < S("9.0.2")+1.2 else 1 if t < S("9.0.2")+2.6 else 2); o.t(347, 206, f"{V['position']} + {V['pending']} = {V['target']}", 72, WHITE, mono=1, op=u(t, "9.0.2", 1.4))
     if t > S("9.0.3"): o.t(347, 246, "Không có phiếu thứ hai", 50, MINT, op=u(t, "9.0.3", .3))
     return im
 @canh("9.1.0", -.1)
 def _(t, o): return can_toi(t, 4, 3)
 @canh("9.2.0", -.2)
 def _(t, o):
-    im = man_hinh(); h = t > S("9.2.0")+.7; san(im, o, t, V["position"], 0 if h else V["pending"], dam=0 if t > S("9.2.1") else None); phieu(im, o, 2 if h else 1, 104, 190, V["pending"], "phần dư")
+    im = he(t); h = t > S("9.2.0")+.7; san(im, o, t, V["position"], 0 if h else V["pending"], dam=0 if t > S("9.2.1") else None); phieu(im, o, 2 if h else 1, 104, 190, V["pending"], "phần dư")
     o.t(240, 206, "Hết phiên, hủy phần dư" if h else "Hết phiên", 44, RED if h else GOLD, a="l"); o.t(240, 230, f"Thiếu {V['pending']} thật", 44, WHITE, a="l", op=u(t, "9.2.2", .2)); o.t(240, 254, "Chỉ ghi lại, chờ quyết định mới", 36, SUB, a="l", op=u(t, "9.2.2", 2.6)); return im
 @canh("9.3.0", -.1)
 def _(t, o):
-    im = van_phong(t, toi_=NHIN, em=GHI) if t < S("9.3.1")-.05 else man_hinh()
+    im = van_phong(t, toi_=NHIN, em=GHI) if t < S("9.3.1")-.05 else he(t)
     if t < S("9.3.1")-.05: o.zoom = (1.3, 330, 205); return im
     khoi(im, o, t, [0]*6, 245, 170, 6, hien=(t-S("9.3.1"))*5); o.t(347, 96, "Trong mô phỏng", 44, SUB); o.t(347, 224, "lúc nào cũng khớp đủ", 56, WHITE, op=u(t, "9.3.1", .9)); return im
 LEN, XUONG = _di(150, 74, 70, 7, 21), _di(92, 164, 70, 7, 5)
 @canh("9.3.2")
 def _(t, o):
-    im = man_hinh(); n = V["order"]//V["lot"]; o.t(347, 32, "Lệnh mua giới hạn, minh họa", 30, SUB)
+    im = he(t); n = V["order"]//V["lot"]; o.t(347, 32, "Lệnh mua giới hạn, minh họa", 30, SUB)
     for x, y, ten, c, i, k in ((96, LEN, "Giá chạy lên", MINT, "9.3.2", V["filled"]//V["lot"]), (362, XUONG, "Giá rơi", RED, "9.3.3", n)):
         q = clamp((t-S(i))/2.2); m = .3 if q == 0 else 1.; panel(im, x, 46, 236, 130, "#0a1210", EDGE); X = np.linspace(x+8, x+228, 70); g = 142 if y is LEN else 100
         for z in range(0, 224, 8): ImageDraw.Draw(im).line((x+6+z, g, x+9+z, g), fill=ORANGE)
@@ -491,6 +615,9 @@ def hop(t, o, dang_=0, chu=True):
     if chu: o.t(515, 110, "Sắp chạy", 70, "#33405e")
     ImageDraw.Draw(im).ellipse((386, 293, 424, 298), fill="#0a0d0b"); put(im, ar("host_feel", cot(t, "n", 0), dang_), 405, 296); put(im, ar("meeting_backs"), 0, 214, "n"); return im
 @canh("11.0.0", -.2)
+def _(t, o):
+    im = BC.pho(t); x = 150+58*(t-S("11.0.0")+.2); ImageDraw.Draw(im).ellipse((x-20, 292, x+20, 297), fill="#6c6358"); CHU_KENH.draw(im, x, 295, t, 0, dist=x-150); o.zoom = (1.3, 100+x*.9, 215); return im
+@canh("11.0.1", -.15)
 def _(t, o): return hop(t, o, 0)
 @canh("11.0.2", 1.1)
 def _(t, o): return can_toi(t, 0, 0, ("meeting", 260, 100))

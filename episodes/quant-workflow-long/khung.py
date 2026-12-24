@@ -20,7 +20,7 @@ TL = json.loads((HERE/"timeline.json").read_text())
 LINE = {r["id"]: r for r in TL["lines"]}
 FONTS = [SKILL/"brand/assets/fonts/BeVietnamPro-Bold.ttf", SKILL/"brand/assets/fonts/IBMPlexMono-Bold.ttf"]
 SAFE = (96, 54, 1824, 1026)
-MIENG = {"1.2", "6.0", "6.2", "6.4", "10.2", "10.5", "11.0"}      # đoạn người kể nói trong cảnh, có cử động miệng
+MIENG = {"1.2", "6.0", "6.2", "6.4", "10.2", "10.5", "11.0", "20.2"}      # đoạn người kể nói trong cảnh, có cử động miệng
 CHU_KENH = Host(SKILL/"episodes/02-testable-hypothesis/host-pixel-sprites.png")
 
 
@@ -59,7 +59,7 @@ def _chu(s, size, color, mono, stroke):
 
 class O:
     """Lớp chữ. Ghi lại khung từng dòng để QA soát vùng an toàn và chồng chữ."""
-    def __init__(self): self.q, self.boxes, self.net, self.zoom = [], [], [], None
+    def __init__(self): self.q, self.boxes, self.net, self.zoom, self.giu = [], [], [], None, False      # giu: chữ đứng yên khi máy quay chạy
     def t(self, x, y, s, size=40, c=WHITE, a="m", mono=0, w=None, op=1., stroke=0):
         """x, y theo lưới 640x360, y là giữa dòng, a = l, m, r."""
         if op <= .03 or not s: return
@@ -207,7 +207,7 @@ def _sub(s):
 
 
 def ghep(im, o, t, phu=True):
-    if o.zoom and not o.q:                                      # máy quay chỉ chạy ở cảnh không có chữ
+    if o.zoom and (o.giu or not o.q):                                      # máy quay chỉ chạy ở cảnh không có chữ
         z, cx, cy = o.zoom; w, h = W/z, H/z; x0, y0 = min(max(cx-w/2, 0), W-w), min(max(cy-h/2, 0), H-h)
         big = im.convert("RGB").transform((1920, 1080), Image.Transform.EXTENT, (x0, y0, x0+w, y0+h), Image.Resampling.NEAREST).convert("RGBA")
     else:

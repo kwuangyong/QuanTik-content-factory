@@ -2,13 +2,19 @@
 import subprocess
 from canh import *
 
+NOI_THE = {20: lambda t: BC.pho(t), 2: lambda t: BC.pho(t), 5: lambda t: BC.san(t, 9), 7: lambda t: BC.may_chu(t), 8: lambda t: BC.may_chu(t), 9: lambda t: BC.san(t, 15), 11: lambda t: BC.pho(t)}
+
+
 def the_chuong(c, t, o, a, b):
-    """Thẻ tên cảnh nằm trong khoảng lặng giữa hai cảnh. Riêng khoảng đầu là tên phim."""
-    im = shade(GS.nen("office_dim", muc_bang(t)), .74); q = ease((t-a)/.3)*ease((b-t)/.3); d = ImageDraw.Draw(im); d.line((320-150*q, 196, 320+150*q, 196), fill=ORANGE, width=2)
-    if c["c"] == 1: o.t(320, 128, "Trang bị giấu", 120, WHITE, op=q); o.t(320, 168, "Một quant làm việc thế nào, từ ý tưởng đến đặt lệnh?", 44, ORANGE, op=q); o.t(320, 218, "Vài giờ trước đó", 40, SUB, op=q)
-    else: o.t(320, 156, c["name"], 84, WHITE, op=q)
+    """Thẻ tên cảnh nằm trong khoảng lặng giữa hai cảnh, nền là nơi sắp tới. Khoảng đầu là tên phim."""
+    im = shade(NOI_THE.get(c["c"], lambda t: GS.nen_man("office_dim", muc_bang(t), 0))(t), .66); q = ease((t-a)/.3)*ease((b-t)/.3); d = ImageDraw.Draw(im); d.line((320-150*q, 196, 320+150*q, 196), fill=ORANGE, width=2)
+    if c["c"] == 20: o.t(320, 128, "Trang bị giấu", 120, WHITE, op=q, stroke=4); o.t(320, 168, "Một quant làm việc thế nào, từ ý tưởng đến đặt lệnh?", 44, ORANGE, op=q, stroke=4); o.t(320, 218, "Sáng hôm ấy", 40, WHITE, op=q, stroke=3)
+    else: o.t(320, 156, c["name"], 84, WHITE, op=q, stroke=4); o.t(320, 218, {1: "Tối cùng ngày", 11: "Hôm sau"}.get(c["c"], ""), 40, SUB, op=q)
     return im
-KHE = [(E([l for l in TL["lines"] if int(l["id"].split(".")[0]) == c["c"]-1][-1]["id"])+.35, c["t"]-.2, c) for c in TL["chapters"][1:]]
+def _khe():
+    C = TL["chapters"]
+    for c in C[1:]: truoc = max(l["end"] for l in TL["lines"] if l["end"] <= c["t"]+.01); yield truoc+.35, c["t"]-.2, c
+KHE = list(_khe())
 
 
 def the_gioi(t, o):

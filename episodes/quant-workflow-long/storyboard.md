@@ -16,11 +16,31 @@ Con trỏ dừng trên trang B, rồi chọn “Ẩn trang”.
 
 > Tôi không trả lời. Tôi ẩn nó đi.
 
-## 00:29 · Để anh nói hết đã
+## 00:29 · Một ngày của tôi
+
+Bảy bối cảnh trong một ngày, có thanh giờ chạy trên đầu khung. Phố sáng, phòng máy chủ, phòng họp, sàn làm việc, góc ăn trưa, bàn nghiên cứu, sàn lúc hoàng hôn rồi tắt đèn. Nhạc nhịp nhanh, tiếng nền theo từng nơi.
+
+> Nhiều người hình dung một quant ngồi trước sáu màn hình, bấm mua bấm bán cả ngày. Ngày của tôi thường bắt đầu chán hơn thế.
+
+> Bảy giờ rưỡi sáng, tôi chưa mở biểu đồ nào. Tôi xem dữ liệu đêm qua đã về đủ chưa. Sai một dòng ở đây, cả ngày phía sau sai theo.
+
+> Tám rưỡi, cả nhóm họp nhanh. Có người hỏi, “Ý tưởng mới của cậu đến đâu rồi?” Tôi buột miệng, “Sắp chạy được rồi.”
+
+> Chín giờ, thị trường mở cửa. Những mô hình đã duyệt tự gửi lệnh trong hạn mức của chúng. Việc của tôi là để ý xem có cái nào cư xử lạ không.
+
+> Trưa, tôi vừa ăn cơm hộp vừa đọc một bài nghiên cứu. Đọc ba trang, nghi ngờ hai trang.
+
+> Buổi chiều mới là lúc làm nghiên cứu. Viết code, chạy thử, tìm lý do để không tin kết quả. Phần lớn ý tưởng dừng lại ở bước này.
+
+> Thị trường đóng cửa, tôi đối soát từng lệnh với sổ của bộ phận vận hành. Lệch một đơn vị cũng phải tìm cho ra.
+
+> Rồi mọi người về. Tôi ở lại với ý tưởng của mình, và với câu đã lỡ nói hồi sáng.
+
+## 00:30 · Để anh nói hết đã
 
 Lùi về đầu buổi tối. Alisa 03 ngồi trong khung bên phải, hạ cửa sổ báo cáo khi tôi ngừng gõ. Không nhạc. Chuyển 04 khi tôi nhờ tìm ghi chú.
 
-> Tôi làm quant. Bình thường tôi có thể dành cả buổi để giải thích vì sao một mô hình sai. Tối ấy, chỉ một dòng trong báo cáo tuần mà tôi gõ rồi xóa mãi. “Tuần này tôi đã làm được gì?”
+> Bình thường tôi có thể dành cả buổi để giải thích vì sao một mô hình sai. Tối ấy, chỉ một dòng trong báo cáo tuần mà tôi gõ rồi xóa mãi. “Tuần này tôi đã làm được gì?”
 
 > Alisa — Anh muốn em mở lại bảng tính hay anh muốn kể em nghe trước?
 
@@ -102,7 +122,7 @@ Alisa 03. Tua về lúc mở cửa. Ô chỉ số đóng cửa biến thành ô 
 
 ## 03:44 · Chưa biết
 
-Alisa 03. Tắt màn hình phụ, để âm phòng. Khi tôi trở lại, Alisa 04 mở nhật ký. Hiện lại hai báo cáo đầu phim, gạch điều kiện “hôm nay” ở bản A. Xếp 10 cách bỏ dòng thành một hàng, sáng lên cách của bộ lọc.
+Alisa 03. Tắt màn hình phụ, để âm phòng. Tôi lên sân thượng đứng một lúc, chỉ có tiếng gió và phố xa. Khi tôi trở lại, Alisa 04 mở nhật ký. Hiện lại hai báo cáo đầu phim, gạch điều kiện “hôm nay” ở bản A. Xếp 10 cách bỏ dòng thành một hàng, sáng lên cách của bộ lọc.
 
 > Tôi nói, “Alisa, anh mệt quá. Giờ anh nhìn dòng nào cũng thấy mình làm sai.”
 

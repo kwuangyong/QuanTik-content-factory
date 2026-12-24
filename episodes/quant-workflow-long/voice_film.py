@@ -25,16 +25,20 @@ DAT = .88                          # dưới mức này thì đọc lại
 CAU, DOAN, DOI, CANH = .30, .75, .55, 2.2      # nghỉ giữa câu, giữa đoạn, khi đổi người nói, khi sang cảnh
 # Khoảng lặng theo chỉ dẫn trong storyboard, tính bằng giây, đặt sau câu bắt đầu như dưới đây
 LANG = {"Bạn tin bản nào?": 2., "Anh muốn em để trang": 1.6, "Ừ, em nghe đây": 3., "Nó cũng làm biến mất": 1.2,
-        "Tôi định chỉ cho Alisa": 3., "Rồi tôi nhìn đồng hồ": 1.6, "Sau.": 1.2, "Nó chưa được đi tiếp": 1.8,
+        "Tôi định chỉ cho Alisa": 3., "Rồi tôi nhìn đồng hồ": 1.6, "Sau.": 1.2, "Mình nghỉ một lát": 5.5, "Tôi buột miệng": 1.2, "Nó chưa được đi tiếp": 1.8,
         "Vậy trên phiếu có ghi": 1.2, "Anh tính phần ấy chưa": 1.4, "Em cũng định thế": 1.4,
         "Vậy trang cũ mình": 2., "Tối qua tôi đã ẩn": 3., "bạn sẽ bắt đầu": 1.}
 THE_CUOI = 8.
+THEM = "Một ngày của tôi"
 
 
 def lines():
     cut = re.split(r"^## (\d\d:\d\d) · (.*)$", (HERE/"storyboard.md").read_text(), flags=re.M)
-    rows = []
-    for c, body in enumerate(cut[3::3]):
+    rows, names = [], {}
+    # Cảnh thêm sau mang mã 20 để mã câu của các cảnh cũ không đổi
+    thu = [n for n in cut[2::3] if n != THEM]
+    for ten, body in zip(cut[2::3], cut[3::3]):
+        c = 20 if ten == THEM else thu.index(ten); names[c] = ten
         for p, para in enumerate(l[2:] for l in body.splitlines() if l.startswith("> ")):
             who = "a" if para.startswith("Alisa — ") else "n"
             para = para.removeprefix("Alisa — "); parts = []
@@ -46,7 +50,7 @@ def lines():
             assert " ".join(parts) == para, para
             if who == "a": parts = [para]               # Alisa nói liền một hơi
             rows += [dict(id=f"{c}.{p}.{i}", c=c, p=p, who=who, text=q, say=re.sub("[“”]", "", V.speakable(q))) for i, q in enumerate(parts)]
-    return rows, cut[2::3]
+    return rows, names
 
 
 def path(r, k): return WAVS/f"{r['id']}-{hashlib.md5((r['who']+r['say']).encode()).hexdigest()[:8]}.{k}.wav"
