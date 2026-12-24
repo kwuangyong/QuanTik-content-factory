@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pixel as P
 NEN = Path(__file__).resolve().parents[1]/"nen"
 EM = dict(mat_ban=.35, man_lon=0., bang_lon=0., dong_ho=.2, bang_trang=0., hop=.45, phong_dem=.45, phong_mo=.45, bep_dem=.5, may_chu=.55)
-QUANG = dict(may_chu=.22, bang_trang=.1, hop=.15, bep_trua=.2, phong_ngay=.2, pho=.2, man_lon=.1)
+QUANG = dict(may_chu=.22, bang_trang=.1, hop=.15, bep_trua=.2, phong_ngay=.2, phong2_ngay=.2, phong2_sach=.2, phong2_chieu=.25, quan_com=.2, thang_may=.15, pho=.2, man_lon=.1)
 KHONG_TOI = {"mat_ban"}
 
 
@@ -32,6 +32,7 @@ def mot(a):
 if __name__ == "__main__":
     thu = sys.argv[1]; NEN.mkdir(exist_ok=True); T = sorted(p.stem for p in Path(thu).glob("*.json") if p.stem != "xe")
     with ProcessPoolExecutor(4) as p: print("xong", len(list(p.map(mot, [(thu, t) for t in T]))), "nền")
+    if not Path(f"{thu}/xe.png").exists(): sys.exit()
     im = np.asarray(Image.open(f"{thu}/xe.png").convert("RGBA")).astype(float); o = np.zeros((90, 4*110, 4), np.uint8); a = im[..., 3] > 128; p = im[a][:, :3]; B = P.bang_mau(p, 40)
     for k in range(4):
         x = 80+160*k; q = im[214:304, x-55:x+55]; m = q[..., 3] > 128; c = q[..., :3].reshape(-1, 3); g = np.vstack([P.lab(c[i:i+4000]) for i in range(0, len(c), 4000)]); v = B[((g[:, None]-P.lab(B)[None])**2).sum(-1).argmin(1)].reshape(90, 110, 3)

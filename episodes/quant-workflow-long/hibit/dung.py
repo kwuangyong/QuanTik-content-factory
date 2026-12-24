@@ -249,9 +249,10 @@ def den_ban(x, y, z, bat, xoay=1):
 
 # ── phòng nghiên cứu ──────────────────────────────────────────────────────────
 MAN_PX = [(286, 170, 352, 214), (356, 182, 408, 214), (286, 131, 332, 165), (336, 131, 382, 165), (386, 144, 430, 177), (412, 182, 438, 222)]
-def phong(kieu="dem"):
-    ngay_, mo_ = kieu == "ngay", kieu == "mo"; s = moi(); yt = 2.5
-    if ngay_: troi("#b8d0e8", .9); K = [(0, "#5b9ad0"), (.6, "#b8d8e4"), (1, "#ffe8c0")]
+def phong(kieu="dem", ban2=False, sach_=False):
+    """ban2 thêm bàn và ghế của Alisa dưới bảng phấn, sach_ là lúc ghế ấy còn chất sách."""
+    chieu_ = kieu == "chieu"; ngay_, mo_ = kieu == "ngay" or chieu_, kieu == "mo"; s = moi(); yt = 2.5
+    if ngay_: troi("#b8d0e8", .9); K = [(0, "#5b9ad0"), (.6, "#b8d8e4"), (1, "#ffe8c0")] if not chieu_ else [(0, "#5a6aa8"), (.5, "#e09a80"), (1, "#ffc070")]
     else: troi("#24325a", .42); K = [(0, "#0a0f2a"), (.45, "#1c2652"), (.8, "#4a3a70"), (1, "#8a5470")]
     mat(0, 1400, 150, 2100, 700, vl_anh(anh_troi(K, may=.5, seed=4, sao=0 if ngay_ else 300), .75 if ngay_ else .9)).visible_shadow = False
     thanh_pho(700, 1000, 26, (-10, 84), (150, 172, 190) if ngay_ else (44, 42, 86), [(255, 216, 150), (160, 190, 230)], .05 if ngay_ else .26, 1. if ngay_ else 1.5, 15); thanh_pho(300, 600, 22, (-40, 50), (100, 124, 146) if ngay_ else (20, 22, 50), [(255, 206, 130), (255, 230, 180), (120, 200, 230)], .05 if ngay_ else .32, 1. if ngay_ else 2.2, 16)
@@ -280,12 +281,16 @@ def phong(kieu="dem"):
     for k in range(20): hop(bx1-.3+R.uniform(-.015, .015), by+.1, zb+.012*k, .3, .22, .011, vl(("#f3ead7", "#d9ccb0")[k % 2], .9), R.uniform(-.09, .09))
     tru(bx0+1.02, by-.2, zb, .042, .1, vl("#d97a45", .35), .047); hop(bx0+1.35, by-.18, zb+.06, .42, .15, .02, vl("#2a3036", .5), .05, .004); den_ban(X(258, .5), by+.02, zb, not ngay_ and not mo_)
     for k in range(13): x_, y_ = R.choice((R.uniform(-2.3, -.9), R.uniform(1.5, 3.4), R.uniform(-4.6, -3.2))), R.uniform(-.7, 1.2); to_nam(x_, y_, .02+k*.001, k, .34, .25, R.uniform(-3, 3)) if k % 3 else cau(x_, y_, .07, .075, vl("#efe6d2", .9), .9, 1)
+    if ban2:
+        cx, cy = X(566, 1.3), 1.45; g2 = vl("#b98a5c", .4, van=.35, co=3., keo=(.6, 7, 7)); hop(cx, cy, .86, 2.0, .75, .05, g2, 0, .012); [hop(cx+a, cy+b, 0, .07, .07, .86, g2) for a in (-.93, .93) for b in (-.3, .3)]; man(cx+.25, cy+.12, 1.08, 5, .9, .54, 1.4); hop(cx+.2, cy-.2, .91, .4, .14, .02, vl("#e8e0d0", .5), 0, .004); tru(cx-.75, cy-.1, .91, .045, .1, vl("#a99ad8", .35), .05); cay(cx+.85, cy+.1, .91, .4, "#d8c9a8"); hop(cx-.42, cy-.12, .91, .24, .3, .03, vl("#e0702c", .6), .15)
+        gx, gy = X(470, .9), .95; ghe(gx, gy, -.5, "#8a6fb0")
+        if sach_: [hop(gx+R.uniform(-.03, .03), gy, .55+k*.075, R.uniform(.34, .46), .32, .07, vl(R.choice(("#9a3f3a", "#3a6a8a", "#c08a3a", "#3f7a5a", "#5a4a7a")), .6), R.uniform(-.2, .2)) for k in range(9)]
     # cụm màn hình
     ym = .8; d = vl("#14181c", .35, .4); hop(X(358, ym), ym+.14, zb, .09, .09, Z(128, ym)-zb, d); hop(X(358, ym), ym+.1, zb, .5, .3, .03, d)
     for k, q in enumerate(MAN_PX): x, z, w, h = khung_px(q, ym); tat = mo_ and k; hop(x, ym+.06, z-h/2-.035, w+.07, .07, h+.07, d, 0, .01); mat(x, ym+.02, z, w, h, vl_anh(anh_man(k)*(0 if tat else .8), 1.6 if not ngay_ else 1.2, .15)); MAN.append((x, ym+.02, z, w, h, k))
     if not mo_: den(X(350, 0), .1, 1.9, 9 if not ngay_ else 3, "#6fd8d0", .5)
     else: den(X(320, 0), .1, 1.7, 5, "#6fd8d0", .4)
-    if ngay_: nang((.62, -1, -.62), 7., "#ffe2b0", .7); den(0, -8, 4, 620, "#cfe0f0", kieu="AREA", huong=(0, 1, -.3), co=(10, 4))
+    if ngay_: nang((.62, -1, -.62) if not chieu_ else (.85, -1, -.42), 7. if not chieu_ else 10., "#ffe2b0" if not chieu_ else "#ffa050", .7); den(0, -8, 4, 620 if not chieu_ else 330, "#cfe0f0" if not chieu_ else "#c8b8d8", kieu="AREA", huong=(0, 1, -.3), co=(10, 4))
     else: nang((.35, -1, -.7), .5, "#8fb0ff", 1.); den(1, -8, 4, 170 if mo_ else 420, "#7f96d8", kieu="AREA", huong=(0, 1, -.3), co=(10, 4)); den(X(545), -.9, 3.4, 30 if mo_ else 95, "#ffd0a0" if not mo_ else "#8fa8e0", .4)
     suong(-9, 9, -2, 2.4, 6, .012 if not ngay_ else .010, "#ffe0c0", .5); return s
 
@@ -321,9 +326,9 @@ def bep(kieu="trua"):
 
 
 # ── phố sáng ──────────────────────────────────────────────────────────────────
-def pho():
-    s = moi(); troi("#a8c8ea", 1.05); mat(0, 1400, 170, 2100, 760, vl_anh(anh_troi([(0, "#4f94d4"), (.5, "#a4d0ea"), (.8, "#ffe8c0"), (1, "#ffd59a")], may=.62, seed=8), .85)).visible_shadow = False
-    thanh_pho(400, 900, 26, (20, 96), (150, 176, 196), [(255, 236, 200)], .03, 1., 35); nang((.62, 1, -.62), 7.5, "#ffd79a", .7); den(3, -9, 5, 260, "#ffe8c8", kieu="AREA", huong=(0, 1, -.3), co=(12, 5))
+def pho(chieu_=False):
+    s = moi(); troi("#a8c8ea" if not chieu_ else "#5a5a98", 1.05 if not chieu_ else .5); mat(0, 1400, 170, 2100, 760, vl_anh(anh_troi([(0, "#4f94d4"), (.5, "#a4d0ea"), (.8, "#ffe8c0"), (1, "#ffd59a")] if not chieu_ else [(0, "#2a2f66"), (.5, "#a05a80"), (1, "#ffa060")], may=.62, seed=8), .85)).visible_shadow = False
+    thanh_pho(400, 900, 26, (20, 96), (150, 176, 196), [(255, 236, 200)], .03, 1., 35); nang((.62, 1, -.62), 7.5 if not chieu_ else .7, "#ffd79a" if not chieu_ else "#a88ad0", .7); den(3, -9, 5, 260, "#ffe8c8" if not chieu_ else "#8a80c8", kieu="AREA", huong=(0, 1, -.3), co=(12, 5))
     # đường, vỉa hè
     hop(0, -5.2, -.16, 40, 8.6, .04, vl("#4a4c54", .5, van=.3, co=1.2, go=.3)); [hop(a, -3.1, -.118, 1.5, .1, .004, vl("#d8d0b8", .8)) for a in np.arange(-13, 14, 3.2)]; hop(0, -.95, -.16, 40, .26, .16, vl("#b8ae9c", .8, van=.2, go=.3)); [hop(a, b, -.05, .485, .485, .05, vl(R.choice(("#c8a88c", "#b8947a", "#d0b498", "#a8866e")), .7, van=.12)) for a in np.arange(-10, 10.2, .5) for b in np.arange(-.55, 4.6, .5)]
     # nhà ống
@@ -342,7 +347,7 @@ def pho():
     for k in range(14): o = hop(3.95+.5*k, 4.4, 2.42, .5, 1.5, .03, vl(("#e8713a", "#f6ead2")[k % 2], .85)); o.rotation_euler = (math.radians(20), 0, 0); hop(3.95+.5*k, 3.7, 2.03, .5, .03, .16, vl(("#e8713a", "#f6ead2")[k % 2], .85))
     hop(6.9, 4.7, 0, 2.2, .7, 1.05, vl("#9a6440", .45, van=.35, co=3., keo=(7, 7, .6)), 0, .02); hop(6.9, 4.66, 1.05, 2.4, .84, .05, vl("#c08a5a", .35)); [tru(6.0+.22*k, 4.6, 1.1, .055, .13, vl(c, .3), .06) for k, c in enumerate(("#e8e0d0", "#c9702f", "#e8e0d0", "#7fae98", "#d8443c"))]; hop(7.4, 4.75, 1.1, .5, .4, .5, vl("#b03a34", .3, .3), 0, .03); [hop(6.2, 5.1, .9+.5*k, 2.6, .24, .04, vl("#8a5a3c", .5)) for k in range(3)]; [tru(5.1+.24*k, 5.0, .94+.5*(k % 3), .07, .2, vl(("#c9702f", "#5a3426", "#7fae98", "#d8c9a8")[k % 4], .3), .06) for k in range(10)]
     for k in range(5): a = 4.6+k*1.3; ong([(a, 4.3, 3.0), (a, 4.3, 2.15)], .012, vl("#14181c")); cau(a, 4.3, 2.08, .09, vl("#ffd08a", phat=22), 1.2, 2)
-    den(6.4, 4.4, 1.9, 60, "#ffb060", .3); den(8.8, 4.2, 2., 40, "#ffb060", .3)
+    den(6.4, 4.2, 1.9, 60 if not chieu_ else 240, "#ffb060", .3); den(4.6, 3.6, 2., 40 if not chieu_ else 130, "#ffb060", .3)
     for a, b, c in ((X(408, .9), .9, "#d8443c"), (X(446, 1.5), 1.5, "#3f86c0"), (X(540, 1.1), 1.1, "#d8443c"), (X(588, 1.7), 1.7, "#e3a83c")): hop(a, b, .30, .3, .3, .035, vl(c, .4), 0, .01); [ong([(a+.11*u, b+.11*v, .31), (a+.15*u, b+.15*v, 0)], .016, vl(c, .4)) for u in (-1, 1) for v in (-1, 1)]
     tx = X(494, 1.2); hop(tx, 1.2, .46, .62, .5, .04, vl("#3f86c0", .4), 0, .01); [ong([(tx+.24*u, 1.2+.18*v, .46), (tx+.28*u, 1.2+.22*v, 0)], .02, vl("#3f86c0", .4)) for u in (-1, 1) for v in (-1, 1)]; tru(tx-.08, 1.15, .5, .05, .12, vl("#5a3426", .15), .055); tru(tx+.15, 1.2, .5, .04, .1, vl("#e8e0d0", .3), .045)
     hop(X(566, 2.4), 2.4, 0, .7, .06, 1.05, vl("#2a2a28", .8), .15); mat(X(566, 2.35), 2.34, .62, .56, .7, vl_giay(5))
@@ -418,9 +423,33 @@ def man_lon():
     den(-4.6, -2, 4.6, 70, "#ff9f52", .3); den(3, -3, 3, 26, "#5fc8c0", .8); den(-6.6, .6, 4.2, 150, "#ffb870", .3); return s
 
 
-PHOI = dict(phong_ngay=-.35, bep_trua=-.75, pho=-.55, hop=-.85, bang_trang=-1.0, san9=.1, san12=-.1, phong_dem=.25, phong_mo=.3, bep_dem=.45, san19=.3)      # bù sáng từng nơi
+PHOI = dict(phong2_ngay=-.35, phong2_sach=-.35, phong2_chieu=-.3, pho_chieu=.3, quan_com=-.55, thang_may=-.4, phong_ngay=-.35, bep_trua=-.75, pho=-.55, hop=-.85, bang_trang=-1.0, san9=.1, san12=-.1, phong_dem=.25, phong_mo=.3, bep_dem=.45, san19=.3)      # bù sáng từng nơi
+def quan_com():
+    """Quán cơm trưa ngày mưa: quầy thức ăn bên trái, bàn sát cửa sổ bên phải."""
+    s = moi(); yt = 2.4; troi("#a8b8c4", .8); mat(0, 1400, 150, 2100, 700, vl_anh(anh_troi([(0, "#6a7c8c"), (1, "#b4c0c4")], may=.8, seed=5), .7)).visible_shadow = False; thanh_pho(300, 900, 26, (-20, 60), (112, 126, 136), [(255, 216, 150)], .14, .9, 45)
+    tg = vl("#e0b868", .85, van=.14, co=2, go=.2); q = (352, 60, 610, 196); x, z, w, h = khung_px(q, yt); L_, P_, D_, T_ = x-w/2, x+w/2, z-h/2, z+h/2
+    for a, b, c, d in ((-12, L_, 0, 7), (P_, 12, 0, 7), (L_, P_, 0, D_), (L_, P_, T_, 7)): hop((a+b)/2, yt+.12, c, b-a, .24, d-c, tg)
+    kh = vl("#3f7a6a", .5); [hop(a, yt-.02, D_, .09, .2, h, kh) for a in (L_+.04, x-w/6, x+w/6, P_-.04)]; [hop(x, yt-.02, c, w, .2, .08, kh) for c in (D_, T_-.08)]; hop(x, yt-.15, D_-.06, w+.3, .32, .06, kh)
+    [hop(a, yt-.03, 0, .29, .04, 1.0, vl(("#4f9a86", "#e8e0cc")[k % 2], .25)) for k, a in enumerate(np.arange(-9, 9.1, .3))]; [hop(a, b, -.05, .49, .49, .05, vl(("#c8705a", "#e4d8c0")[(k+j) % 2], .25, van=.12)) for k, a in enumerate(np.arange(-9, 9.2, .5)) for j, b in enumerate(np.arange(-4.5, 2.4, .5))]
+    # quầy
+    qx = X(150, 1.4); hop(qx, 1.5, 0, 4.4, .8, .95, vl("#3f7a6a", .45, van=.1)); hop(qx, 1.5, .95, 4.5, .9, .05, vl("#d8dee0", .2, .9)); [(hop(qx-1.75+.7*k, 1.45, 1.0, .6, .5, .1, vl("#c8d0d4", .2, .9)), [cau(qx-1.75+.7*k+R.uniform(-.2, .2), 1.45+R.uniform(-.16, .16), 1.1, R.uniform(.05, .09), vl(c, .5), .6, 1) for _ in range(16)]) for k, c in enumerate(("#5da34e", "#c0602c", "#e8b03c", "#8a4a2c", "#e8dcc0", "#d8443c"))]
+    hop(qx, 1.75, 1.1, 4.4, .03, .5, vl("#cfe4e4", .05, 0.)); hop(qx, 2.1, 2.5, 4.2, .1, .9, vl("#2a2a28", .8)); [mat(qx-1.4+1.4*k, 2.03, 2.95, 1.2, .7, vl_giay(k+1)) for k in range(3)]
+    for a in (qx-1.2, qx+1.2, X(480, .6)): tru(a, 1.0, 3.25, .3, .2, vl("#d8443c", .5), .05, 24); ong([(a, 1., 3.4), (a, 1., 6.5)], .012, vl("#14181c")); cau(a, 1., 3.26, .08, vl("#ffd9a0", phat=16), 1, 2); den(a, 1., 3.1, 42, "#ffc080", .15)
+    tx = X(480, .4); hop(tx, .4, Z(244)-.05, 1.7, .8, .05, vl("#c8d0d4", .25, .8), 0, .01); [hop(tx+a, .4+b, 0, .05, .05, .87, vl("#8b969c", .3, .9)) for a in (-.78, .78) for b in (-.33, .33)]; zt = Z(244)
+    for a in (-.45, .45): hop(tx+a, .3, zt, .5, .36, .03, vl("#e8e0d0", .4), 0, .01); cau(tx+a-.1, .3, zt+.05, .09, vl("#f6f1e4", .7), .7, 2); cau(tx+a+.1, .33, zt+.04, .06, vl("#c0602c", .5), .7, 1); cau(tx+a+.04, .22, zt+.04, .05, vl("#5da34e", .5), .7, 1); tru(tx+a*.35, .5, zt, .08, .07, vl("#4f86a6", .3), .11)
+    tru(tx, .62, zt, .05, .14, vl("#d8443c", .4)); cay(X(622, 1.8), 1.8, 0, 1.6); den(1, -8, 4, 420, "#d0dce4", kieu="AREA", huong=(0, 1, -.3), co=(10, 4)); suong(-9, 9, -2, 2.3, 6, .012, "#e8f0f4", .4); return s
+
+
+def thang_may():
+    """Trong thang máy nhìn ra: hai vách inox, cửa sau, bảng nút bên phải."""
+    s = moi(); troi("#3a4450", .4); ix = vl("#8f9aa2", .28, .9, van=.1, co=2., keo=(.3, .3, 8)); go2 = vl("#7a4c32", .4, van=.35, co=3., keo=(7, 7, .6)); hop(0, 1.5, 0, 12, .1, 5, ix); [hop(a, 1.42, 1.0, 1.5, .04, 1.9, go2, 0, .01) for a in (-3.2, -1.6, 1.6, 3.2)]; hop(-.0, 1.41, 0, 1.6, .03, 2.9, vl("#a8b4bc", .2, .95)); hop(0, 1.39, 0, .02, .02, 2.9, vl("#20262c"))
+    for sd in (-1, 1): hop(sd*4.3, -1, 0, .1, 5.2, 5, ix); [tru(-4.2 if sd < 0 else 1.0, 1.32, 1.0, .035, 3.2, vl("#d8dee0", .15, .95), truc="x")]
+    hop(0, -1, -.05, 8.6, 6, .05, vl("#4a4448", .2, van=.3, co=2)); hop(0, -1, 3.75, 8.6, 6, .1, vl("#c8d0d4", .4, .6)); [mat(a, 1.36, 3.5, 1.5, .1, vl("#fff0d8", phat=5)) for a in (-2.6, 0, 2.6)]; [den(a, .2, 3.4, 60, "#ffe8c8", .3) for a in (-2.6, 0, 2.6)]
+    hop(4.05, 1.36, 1.1, .34, .04, 1.3, vl("#2a3036", .3, .6)); [cau(4.0+.1*(k % 2), 1.32, 1.25+.11*(k//2), .032, vl("#ffcf87" if k != 9 else "#ff914d", phat=2 if k != 9 else 14), 1, 1) for k in range(16)]; mat(0, 1.34, 3.12, .5, .22, vl("#1a0e08", phat=.1)); den(0, -7, 2.5, 200, "#d8e0e8", kieu="AREA", huong=(0, 1, -.1), co=(8, 3)); return s
+
+
 ANH = "/tmp"
-NOI = dict({f"san{g}": (lambda g=g: san(g)) for g in GIO}, thuong=thuong, phong_dem=lambda: phong("dem"), phong_mo=lambda: phong("mo"), phong_ngay=lambda: phong("ngay"), bep_trua=lambda: bep("trua"), bep_dem=lambda: bep("dem"), pho=pho, xe=xe, may_chu=may_chu, hop=hop_, bang_lon=bang_lon, dong_ho=dong_ho, bang_trang=bang_trang, mat_ban=mat_ban, man_lon=man_lon)
+NOI = dict({f"san{g}": (lambda g=g: san(g)) for g in GIO}, thuong=thuong, phong_dem=lambda: phong("dem"), phong_mo=lambda: phong("mo"), phong_ngay=lambda: phong("ngay"), phong2_ngay=lambda: phong("ngay", True), phong2_sach=lambda: phong("ngay", True, True), phong2_chieu=lambda: phong("chieu", True), pho_chieu=lambda: pho(True), quan_com=quan_com, thang_may=thang_may, bep_trua=lambda: bep("trua"), bep_dem=lambda: bep("dem"), pho=pho, xe=xe, may_chu=may_chu, hop=hop_, bang_lon=bang_lon, dong_ho=dong_ho, bang_trang=bang_trang, mat_ban=mat_ban, man_lon=man_lon)
 
 
 def phu(s, ra, ten):
