@@ -1,71 +1,69 @@
 # Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
 **Chủ đề** — Brownian motion, bài mở đầu của giải tích ngẫu nhiên  
-**Trạng thái** — Kịch bản V2, chờ chủ kênh duyệt lời. Chưa dựng.  
+**Trạng thái** — Kịch bản V3, chờ chủ kênh duyệt lời. Chưa dựng.  
 **Tiêu đề YouTube** — Một hạt bụi đã thay đổi thế giới tài chính như thế nào?  
 **Bản đọc** — Chỉ đọc dòng Long và Alisa. Long dùng giọng Xuân Vĩnh, Alisa dùng mẫu J. Mốc giờ là ước tính, căn lại theo bản thu.
 
-## 01 • Kính lúp | 00:00
+## 01 • Trong giọt nước | 00:00
 
-*Màn hình tối. Một đường cong trơn màu xanh. Chiếc kính lúp pixel trượt vào, không lời chào, không logo.*
+*Màn hình tối. Một giọt nước sáng lên dưới kính hiển vi. Giữa giọt nước, một hạt bụi rung. Chỉ có tiếng nước rất khẽ, không lời chào, không logo.*
 
-**Long:** Lấy một đường cong bất kỳ bạn từng vẽ ở trường. Soi kính lúp vào một điểm. Phóng to. Rồi phóng to nữa.
+**Long:** Không ai chạm vào hạt bụi này. Giọt nước cũng nằm yên. Vậy mà nó cứ rung mãi, không chịu dừng.
 
-*Đường cong duỗi dần, tới khi chỉ còn một đoạn thẳng.*
+*Vệt đi của hạt kéo dài thành đường cam. Đường ấy chạy qua ba khung: giọt nước 1827, bảng giá trái phiếu Paris 1900, trang công thức 1973.*
 
-**Long:** Nó thẳng ra. Đạo hàm chính là độ dốc của đoạn thẳng ấy.
+**Long:** Bảy mươi ba năm sau, có người dùng cùng một ý tưởng để mô tả giá trái phiếu. Thêm bảy mươi ba năm nữa, ý tưởng ấy nằm trong một trong những công thức nổi tiếng nhất của ngành tài chính.
 
-*Kính lúp trượt sang đường thứ hai, màu cam, gai góc. Phóng cùng một tỷ lệ ở cả hai trục.*
+**Alisa:** Từ một hạt bụi á?
 
-**Long:** Bây giờ thử với đường này.
+*Đường cam rút ngược về giọt nước. Máy lùi ra: bàn làm việc, kính hiển vi một thấu kính bằng đồng, ngọn nến. Nhãn “Minh họa”. Thẻ ảnh Robert Brown kèm nguồn.*
 
-*Phóng ba lần liên tiếp. Trong mỗi gai lại có gai nhỏ hơn. Im hai giây.*
-
-**Alisa:** Ơ, nó có thẳng ra đâu anh. Càng soi càng dựng đứng.
-
-**Long:** Phóng to đến đâu, nó vẫn gai đến đó. Đường này không đứt chỗ nào, nhưng em sẽ không tìm được một điểm nào có độ dốc.
-
-**Alisa:** Đường gì mà kỳ vậy?
-
-*Đường cam thu nhỏ lại, hóa thành vệt đi của một hạt bụi trong nước. Rồi thành đường giá trên bảng điện.*
-
-**Long:** Đường đi của một hạt bụi trong nước. Bảy mươi ba năm sau, có người dùng cùng một ý tưởng để mô tả giá trái phiếu. Thêm bảy mươi ba năm nữa, ý tưởng ấy nằm trong một trong những công thức nổi tiếng nhất của ngành tài chính.
-
-**Alisa:** Một hạt bụi mà đi xa vậy sao?
-
-**Long:** Muốn biết nó đi bằng cách nào, mình quay lại giọt nước.
-
-## 02 • Trong giọt nước | 00:46
-
-*Bàn làm việc ở London. Kính hiển vi một thấu kính bằng đồng, ngọn nến, giọt nước trên lam kính. Nhãn “Minh họa”. Thẻ ảnh Robert Brown kèm nguồn.*
-
-**Long:** Mùa hè năm một tám hai bảy, nhà thực vật học Robert Brown soi phấn hoa trong nước. Bên trong những hạt phấn ấy có các hạt nhỏ hơn nhiều. Và chúng cứ rung mãi không thôi.
+**Long:** Từ một hạt bụi. Mùa hè năm một tám hai bảy, nhà thực vật học Robert Brown soi phấn hoa trong nước. Bên trong hạt phấn có những hạt nhỏ hơn nhiều, và chúng rung không ngừng.
 
 **Alisa:** Chắc chúng còn sống?
 
-**Long:** Một phỏng đoán rất tự nhiên. Nhưng rồi Brown thử cả những chất chưa từng sống. Nghiền đủ nhỏ, thả vào nước, chúng vẫn rung.
+**Long:** Nghe hợp lý. Nhưng rồi Brown thử cả những chất chưa từng sống. Nghiền đủ nhỏ, thả vào nước, chúng vẫn rung.
 
-*Hạt bụi khoáng rung y hệt hạt trong phấn hoa. Hai khung đặt cạnh nhau.*
+*Hạt bụi khoáng rung y hệt hạt trong phấn hoa. Hai khung đặt cạnh nhau. Im hai giây.*
 
 **Alisa:** Không sống, mà cũng không chịu đứng yên. Vậy cái gì đẩy nó?
 
-*Thu nhỏ vào trong giọt nước. Vô số phân tử li ti đập vào hạt từ mọi phía. Thẻ ảnh Einstein, 1905.*
+*Lao vào trong giọt nước. Vô số phân tử li ti đập vào hạt từ mọi phía. Thẻ ảnh Einstein, 1905.*
 
-**Long:** Năm một chín không năm, Albert Einstein đưa ra lời giải bằng toán. Nước gồm vô số phân tử luôn chuyển động. Chúng đập vào hạt từ mọi phía, và mỗi khoảnh khắc lại có một phía thắng thế.
+**Long:** Phải đến năm một chín không năm, Albert Einstein mới đưa ra lời giải bằng toán. Chính là nước. Vô số phân tử nước đập vào hạt từ mọi phía, và mỗi khoảnh khắc lại có một phía thắng thế.
+
+**Alisa:** Vậy chỉ cần vẽ lại đường nó đi là xong?
+
+**Long:** Người ta đã vẽ. Và đường ấy phá hỏng một thứ mà bạn học từ hồi phổ thông.
+
+## 02 • Kính lúp | 01:02
 
 *Hình vẽ của Jean Perrin. Các chấm hiện lần lượt, rồi được nối bằng đoạn thẳng.*
 
-**Long:** Jean Perrin sau đó đo chuyển động ấy trong phòng thí nghiệm. Ông chấm vị trí của hạt sau những khoảng thời gian bằng nhau, rồi nối các chấm lại.
+**Long:** Jean Perrin đo chuyển động ấy trong phòng thí nghiệm. Ông chấm vị trí của hạt sau những khoảng thời gian bằng nhau, rồi nối các chấm lại.
 
-**Alisa:** Vậy nếu ông ấy chấm dày hơn thì sao?
+**Alisa:** Nếu ông ấy chấm dày hơn thì sao?
 
 *Phóng to một đoạn thẳng. Nó vỡ ra thành một đường gãy khúc mới.*
 
-**Long:** Thì mỗi đoạn thẳng lại vỡ ra thành một đường gấp khúc khác. Ta quay về đúng chiếc kính lúp lúc nãy.
+**Long:** Thì mỗi đoạn thẳng lại vỡ ra thành một đường gấp khúc khác. Để thấy chuyện đó lạ đến đâu, mình đặt cạnh nó một đường cong bình thường.
 
-**Long:** Muốn hiểu đường này, mình tự làm ra nó. Chỉ cần một đồng xu.
+*Hai khung cạnh nhau. Trái: đường cong trơn màu xanh. Phải: đường cam, vị trí của hạt theo thời gian. Kính lúp pixel trượt vào khung trái.*
 
-## 03 • Đồng xu | 01:42
+**Long:** Đường cong bạn từng vẽ ở trường đây. Phóng to một điểm. Phóng to nữa. Nó thẳng ra. Đạo hàm chính là độ dốc của đoạn thẳng ấy.
+
+*Kính lúp trượt sang khung phải. Phóng ba lần, cùng một tỷ lệ ở cả hai trục. Trong mỗi gai lại có gai nhỏ hơn. Im hai giây.*
+
+**Alisa:** Ơ, bên này có thẳng ra đâu anh. Càng soi càng dựng đứng.
+
+**Long:** Đường này không đứt chỗ nào. Nhưng trong mô hình toán học của nó, em sẽ không tìm được một điểm nào có độ dốc.
+
+**Alisa:** Không có độ dốc thì tính toán kiểu gì?
+
+**Long:** Muốn biết, mình tự làm ra nó đã. Chỉ cần một đồng xu.
+
+## 03 • Đồng xu | 01:48
 
 *Sân gạch buổi tối, vạch số trải sang hai bên. Long đứng ở số 0. Alisa cầm đồng xu.*
 
@@ -95,7 +93,7 @@
 
 **Long:** Vì phần lớn số bước triệt tiêu lẫn nhau. Nhớ chữ căn này nhé. Cả câu chuyện nằm ở nó.
 
-## 04 • Bước dài bao nhiêu? | 02:37
+## 04 • Bước dài bao nhiêu? | 02:44
 
 *Đồng hồ cát một giây. Thanh trượt “số lần tung” ở dưới. Các ô gạch nhỏ dần.*
 
@@ -127,7 +125,7 @@
 
 **Long:** Vì nó đã thành một thứ khác rồi.
 
-## 05 • Một cái tên | 03:30
+## 05 • Một cái tên | 03:37
 
 *Tiếng rì rào giữ nền. Đường cam chạy ngang khung hình rộng. Hiện chữ “Brownian motion”.*
 
@@ -157,7 +155,7 @@
 
 **Alisa:** Có tên, có nền móng rồi. Vậy mình đem nó đi tính đạo hàm được chưa?
 
-## 06 • Ba chiếc đồng hồ | 04:39
+## 06 • Ba chiếc đồng hồ | 04:46
 
 *Phòng máy. Ba đồng hồ kim gắn trên tường: ĐỘ DỐC, ĐỘ DÀI, TỔNG BÌNH PHƯƠNG. Dưới là thanh trượt số bước. Không nhạc.*
 
@@ -185,13 +183,13 @@
 
 **Long:** Là một giây. Chính là thời gian đã trôi qua. Đường đi thì ngẫu nhiên, vậy mà tổng này lại không ngẫu nhiên chút nào.
 
-*Đặt cạnh đường trơn ở cảnh đầu. Đồng hồ thứ ba của nó tụt: 0,01 → 0,0001 → 0,000001.*
+*Đặt cạnh đường trơn ở chương 2. Đồng hồ thứ ba của nó tụt: 0,01 → 0,0001 → 0,000001.*
 
-**Long:** Với đường cong trơn ở đầu phim thì ngược lại. Càng chia nhỏ, tổng bình phương càng về không. Bởi thế ở trường, ta được phép bỏ nó đi.
+**Long:** Với đường cong trơn lúc nãy thì ngược lại. Càng chia nhỏ, tổng bình phương càng về không. Bởi thế ở trường, ta được phép bỏ nó đi.
 
 **Alisa:** Còn ở đây thì không được bỏ.
 
-## 07 • Phần không chịu biến mất | 05:32
+## 07 • Phần không chịu biến mất | 05:38
 
 *Bàn gỗ. Một hình vuông bằng gạch, cạnh ghi W. Long đẩy cạnh ra thêm một chút.*
 
@@ -229,7 +227,7 @@
 
 **Alisa:** Đẹp thật. Nhưng thế giới tài chính cần ô vuông ấy để làm gì?
 
-## 08 • Hạt bụi vào Phố Wall | 06:54
+## 08 • Hạt bụi vào Phố Wall | 07:00
 
 *Thư viện MIT, bóng lưng một người rút tập luận án cũ khỏi kệ. Nhãn “Minh họa”. Bưu thiếp rơi trên bàn.*
 
@@ -263,7 +261,7 @@
 
 **Alisa:** Vậy hạt bụi không giúp người ta đoán được giá. Nó giúp người ta định giá sự không chắc chắn.
 
-## 09 • Trở lại kính lúp | 08:20
+## 09 • Trở lại giọt nước | 08:26
 
 *Giá chạy trên màn hình phòng làm việc. Một cú nhảy giá hở hẳn một đoạn. Nhãn “Dữ liệu mô phỏng”.*
 
@@ -271,15 +269,15 @@
 
 **Long:** Không hẳn. Giá thật có lúc nhảy cóc, có lúc yên rồi bỗng dữ dội. Giao dịch thì mất phí, và chẳng ai chỉnh được liên tục. Ngay cả hạt bụi thật, nếu soi đủ ngắn, cũng có quán tính. Brownian motion là mô hình. Nó giống một cây thước thẳng. Ngoài đời chẳng có gì thẳng hoàn hảo, nhưng ta vẫn cần cây thước để biết thứ khác cong bao nhiêu.
 
-*Trở lại đúng khung hình đầu phim. Đường cam, chiếc kính lúp, cùng vị trí.*
+*Trở lại đúng khung hình đầu phim. Giọt nước, hạt bụi rung, tiếng nước rất khẽ. Vệt đi của hạt kéo ra thành đường cam, kính lúp trượt vào.*
 
-**Long:** Đầu phim, bạn soi kính lúp vào đường này và không thấy độ dốc nào. Giờ soi lại lần nữa. Có một thứ vẫn đứng yên.
+**Long:** Vẫn hạt bụi ấy. Lần trước soi kính lúp vào đường đi của nó, bạn không thấy độ dốc nào. Giờ soi lại lần nữa. Có một thứ vẫn đứng yên.
 
 *Phóng to ba lần như cũ. Gai vẫn gai, đồng hồ thứ ba ở góc không nhúc nhích. Chừa ba giây cho người xem tự nói.*
 
 **Alisa:** Tổng bình phương. Nó bằng thời gian.
 
-*Dòng (dW)² = dt hiện ra trong mặt kính lúp. Tắt nhạc. Giữ ba giây.*
+*Dòng (dW)² = dt hiện ra trong mặt kính lúp. Tắt nhạc. Giữ ba giây. Kính lúp rút đi, chỉ còn hạt bụi rung trong giọt nước.*
 
 **Long:** Một hạt bụi không chịu đứng yên. Một ô vuông nhỏ suýt bị bỏ đi. Và từ đó, người ta học được cách tính toán với thứ mình không đoán trước được.
 
@@ -325,10 +323,11 @@ Thiếu ảnh thì dùng bóng lưng và đồ vật pixel, ghi "Minh họa". Kh
 
 ### Đoạn cắt Shorts
 
-1. Kính lúp, chương 1.
-2. Ba cách chọn bước, chương 4.
-3. Bốn ô góc, chương 7.
-4. Tấm vé và ô góc, chương 8.
+1. Hạt bụi không chịu đứng yên, chương 1.
+2. Kính lúp, chương 2.
+3. Ba cách chọn bước, chương 4.
+4. Bốn ô góc, chương 7.
+5. Tấm vé và ô góc, chương 8.
 
 ## Nguồn đối chiếu
 
