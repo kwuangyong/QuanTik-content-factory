@@ -1,6 +1,6 @@
 # Brownian motion • Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
-**Tình trạng:** bản thử chương 1 tới 5, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
+**Tình trạng:** đã dựng đủ chín chương, chờ chủ kênh duyệt bản hoàn chỉnh. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
 
 `CHUONG` trong `build.py` chọn các chương đang dựng. Thêm số chương vào đó rồi viết cảnh tương ứng trong `canh.py`.
 
@@ -32,6 +32,8 @@ python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp
 | `anh/einstein.jpg` | [Einstein patentoffice full.jpg](https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg), Lucien Chavan, 1904 hoặc 1905, Historical Museum of Berne | Public domain |
 | `anh/jean-perrin.jpg` | [Jean Perrin 1926.jpg](https://commons.wikimedia.org/wiki/File:Jean_Perrin_1926.jpg), Agence Meurisse, 1926, Bibliothèque nationale de France | Public domain |
 | `anh/norbert-wiener.jpg` | [Norbert wiener.jpg](https://commons.wikimedia.org/wiki/File:Norbert_wiener.jpg), Konrad Jacobs, Mathematisches Forschungsinstitut Oberwolfach | CC BY-SA 2.0 DE, phải ghi tên tác giả và giấy phép trong mô tả video |
+| `anh/kiyosi-ito.jpg` | [Kiyoshi Ito 1954.jpg](https://commons.wikimedia.org/wiki/File:Kiyoshi_Ito_1954.jpg), gia đình Itô cung cấp, 1954 | Public domain |
+| `anh/paul-samuelson.jpg` | [Paul A. Samuelson close-up (cropped).jpg](https://commons.wikimedia.org/wiki/File:Paul_A._Samuelson_close-up_(cropped).jpg), Bernard Gotfryd, 1970–1975, Library of Congress | Public domain |
 | `anh/louis-bachelier.jpg` | [LouisBachelier.jpg](https://commons.wikimedia.org/wiki/File:LouisBachelier.jpg), không rõ người chụp, khoảng 1890 | Public domain theo phỏng đoán của người đăng, nên kiểm tra lại trước khi đăng |
 
 ## Mô phỏng
@@ -49,3 +51,6 @@ Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ n�
 - **Trước bảng:** `truoc_bang`. **Phòng máy:** `may` cho cảnh rộng, `may_gan` cho trung cảnh. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
 - **Cận mặt:** chỉ dùng cho nhịp nhấn. Long tách từ bảng L03, áo Alisa vẽ lại theo lưới của phim.
 - Đường ở chương 4 lấy từ 14 người, mỗi người một triệu lần tung. Với số lần tung ít hơn, dãy được trích từ chính đường ấy mỗi khi nó đi đủ một bước √Δt, nên vẫn là các lần tung ±1 công bằng. Kết quả lưu ở `social-output/brownian-motion/work/xu4.npz`.
+- Chương 6 và 7 đo trên cùng các đường tung xu ở chương 4: độ dốc và độ dài mỗi bước tăng theo √n, tổng bình phương luôn bằng 1.
+- Chương 8 dùng công thức Black–Scholes với giá hẹn 100, độ rung 30% một năm, thời hạn 6 tháng, lãi suất 0. Đây là ví dụ giả định. Phần cân bằng cổ phiếu chỉnh 4.000 lần và không tính phí.
+- Đường giá có cú nhảy ở chương 9 là dữ liệu sinh ra, có seed cố định.

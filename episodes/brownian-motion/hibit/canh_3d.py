@@ -82,6 +82,33 @@ def san_gach():
     cay(X(24, 4), 4, z0, 2.6, "#7a4030"); cay(X(618, 4), 4, z0, 2.2, "#7a4030"); den(-4, -6, z0+5, 520, "#ffcf9a", .8); den(5, -5, z0+4, 380, "#8fb0f0", .9); return s
 
 
+DH = ((178, 112), (320, 112), (462, 112)); RDH = 58                # tâm và bán kính mặt ba đồng hồ, biển tên ở y 184 tới 206
+def ba_dong_ho():
+    """Bức tường ba chiếc đồng hồ đồng. Mặt số để trống, kim và số do phim vẽ."""
+    s = moi(); troi("#33405c", .42); hop(0, 2.2, 0, 18, .2, 8, vl("#2f4a4e", .85, van=.10, co=1.4)); hop(0, 2.05, 0, 18, .12, 1.15, vl("#4a2f22", .5, van=.25, co=2)); hop(0, 2.0, 1.15, 18, .18, .07, vl("#8a5a34", .4)); [hop(a, 0, -.06, .78, 9, .06, vl(("#6a4630", "#5c3c2a")[k % 2], .4, van=.3, co=3, keo=(6, .5, 1))) for k, a in enumerate(np.arange(-8, 8.2, .8))]
+    d, th = DONG(), vl("#3c5560", .4, .6); m = lambda px: px*(16+1.7)/16/PX
+    for px, py in DH:
+        x, z = X(px, 1.7), Z(py, 1.7); tru(x, 2.05, z, m(RDH+9), .32, d, truc="y", n=56).location.y = 1.78; tru(x, 1.76, z, m(RDH), .05, vl("#efe4c8", .8), truc="y", n=56).location.y = 1.73
+        cx, cz, w, h = khung_px((px-56, 184, px+56, 206), 1.7); hop(cx, 1.8, cz-h/2-.05, w+.1, .06, h+.1, d, 0, .015); mat(cx, 1.76, cz, w, h, vl("#1a1210", .9)); ong([(x, 1.9, Z(212, 1.7)), (x, 1.9, .5)], .06, th); [cau(x+m(RDH+5)*math.cos(q), 1.72, z+m(RDH+5)*math.sin(q), .035, th, 1, 1) for q in np.linspace(0, math.tau, 8, 0)]
+    ong([(X(178, 1.9), 1.9, .5), (X(462, 1.9), 1.9, .5)], .08, th)
+    for px in (249, 391): x = X(px, 1.6); tru(x, 1.5, Z(34, 1.6), .05, 1.2, th); tru(x, 1.5, Z(34, 1.6)-.16, .24, .2, vl("#d8602c", .45), .08); cau(x, 1.5, Z(34, 1.6)-.16, .1, vl("#ffd9a0", phat=26), 1, 2); den(x, 1.0, Z(34, 1.6)-.4, 170, "#ffb060", .1)
+    den(-3.4, -5, 4.2, 620, "#ffc890", .5); den(5, -4, 3.4, 420, "#7fb0ec", .8); return s
+def ban_go():
+    """Mặt bàn gỗ nhìn thẳng, giữa để trống cho hình vuông và công thức."""
+    s = moi(); troi("#3c4a66", .5); [hop(0, .1, Z(360)+k*.93-.6, 13, .1, .9, vl(("#6b4329", "#744a2e", "#62402a")[k % 3], .5, van=.28, co=2.2, keo=(.5, 6, 6))) for k in range(8)]
+    d = DONG(); ong([(X(24), -.1, Z(60)), (X(24), -.1, Z(232))], .05, d); ong([(X(24), -.1, Z(232)), (X(94), -.1, Z(232))], .05, d); tru(X(610), -.1, Z(40), .34, .12, vl("#d8cdb8", .4), truc="y", n=28); tru(X(610), -.2, Z(40), .26, .1, vl("#3a2016", .2), truc="y", n=28); ong([(X(604), -.1, Z(120)), (X(622), -.1, Z(246))], .045, vl("#c8452f", .4)); [hop(X(px), -.05, Z(py), .34, .12, .16, vl(c, .8, van=.2, co=9), 0, .02) for px, py, c in ((30, 270, "#b5583a"), (62, 274, "#a34c34"), (600, 276, "#b5583a"))]
+    den(-4.5, -6, 5, 760, "#ffd2a0", .6); den(5, -5, 2.4, 300, "#8fc0e8", .8); return s
+def thu_vien():
+    """Thư viện MIT giữa thế kỷ hai mươi, tưởng tượng lại. Một người đứng nhìn từ sau, bàn có bưu thiếp."""
+    s = moi(); troi("#3a4258", .4); hop(0, 5, 0, 20, .2, 9, vl("#3a4a48", .9)); hop(0, 1, -.05, 20, 12, .05, vl("#5a3a28", .35, van=.25, co=2, keo=(5, .5, 1))); go_ = GO("#4e301f")
+    for cx in (-6.6, -3.9, -1.2, 1.5, 4.2, 6.9):
+        hop(cx, 3.6, 0, 2.6, .12, 5.6, go_); [hop(cx+a, 3.35, 0, .1, .6, 5.6, go_) for a in (-1.28, 1.28)]
+        for k in range(9): hop(cx, 3.35, .1+.62*k, 2.5, .56, .05, go_); k < 9 and sach(cx-1.2, cx+1.2, 3.3, .15+.62*k, (.34, .5), .96)
+    x = X(150, .2); nguoi(x, .4, .34, "#3a4058", "#4a3a30", 1.0); hop(x+.3, .75, 1.32, .34, .1, .46, vl("#8a3a34", .7), .2, .02)
+    bx = X(452); hop(bx, .1, .86, 4.2, 1.3, .1, GO("#7a4a2c"), 0, .03); [hop(bx+a, .1, 0, .14, 1.0, .86, GO("#5a3422")) for a in (-1.8, 1.8)]; den_ban(X(566), .2, .96, True); hop(X(372), .1, .96, .7, .5, .12, vl("#2f5a70", .6), .1, .02); hop(X(372), .1, 1.08, .62, .46, .11, vl("#8a3a34", .6), -.08, .02); hop(X(452), -.25, .965, .62, .4, .015, vl("#f2ead6", .9), -.12); hop(X(500), -.3, .965, .6, .4, .015, vl("#e6dcc2", .9), .16)
+    den(-3, -5, 4.6, 620, "#ffd2a0", .6); den(4, -4, 4, 320, "#90b4e0", .8); den(0, 2.2, 5.2, 260, "#ffe0b0", .5); return s
+
+
 MH = (176, 40, 464, 190)                                         # màn hình phẳng của máy, để phim vẽ đường đi
 BD = (232, 204, 408, 232)                                        # ô số đếm
 def phong_may():
@@ -99,4 +126,4 @@ def phong_may():
 
 
 PHOI = dict(san_gach=-.85, phong_may=.55)
-NOI = dict(phong_may=phong_may, san_gach=san_gach, giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)
+NOI = dict(ba_dong_ho=ba_dong_ho, ban_go=ban_go, thu_vien=thu_vien, phong_may=phong_may, san_gach=san_gach, giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)

@@ -8,13 +8,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent/"forex-flash-crash"))
 _s = importlib.util.spec_from_file_location("vf_goc", HERE.parent/"quant-workflow-long/voice_film.py"); G = importlib.util.module_from_spec(_s); _s.loader.exec_module(G)
 _b = importlib.util.spec_from_file_location("build_phim", HERE/"build.py"); BD = importlib.util.module_from_spec(_b); _b.loader.exec_module(BD)
-G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 6.; G.DAT = .80
+G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 9.; G.DAT = .80
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
 G.LANG = {"Chúng đập vào hạt từ mọi phía": 1.2, "Không sống, mà cũng": 1., "Nếu ông ấy chấm dày": 1., "Nó thẳng ra": .9, "Đạo hàm chính là": 5.,
           "Sấp thì bước sang trái": 1.6, "Trái phải đều như nhau": 3., "Lấy trung bình thì chúng": .8, "Lấy căn, anh thường": 1.6, "Nhớ chữ căn này": .6,
           "Một triệu lần": .8, "Tung nhanh vô hạn": 1., "Nhưng đường lại xẹp": 1., "Một cách thì nổ": 2., "Nhìn này": .6, "Đường càng lúc càng mịn": 1.2, "Vì nó đã thành": 1.5,
-          "Tiếng Việt gọi là": .8, "Trong một khoảng thời gian": .8, "Hai mặt xu cộng lại": 1., "Không phải gấp bốn": .8, "Vì thế người ta thường": .8, "Có tên, có nền móng": 1.6}   # giây lặng thêm sau câu bắt đầu như vậy
-DOC = {"Jean Perrin": "Giăng Pê-ranh"}                                                         # chữ khó đọc: {"Eminem": "Em mi nem"}. Chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
+          "Tiếng Việt gọi là": .8, "Trong một khoảng thời gian": .8, "Hai mặt xu cộng lại": 1., "Không phải gấp bốn": .8, "Vì thế người ta thường": .8, "Có tên, có nền móng": 1.6,
+          "Vì vậy không có đạo hàm": .8, "Chỉ trong một giây": .8, "Vậy là chẳng có gì": 2., "Bình phương từng bước": .8, "Một. Một": 1.4, "Đường đi thì ngẫu nhiên": 1., "Bởi thế ở trường": .6, "Còn ở đây thì": 1.,
+          "Anh kéo cạnh": 1.2, "Hồi học đạo hàm": .8, "Lên, lên, xuống": 1., "Không, cộng nửa": .8, "Bằng không? Vậy": 1.4, "Thứ ta định vứt": 1.2, "Phần sau, cộng": 1.2, "Đẹp thật": .8,
+          "Tấm vé này đáng giá": 1.6, "Thì phải đoán": .8, "Thứ còn lại chỉ": 1., "Ô vuông suýt": 1., "Vậy hạt bụi không": 1.6, "Có một thứ vẫn": 5.2, "Tổng bình phương. Nó": 3.6, "Và từ đó": 2.6}   # giây lặng thêm sau câu bắt đầu như vậy
+DOC = {"Jean Perrin": "Giăng Pê-ranh", "cộng d t": "cộng đê tê"}                                                         # chữ khó đọc: {"Eminem": "Em mi nem"}. Chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
 
 
 def doc(s):

@@ -100,7 +100,7 @@ def _nguoi(ten, cao, o_=1, lat=0, mo=None):
     """mo: 1 há miệng, 0 khép miệng, None giữ nguyên. Chỉ có ở cỡ trung, cỡ nhỏ miệng chưa tới hai ô."""
     im = Image.open(DAY/f"nv/{ten}-{cao}.png").convert("RGBA")
     if mo is not None and cao in (138, 160) and ten in MIENG_O:
-        x0, y0, x1, y1, san_ = MIENG_O[ten]; d = ImageDraw.Draw(im); da = im.getpixel((x0-2, y0+1))
+        x0, y0, x1, y1, san_ = MIENG_O[ten]; d = ImageDraw.Draw(im); da = im.getpixel((x0+1, y1+1))
         if mo and not san_: d.rectangle((x0, y0, x1, y1), fill="#a83238"); d.line((x0, y0, x1, y0), fill="#4a1a20")
         if not mo and san_: d.rectangle((x0, y0, x1, y1), fill=da); d.line((x0+1, (y0+y1)//2, x1-1, (y0+y1)//2), fill="#b0584a")
     if ten.startswith("long"): im = _diu(im)

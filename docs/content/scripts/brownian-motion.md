@@ -1,7 +1,7 @@
 # Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
 **Chủ đề** — Brownian motion, bài mở đầu của giải tích ngẫu nhiên  
-**Trạng thái** — Kịch bản V4, đã có bản thử chương 1 tới 5, chờ chủ kênh duyệt phong cách.  
+**Trạng thái** — Kịch bản V4, đã dựng đủ chín chương, chờ chủ kênh duyệt bản hoàn chỉnh.  
 **Tiêu đề YouTube** — Một hạt bụi đã thay đổi thế giới tài chính như thế nào?  
 **Bản đọc** — Chỉ đọc dòng Long và Alisa. Long dùng giọng Xuân Vĩnh, Alisa dùng mẫu J. Mốc giờ là ước tính, căn lại theo bản thu.  
 **Trang phục** — Long mặc L03, Alisa mặc A02 trong [bộ trang phục](../../../assets/characters/wardrobe/README.md).
@@ -316,6 +316,7 @@
 | Louis Bachelier | [LouisBachelier.jpg](https://pl.wikipedia.com/wiki/Plik:LouisBachelier.jpg), khoảng 1890 | Public domain do người đăng phỏng đoán, cần kiểm tra |
 | Robert Brown | [Robert Brown.jpg](https://commons.wikimedia.org/wiki/File:Robert_Brown.jpg), Rudolph Hoffmann, 1859 | Commons ghi Public domain |
 | Jean Perrin | [Jean Perrin 1926.jpg](https://commons.wikimedia.org/wiki/File:Jean_Perrin_1926.jpg), Agence Meurisse | Commons ghi Public domain |
+| Paul Samuelson | [Paul A. Samuelson close-up (cropped).jpg](https://commons.wikimedia.org/wiki/File:Paul_A._Samuelson_close-up_(cropped).jpg), Bernard Gotfryd | Commons ghi Public domain |
 | Norbert Wiener | [Norbert wiener.jpg](https://commons.wikimedia.org/wiki/File:Norbert_wiener.jpg), Konrad Jacobs | CC BY-SA 2.0 DE, ghi tên trong mô tả |
 
 Thiếu ảnh thì dùng bóng lưng và đồ vật pixel, ghi "Minh họa". Không vẽ lại mặt người thật, không cho người thật nói lời thoại.
