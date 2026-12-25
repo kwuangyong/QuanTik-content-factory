@@ -27,3 +27,4 @@ python3 ../../.claude/skills/hibit-pixel/scripts/xuat.py /tmp/r nen phong_may=.4
 - Chờ chủ kênh nghe các chỗ máy còn ngờ: 1:04 “chiếc công tắc kia”, 1:43 “cỗ máy cũ”, 2:21 “ghế trực ca”, 5:04 “tiếc nhất là chỗ này”, và câu thu mới 5:00 “Còn sáng hôm ấy là bốn mươi lăm phút”.
 - `MDD` và `MEP` trong `do_vat.py` là chỗ dây chạm máy, đo trên nền `mat_cat`. Dựng lại nền ấy thì đo lại.
 - Phiếu sự thật đã đối chiếu nguyên văn lệnh SEC 34-70694. Hồ sơ ở `.claude/skills/quantik-video-factory/research/qh-knight-capital/`.
+- Ba Shorts dọc: `python3 shorts.py xuat` (hình đặt lại theo khung 9:16, tiếng lấy từ `work/mix.wav`), tiêu đề, mô tả, thẻ tag trong [shorts.md](shorts.md). Chờ chủ kênh duyệt, chưa đăng.
