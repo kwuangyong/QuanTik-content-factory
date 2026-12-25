@@ -95,7 +95,7 @@
 
 ## 07 • Ngăn kéo thứ ba | 03:21
 
-*Hai ngăn A và B cùng mở. Trang hồ sơ thứ hai: các số đếm giữa chừng bám sát đường dự đoán. Bản vẽ cỗ máy ném kim hiện lên, bánh răng quay rồi kẹt cứng. Một ngăn kéo thứ ba, không nhãn, tự trượt ra.*
+*Hai ngăn A và B cùng mở. Các mốc đếm nằm sát đường lý thuyết, cạnh những lượt ném thật lang thang. Cỗ máy trống quay dây cót hiện lên, que kim rơi giữa chừng, không bao giờ tới khung dây. Ngăn kéo thứ ba, không nhãn, tự trượt ra. Bên trong, cây kim cong thành nụ cười.*
 
 **Lời:** Vậy là B? Khoan. Ba phần mười thì vẫn có thể là một người thật thà, nhìn đúng lúc rồi ghi lại.
 
