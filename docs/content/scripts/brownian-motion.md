@@ -1,43 +1,39 @@
 # Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
 **Chủ đề** — Brownian motion, bài mở đầu của giải tích ngẫu nhiên  
-**Trạng thái** — Kịch bản V3, chờ chủ kênh duyệt lời. Chưa dựng.  
+**Trạng thái** — Kịch bản V4, chờ chủ kênh duyệt lời. Chưa dựng.  
 **Tiêu đề YouTube** — Một hạt bụi đã thay đổi thế giới tài chính như thế nào?  
 **Bản đọc** — Chỉ đọc dòng Long và Alisa. Long dùng giọng Xuân Vĩnh, Alisa dùng mẫu J. Mốc giờ là ước tính, căn lại theo bản thu.
 
 ## 01 • Trong giọt nước | 00:00
 
-*Màn hình tối. Một giọt nước sáng lên dưới kính hiển vi. Giữa giọt nước, một hạt bụi rung. Chỉ có tiếng nước rất khẽ, không lời chào, không logo.*
+*Mở thẳng vào giọt nước dưới kính hiển vi, các hạt nhỏ đang rung. Máy lùi ra: bàn làm việc ở London, kính hiển vi một thấu kính bằng đồng, ngọn nến. Chữ “1827”. Nhãn “Minh họa”. Không lời chào, không logo.*
 
-**Long:** Không ai chạm vào hạt bụi này. Giọt nước cũng nằm yên. Vậy mà nó cứ rung mãi, không chịu dừng.
+**Long:** Mùa hè năm một tám hai bảy, nhà thực vật học Robert Brown soi phấn hoa trong nước. Bên trong những hạt phấn ấy có các hạt nhỏ hơn nhiều. Và chúng cứ rung mãi không thôi.
 
-*Vệt đi của hạt kéo dài thành đường cam. Đường ấy chạy qua ba khung: giọt nước 1827, bảng giá trái phiếu Paris 1900, trang công thức 1973.*
-
-**Long:** Bảy mươi ba năm sau, có người dùng cùng một ý tưởng để mô tả giá trái phiếu. Thêm bảy mươi ba năm nữa, ý tưởng ấy nằm trong một trong những công thức nổi tiếng nhất của ngành tài chính.
-
-**Alisa:** Từ một hạt bụi á?
-
-*Đường cam rút ngược về giọt nước. Máy lùi ra: bàn làm việc, kính hiển vi một thấu kính bằng đồng, ngọn nến. Nhãn “Minh họa”. Thẻ ảnh Robert Brown kèm nguồn.*
-
-**Long:** Từ một hạt bụi. Mùa hè năm một tám hai bảy, nhà thực vật học Robert Brown soi phấn hoa trong nước. Bên trong hạt phấn có những hạt nhỏ hơn nhiều, và chúng rung không ngừng.
+*Thẻ ảnh Robert Brown kèm nguồn. Trở lại giọt nước.*
 
 **Alisa:** Chắc chúng còn sống?
 
-**Long:** Nghe hợp lý. Nhưng rồi Brown thử cả những chất chưa từng sống. Nghiền đủ nhỏ, thả vào nước, chúng vẫn rung.
+**Long:** Một phỏng đoán rất tự nhiên. Nhưng rồi Brown thử cả những chất chưa từng sống. Nghiền đủ nhỏ, thả vào nước, chúng vẫn rung.
 
-*Hạt bụi khoáng rung y hệt hạt trong phấn hoa. Hai khung đặt cạnh nhau. Im hai giây.*
+*Hạt bụi khoáng rung y hệt hạt trong phấn hoa. Hai khung đặt cạnh nhau. Im một giây.*
 
 **Alisa:** Không sống, mà cũng không chịu đứng yên. Vậy cái gì đẩy nó?
 
 *Lao vào trong giọt nước. Vô số phân tử li ti đập vào hạt từ mọi phía. Thẻ ảnh Einstein, 1905.*
 
-**Long:** Phải đến năm một chín không năm, Albert Einstein mới đưa ra lời giải bằng toán. Chính là nước. Vô số phân tử nước đập vào hạt từ mọi phía, và mỗi khoảnh khắc lại có một phía thắng thế.
+**Long:** Năm một chín không năm, Albert Einstein đưa ra lời giải bằng toán. Nước gồm vô số phân tử luôn chuyển động. Chúng đập vào hạt từ mọi phía, và mỗi khoảnh khắc lại có một phía thắng thế.
 
-**Alisa:** Vậy chỉ cần vẽ lại đường nó đi là xong?
+*Vệt đi của hạt kéo dài thành đường cam, chạy qua bảng giá trái phiếu Paris 1900 rồi tới trang công thức 1973.*
 
-**Long:** Người ta đã vẽ. Và đường ấy phá hỏng một thứ mà bạn học từ hồi phổ thông.
+**Long:** Nhưng câu chuyện không dừng ở giọt nước. Cùng một ý tưởng ấy đã được dùng để mô tả giá trái phiếu. Rồi nó đi vào một trong những công thức nổi tiếng nhất của ngành tài chính.
 
-## 02 • Kính lúp | 01:02
+**Alisa:** Từ một hạt bụi á?
+
+**Long:** Từ một hạt bụi. Và đường đi của nó phá hỏng một thứ mà bạn học từ hồi phổ thông.
+
+## 02 • Kính lúp | 00:53
 
 *Hình vẽ của Jean Perrin. Các chấm hiện lần lượt, rồi được nối bằng đoạn thẳng.*
 
@@ -63,7 +59,7 @@
 
 **Long:** Muốn biết, mình tự làm ra nó đã. Chỉ cần một đồng xu.
 
-## 03 • Đồng xu | 01:48
+## 03 • Đồng xu | 01:39
 
 *Sân gạch buổi tối, vạch số trải sang hai bên. Long đứng ở số 0. Alisa cầm đồng xu.*
 
@@ -93,7 +89,7 @@
 
 **Long:** Vì phần lớn số bước triệt tiêu lẫn nhau. Nhớ chữ căn này nhé. Cả câu chuyện nằm ở nó.
 
-## 04 • Bước dài bao nhiêu? | 02:44
+## 04 • Bước dài bao nhiêu? | 02:34
 
 *Đồng hồ cát một giây. Thanh trượt “số lần tung” ở dưới. Các ô gạch nhỏ dần.*
 
@@ -125,7 +121,7 @@
 
 **Long:** Vì nó đã thành một thứ khác rồi.
 
-## 05 • Một cái tên | 03:37
+## 05 • Một cái tên | 03:27
 
 *Tiếng rì rào giữ nền. Đường cam chạy ngang khung hình rộng. Hiện chữ “Brownian motion”.*
 
@@ -155,7 +151,7 @@
 
 **Alisa:** Có tên, có nền móng rồi. Vậy mình đem nó đi tính đạo hàm được chưa?
 
-## 06 • Ba chiếc đồng hồ | 04:46
+## 06 • Ba chiếc đồng hồ | 04:36
 
 *Phòng máy. Ba đồng hồ kim gắn trên tường: ĐỘ DỐC, ĐỘ DÀI, TỔNG BÌNH PHƯƠNG. Dưới là thanh trượt số bước. Không nhạc.*
 
@@ -189,7 +185,7 @@
 
 **Alisa:** Còn ở đây thì không được bỏ.
 
-## 07 • Phần không chịu biến mất | 05:38
+## 07 • Phần không chịu biến mất | 05:29
 
 *Bàn gỗ. Một hình vuông bằng gạch, cạnh ghi W. Long đẩy cạnh ra thêm một chút.*
 
@@ -227,7 +223,7 @@
 
 **Alisa:** Đẹp thật. Nhưng thế giới tài chính cần ô vuông ấy để làm gì?
 
-## 08 • Hạt bụi vào Phố Wall | 07:00
+## 08 • Hạt bụi vào Phố Wall | 06:51
 
 *Thư viện MIT, bóng lưng một người rút tập luận án cũ khỏi kệ. Nhãn “Minh họa”. Bưu thiếp rơi trên bàn.*
 
@@ -261,7 +257,7 @@
 
 **Alisa:** Vậy hạt bụi không giúp người ta đoán được giá. Nó giúp người ta định giá sự không chắc chắn.
 
-## 09 • Trở lại giọt nước | 08:26
+## 09 • Trở lại giọt nước | 08:17
 
 *Giá chạy trên màn hình phòng làm việc. Một cú nhảy giá hở hẳn một đoạn. Nhãn “Dữ liệu mô phỏng”.*
 
@@ -292,7 +288,7 @@
 - "Thay đổi" ở đây là cách mô hình hóa rủi ro và định giá quyền chọn. Mô tả và thumbnail không viết như thể Brownian motion dự báo được giá.
 - "Hạt bụi" là cách gọi hình ảnh. Brown quan sát các hạt bên trong hạt phấn, rồi cả hạt vô cơ.
 - Bachelier xây mô hình của mình riêng, không lấy từ thí nghiệm của Brown. Chương 5 nói "cùng ý tưởng", không nói ông học từ Brown.
-- Mốc ở chương 1: 1827 + 73 = 1900 và 1900 + 73 = 1973.
+- Mốc trên hình ở chương 1: 1827, 1900, 1905, 1973. Lời không nói Bachelier đi sau Einstein, vì ông đi trước năm năm.
 - Chương 8 giả định độ rung đã biết, không phí, chỉnh danh mục liên tục. Merton có cách suy ra công thức với giả định nhẹ hơn. Quyền chọn chỉ là ví dụ toán, không gợi ý giao dịch.
 
 ### Số trên hình, tính lại bằng code khi dựng
