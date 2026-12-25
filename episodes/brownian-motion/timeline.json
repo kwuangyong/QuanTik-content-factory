@@ -1,6 +1,6 @@
 {
- "total": 52.21,
- "end": 46.21,
+ "total": 52.35,
+ "end": 46.35,
  "chapters": [
   {
    "c": 1,
@@ -84,49 +84,49 @@
    "who": "n",
    "text": "Chúng đập vào hạt từ mọi phía, và mỗi khoảnh khắc lại có một phía thắng thế.",
    "start": 28.181,
-   "end": 31.621
+   "end": 31.758
   },
   {
    "id": "1.5.0",
    "who": "n",
    "text": "Nhưng câu chuyện không dừng ở giọt nước.",
-   "start": 32.821,
-   "end": 34.325
+   "start": 32.958,
+   "end": 34.461
   },
   {
    "id": "1.5.1",
    "who": "n",
    "text": "Cùng một ý tưởng ấy đã được dùng để mô tả giá trái phiếu.",
-   "start": 34.625,
-   "end": 37.11
+   "start": 34.761,
+   "end": 37.246
   },
   {
    "id": "1.5.2",
    "who": "n",
    "text": "Rồi nó đi vào một trong những công thức nổi tiếng nhất của ngành tài chính.",
-   "start": 37.41,
-   "end": 40.221
+   "start": 37.546,
+   "end": 40.358
   },
   {
    "id": "1.6.0",
    "who": "a",
    "text": "Từ một hạt bụi á?",
-   "start": 40.771,
-   "end": 41.86
+   "start": 40.908,
+   "end": 41.997
   },
   {
    "id": "1.7.0",
    "who": "n",
    "text": "Từ một hạt bụi.",
-   "start": 42.41,
-   "end": 43.18
+   "start": 42.547,
+   "end": 43.317
   },
   {
    "id": "1.7.1",
    "who": "n",
    "text": "Và đường đi của nó phá hỏng một thứ mà bạn học từ hồi phổ thông.",
-   "start": 43.48,
-   "end": 46.21
+   "start": 43.617,
+   "end": 46.346
   }
  ]
 }
