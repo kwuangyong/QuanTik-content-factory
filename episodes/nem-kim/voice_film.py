@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent/"forex-flash-crash"))
 _s = importlib.util.spec_from_file_location("vf_goc", HERE.parent/"quant-workflow-long/voice_film.py"); G = importlib.util.module_from_spec(_s); _s.loader.exec_module(G)
 _b = importlib.util.spec_from_file_location("build_phim", HERE/"build.py"); BD = importlib.util.module_from_spec(_b); _b.loader.exec_module(BD)
-G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 6.; G.DAT = .80
+G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 4, "t": 4, "n": 1}; G.THE_CUOI = 6.; G.DAT = .80
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
 G.LANG = BD.khoang_lang()
 DOC = {"B, có mánh": "Bê, có mánh", "Lazzarini": "La da ri ni", "Mario": "Ma ri ô", "Buffon": "Buy phông", "Pi": "pi", "là B?": "là Bê?", "Lee Badger": "Li Bát giơ", "Badger": "Bát giơ", "Hans van Maanen": "Han van Ma nen", "ENIAC": "ê ni ác", "neutron": "niu tron", "Stanislaw Ulam": "Sta nít láp U lam", "John von Neumann": "Giôn phôn Noi man", "%": " phần trăm"}                                                         # chữ khó đọc: {"Eminem": "Em mi nem"}. Chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
@@ -27,14 +27,17 @@ def lines():
     rows, names = [], {}
     for c, ten, L in BD.chuong():
         names[c] = ten
-        for p, (who, para) in enumerate(L):
-            if f"{c}.{p}" in BD.TRONG_CANH: who = "t"
+        p, k = -1, 0
+        for who, para in L:
+            if who != "n":                                       # thoại mang mã chương.đoạn.d0, d1 nên mã lời kể không đổi
+                rows.append(dict(id=f"{c}.{p}.d{k}", c=c, p=p, who=who, text=para, say=doc(para))); k += 1; continue
+            p, k = p+1, 0
             parts = [q.strip().replace("․", ".") for q in re.findall(r"[^.?!]+[.?!]+[”]?", re.sub(r"(\d)\.(\d)", r"\1․\2", para))]; assert " ".join(parts) == para, para
             gop = []                                             # câu dưới ba chữ nhập vào câu bên cạnh vì máy đọc câu quá ngắn hay lỗi
             for q in parts:
                 if gop and (len(q.split()) < 3 or len(gop[-1].split()) < 3): gop[-1] += " "+q
                 else: gop.append(q)
-            parts = [para] if who == "a" else gop
+            parts = gop
             rows += [dict(id=f"{c}.{p}.{i}", c=c, p=p, who=who, text=q, say=doc(q)) for i, q in enumerate(parts)]
     return rows, names
 G.lines = lines

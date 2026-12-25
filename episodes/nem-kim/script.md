@@ -1,7 +1,7 @@
 # Vụ ném kim 1901
 
 **Tiêu đề YouTube** — Ném Kim 3.408 Lần Ra Đúng Số Pi: Vì Sao Lại Đáng Ngờ?
-**Lời gốc đã duyệt ngày 25/12/2026** ở `episodes/chuoi-monte-carlo/tap-1/kich-ban.md`. Một giọng kể, không nhân vật.
+**Lời gốc đã duyệt ngày 25/12/2026** ở `episodes/chuoi-monte-carlo/tap-1/kich-ban.md`. Một giọng kể, thêm năm đoạn thoại ngắn của Long và Alisa, chủ kênh duyệt cùng ngày.
 
 ## 01 • Cây kim năm 1901 | 00:00
 
@@ -26,6 +26,10 @@
 **Lời:** A, ông ấy gặp may. B, có mánh. Bạn nghiêng về bên nào, gõ một chữ rồi hãy xem tiếp.
 
 *(nghỉ 2s)*
+
+**Alisa:** Em chọn A. Đời cũng phải có người gặp may chứ.
+
+**Long:** Ừ, để xem ông ấy may tới cỡ nào.
 
 **Lời:** Nhưng để xử, phải hiểu một chuyện vô lý trước đã. Kim thì thẳng, vạch cũng thẳng. Số Pi chui ra từ đâu?
 
@@ -71,6 +75,8 @@
 
 **Lời:** Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném hơn 120 nghìn tỷ lần. Mỗi giây một lần, mất gần bốn triệu năm.
 
+**Alisa:** Bốn triệu năm, chưa tính nghỉ ngơi à?
+
 **Lời:** Ông ấy làm xong trong một bài báo.
 
 ## 06 • Con số 213 | 02:34
@@ -91,6 +97,10 @@
 
 **Lời:** 29%. Gần ba phần mười.
 
+**Alisa:** Khoan, thế là em cũng làm được à?
+
+**Long:** Được. Chỉ cần biết lúc nào thì dừng tay.
+
 **Lời:** Không sửa một con số nào. Không bịa một lần ném nào. Chỉ cần được tự chọn lúc dừng.
 
 ## 07 • Ngăn kéo thứ ba | 03:21
@@ -109,6 +119,10 @@
 
 **Lời:** Có thể ông ấy chẳng định lừa ai cả. Có thể đó là một câu đùa dành cho người đọc kỹ. Rồi người ta chép lại suốt mấy chục năm, mà quên cười.
 
+**Alisa:** Cả thế kỷ mà không ai hiểu câu đùa?
+
+**Long:** Cũng có người hiểu. Họ chỉ tới hơi muộn.
+
 ## 08 • Cũng mẹo ấy, trên biểu đồ lãi lỗ | 04:04
 
 *Mặt giấy kẻ vạch biến thành lưới biểu đồ. Cây kim thành đường lãi lỗ. 20.000 đường tung xu mờ. Một khung máy ảnh trượt dọc trục thời gian, chụp đúng lúc đường lên đỉnh rồi cắt phần sau.*
@@ -126,6 +140,12 @@
 **Lời:** 13%. Hơn năm lần. Vẫn đồng xu ấy.
 
 **Lời:** Nên khi ai đó đưa bạn một kết quả chạy thử tuyệt đẹp, gửi họ câu chuyện cây kim này, kèm một câu hỏi: ai chọn lúc dừng?
+
+**Alisa:** Thế cái ảnh lãi hôm qua anh gửi em, ai chọn lúc dừng?
+
+*(nghỉ 1s)*
+
+**Long:** Anh.
 
 ## 09 • Trò ném bừa thành công cụ thật | 04:50
 
