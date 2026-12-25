@@ -1,6 +1,6 @@
 # HỒ SƠ QUANT • Chiếc máy bị bỏ quên
 
-**Trạng thái: bản dựng chờ chủ kênh duyệt.** Chủ kênh giao tự duyệt lời và dựng thẳng đêm 24/12/2026. Dựng lại theo [hướng dẫn](../../../episodes/knight-capital/README.md).
+**Đã duyệt: chủ kênh duyệt bản 2 (6:05) ngày 25/12/2026, chưa ghi nhận ngày đăng.** Chủ kênh giao tự duyệt lời và dựng thẳng đêm 24/12/2026. Dựng lại theo [hướng dẫn](../../../episodes/knight-capital/README.md).
 
 **Tiêu đề YouTube** — Họ Sửa Lỗi, Và Mọi Thứ Tệ Hơn | Chuyện Knight Capital  
 **Thumbnail** — Tám chiếc đèn máy chủ trong phòng tối, bảy xanh, một cam. Chữ lớn “MÁY NÀO SAI?”. Không dùng logo Knight Capital hay ảnh lãnh đạo công ty.  

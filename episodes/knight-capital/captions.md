@@ -26,16 +26,6 @@ Trong phim, bạn sẽ gặp
 
 Cuối phim có một đoạn bonus trong bếp.
 
-00:00 Ba giây
-00:41 Căn hầm
-01:31 Mười quả trứng
-02:17 Ghế trực ca
-03:18 Nghìn quả trứng
-04:07 Thư lúc tám giờ
-04:34 Thứ tự ra tay
-05:20 Tìm lại
-05:49 Bonus
-
 💬 Ngồi vào ghế trực ca, bạn bấm gì trước? Kể mình nghe ở phần bình luận.
 
 Theo dõi QuanTik để học một kiến thức quant mỗi ngày: https://quantik.io.vn

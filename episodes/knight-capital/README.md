@@ -1,6 +1,6 @@
 # Phim Knight Capital · Chiếc máy bị bỏ quên
 
-**Bản dựng chờ chủ kênh duyệt, bản 2, 6 phút 5 giây, 25/12/2026.** [Bản xem 480p](ban-duyet/knight-capital-480p.mp4), [phụ đề](ban-duyet/subtitles.srt), [mô tả và tiêu đề](captions.md). Lời đọc lấy thẳng từ [kịch bản](../../docs/content/scripts/knight-capital.md). Cảnh nằm trong `canh.py`, đồ vật chuyển động (đèn, dây, mắt máy, trứng, thư) trong `do_vat.py`, cận mặt và khung hai người trong `mat_nguoi.py`, nơi chốn Blender trong `canh_3d.py`.
+**Đã duyệt: chủ kênh duyệt bản 2, 6 phút 5 giây, ngày 25/12/2026, chưa ghi nhận ngày đăng.** [Bản xem 480p](ban-duyet/knight-capital-480p.mp4), [phụ đề](ban-duyet/subtitles.srt), [mô tả và tiêu đề](captions.md). Lời đọc lấy thẳng từ [kịch bản](../../docs/content/scripts/knight-capital.md). Cảnh nằm trong `canh.py`, đồ vật chuyển động (đèn, dây, mắt máy, trứng, thư) trong `do_vat.py`, cận mặt và khung hai người trong `mat_nguoi.py`, nơi chốn Blender trong `canh_3d.py`.
 
 ```bash
 bash .claude/skills/phim-pixel/scripts/chuan_bi.sh && pip install edge-tts
