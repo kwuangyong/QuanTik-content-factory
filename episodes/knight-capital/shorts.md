@@ -83,13 +83,12 @@ Nội dung giáo dục về phương pháp định lượng, không phải khuy�
 knight capital, knight capital glitch, knight capital 2012, software bug, algorithmic trading, kill switch, quản trị rủi ro, chứng khoán, tài chính, lỗi phần mềm, hoạt hình tài chính, quant, quantik
 ```
 
-## Lịch đề xuất, giờ Việt Nam
+## Lịch chủ kênh chốt, giờ Việt Nam
 
 | Nội dung | Giờ đăng |
 | --- | --- |
-| Phim dài | Chủ nhật 27/12/2026, 08:00 |
-| Short 1 | Chủ nhật 27/12/2026, 10:00 |
-| Short 2 | Thứ ba 29/12/2026, 08:00 |
-| Short 3 | Thứ sáu 1/1/2027, 08:00 |
+| Short 1 | 25/12/2026, 18:00 |
+| Short 2 | 26/12/2026, 18:00 |
+| Short 3 | 27/12/2026, 18:00 |
 
-Phim dài phải lên trước vì thẻ cuối của Shorts mời xem trọn phim. Giờ dựa trên mức chung của các kênh tiếng Việt trong vidIQ, kênh chưa đủ dữ liệu riêng.
+Phim dài do chủ kênh tự tải và tự mở công khai. Nên mở trước Short 1, vì cả ba Shorts đều dẫn tới phim.
