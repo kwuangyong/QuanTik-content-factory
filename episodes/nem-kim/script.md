@@ -7,7 +7,7 @@
 
 *Bàn tay thả một cây kim. Kim xoay chậm, rơi xuống sàn kẻ vạch, nẩy lên, nằm yên. Tiếp theo hàng loạt cây kim. Con số 3,1415929 được đóng dấu lên trang giấy ố. Rồi một cây kim nhích nửa phân, con số sụp.*
 
-**Lời:** Năm 1901, một người Ý tên Mario Lazzarini công bố một thí nghiệm lạ. Ông kể rằng một cây kim đã được ném xuống mặt phẳng kẻ vạch, 3.408 lần.
+**Lời:** Năm 1901, một người Ý tên Mario Lazzarini công bố một thí nghiệm lạ. Ông kể rằng một cây kim đã được thả xuống những vạch song song, 3.408 lần.
 
 **Lời:** Rồi ông đếm số lần kim chạm vạch, làm một phép chia, và ra số Pi. Đúng đến sáu chữ số sau dấu phẩy.
 
@@ -39,9 +39,9 @@
 
 *(nghỉ 1s) [Vòng tròn rơi năm chỗ khác nhau, mỗi chỗ hai điểm sáng]*
 
-**Lời:** Giờ cắt vòng tròn thành nhiều mẩu nhỏ. Mẩu nào cũng có cơ hội chạm vạch như nhau, nên tính trung bình, số lần chạm chỉ phụ thuộc vào tổng chiều dài. Uốn cong hay duỗi thẳng đều thế.
+**Lời:** Giờ cắt vòng tròn thành nhiều mẩu nhỏ bằng nhau. Mẩu nào cũng có cơ hội chạm vạch như nhau, nên tính trung bình, số lần chạm chỉ phụ thuộc vào tổng chiều dài. Uốn cong hay duỗi thẳng đều thế.
 
-**Lời:** Vòng tròn dài ba lần Pi, được hai lần chạm. Cây kim dài hai phẩy năm, chia theo tỷ lệ, được năm phần ba Pi. Khoảng 53%.
+**Lời:** Hai vạch cách nhau ba xăng ti mét, nên vòng tròn dài ba lần Pi, được hai lần chạm. Cây kim dài hai phẩy năm, chia theo tỷ lệ thì khả năng chạm là năm chia cho ba lần Pi. Khoảng 53%.
 
 **Lời:** Pi không chui ra từ cây kim. Nó nằm trong vòng tròn mà cây kim từng là một mẩu.
 
@@ -69,7 +69,7 @@
 
 **Lời:** Ném nhiều hơn thì có chuẩn hơn không? Có, nhưng đắt. Ném gấp bốn lần, độ lệch mới giảm một nửa. Vận may lần này bù cho vận rủi lần kia, mà không bao giờ bù hết.
 
-**Lời:** Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném khoảng 121 nghìn tỷ lần. Mỗi giây một lần, mất gần bốn triệu năm.
+**Lời:** Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném hơn 120 nghìn tỷ lần. Mỗi giây một lần, mất gần bốn triệu năm.
 
 **Lời:** Ông ấy làm xong trong một bài báo.
 
@@ -77,7 +77,7 @@
 
 *Trang hồ sơ. Số 3.408 tách thành 16 khối bằng nhau, mỗi khối 213. Phân số 355/113 hiện ra, khớp vào từng khối. Mười sáu cánh cửa trên một hành lang, sau mỗi cửa là một lần nhìn kết quả.*
 
-**Lời:** Manh mối nằm ở chính con số 3.408. Sao không phải ba nghìn cho tròn?
+**Lời:** Manh mối nằm ở chính con số 3.408. Sao lại là một con số lẻ như vậy?
 
 **Lời:** 3.408 bằng mười sáu lần 213. Và có một phân số rất gần Pi, nổi tiếng từ trước đó lâu rồi: 355 chia 113.
 
@@ -97,11 +97,11 @@
 
 *Hai ngăn A và B cùng mở. Trang hồ sơ thứ hai: các số đếm giữa chừng bám sát đường dự đoán. Bản vẽ cỗ máy ném kim hiện lên, bánh răng quay rồi kẹt cứng. Một ngăn kéo thứ ba, không nhãn, tự trượt ra.*
 
-**Lời:** Vậy là B? Khoan. Ba phần mười thì vẫn có thể là một người thật thà, dừng tay đúng lúc.
+**Lời:** Vậy là B? Khoan. Ba phần mười thì vẫn có thể là một người thật thà, nhìn đúng lúc rồi ghi lại.
 
-**Lời:** Năm 1994, nhà toán học Lee Badger soi kỹ hơn. Lazzarini có ghi lại cả các số đếm giữa chừng. Chúng bám sát lý thuyết suốt dọc đường, sát đến mức may rủi thật khó làm nổi.
+**Lời:** Năm 1994, nhà toán học Lee Badger soi kỹ hơn. Lazzarini còn ghi lại số đếm ở nhiều mốc khác. Mốc nào cũng bám sát lý thuyết, sát đến mức may rủi thật khó làm nổi.
 
-**Lời:** Gần như chắc là kết quả được sắp đặt. Nhưng sắp đặt để lừa ai?
+**Lời:** Theo Badger, gần như chắc là kết quả được sắp đặt. Nhưng sắp đặt để lừa ai?
 
 *(nghỉ 1s)*
 
@@ -139,7 +139,7 @@
 
 **Lời:** Người ta đặt cho nó tên một nơi nổi tiếng vì sòng bạc: Monte Carlo.
 
-**Lời:** Khác Lazzarini ở chỗ nào? Số lần chạy định trước. Và kết quả nào cũng đi kèm sai số.
+**Lời:** Nhưng muốn dùng cho đàng hoàng thì có hai điều kiện. Số lần chạy phải định trước. Và kết quả nào cũng phải đi kèm sai số.
 
 ## 10 • Con số xấu hơn | 05:25
 

@@ -43,6 +43,8 @@ KẾT LUẬN: ĐƯỢC VIẾT
 |---|---|
 | Lazzarini 1901, 3.408 lần, 1.808 lần chạm, kim 25 mm, vạch 30 mm | [Lototsky, USC](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/BuffonNeedle.pdf), [Wikipedia](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem) |
 | 3.408 = 16 × 213, mẹo nhìn sau mỗi 213 lần | Lototsky, như trên |
+| Bảng của Lazzarini có thể chạy tiếp tới 4.000 lần (chưa xác nhận được) | [Skepsis](https://skepsis.nl/lazzarini/) qua trích đoạn. Lời phim viết sao cho đúng trong cả hai trường hợp |
+| Máy ném kim: trống kim loại chạy dây cót, khung sợi chỉ song song | [Skepsis](https://skepsis.nl/lazzarini-machine/) qua trích đoạn |
 | Khả năng dừng đúng lúc khoảng 0,3 (trong 18 lượt) | [Nature 370, 323](https://www.nature.com/articles/370323a0.pdf). Code ra 29% cho 16 lượt |
 | Badger 1994 xét số đếm giữa chừng, kết luận gần như chắc bị sắp đặt | Badger, *Mathematics Magazine* 67 (1994), 83–91, qua [Nature](https://www.nature.com/articles/370323a0.pdf) và [Wikipedia](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem) |
 | Van Maanen: tạp chí cho giáo viên, cỗ máy không thể chạy | [Wikipedia](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem), xem thêm [van Erp](https://www.pepijnvanerp.nl/2018/09/lazzarini-buffons-needle-pi/) |
@@ -56,7 +58,7 @@ Các nguồn ghi khác nhau về tháng ENIAC chạy lần đầu và người �
 | Số | Ý nghĩa |
 |---|---|
 | 3,00 đến 3,30; 14 người | 1.000 người ảo, mỗi người ném 3.408 lần; 14 người chạm đúng 1.808 lần |
-| 121 nghìn tỷ lần | Để độ lệch thường gặp bằng độ lệch của Lazzarini (2,7 phần mười triệu) |
+| hơn 120 nghìn tỷ lần | Tính đúng là 122,7; mô phỏng ra 121. Để độ lệch thường gặp bằng độ lệch của Lazzarini (2,7 phần mười triệu) |
 | 29% | Gặp đúng 355/113 trong tối đa 16 lần nhìn |
 | 2,4% và 13% | Chiến lược tung xu, không phí. "Đẹp" là vượt 2 lần độ lệch chuẩn, tức 64 điểm ở lệnh 1.000. Nhìn một lần ở cuối, so với nhìn mỗi 10 lệnh từ lệnh 100 |
 

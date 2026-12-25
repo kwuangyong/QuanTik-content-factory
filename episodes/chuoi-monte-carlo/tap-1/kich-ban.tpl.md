@@ -8,7 +8,7 @@
 ## Cây kim năm 1901
 > Bàn tay thả một cây kim. Kim xoay chậm, rơi xuống sàn kẻ vạch, nẩy lên, nằm yên. Tiếp theo hàng loạt cây kim. Con số {pi_laz:7} được đóng dấu lên trang giấy ố. Rồi một cây kim nhích nửa phân, con số sụp.
 
-**Lời:** Năm 1901, một người Ý tên Mario Lazzarini công bố một thí nghiệm lạ. Ông kể rằng một cây kim đã được ném xuống mặt phẳng kẻ vạch, {n:0} lần.
+**Lời:** Năm 1901, một người Ý tên Mario Lazzarini công bố một thí nghiệm lạ. Ông kể rằng một cây kim đã được thả xuống những vạch song song, {n:0} lần.
 **Lời:** Rồi ông đếm số lần kim chạm vạch, làm một phép chia, và ra số Pi. Đúng đến sáu chữ số sau dấu phẩy.
 (nghỉ 1s)
 **Lời:** Nhưng thử cho thêm một cây kim chạm vạch. Chỉ một cây. Kết quả hỏng ngay ở hàng phần nghìn.
@@ -28,8 +28,8 @@
 **Lời:** Bài toán này do Buffon, một nhà tự nhiên học người Pháp, nêu ra từ thế kỷ mười tám. Lời giải đẹp nhất thì đến sau đó hơn trăm năm. Mẹo của nó là bẻ cong cây kim.
 **Lời:** Lấy một sợi thép, uốn thành vòng tròn có đường kính đúng bằng khoảng cách hai vạch. Thả nó xuống đâu, nó cũng cắt vạch đúng hai lần. Lần nào cũng vậy.
 (nghỉ 1s) [Vòng tròn rơi năm chỗ khác nhau, mỗi chỗ hai điểm sáng]
-**Lời:** Giờ cắt vòng tròn thành nhiều mẩu nhỏ. Mẩu nào cũng có cơ hội chạm vạch như nhau, nên tính trung bình, số lần chạm chỉ phụ thuộc vào tổng chiều dài. Uốn cong hay duỗi thẳng đều thế.
-**Lời:** Vòng tròn dài ba lần Pi, được hai lần chạm. Cây kim dài hai phẩy năm, chia theo tỷ lệ, được năm phần ba Pi. Khoảng {p:0}%.
+**Lời:** Giờ cắt vòng tròn thành nhiều mẩu nhỏ bằng nhau. Mẩu nào cũng có cơ hội chạm vạch như nhau, nên tính trung bình, số lần chạm chỉ phụ thuộc vào tổng chiều dài. Uốn cong hay duỗi thẳng đều thế.
+**Lời:** Hai vạch cách nhau ba xăng ti mét, nên vòng tròn dài ba lần Pi, được hai lần chạm. Cây kim dài hai phẩy năm, chia theo tỷ lệ thì khả năng chạm là năm chia cho ba lần Pi. Khoảng {p:0}%.
 **Lời:** Pi không chui ra từ cây kim. Nó nằm trong vòng tròn mà cây kim từng là một mẩu.
 
 ## Phép chia của Lazzarini
@@ -47,13 +47,13 @@
 **Lời:** Trong một nghìn người, chỉ {nguoi_trung:0} người chạm vạch đúng {x:0} lần.
 (nghỉ 1s)
 **Lời:** Ném nhiều hơn thì có chuẩn hơn không? Có, nhưng đắt. Ném gấp bốn lần, độ lệch mới giảm một nửa. Vận may lần này bù cho vận rủi lần kia, mà không bao giờ bù hết.
-**Lời:** Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném khoảng {can_nem_nghin_ty:0} nghìn tỷ lần. Mỗi giây một lần, mất gần bốn triệu năm.
+**Lời:** Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném hơn 120 nghìn tỷ lần. Mỗi giây một lần, mất gần bốn triệu năm.
 **Lời:** Ông ấy làm xong trong một bài báo.
 
 ## Con số 213
 > Trang hồ sơ. Số 3.408 tách thành 16 khối bằng nhau, mỗi khối 213. Phân số 355/113 hiện ra, khớp vào từng khối. Mười sáu cánh cửa trên một hành lang, sau mỗi cửa là một lần nhìn kết quả.
 
-**Lời:** Manh mối nằm ở chính con số {n:0}. Sao không phải ba nghìn cho tròn?
+**Lời:** Manh mối nằm ở chính con số {n:0}. Sao lại là một con số lẻ như vậy?
 **Lời:** {n:0} bằng mười sáu lần {khoi:0}. Và có một phân số rất gần Pi, nổi tiếng từ trước đó lâu rồi: 355 chia 113.
 **Lời:** Với đúng cỡ kim và khoảng vạch ông chọn, cứ ném {khoi:0} lần mà chạm đúng 113, là ra phân số ấy.
 **Lời:** Vậy thì chẳng cần ném siêu. Ném {khoi:0} lần, nhìn kết quả. Đẹp thì dừng, đem đăng. Chưa đẹp thì ném thêm {khoi:0} lần nữa, rồi lại nhìn.
@@ -65,9 +65,9 @@
 ## Ngăn kéo thứ ba
 > Hai ngăn A và B cùng mở. Trang hồ sơ thứ hai: các số đếm giữa chừng bám sát đường dự đoán. Bản vẽ cỗ máy ném kim hiện lên, bánh răng quay rồi kẹt cứng. Một ngăn kéo thứ ba, không nhãn, tự trượt ra.
 
-**Lời:** Vậy là B? Khoan. Ba phần mười thì vẫn có thể là một người thật thà, dừng tay đúng lúc.
-**Lời:** Năm 1994, nhà toán học Lee Badger soi kỹ hơn. Lazzarini có ghi lại cả các số đếm giữa chừng. Chúng bám sát lý thuyết suốt dọc đường, sát đến mức may rủi thật khó làm nổi.
-**Lời:** Gần như chắc là kết quả được sắp đặt. Nhưng sắp đặt để lừa ai?
+**Lời:** Vậy là B? Khoan. Ba phần mười thì vẫn có thể là một người thật thà, nhìn đúng lúc rồi ghi lại.
+**Lời:** Năm 1994, nhà toán học Lee Badger soi kỹ hơn. Lazzarini còn ghi lại số đếm ở nhiều mốc khác. Mốc nào cũng bám sát lý thuyết, sát đến mức may rủi thật khó làm nổi.
+**Lời:** Theo Badger, gần như chắc là kết quả được sắp đặt. Nhưng sắp đặt để lừa ai?
 (nghỉ 1s)
 **Lời:** Một nhà báo khoa học Hà Lan, Hans van Maanen, để ý hai chi tiết. Bài viết đăng trên một tờ tạp chí cho giáo viên. Và cỗ máy ném kim mà Lazzarini khoe trong bài, đọc kỹ thì không thể chạy được.
 **Lời:** Có thể ông ấy chẳng định lừa ai cả. Có thể đó là một câu đùa dành cho người đọc kỹ. Rồi người ta chép lại suốt mấy chục năm, mà quên cười.
@@ -90,7 +90,7 @@
 **Lời:** Tính thẳng thì quá rối. Vậy sao không chơi thật nhiều ván rồi đếm?
 **Lời:** Ông đem ý đó kể cho John von Neumann. Hai năm sau, một trong những máy tính điện tử đầu tiên chạy đúng kiểu đếm ấy, để lần theo đường đi của hạt neutron trong nghiên cứu vũ khí hạt nhân.
 **Lời:** Người ta đặt cho nó tên một nơi nổi tiếng vì sòng bạc: Monte Carlo.
-**Lời:** Khác Lazzarini ở chỗ nào? Số lần chạy định trước. Và kết quả nào cũng đi kèm sai số.
+**Lời:** Nhưng muốn dùng cho đàng hoàng thì có hai điều kiện. Số lần chạy phải định trước. Và kết quả nào cũng phải đi kèm sai số.
 
 ## Con số xấu hơn
 > Hai tờ giấy cạnh nhau. Bên trái {pi_laz:7}, chữ đẹp, không ghi gì thêm. Bên phải 3,145 ± 0,05, chữ nguệch ngoạc. Đèn tắt dần ở tờ bên trái.
