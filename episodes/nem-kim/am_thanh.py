@@ -26,13 +26,15 @@ def soan(C, tot, het):
     ro = lambda t, g=.6: [("role", t, g), ("phinh", t+.16, g*.45), ("phinh", t+.27, g*.2)]                 # kim chạm mặt bàn gỗ rồi nẩy
     nhac_ = [("toan", .9, S("1.1.1")-.2), ("lo", S("1.2.0")-.2, S("2.1.0")-.2), ("lab", S("2.2.0")-.2, S("3.3.0")-.2), ("mo", S("3.4.0")-.2, X.ch(4)-1.2 if C.BD.CHUONG > 3 else tot)]      # im lặng ở con số, ở câu hỏi A B và ở phép tính
     nen_ = [("phong", 0, het, .6)]
-    a, b = S("1.0.1"), E("1.0.1")+.5; mua = [("role", a+(b-a)*(k/70)**.62, .16+.1*(k % 3 == 0)) for k in range(70)]
-    vong = (E("3.1.2")+.7-S("3.1.1"))/5
-    hieu = [("tram_", g[0]+.05, .9) for g in C.KHE]+ro(.95, 1.)+mua+[("paper", S("1.1.1")-.1, .7), ("dut", S("1.1.1")+.6, .4), ("duoc", S("1.1.1")+1.6, .5), ("role", S("1.2.1")+.3, .9), ("sai", S("1.2.2")+.25, .7), ("whoosh", S("1.3.0")-.1, .4),
+    a = S("1.0.0")+.55*(E("1.0.0")-S("1.0.0")); mua = [("role", a+(E("1.0.1")-a)*((k*6+1)/450)**(1/1.9), .14+.1*(k % 3 == 0)) for k in range(75)]      # cùng mốc rơi với canh.rot
+    vong = (E("3.1.2")+.7-S("3.1.1"))/5; d11, d331, d330 = E("1.1.0")-S("1.1.0"), E("3.3.1")-S("3.3.1"), E("3.3.0")-S("3.3.0")
+    hieu = [("tram_", g[0]+.05, .9) for g in C.KHE]+ro(C.CHAM_DAU, 1.)+mua+[("tick", S("1.1.0")+d11*.5, .6), ("stamp", S("1.1.0")+d11*.8, .7), ("paper", S("1.1.1")-.1, .7), ("dut", S("1.1.1")+.6, .4), ("duoc", S("1.1.1")+1.6, .5), ("role", E("1.2.0")-.35, .9), ("sai", S("1.2.2")+.4, .7), ("whoosh", S("1.3.0")-.1, .4),
         ("paper", S("2.0.1")-.1, .6), ("cong_tac", S("2.1.0"), .8), ("cong_tac", S("2.1.1"), .8), ("dien", E("2.1.2")+.5, .35), ("phinh", S("2.2.1"), .5), ("pop", S("2.2.2"), .7),
-        ("paper", S("3.0.0")-.1, .6), ("tick", S("3.0.0")+.5, .6), ("tick", S("3.0.1"), .6), ("dien", S("3.0.2")+.8, .3), ("xu", S("3.1.0")+2.7, .4), ("dut", S("3.2.0")+.9, .8), ("whoosh", S("3.2.1")+.3, .4), ("whoosh", S("3.2.2")-.1, .4),
-        ("paper", S("3.3.0")-.1, .6), ("tick", S("3.3.0")+1.4, .7), ("tick", S("3.3.1")+2.2, .7), ("duoc", S("3.3.1")+(E("3.3.1")-S("3.3.1"))*.78, .6), ("duoc", E("3.4.1"), .4)]
+        ("tick", S("3.0.1")+.2, .5), ("ding", E("3.0.1")-.4, .5), ("dien", S("3.0.2")+.8, .3), ("xu", S("3.1.0")+2.7, .4), ("dut", S("3.2.0")+.8, .8), ("role", S("3.2.2")+.35, .7), ("duoc", E("3.2.1")-1.2, .5),
+        ("paper", S("3.3.0")-.1, .6), ("tick", S("3.3.0")+d330*.72, .7), ("tick", S("3.3.1")+d331*.27, .6), ("tick", S("3.3.1")+d331*.52, .7), ("duoc", S("3.3.1")+d331*.8, .6), ("duoc", S("3.4.1")+1.15, .5)]
+    for k in range(6): hieu += ro(S("3.0.0")+.7+k*.62, .35)
     for k in range(5): q = S("3.1.1")+.55+k*vong; hieu += ro(q, .6)+[("tick", q+.2, .5)]
+    n = len(C.LAN); buoc = (E("3.2.1")-S("3.2.1")-1.55)/n; hieu += [("role", S("3.2.1")+.25+k*buoc+.22, .5) for k in range(n)]
     for m in (C.canh2, C.canh3, C.canh4):
         x, y = m.am(ro); nhac_ += x; hieu += y
     return nhac_, nen_, hieu
@@ -51,6 +53,9 @@ def main():
     for k, a, b, g in nen_: x = NEN[k](b-a+.5); dat(nen, x/rms(x)*noi*10**(-24/20)*g, a, 1., .4, .5)
     for ten, t, g in hieu: x = FX[ten](); dat(fx, x/np.abs(x).max()*noi*10**(4/20), t, g)
     env = np.sqrt(filt(v**2, 6, n=1).clip(0)); env = (env/np.percentile(env[env > 1e-4], 70)).clip(0, 1); env = filt(np.maximum.reduce([env, np.roll(env, int(.12*SR)), np.roll(env, -int(.12*SR))]), 3, n=1).clip(0, 1)
+    k = SR//100; m = env[:len(env)//k*k].reshape(-1, k).max(1); g = np.exp(-1/110.)      # nhả trong khoảng 1,1 giây
+    for i in range(1, len(m)): m[i] = max(m[i], m[i-1]*g)
+    env = filt(np.interp(np.arange(len(env)), (np.arange(len(m))+.5)*k, m), 4, n=1).clip(0, 1)
     b_, n_, f_ = bed*10**(-10*env/20), nen*10**(-4*env/20), fx*10**(-6*env/20); y = filt(v, 70, "high")+b_+n_+f_; voice.write(OUT/"work/mix_raw.wav", y/np.abs(y).max()*.92); X.master()
 
 

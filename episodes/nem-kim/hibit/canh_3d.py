@@ -27,6 +27,16 @@ def giay_so():
     den(3.4, -4.2, 5.4, 640, "#ffc68a", .5); den(-4.8, -3.6, 1.2, 170, "#7fb4e8", .8); return s
 
 
+def san_van():
+    """Sàn gỗ tối nhìn từ trên xuống, khe ván trùng các vạch y = 34 + 48k của phim."""
+    s = moi(); troi("#1d2a40", .4); hop(0, .6, CAO-5, 16, .06, 10, vl("#0c0705", .9)); r = random.Random(1733); C = ("#4b2f22", "#432a1f", "#523528", "#3d271d")
+    for k in range(-1, 8):
+        x = -40-r.uniform(0, 160)
+        while x < 680:
+            w = r.uniform(190, 330); a, b, c, d = khung_px((x+1, 34+48*(k-1)+1.6, x+w-1, 34+48*k-1.2), .3); hop(a, .3, b-d/2, c, .1, d, vl(C[r.randrange(4)], .42, van=.32, co=3, keo=(.6, 7, 7)), 0, .012); x += w
+    den(-3.8, -4.2, 5., 760, "#ffc690", .5); den(5., -3.6, 1., 330, "#7fb4e8", .8); return s
+
+
 def tu_ho_so():
     s = moi(); troi("#1c2a40", .35); hop(0, 1.6, -.5, 16, .2, 8, vl("#1f3f3c", .9, van=.14, co=1.4)); hop(0, .8, -.06, 16, 4, .06, vl("#4a2c1c", .5, van=.3, co=3, keo=(6, .5, 1)))
     x, z, w, h = khung_px((196, 26, 444, 296), .6); hop(x, .95, z-h/2, w, .7, h, vl("#6b4028", .45, van=.3, co=3, keo=(.6, 6, 6)), 0, .02)
@@ -38,5 +48,5 @@ def tu_ho_so():
     den(1.2, -4.4, 4.6, 640, "#ffc68a", .5); den(-5., -3.2, 2.4, 260, "#6fa8e0", .8); return s
 
 
-NOI = dict(ban_vach=ban_vach, giay_so=giay_so, tu_ho_so=tu_ho_so)
-MAY, PHOI, SPRITE = {}, dict(tu_ho_so=.3), {}
+NOI = dict(san_van=san_van, ban_vach=ban_vach, giay_so=giay_so, tu_ho_so=tu_ho_so)
+MAY, PHOI, SPRITE = {}, dict(tu_ho_so=.3, san_van=.35), {}

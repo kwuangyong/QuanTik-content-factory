@@ -13,7 +13,7 @@ def canh(i, off=-.15, cat="hoa"):
     return deco
 VACH, DAI, Y0 = 48, 40, 34
 VY = [Y0+VACH*k for k in range(6)]
-MUC, NHAT, CHAM, THEP, BONG = "#2b2118", "#7a6748", "#d2431b", "#39424f", (58, 38, 20)
+MUC, NHAT, CHAM, THEP, BONG = "#2b2118", "#4a3a24", "#d2431b", "#39424f", (58, 38, 20)
 tron = lambda x: f"{x:,.0f}".replace(",", ".")
 so = lambda x, n=7: f"{x:.{n}f}".replace(".", ",")
 def nhan(o, s="Minh họa", op=1.): o.t(604, 330, s, 30, WHITE, a="r", stroke=4, op=op*.9)
@@ -38,10 +38,13 @@ def kim(im, x, y, g, z=0., mau=THEP):
     k = 1+z*.9; a, b = DAI/2*k*math.cos(g), DAI/2*k*math.sin(g); w = 2+int(z*2.4); net(im, [(x-a, y-b), (x+a, y+b)], mau, w, z); d = ImageDraw.Draw(im); d.line((x-a*.8, y-b*.8-(w > 2), x+a*.35, y+b*.35-(w > 2)), fill=mix(mau, WHITE, .45), width=1)
 def cham(y, g): return any(abs(y-v) <= DAI/2*abs(math.sin(g)) for v in VY)
 def roi(im, t, t0, x, y, g, mau=None):
-    """Kim rơi, chạm giấy lúc t0, nẩy nhẹ rồi nằm yên."""
+    """Kim rơi nhanh dần, chạm giấy lúc t0, nẩy hai nhịp ở +0,16 và +0,27 giây (khớp tiếng ro) rồi nằm yên."""
     s = t0-t
     if s > .75: return
-    z = (s/.75)**1.6*1.3 if s > 0 else .07*abs(math.sin(-s*14))*max(0, 1+s*3.2); kim(im, x-s*30*(s > 0), y-s*60*(s > 0), g+max(0, s)*7, z, mau or (CHAM if s <= 0 and cham(y, g) else THEP))
+    if s > 0: p = s/.75; z, lech, xoay = 1.3*(1-(1-p)**2), p, .16+s*7
+    else:
+        q = -s; z = .13*4*(q/.16)*(1-q/.16) if q < .16 else .05*4*((q-.16)/.11)*(1-(q-.16)/.11) if q < .27 else 0.; lech = 0; xoay = .16*max(0, 1-q/.27)
+    kim(im, x-lech*22, y-lech*45, g+xoay, z, mau or (CHAM if s <= -.27 and cham(y, g) else THEP))
 _r = np.random.default_rng(1901)
 KIM = [(float(a), float(b), float(c)) for a, b, c in zip(_r.uniform(84, 556, 460), _r.uniform(24, 278, 460), _r.uniform(0, math.pi, 460))]
 @lru_cache(64)
@@ -71,3 +74,20 @@ def diem_cat(y, r=VACH/2): v = min(VY, key=lambda v: abs(v-y)); q = math.sqrt(ma
 def cham_sang(im, x, y, q):
     if q <= 0: return
     d = ImageDraw.Draw(im); r = 2+round(3*q); d.ellipse((x-r, y-r, x+r, y+r), outline=CHAM); d.ellipse((x-2, y-2, x+2, y+2), fill="#ff914d", outline=CHAM)
+
+
+# ── sàn gỗ: khe ván trùng các vạch ────────────────────────────────────────────
+SANG = "#d5dee6"                                                 # thép trên nền tối
+@lru_cache(2)
+def _san():
+    im = nen("san_van"); l = Image.new("RGBA", im.size); d = ImageDraw.Draw(l)
+    for y in VY: d.line((0, y-1, 639, y-1), fill=(6, 4, 3, 255), width=2); d.line((0, y+1, 639, y+1), fill=(255, 196, 132, 74), width=1)
+    im.alpha_composite(l); return im
+def san(): return _san().copy()
+def giao(P):
+    """Các điểm đường gấp khúc P cắt vạch, tính đúng trên từng đoạn."""
+    R = []
+    for (a, b), (c, d) in zip(P, P[1:]):
+        for v in VY:
+            if (b-v)*(d-v) < 0: R.append((a+(c-a)*(v-b)/(d-b), v))
+    return R
