@@ -39,4 +39,8 @@ python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp
 
 ## Trang phục
 
-Phim dùng bộ đôi varsity L01 × A07. `trang_phuc.py` tách Long từ `wardrobe/long/L01.png` và áo Alisa từ `wardrobe/duo/L01-A07-expressions.png` ra `nv/`. Mặt, mắt và miệng Alisa vẫn là bản gốc của kênh. Khung chớp mắt và khung nói hé của Long được vẽ thêm vì bảng thiết kế không có. Bộ này mới có cận mặt, chưa có dáng đứng.
+Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ nâu). `trang_phuc.py` tạo các lớp trong `nv/`.
+
+- Long tách từ `wardrobe/long/L03.png`. Khung nói hé và chớp mắt được vẽ thêm vì bảng thiết kế không có.
+- Áo A02 được vẽ lại theo lưới của phim, vì bảng thiết kế chỉ có dáng đứng cỡ nhỏ. Alisa giữ mặt gốc của kênh và không đeo kính.
+- Bộ này mới có cận mặt. Chương sau cần dáng đứng thì phải tách thêm.

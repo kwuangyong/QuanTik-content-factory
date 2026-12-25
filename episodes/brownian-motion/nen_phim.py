@@ -68,20 +68,20 @@ def anh_that(o, tep, nguon, x, y, w, vien=10, op=1.):
     o.q.append((b, round(x-b.width/2), round(y-b.height/2)))
 
 
-# ── trang phục L01 × A07, varsity đỏ và varsity navy ──────────────────────────
+# ── trang phục L03 × A02, jacket olive và blazer kẻ nâu ──────────────────────────
 @lru_cache(8)
 def _ao_long(ten): n = _diu(Image.open(DAY/f"nv/long-{ten}.png").convert("RGBA"), .16); return n.resize((n.width*4, n.height*4), Image.Resampling.NEAREST)
 def long_can(t, nghi="smile"):
-    """Cận mặt Long mặc L01. nghi là nét mặt lúc không nói: smile, think, laugh."""
+    """Cận mặt Long mặc L03. nghi là nét mặt lúc không nói: smile, laugh."""
     im = K.mo("", 150, 70, t=t); e = nang(t, "n"); ten = "talk_wide" if e > .8 else "talk" if e > .3 else "blink" if chop(t) and nghi == "smile" else nghi; a = _ao_long(ten); y = 6+round(1.2*math.sin(t*1.3)+.8); im.alpha_composite(a.crop((0, 0, a.width, H-y)), (0, y)); return im
 @lru_cache(1)
-def _than_a07():
-    """Áo A07 và cổ, đặt trên lưới 160x90 cùng hướng với cu_alisa đã lật."""
-    n = Image.new("RGBA", (160, 104)); d = ImageDraw.Draw(n); b = Image.open(DAY/"nv/alisa-than.png").convert("RGBA"); x0 = 41; d.polygon([(x0+36, 62), (x0+51, 62), (x0+49, 77), (x0+36, 77)], fill="#f3b48c"); d.polygon([(x0+36, 62), (x0+51, 62), (x0+51, 66), (x0+36, 73)], fill="#d97f55"); d.line((x0+35, 66, x0+35, 77), fill="#15121a"); d.line((x0+51, 62, x0+50, 73), fill="#15121a"); n.alpha_composite(b, (x0, 72)); return n
+def _than():
+    """Cổ và áo Alisa trên lưới 160x90, cùng hướng với cu_alisa đã lật."""
+    n = Image.new("RGBA", (160, 104)); d = ImageDraw.Draw(n); d.polygon([(77, 62), (91, 62), (91, 72), (77, 72)], fill="#d97f55"); n.alpha_composite(Image.open(DAY/"nv/alisa-than.png").convert("RGBA")); return n
 @lru_cache(64)
 def _dau_alisa(e, m):
     """Đầu Alisa gốc, bỏ áo blazer. e là mắt, m là miệng."""
     f = ar("cu_alisa").copy(); f.alpha_composite(ar("cu_alisa_eyes", e), (254, 134)); f.alpha_composite(ar("cu_alisa_mouth", m), (318, 216)); f = f.transpose(Image.Transpose.FLIP_LEFT_RIGHT); a = np.asarray(f).copy(); yy, xx = np.mgrid[0:H, 0:W]; x, y = xx//4, yy//4
-    giu = (y <= 62) | ((x <= 71) & (y <= 70)) | ((y <= 67) & ((x <= 74) | (y <= 69-(x-74)*.36))) | ((x >= 91) & (y <= 69)) | ((x >= 93+(y-70)*1.1) & (y <= 75) & (x >= 93)); a[~giu] = 0; o = Image.new("RGBA", (W, 416)); o.alpha_composite(_than_a07().resize((640, 416), Image.Resampling.NEAREST)); o.alpha_composite(Image.fromarray(a)); d = ImageDraw.Draw(o); [d.rectangle((4*x_, 4*y_, 4*x_+3, 4*y_+3), fill="#5a2226") for x_, y_ in ((70, 68), (71, 68), (72, 68), (73, 68), (74, 68), (75, 68), (76, 68))]; return o
+    giu = (y <= 62) | ((x <= 71) & (y <= 70)) | ((y <= 67) & ((x <= 74) | (y <= 69-(x-74)*.36))) | ((x >= 91) & (y <= 69)) | ((x >= 93+(y-70)*1.1) & (y <= 75) & (x >= 93)); a[~giu] = 0; o = Image.new("RGBA", (W, 416)); o.alpha_composite(_than().resize((640, 416), Image.Resampling.NEAREST)); o.alpha_composite(Image.fromarray(a)); d = ImageDraw.Draw(o); [d.rectangle((4*x_, 4*y_, 4*x_+3, 4*y_+3), fill="#5a2226") for x_, y_ in ((70, 68), (71, 68), (72, 68), (73, 68), (74, 68), (75, 68), (76, 68))]; return o
 def alisa_can(t, mat=0, mieng=0):
     im = K.mo("", 300, 60, t=t); e = nang(t, "a"); a = _dau_alisa(3 if chop(t, 1) and mat != 4 else mat, (2 if e > .75 else 1) if e > .3 else mieng); y = round(1.2*math.sin(t*1.2+1))+2; im.alpha_composite(a.crop((0, 0, W-60, H-y)), (60, y)); return im

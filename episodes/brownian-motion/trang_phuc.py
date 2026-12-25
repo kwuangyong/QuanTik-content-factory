@@ -1,7 +1,9 @@
-"""Tách bộ đôi varsity L01 × A07 từ bảng thiết kế trong assets/characters/wardrobe thành lớp dùng cho cận mặt.
+"""Tách và vẽ bộ L03 × A02 thành lớp dùng cho cận mặt.
 
-python3 trang_phuc.py    ra nv/long-*.png (lưới gốc, phóng 4 lần khi dựng) và nv/alisa-than.png
-Bảng gốc có nền và không có khung chớp mắt, nên khung chớp được vẽ thêm ở đây. Mặt Alisa vẫn là mặt gốc của kênh.
+python3 trang_phuc.py    ra nv/long-*.png và nv/alisa-than.png, đều trên lưới gốc 160x90, phóng 4 lần khi dựng
+Long: tách nền từ wardrobe/long/L03.png. Bảng gốc không có khung nói hé và chớp mắt nên hai khung đó được vẽ thêm.
+Alisa: bảng A02 chỉ có dáng đứng cầm sách, phóng lên sẽ lệch cỡ pixel, nên blazer kẻ và cổ lọ được vẽ lại theo lưới của phim với màu lấy từ
+bảng. Dáng vai dựa trên áo A07. Mặt, mắt, miệng Alisa vẫn là bản gốc của kênh và không đeo kính, theo wardrobe/README.md.
 """
 from nen_phim import *
 from scipy.ndimage import label
@@ -21,25 +23,40 @@ def got(im, nen_=(236, 226, 218)):
 
 
 def long_():
-    s = Image.open(TU/"long/L01.png"); L = [thu_nho(bo_nen(s.crop(q)), 100) for q in ((19, 838, 303, 1210), (313, 838, 597, 1210), (608, 838, 910, 1210), (917, 838, 1214, 1210))]; return L
-
-
-def alisa():
-    s = Image.open(TU/"duo/L01-A07-expressions.png").convert("RGB").crop((462, 307, 700, 380)); a = np.asarray(s).astype(int); g = np.abs(a-np.array([98, 125, 157])).max(-1) < 34; m, _ = label(g); c = np.bincount(m.ravel()); c[0] = 0; nen2 = np.isin(m, np.flatnonzero(c > 150)); toi = (a.sum(-1) < 150) & (a[..., 1] >= a[..., 0]); a[toi] = (16, 14, 22)
-    im = Image.fromarray(np.dstack([a, ~nen2*255]).astype(np.uint8)); im = im.resize((round(im.width/2.909), round(im.height/2.909)), Image.Resampling.BOX); b = np.asarray(im).copy(); b[..., 3] = (b[..., 3] > 127)*255; return Image.fromarray(b)
+    s = Image.open(TU/"long/L03.png"); return [got(thu_nho(bo_nen(s.crop(q)), 100)) for q in ((18, 838, 313, 1208), (616, 838, 914, 1208), (923, 838, 1230, 1208))]
 
 
 def net_mat(goc, mo):
     """Từ khung mím cười làm thêm khung nói hé, nói to và chớp mắt. Toạ độ theo lưới gốc cao 100 ô."""
-    A, B = np.asarray(goc).copy(), np.asarray(mo); da = A[53, 45].copy(); R_ = {"smile": Image.fromarray(A)}; m = A.copy(); m[48:53, 40:51] = da
-    for ten, hang in (("talk", (50, 51, 53, 55)), ("talk_wide", range(50, 57))):
+    A, B = np.asarray(goc).copy(), np.asarray(mo); da = A[55, 45].copy(); toi = (44, 32, 34, 255); R_ = {"smile": Image.fromarray(A)}; m = A.copy(); m[50:54, 40:51] = da
+    for ten, hang in (("talk", (52, 53, 55, 56)), ("talk_wide", range(51, 58))):
         c = m.copy()
-        for j, h in enumerate(hang): c[50+j, 42:49] = B[h, 43:50]
+        for j, h in enumerate(hang): c[51+j, 41:51] = B[h, 43:53]
         R_[ten] = Image.fromarray(c)
-    c = A.copy(); c[36:42, 38:46] = da; c[40, 39:45] = c[39, 38:39] = c[39, 45:46] = (38, 28, 32, 255); c[39:44, 53:58] = da; c[42, 53:58] = (38, 28, 32, 255); R_["blink"] = Image.fromarray(c); return R_
+    c = A.copy(); c[39:41, 38] = da; c[38:44, 39:46] = da; c[41, 39:46] = c[40, 38] = toi; c[40:45, 53:58] = da; c[43, 53:58] = toi; R_["blink"] = Image.fromarray(c); return R_
+
+
+def dang_vai():
+    """Dáng vai của áo A07, chỉ lấy đường bao."""
+    s = Image.open(TU/"duo/L01-A07-expressions.png").convert("RGB").crop((462, 307, 700, 380)); a = np.asarray(s).astype(int); g = np.abs(a-np.array([98, 125, 157])).max(-1) < 34; m, _ = label(g); c = np.bincount(m.ravel()); c[0] = 0; k = ~np.isin(m, np.flatnonzero(c > 150))
+    return np.asarray(Image.fromarray((k*255).astype(np.uint8)).resize((round(s.width/2.909), round(s.height/2.909)), Image.Resampling.BOX)) > 127
+
+
+def alisa():
+    """Blazer kẻ nâu, ve áo và cổ lọ của A02, vẽ trên khung 160x104."""
+    V_, NAU, SANG, TOI, KE = "#1e1517", "#6b483e", "#7d5648", "#4a3230", "#a3714c"; KEM, KEM2, KEM3 = "#f3ead9", "#d8cab4", "#b5a48e"; m = np.zeros((104, 160), bool); s = dang_vai(); m[72:72+s.shape[0], 41:41+s.shape[1]] = s; m[72+s.shape[0]:] = m[71+s.shape[0]]
+    im = Image.new("RGBA", (160, 104)); a = np.zeros((104, 160, 4), np.uint8); yy, xx = np.mgrid[0:104, 0:160]; a[m] = rgb(NAU)+(255,)
+    a[m & (((xx+yy//6) % 10 == 2) | ((yy-xx//14) % 9 == 3))] = rgb(KE)+(255,); a[m & ((xx+yy//6) % 10 == 2) & ((yy-xx//14) % 9 == 3)] = rgb("#c08a5c")+(255,)
+    tr = m & ((xx < 56-(yy-80)*.2) | (xx > 112)); a[tr] = (a[tr]*(.74, .74, .78, 1)).astype(np.uint8); trong = m.copy()
+    for ax, d_ in ((0, 1), (0, -1), (1, 1), (1, -1)): trong &= np.roll(m, d_, ax)
+    trong[-1] = m[-1]; a[m & ~trong] = rgb(V_)+(255,); im = Image.fromarray(a); d = ImageDraw.Draw(im); d.line((58, 83, 55, 103), fill=V_); d.line((110, 83, 111, 103), fill=V_); d.line((62, 88, 60, 103), fill=TOI)
+    d.polygon([(74, 75), (94, 75), (89, 103), (82, 103)], fill=KEM, outline=V_); d.line((80, 84, 82, 96), fill=KEM2); d.line((88, 82, 86, 95), fill=KEM2)
+    for q in ([(73, 73), (76, 80), (83, 103), (76, 97), (66, 87), (70, 84), (65, 81)], [(95, 72), (93, 79), (88, 103), (95, 97), (105, 87), (101, 84), (106, 80)]): d.polygon(q, fill=SANG, outline=V_)
+    for q in ((69, 82, 74, 82), (71, 89, 79, 93), (97, 81, 102, 81), (92, 92, 100, 89)): d.line(q, fill=KE)
+    d.polygon([(75, 69), (92, 66), (94, 77), (74, 78)], fill=KEM, outline=V_); [d.line((x, 71-(x-75)//6, x, 75), fill=KEM2) for x in range(78, 92, 3)]; d.line((76, 77, 92, 76), fill=KEM3); d.line((76, 70, 91, 67), fill=KEM2); return im
 
 
 if __name__ == "__main__":
-    RA.mkdir(exist_ok=True); L = [got(l) for l in long_()]; F_ = net_mat(L[0], L[3]); F_["think"] = L[2]; F_["laugh"] = L[1]
+    RA.mkdir(exist_ok=True); L = long_(); F_ = net_mat(L[0], L[1]); F_["laugh"] = L[2]
     for k, l in F_.items(): l.save(RA/f"long-{k}.png")
     alisa().save(RA/"alisa-than.png")

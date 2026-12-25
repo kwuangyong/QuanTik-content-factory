@@ -128,7 +128,7 @@ def _(t, o): return rung_can(t, 8, 1)
 @canh("1.1.0", -.2)
 def _(t, o): return alisa_can(t, 0, 1)
 @canh("1.2.0", -.2)
-def _(t, o): return long_can(t, "think")
+def _(t, o): return long_can(t, "smile")
 @canh("1.2.1", -.15)
 def _(t, o):
     im = nen("coi_da"); lua(im, 540, 187, t); d = d_(im); g = np.random.default_rng(int(t*8))
