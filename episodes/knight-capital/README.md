@@ -27,5 +27,5 @@ python3 ../../.claude/skills/hibit-pixel/scripts/xuat.py /tmp/r nen phong_may=.4
 - Chờ chủ kênh nghe các chỗ máy còn ngờ: 1:04 “chiếc công tắc kia”, 1:43 “cỗ máy cũ”, 2:21 “ghế trực ca”, 5:04 “tiếc nhất là chỗ này”, và câu thu mới 5:00 “Còn sáng hôm ấy là bốn mươi lăm phút”.
 - `MDD` và `MEP` trong `do_vat.py` là chỗ dây chạm máy, đo trên nền `mat_cat`. Dựng lại nền ấy thì đo lại.
 - Phiếu sự thật đã đối chiếu nguyên văn lệnh SEC 34-70694. Hồ sơ ở `.claude/skills/quantik-video-factory/research/qh-knight-capital/`.
-- Ảnh bìa: `python3 anh_bia.py` ra năm bìa. Bìa chính là `bia-5.png`, kiểu hi-bit có Long, Alisa và cỗ máy. Nền dựng ở cảnh `bia_canh`, xuất với `bia_canh=.35:.2`.
+- Ảnh bìa: `python3 anh_bia.py` ra sáu bìa. Hai bìa hi-bit có Long, Alisa và cỗ máy là `bia-5.png` (45 phút không dừng) và `bia-6.png` (cỗ máy đốt tiền). Nền dựng ở cảnh `bia_canh`, `bia_dot`, xuất với `bia_canh=.35:.2 bia_dot=.3:.2`.
 - Ba Shorts dọc: `python3 shorts.py xuat` (hình đặt lại theo khung 9:16, tiếng lấy từ `work/mix.wav`), tiêu đề, mô tả, thẻ tag trong [shorts.md](shorts.md). Chủ kênh duyệt, đã hẹn giờ trên @quantikvn 18:00 các ngày 25, 26 và 27/12/2026.

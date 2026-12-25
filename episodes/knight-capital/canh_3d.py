@@ -164,7 +164,7 @@ def tu_trung():
     den(x, .1, zt-.5, 90, "#eafcff", .5); den(x, -1.2, 2.4, 90, "#dff4ff", .9); den(-5, -4, 4.4, 260, "#ffb878", .5); den(5, -3.6, 3.6, 170, "#7fa8e0", .8); return s
 
 
-def bia_canh():
+def _bia(dot):
     """Cảnh riêng cho ảnh bìa. Cỗ máy trồi lên từ hầm ở bên phải, mắt tâm (424, 122) và (532, 122), miệng (430, 196)-(526, 220). Đèn báo ở (46+62k, 150), k từ 0 tới 4. Bên trái chừa chỗ cho chữ và nhân vật."""
     s = moi(); troi("#22304c", .55); hop(0, 4, 0, 24, .2, 9, vl("#28505e", .85, van=.16, co=1.)); hop(0, 1, -.08, 24, 12, .08, vl("#33444e", .16, .35, van=.14, co=1.6)); [hop(X(q, 3.86), 3.86, 0, .09, .06, 8, vl("#1b323b", .8)) for q in range(-60, 720, 58)]
     hop(0, 3.6, Z(26, 3.6), 22, .4, .22, vl("#3a4a56", .4, .6)); [ong([(X(q, 3.4), 3.4, Z(26, 3.4)), (X(q, 3.4), 3.4, Z(120, 3.4))], .035, DEN_()) for q in (46, 108, 170, 232, 294)]
@@ -184,8 +184,22 @@ def bia_canh():
         ong(V, r, vl("#5a4c40", .5, .5, van=.3, co=4)); [cau(*v, r*1.5, DONG(), 1, 2) for v in V[:-1]]; a, y, z = V[-1]; cau(a, y, z, r*1.7, vl("#4a3d34", .5, .5), 1, 2)
         for g_ in (-48, 0, 48): t = math.radians(g_); q = [(a, y, z), (a+.5*math.sin(t), y-.1, z+.45*math.cos(t)), (a+.42*math.sin(t*.8), y-.3, z+.92*math.cos(t*.6))]; ong(q, r*.55, DONG()); cau(*q[1], r*.7, DONG(), 1, 1)
     tay([(X(362, .2), .2, Z(212, .2)), (X(322, -.6), -.6, Z(238, -.6)), (X(338, -.9), -.9, Z(182, -.9))]); tay([(X(596, .2), .2, Z(212, .2)), (X(632, -.4), -.4, Z(190, -.4)), (X(618, -.7), -.7, Z(120, -.7))])
-    den(X(470), -5, 1.4, 520, "#ffa050", .3); den(X(470), -4, 7, 420, "#ffd8a0", .5); den(X(640), 2.2, 5, 420, "#ff5a3c", .5); den(X(336), 1.8, 4.6, 260, "#58c8f0", .5); den(-7, -4, 5, 460, "#7fc8e8", .8); den(X(170), .6, 4.6, 240, "#ff9a50", .6); return s
+    den(X(470), -5, 1.4, 170 if dot else 520, "#ffa050", .3); den(X(470), -4, 7, 420, "#ffd8a0", .5); den(X(640), 2.2, 5, 420, "#ff5a3c", .5); den(X(336), 1.8, 4.6, 260, "#58c8f0", .5); den(-7, -4, 5, 460, "#7fc8e8", .8); den(X(170), .6, 4.6, 240, "#ff9a50", .6)
+    if dot:                                                      # đống tiền trước mặt máy, hai cọc trong hai tay
+        t = [vl(q, .75, van=.12, co=5) for q in ("#2f9a52", "#26864a", "#3dac60")]; vien, dai = vl("#a8d8a0", .8), vl("#e8cf8c", .7)
+        def coc(a, y, z, xoay=0., ng=0., k=1.):
+            for o in (hop(0, 0, -.11*k, .74*k, .4*k, .22*k, g.choice(t), 0, .02), hop(0, 0, -.12*k, .16*k, .42*k, .24*k, dai), *(hop(0, 0, (-.09+.06*i)*k, .755*k, .415*k, .014*k, vien) for i in range(4))): o.location = (a, y, z); o.rotation_euler = (0, ng, xoay); v = o.data.vertices; [setattr(q, "co", (q.co.x, q.co.y, q.co.z)) for q in v]
+        for l, n in enumerate((9, 8, 6, 4)):
+            for j in range(2 if l < 3 else 1): [coc(X(478, -1.4)+.62*(i-(n-1)/2)+g.uniform(-.1, .1), -1.9+.55*j+.12*l+g.uniform(-.06, .06), .12+.22*l, g.uniform(-.45, .45), g.uniform(-.08, .08)) for i in range(n)]
+        for a, y in ((330, -2.4), (372, -2.7), (560, -2.6), (612, -2.3), (640, -2.6)): coc(X(a, y), y, .12, g.uniform(-1, 1))
+        coc(X(340, -1.), -1.1, Z(150, -1.), .3, .35, 1.25); coc(X(608, -.8), -.9, Z(92, -.8), -.3, -.3, 1.25)
+        den(X(470, -1.4), -4.4, 2.4, 60, "#ff9a40", .6); den(X(478), -1.2, Z(205), 40, "#ffb050", .3)
+    return s
+def bia_canh(): return _bia(False)
+def bia_dot():
+    """Như bia_canh, thêm đống tiền ở giữa khung phải (mặt trên quanh y 262) và hai cọc tiền ở (340, 150), (618, 92) để phim đốt."""
+    return _bia(True)
 
 
-NOI = {f.__name__: f for f in (bia_canh, phong_may, mat_cat, cong_tac_tat, cong_tac_bat, ham, cho, truc, truc_bam, may_dem, ban_thu, cau_dao, cau_dao_nhay, phong_tuong, phong_tuong_cd, phong_tuong_nhay, tu_trung)}
-PHOI = dict(bia_canh=.7, cho=-.55, phong_may=.7, mat_cat=.7, cong_tac_tat=.6, cong_tac_bat=.6, ham=1.5, truc=.5, truc_bam=.5, may_dem=.3, ban_thu=.8, cau_dao=.4, cau_dao_nhay=.4, phong_tuong=1., phong_tuong_cd=1., phong_tuong_nhay=1.)
+NOI = {f.__name__: f for f in (bia_canh, bia_dot, phong_may, mat_cat, cong_tac_tat, cong_tac_bat, ham, cho, truc, truc_bam, may_dem, ban_thu, cau_dao, cau_dao_nhay, phong_tuong, phong_tuong_cd, phong_tuong_nhay, tu_trung)}
+PHOI = dict(bia_canh=.7, bia_dot=.6, cho=-.55, phong_may=.7, mat_cat=.7, cong_tac_tat=.6, cong_tac_bat=.6, ham=1.5, truc=.5, truc_bam=.5, may_dem=.3, ban_thu=.8, cau_dao=.4, cau_dao_nhay=.4, phong_tuong=1., phong_tuong_cd=1., phong_tuong_nhay=1.)
