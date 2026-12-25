@@ -21,7 +21,7 @@ def fill(text, v):
 def build(here, v, allowed, cue):
     """allowed: số gõ tay được phép (đầu vào của sim.py hoặc có nguồn). cue: regex nhận ra câu CTA."""
     tpl = (here / "kich-ban.tpl.md").read_text()
-    spoken_tpl = re.findall(r"^\*\*(?:Anh|Alisa):\*\* (.+)$", tpl, re.M)
+    spoken_tpl = re.findall(r"^\*\*(?:Anh|Long|Alisa):\*\* (.+)$", tpl, re.M)
     typed = {n for s in spoken_tpl for n in re.findall(r"\d+", re.sub(r"\{.*?\}", "", s))} - set(allowed)
 
     out, t, words, chapters, cues = [], 0.0, 0, [], []
@@ -30,7 +30,7 @@ def build(here, v, allowed, cue):
             stamp = f"{int(t) // 60}:{int(t) % 60:02d}"
             chapters.append(f"{stamp} {line[3:]}")
             line = f"## {stamp} | {line[3:]}"
-        elif m := re.match(r"\*\*(?:Anh|Alisa):\*\* (.+)", line):
+        elif m := re.match(r"\*\*(?:Anh|Long|Alisa):\*\* (.+)", line):
             # một con số đọc thành khoảng 3 tiếng, dấu % thành 2 tiếng
             n = len(re.findall(r"\w+", m[1])) + 2 * len(re.findall(r"\d+", m[1])) + 2 * m[1].count("%")
             words += n
