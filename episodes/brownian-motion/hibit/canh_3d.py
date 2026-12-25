@@ -57,4 +57,12 @@ def san_paris():
     den(-4, -6, 6, 900, "#ffe0b4", .7); den(5, -4, 5, 520, "#a8c4e8", .8); den(0, 4, 5.4, 500, "#fff0d0", 1.); return s
 
 
-NOI = dict(ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)
+def giay_perrin():
+    """Tờ giấy kẻ trên bàn gỗ, nhìn thẳng. Vùng giấy phẳng (120, 14)-(520, 274) để vẽ các chấm."""
+    s = moi(); troi("#46566e", .5); hop(0, .3, -4, 20, .1, 12, GO("#5a3826")); x, z, w, h = khung_px((112, 6, 528, 282), 0); o = hop(x+.05, .2, z-h/2-.05, w, .02, h, vl("#cfc4aa", .9)); o.rotation_euler = (0, .03, 0); hop(x, .1, z-h/2, w, .03, h, vl("#efe7d2", .92, van=.03, co=2))
+    d = DONG(); ong([(X(566), -.1, Z(40)), (X(588), -.1, Z(214))], .05, vl("#d08a3a", .4)); ong([(X(588), -.1, Z(214)), (X(591), -.1, Z(232))], .028, vl("#2a2420", .5)); tru(X(62), -.05, Z(66), .42, .12, vl("#20282e", .3), truc="y", n=28); tru(X(62), -.18, Z(66), .30, .1, vl("#16325a", .12), truc="y", n=28)
+    ong([(X(60), -.12, Z(130)), (X(40), -.12, Z(236))], .035, d); ong([(X(60), -.12, Z(130)), (X(82), -.12, Z(236))], .035, d); cau(X(60), -.14, Z(130), .1, d)
+    den(-4, -6, 5, 780, "#ffd6a4", .6); den(5, -5, 2, 300, "#8fc0e8", .8); return s
+
+
+NOI = dict(giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)

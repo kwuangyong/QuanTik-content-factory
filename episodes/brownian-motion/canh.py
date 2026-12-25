@@ -178,12 +178,135 @@ def _(t, o):
     o.t(560, 244, "Dữ liệu mô phỏng", 30, MO_, a="r"); return im
 
 
+# ── 2 · Kính lúp ──────────────────────────────────────────────────────────────
+def _nhieu(cap, k, seed):
+    """Số chuẩn tắc cố định cho từng nút (cấp, vị trí), để phóng to tới đâu cũng ra cùng một đường."""
+    from scipy.special import ndtri
+    M = np.uint64
+    with np.errstate(over="ignore"):
+        x = (k.astype(np.int64).astype(M)*M(0x9E3779B97F4A7C15)) ^ (M(cap+1)*M(0xBF58476D1CE4E5B9)) ^ M(seed*7919+13)
+        for a, b in ((30, 0xBF58476D1CE4E5B9), (27, 0x94D049BB133111EB)): x = (x ^ (x >> M(a)))*M(b)
+        x ^= x >> M(31)
+    return ndtri(((x >> M(12)).astype(np.float64)+.5)/2**52)
+def brown(a, b, cap, seed):
+    """Brownian motion trên các nút k/2^cap phủ [a, b] trong [0, 1]. Dựng Lévy: mỗi cấp thêm trung điểm, độ lệch chuẩn 2^-(cấp+1)/2."""
+    k = np.array([0, 1]); w = np.array([0., float(_nhieu(0, np.array([1]), seed)[0])])
+    for c in range(1, cap+1):
+        g = (w[:-1]+w[1:])/2+_nhieu(c, 2*k[:-1]+1, seed)*2**(-(c+1)/2); K2 = np.empty(2*len(k)-1, np.int64); W2 = np.empty(2*len(k)-1); K2[::2], K2[1::2] = 2*k, 2*k[:-1]+1; W2[::2], W2[1::2] = w, g
+        i = max(0, np.searchsorted(K2/2**c, a, "right")-2); j = min(len(K2), np.searchsorted(K2/2**c, b)+2); k, w = K2[i:j], W2[i:j]
+    return k/2**cap, w
+SEED, T0 = 11, .4375                                             # điểm soi kính
+def tron(x): return .22*np.sin(5.2*x+.3)
+def doc_tron(x): return .22*5.2*np.cos(5.2*x+.3)
+OW, OH = 274, 190                                                # ô trái dùng một thang cho cả hai trục nên độ dốc ghi ra đúng bằng độ nghiêng nhìn thấy
+def o_ve(im, trai, z, c, cao=OH/OW):
+    """Vẽ đường trong ô, phóng z lần quanh T0, cùng tỷ lệ ở hai trục. trai: đường trơn. Trả toạ độ điểm soi."""
+    x0, y0 = (34, 58) if trai else (332, 58); panel(im, x0, y0, OW, OH, "#0d1f1c", "#3d6a5c"); q = ease(min(1., math.log(max(z, 1.))/math.log(4))); tam = T0*q+.5*(1-q); w = 1/z; a, b = tam-w/2, tam+w/2
+    if trai: xs = np.linspace(a, b, 200); ys = tron(xs); y_ = float(tron(np.array(T0)))
+    else: cap = max(4, math.ceil(math.log2(700/w))); xs, ys = brown(max(a, 0), min(b, 1), cap, SEED); y_ = float(brown(T0-1e-6, T0+1e-6, 12, SEED)[1][np.argmin(abs(brown(T0-1e-6, T0+1e-6, 12, SEED)[0]-T0))])
+    giua = y_*q+(0. if trai else GIUA)*(1-q); kx, ky = OW/w, OH/cao*z; X_ = x0+(xs-a)*kx; Y_ = y0+OH/2-(ys-giua)*ky; l = Image.new("RGBA", (OW-4, OH-4)); d = ImageDraw.Draw(l); P_ = [(float(np.clip(u_-x0-2, -9, OW+9)), float(np.clip(v-y0-2, -400, 600))) for u_, v in zip(X_, Y_)]; d.line(P_, fill=INK, width=4); d.line(P_, fill=c, width=2); im.alpha_composite(l, (x0+2, y0+2)); return x0+(T0-a)*kx, y0+OH/2-(y_-giua)*ky
+_b = brown(0, 1, 11, SEED)[1]; GIUA = float((_b.max()+_b.min())/2); CAO = float(np.ptp(_b)*1.18)
+def lup(im, x, y, r=26):
+    """Kính lúp pixel, tâm mặt kính ở (x, y)."""
+    d = d_(im); a = math.radians(48); ux, uy = math.cos(a), math.sin(a); d.line((x+ux*r, y+uy*r, x+ux*(r+34), y+uy*(r+34)), fill=INK, width=11); d.line((x+ux*(r+3), y+uy*(r+3), x+ux*(r+32), y+uy*(r+32)), fill="#8a4a28", width=7); l = Image.new("RGBA", im.size); ImageDraw.Draw(l).ellipse((x-r, y-r, x+r, y+r), fill=(190, 232, 236, 46)); im.alpha_composite(l); d = d_(im); d.ellipse((x-r-3, y-r-3, x+r+3, y+r+3), outline=INK, width=7); d.ellipse((x-r-2, y-r-2, x+r+2, y+r+2), outline="#d9a850", width=4); d.arc((x-r+6, y-r+6, x+r-6, y+r-6), 200, 250, fill="#ffffff", width=2)
+def hai_o(t, o, zt, zp, kinh=None, mo_trai=0., mo_phai=0.):
+    """Hai ô cạnh nhau. kinh = (0 trái .. 1 phải, độ hiện) vị trí kính lúp."""
+    im = shade(nen("bang_lon"), .62); pt = o_ve(im, 1, zt, "#5fb8f0"); pp = o_ve(im, 0, zp, ORANGE, CAO); o.t(171, 42, "đường cong ở trường", 46, "#9fd6fa"); o.t(469, 42, "vị trí của hạt theo thời gian", 46, ORANGE); o.t(606, 258, "Dữ liệu mô phỏng", 28, MO_, a="r")
+    for z, x in ((zt, 60), (zp, 358)): z > 1.02 and o.t(x-20, 72, f"phóng {z:.0f} lần", 34, GOLD, a="l", stroke=5)
+    if kinh:
+        q = kinh[0]; x, y = pt[0]*(1-q)+pp[0]*q, pt[1]*(1-q)+pp[1]*q-30*math.sin(math.pi*q); lup(im, x+(1-kinh[1])*150, y+(1-kinh[1])*150)
+    return im, pt, pp
+
+
+# giấy của Perrin: 48 đoạn, mỗi đoạn 30 giây
+@lru_cache(8)
+def vet2(cap):
+    x, y = brown(0, 1, 11, 41)[1], brown(0, 1, 11, 42)[1]; x, y = (x-(x.max()+x.min())/2)/np.ptp(x), (y-(y.max()+y.min())/2)/np.ptp(y); i = np.linspace(0, 2048, 48*cap+1).round().astype(int); return np.c_[320+x[i]*330, 146+y[i]*206]
+def giay_k(im, lx=0., ly=0., z=1.):
+    d = d_(im); b = 20*z
+    for k in range(-40, 80):
+        x, y = 120+k*b-lx, 14+k*b-ly
+        if 120 <= x <= 520: d.line((x, 14, x, 274), fill="#d9cdb0")
+        if 14 <= y <= 274: d.line((120, y, 520, y), fill="#d9cdb0")
+DOAN = 17                                                        # đoạn được phóng to
+def perrin(t, o, so, noi, z=1., day=0.):
+    """so chấm đã hiện, noi là số đoạn đã nối, z phóng quanh đoạn DOAN, day 0..1 thay đoạn thẳng bằng đường gấp khúc dày hơn."""
+    im = nen("giay_perrin"); P1 = vet2(1); c = (P1[DOAN]+P1[DOAN+1])/2; q = ease((z-1)/3) if z > 1 else 0.; tam = np.array([320., 146.])*(1-q)+c*q; f = lambda p: np.array([320., 144.])+(p-tam)*z
+    giay_k(im, (z*(tam[0]-120)-200) % (20*z), (z*(tam[1]-14)-130) % (20*z), z); l = Image.new("RGBA", im.size); d = ImageDraw.Draw(l); muc = "#2c2a34"
+    gan = range(DOAN-1, DOAN+3)                                  # ba đoạn được giữ lại khi phóng to
+    if noi > 0 and z < 1.9: d.line([tuple(f(p)) for p in P1[:int(noi)+1]], fill="#4a5a78", width=2)
+    if z >= 1.9: d.line([tuple(f(P1[k])) for k in gan], fill="#4a5a78" if day == 0 else "#a9b0ba", width=3)
+    if day > 0:
+        i0, i1 = gan[0]*8, gan[-1]*8; P8 = vet2(8)[i0:i1+1]; n = max(2, int(len(P8)*clamp(day))); d.line([tuple(f(p)) for p in P8[:n]], fill="#d8641c", width=2); [d.ellipse((*(f(p)-1.6), *(f(p)+1.6)), fill="#d8641c") for p in P8[:n]]
+    for k, p in enumerate(P1[:int(so)]):
+        if z >= 1.9 and k not in gan: continue
+        u_ = f(p); r = 2 if z < 1.5 else 4; d.ellipse((*(u_-r), *(u_+r)), fill=muc)
+    a = np.asarray(l).copy(); a[:14] = 0; a[274:] = 0; a[:, :120] = 0; a[:, 521:] = 0; im.alpha_composite(Image.fromarray(a)); return im
+def ghi_perrin(o): o.t(320, 284, "Minh họa theo cách vẽ của Perrin, mỗi chấm cách nhau 30 giây", 32, WHITE, stroke=4)
+
+
+@canh("2.0.0", -.2)
+def _(t, o):
+    im = perrin(t, o, 1+7*clamp((t-S("2.0.0"))/(E("2.0.0")-S("2.0.0"))), 0); o.t(320, 30, "Jean Perrin", 84, "#8a3f16", op=u(t, "2.0.0", .15)); ghi_perrin(o); return im
+@canh("2.0.1", -.02, "cat")
+def _(t, o): q = clamp((t-S("2.0.1"))/(E("2.0.1")-S("2.0.1"))); ghi_perrin(o); return perrin(t, o, 8+41*clamp(q/.55), 48*clamp((q-.62)/.38))
+@canh("2.1.0", -.2)
+def _(t, o): return alisa_can(t, 2, 1) if t < E("2.1.0")+.15 else perrin(t, o, 49, 48)
+@canh("2.2.0", -.1, "cat")
+def _(t, o):
+    a = S("2.2.0"); z = 1+3.2*ease((t-a)/1.1); ghi_perrin(o); return perrin(t, o, 49, 48, z, clamp((t-a-1.15)/1.1) or 0.)
+@canh("2.2.1", -.15)
+def _(t, o):
+    im, pt, pp = hai_o(t, o, 1., 1.); q = ease((t-moc("2.2.1", .5))/.6); 
+    if q < 1: im = im.copy(); im.alpha_composite(Image.new("RGBA", (OW+8, OH+4), rgb("#0b1715")+(int(235*(1-q)),)), (30, 56))
+    return im
+def phong_trai(t): return 4**(ease((t-S("2.3.1")-.1)/.8)+ease((t-S("2.3.2")-.05)/.8)+ease((t-S("2.3.3")+.1)/.7))
+@canh("2.3.0", -.02, "cat")
+def _(t, o):
+    z = phong_trai(t); im, pt, pp = hai_o(t, o, z, 1., (0., ease((t-S("2.3.0")-.2)/.7)))
+    if t > S("2.3.4")-.1:
+        q = u(t, "2.3.4", 0., .6); m = float(doc_tron(T0)); L = 118*q/math.hypot(1, m); d_(im).line((pt[0]-L, pt[1]+L*m, pt[0]+L, pt[1]-L*m), fill=WHITE, width=1); o.t(100, 232, f"độ dốc = {float(doc_tron(T0)):.2f}".replace(".", ",").replace("-", "−"), 50, WHITE, stroke=4, op=u(t, "2.3.4", .7))
+    return im
+def moc_phai(): return E("2.3.4")+.35
+CANH.append((E("2.3.4")+.2, lambda t, o: soi_phai(t, o), "cat"))
+def z_phai(t): a = moc_phai()+.75; return 4**sum(ease((t-a-k*.95)/.7) for k in range(3))
+def soi_phai(t, o):
+    im, pt, pp = hai_o(t, o, 64., z_phai(t), (ease((t-moc_phai())/.7), 1.)); o.t(100, 232, f"độ dốc = {float(doc_tron(T0)):.2f}".replace(".", ",").replace("-", "−"), 50, WHITE, stroke=4); return im
+@canh("2.4.0", -.2)
+def _(t, o): return alisa_can(t, 0, 2) if t < moc("2.4.0", .52) else soi_phai(t, o)
+@canh("2.5.0", -.2)
+def _(t, o):
+    im = shade(nen("bang_lon"), .62); q = clamp((t-S("2.5.0")+.1)/(E("2.5.0")-S("2.5.0")+.2)); x, y = to_lon(im, q); d = d_(im); d.polygon([(x, y), (x+9, y-20), (x+15, y-16)], fill="#e8b84c", outline=INK); d.polygon([(x, y), (x+3, y-7), (x+5, y-5)], fill=INK); o.t(320, 36, "liền một nét", 66, MINT, op=u(t, "2.5.0", .5)); o.t(600, 262, "Dữ liệu mô phỏng", 28, MO_, a="r"); return im
+def to_lon(im, q=1.):
+    panel(im, 34, 54, 572, 200, "#0d1f1c", "#3d6a5c"); x, y = brown(0, 1, 11, SEED); P_ = [(40+560*a, 154-(b-GIUA)*184/CAO) for a, b in zip(x, y)]; return duong(im, P_, ORANGE, 2, q)
+@canh("2.5.1", -.02, "cat")
+def _(t, o):
+    im = shade(nen("bang_lon"), .62); to_lon(im); d = d_(im); x, y = brown(0, 1, 11, SEED); g = np.random.default_rng(int(t*10)); a0, b0 = S("2.5.1")+.5, E("2.5.1")-.4
+    for j, k in enumerate((180, 520, 896, 1290, 1730)):
+        s = a0+(b0-a0)*j/5
+        if t < s: continue
+        cx, cy = 40+560*x[k], 154-(y[k]-GIUA)*184/CAO
+        if t < s+.42: a = g.uniform(-1.4, 1.4); d.line((cx-34*math.cos(a), cy-34*math.sin(a), cx+34*math.cos(a), cy+34*math.sin(a)), fill=WHITE, width=2); d.ellipse((cx-3, cy-3, cx+3, cy+3), fill=GOLD, outline=INK)
+        else: d.line((cx-7, cy-7, cx+7, cy+7), fill=INK, width=6); d.line((cx-7, cy+7, cx+7, cy-7), fill=INK, width=6); d.line((cx-7, cy-7, cx+7, cy+7), fill=RED, width=3); d.line((cx-7, cy+7, cx+7, cy-7), fill=RED, width=3)
+    o.t(320, 36, "không điểm nào có độ dốc", 66, RED, op=ease((t-moc("2.5.1", .62))/.35)); o.t(600, 262, "Mô hình toán học, với xác suất 1", 28, MO_, a="r"); return im
+@canh("2.6.0", -.2)
+def _(t, o): return alisa_can(t, 2, 0)
+@canh("2.7.0", -.2)
+def _(t, o): return long_can(t, "smile")
+def dong_xu(im, x, y, goc, r=40):
+    c = abs(math.cos(goc)); d = d_(im); w = max(3, r*c); d.ellipse((x-w, y-r+4, x+w, y+r+4), fill="#7a5020"); d.ellipse((x-w, y-r, x+w, y+r), fill="#e8b84c", outline=INK, width=2); w > 10 and d.ellipse((x-w+6, y-r+6, x+w-6, y+r-6), outline="#a87828", width=2)
+    if w > r*.5: k = w/r; d.polygon([(x, y-16), (x+16*k, y), (x, y+16), (x-16*k, y)], fill="#c08a30", outline="#8a5c1c")
+@canh("2.7.1", -.15)
+def _(t, o):
+    im = nen("ni"); a = clamp((t-S("2.7.1")+.15)/1.2); y = 150-88*math.sin(math.pi*a); d_(im).ellipse((290+10*(1-a), 186, 350-10*(1-a), 196), fill="#0e3a28"); dong_xu(im, 320, y, (1-a)*(1-a)*26); return im
+
+
 # ── thẻ chương và thẻ cuối ────────────────────────────────────────────────────
 NEN_THE = {}                                                      # chương nào không khai thì dùng "ni"
 KHE = [(max(l["end"] for l in TL["lines"] if l["end"] <= c["t"]+.01)+.55, c["t"]-.2, c) for c in TL["chapters"][1:]]
 def the_chuong(g, t, o): a, b, c = g; q = ease((t-a)/.25)*ease((b-t)/.2); im = shade(nen(NEN_THE.get(c["c"], "ni")), .62); o.t(320, 124, f"{c['c']:02}", 150, ORANGE, mono=1, op=q, stroke=5); o.t(320, 176, c["name"], 84, WHITE, op=q, stroke=4); return im
 def the_cuoi(t, o):
-    q = ease((t-TL["end"])/.5); im = shade(nen("ni"), .74); o.t(320, 120, "Bản thử chương 1 • Chương sau", 50, ORANGE, op=q); o.t(320, 156, "Kính lúp", 110, WHITE, op=q, stroke=4)
+    q = ease((t-TL["end"])/.5); im = shade(nen("ni"), .74); o.t(320, 120, "Bản thử chương 1 và 2 • Chương sau", 50, ORANGE, op=q); o.t(320, 156, "Đồng xu", 110, WHITE, op=q, stroke=4)
     for y, s in ((222, "Long và Alisa là nhân vật dẫn chuyện hư cấu. Giọng đọc tổng hợp, hình minh họa có dùng AI."), (238, "Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán."), (254, "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.")): o.t(320, y, s, 32, SUB, op=q)
     return im
 CANH.sort(key=lambda c: c[0])

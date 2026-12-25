@@ -10,7 +10,7 @@ _s = importlib.util.spec_from_file_location("vf_goc", HERE.parent/"quant-workflo
 _b = importlib.util.spec_from_file_location("build_phim", HERE/"build.py"); BD = importlib.util.module_from_spec(_b); _b.loader.exec_module(BD)
 G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 6.; G.DAT = .80
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
-G.LANG = {"Chúng đập vào hạt từ mọi phía": 1.2, "Không sống, mà cũng": 1.}   # giây lặng thêm sau câu bắt đầu như vậy
+G.LANG = {"Chúng đập vào hạt từ mọi phía": 1.2, "Không sống, mà cũng": 1., "Nếu ông ấy chấm dày": 1., "Nó thẳng ra": .9, "Đạo hàm chính là": 5.}   # giây lặng thêm sau câu bắt đầu như vậy
 DOC = {}                                                         # chữ khó đọc: {"Eminem": "Em mi nem"}. Chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
 
 

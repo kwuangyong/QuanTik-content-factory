@@ -4,8 +4,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; ID = HERE.name
 KICH_BAN = ROOT/"docs/content/scripts/brownian-motion.md"
-CHUONG = {1}                                                     # các chương đang dựng. Bản thử chỉ có chương 1
-TRONG_CANH = {"1.2"}                                             # đoạn Long nói trong cảnh nên có cử động miệng, còn lại là lời dẫn
+CHUONG = {1, 2}                                                  # các chương đang dựng
+TRONG_CANH = {"1.2", "2.7"}                                           # đoạn Long nói trong cảnh nên có cử động miệng, còn lại là lời dẫn
 
 
 def chuong():
