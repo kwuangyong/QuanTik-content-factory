@@ -1,0 +1,169 @@
+{
+  "brief": "research/qh-knight-capital/brief.json",
+  "checked": "2026-12-25",
+  "checker": "fact-checker (Claude, đọc nguyên văn lệnh SEC 34-70694; 10-K và 10-Q đọc một phần, phần còn lại qua bản tóm tắt của công cụ)",
+  "verdicts": [
+    {
+      "claim": "c_date",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 1, 17",
+        "sec-pr-2013-222"
+      ],
+      "note": "Báo chí tháng 8/2012 ghi khoảng 30 phút."
+    },
+    {
+      "claim": "c_missed",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 15"
+      ]
+    },
+    {
+      "claim": "c_flag",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 13"
+      ]
+    },
+    {
+      "claim": "c_2003",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 13, 14"
+      ]
+    },
+    {
+      "claim": "c_nine",
+      "verdict": "verified",
+      "status": "model_output",
+      "note": "2012 trừ 2003."
+    },
+    {
+      "claim": "c_counter",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 14"
+      ],
+      "note": "Câu “Chẳng ai để ý, vì có ai dùng máy đó nữa đâu” là cách kể; lệnh chỉ ghi là không thử lại."
+    },
+    {
+      "claim": "c_seven_ok",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 16"
+      ]
+    },
+    {
+      "claim": "c_rollback",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 27"
+      ],
+      "note": "Lệnh không ghi giờ gỡ, nên phim không đặt mốc giờ."
+    },
+    {
+      "claim": "c_no_procedure",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 27"
+      ]
+    },
+    {
+      "claim": "c_orders",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 1, 17",
+        "sec-pr-2013-222"
+      ],
+      "note": "Đoạn 17 ghi “4 million”, đoạn 1 ghi “over 4 million”."
+    },
+    {
+      "claim": "c_loss",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 1",
+        "sec-pr-2013-222"
+      ],
+      "note": "Báo cáo 10-Q quý 3/2012 của công ty có con số 457,6 triệu, mới xem qua bản tóm tắt. Phim dùng số của SEC."
+    },
+    {
+      "claim": "c_profit_years",
+      "verdict": "verified",
+      "status": "model_output",
+      "evidence": [
+        "knight-10q-2012q3, bảng vốn chủ sở hữu",
+        "knight-10k-2011"
+      ],
+      "note": "460 chia 115,2 bằng 3,99."
+    },
+    {
+      "claim": "c_rescue",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "knight-10q-2012q3, thuyết minh 2"
+      ]
+    },
+    {
+      "claim": "c_emails",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 19",
+        "sec-pr-2013-222"
+      ]
+    },
+    {
+      "claim": "c_not_alerts",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 19"
+      ]
+    },
+    {
+      "claim": "c_limit",
+      "verdict": "verified",
+      "status": "documented",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 23, 24"
+      ],
+      "note": "Đây là trần của một tài khoản, không phải của cả công ty."
+    },
+    {
+      "claim": "c_breaker",
+      "verdict": "verified",
+      "status": "model_output",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 17"
+      ],
+      "note": "10.000 chia (4.000.000 chia 2.700 giây). Trần 10.000 là số giả định, trên hình có nhãn."
+    },
+    {
+      "claim": "c_price",
+      "verdict": "verified",
+      "status": "interpretation",
+      "evidence": [
+        "sec-34-70694-2013, đoạn 18"
+      ],
+      "note": "Chợ trứng là cách hình dung, có nhãn trên hình. SEC ghi lệnh của Knight ảnh hưởng giá, không kể chuyện này."
+    },
+    {
+      "claim": "c_lesson",
+      "verdict": "verified",
+      "status": "interpretation",
+      "note": "Bài học biên tập. Phim không nói cầu dao chắc chắn đã cứu được Knight."
+    }
+  ]
+}

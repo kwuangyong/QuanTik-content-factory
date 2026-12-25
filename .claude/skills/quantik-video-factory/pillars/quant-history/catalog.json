@@ -87,9 +87,9 @@
       "name": "Knight Capital 2012: rủi ro vận hành",
       "group": "Hãng & thất bại",
       "model": null,
-      "status": "backlog",
+      "status": "ready",
       "example_episode": null,
-      "angle": ""
+      "angle": "Phim dài 16:9 episodes/knight-capital, kịch bản docs/content/scripts/knight-capital.md, nguồn research/qh-knight-capital"
     },
     {
       "id": "qh_algo_evolution",

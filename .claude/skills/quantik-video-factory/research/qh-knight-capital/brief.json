@@ -1,0 +1,278 @@
+{
+  "id": "qh-knight-capital",
+  "pillar": "quant-history",
+  "topic": "qh_knight_capital",
+  "question": "Sửa kiểu gì mà lại tệ hơn, và cái gì mới bắt được máy dừng?",
+  "audience_problem": "Người xem hay nghĩ gỡ bản mới ra thì mọi thứ trở lại như cũ.",
+  "claims": [
+    {
+      "id": "c_date",
+      "text": "Ngày 1/8/2012, hệ thống gửi lệnh của Knight Capital chạy sai trong khoảng 45 phút.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013",
+        "sec-pr-2013-222"
+      ],
+      "locator": "đoạn 1, 17",
+      "note": "Báo chí tháng 8/2012 ghi khoảng 30 phút."
+    },
+    {
+      "id": "c_missed",
+      "text": "Khi cài phần mềm mới, một trong tám máy chủ không được chép mã mới, và không có người thứ hai soát lại.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 15"
+    },
+    {
+      "id": "c_flag",
+      "text": "Phần mềm mới dùng lại một cờ bật tắt từng dùng để bật chương trình cũ tên Power Peg.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 13"
+    },
+    {
+      "id": "c_2003",
+      "text": "Knight thôi dùng Power Peg từ năm 2003, nhưng mã cũ vẫn nằm trong hệ thống và vẫn gọi được.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 13, 14"
+    },
+    {
+      "id": "c_nine",
+      "text": "Từ 2003 tới 2012 là chín năm.",
+      "status": "model_output",
+      "source_ids": [],
+      "note": "2012 trừ 2003."
+    },
+    {
+      "id": "c_counter",
+      "text": "Năm 2005, Knight dời phần đếm số lượng đã khớp sang chỗ khác và không thử lại Power Peg.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 14",
+      "note": "Câu “Chẳng ai để ý, vì có ai dùng máy đó nữa đâu” là cách kể; lệnh chỉ ghi là không thử lại."
+    },
+    {
+      "id": "c_seven_ok",
+      "text": "Bảy máy nhận mã mới xử lý lệnh đúng; chỉ máy còn lại chạy Power Peg.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 16"
+    },
+    {
+      "id": "c_rollback",
+      "text": "Trong lúc tìm cách xử lý, Knight gỡ mã mới khỏi bảy máy đang đúng, làm Power Peg chạy trên cả bảy máy ấy.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 27",
+      "note": "Lệnh không ghi giờ gỡ, nên phim không đặt mốc giờ."
+    },
+    {
+      "id": "c_no_procedure",
+      "text": "Knight không có quy trình giám sát cho việc ứng phó sự cố; họ tìm lỗi khi hệ thống vẫn đang giao dịch.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 27"
+    },
+    {
+      "id": "c_orders",
+      "text": "212 lệnh của khách biến thành hơn 4 triệu lượt khớp.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013",
+        "sec-pr-2013-222"
+      ],
+      "locator": "đoạn 1, 17",
+      "note": "Đoạn 17 ghi “4 million”, đoạn 1 ghi “over 4 million”."
+    },
+    {
+      "id": "c_loss",
+      "text": "Knight lỗ hơn 460 triệu USD từ các vị thế ngoài ý muốn.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013",
+        "sec-pr-2013-222"
+      ],
+      "locator": "đoạn 1",
+      "note": "Báo cáo 10-Q quý 3/2012 của công ty có con số 457,6 triệu, mới xem qua bản tóm tắt. Phim dùng số của SEC."
+    },
+    {
+      "id": "c_profit_years",
+      "text": "Khoản lỗ bằng gần bốn năm lãi ròng, tính theo lãi năm 2011 là 115,2 triệu USD.",
+      "status": "model_output",
+      "source_ids": [
+        "knight-10q-2012q3",
+        "knight-10k-2011"
+      ],
+      "locator": "bảng vốn chủ sở hữu",
+      "note": "460 chia 115,2 bằng 3,99."
+    },
+    {
+      "id": "c_rescue",
+      "text": "Tháng 8/2012, Knight nhận 400 triệu USD vốn từ bên ngoài.",
+      "status": "documented",
+      "source_ids": [
+        "knight-10q-2012q3"
+      ],
+      "locator": "thuyết minh 2"
+    },
+    {
+      "id": "c_emails",
+      "text": "Từ khoảng 8 giờ sáng tới trước giờ mở cửa, hệ thống gửi 97 email tự động có dòng “Power Peg disabled”.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013",
+        "sec-pr-2013-222"
+      ],
+      "locator": "đoạn 19"
+    },
+    {
+      "id": "c_not_alerts",
+      "text": "Những email ấy không được thiết kế để báo động, và nhân viên thường không xem khi nhận.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 19"
+    },
+    {
+      "id": "c_limit",
+      "text": "Một tài khoản nội bộ của Knight có trần 2 triệu USD cho tổng vị thế, nhưng không nối với chốt tự động nào.",
+      "status": "documented",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 23, 24",
+      "note": "Đây là trần của một tài khoản, không phải của cả công ty."
+    },
+    {
+      "id": "c_breaker",
+      "text": "Nếu đặt trần giả định 10.000 lượt khớp và coi lệnh chạy đều, trần bị chạm sau 6,75 giây.",
+      "status": "model_output",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 17",
+      "note": "10.000 chia (4.000.000 chia 2.700 giây). Trần 10.000 là số giả định, trên hình có nhãn."
+    },
+    {
+      "id": "c_price",
+      "text": "Mua dồn dập đẩy giá lên, bán dồn dập kéo giá xuống, nên người mua thừa lỗ khi phải bán lại.",
+      "status": "interpretation",
+      "source_ids": [
+        "sec-34-70694-2013"
+      ],
+      "locator": "đoạn 18",
+      "note": "Chợ trứng là cách hình dung, có nhãn trên hình. SEC ghi lệnh của Knight ảnh hưởng giá, không kể chuyện này."
+    },
+    {
+      "id": "c_lesson",
+      "text": "Khi chưa biết hỏng ở đâu, ngắt trước rồi tìm hiểu sau.",
+      "status": "interpretation",
+      "source_ids": [],
+      "note": "Bài học biên tập. Phim không nói cầu dao chắc chắn đã cứu được Knight."
+    }
+  ],
+  "facts": {
+    "y_event": {
+      "value": "1/8/2012",
+      "claim": "c_date"
+    },
+    "y_stop": {
+      "value": "2003",
+      "claim": "c_2003"
+    },
+    "servers": {
+      "value": "8",
+      "claim": "c_missed"
+    },
+    "orders": {
+      "value": "212",
+      "claim": "c_orders"
+    },
+    "executions": {
+      "value": "hơn 4 triệu",
+      "claim": "c_orders"
+    },
+    "loss_usd": {
+      "value": "hơn 460 triệu USD",
+      "claim": "c_loss"
+    },
+    "profit_2011": {
+      "value": "115,2 triệu USD",
+      "claim": "c_profit_years"
+    },
+    "rescue": {
+      "value": "400 triệu USD",
+      "claim": "c_rescue"
+    },
+    "emails": {
+      "value": "97",
+      "claim": "c_emails"
+    },
+    "limit": {
+      "value": "2 triệu USD",
+      "claim": "c_limit"
+    },
+    "breaker_s": {
+      "value": "6,75 giây",
+      "claim": "c_breaker"
+    }
+  },
+  "framework": {
+    "context": "Knight Capital, tám máy gửi lệnh, một máy bị sót khi cài phần mềm",
+    "conflict": "Công tắc cũ còn nối với chương trình cũ không biết dừng",
+    "breakthrough": "Gỡ bản mới làm bảy máy đang đúng cũng chạy sai",
+    "consequences": "Lỗ hơn 460 triệu USD, nhận 400 triệu USD vốn ngoài",
+    "lesson": "Ngắt trước, tìm hiểu sau"
+  },
+  "model": null,
+  "analogy": {
+    "similar": [
+      "Cờ phần mềm dùng lại giống công tắc cũ còn nối dây",
+      "Trần tự ngắt giống cầu dao trong nhà"
+    ],
+    "breaks": [
+      "Ngoài đời không có căn hầm; mã cũ nằm ngay trên tám máy ấy",
+      "Cầu dao điện ngắt theo dòng tức thời, trần trong phim cộng dồn số lượt",
+      "Knight thật vừa mua thừa vừa bán thừa, chợ trứng chỉ kể phía mua"
+    ]
+  },
+  "rejected_claims": [
+    {
+      "text": "Knight mất 460 triệu USD đúng trong 45 phút",
+      "reason": "Lệnh sai chạy trong khoảng 45 phút; khoản lỗ hình thành từ các vị thế sau đó"
+    },
+    {
+      "text": "Lỗ 440 triệu USD trong 30 phút",
+      "reason": "Số báo chí ban đầu, khác kết luận của SEC năm 2013"
+    },
+    {
+      "text": "Trần 2 triệu USD là trần của cả công ty",
+      "reason": "SEC ghi đây là trần của tài khoản 33"
+    },
+    {
+      "text": "Lỗi do một cá nhân",
+      "reason": "SEC kết luận về quy trình và kiểm soát của công ty"
+    }
+  ],
+  "open_questions": [
+    "Thuyết minh 3 và 4 của 10-Q quý 3/2012 mới xem qua bản tóm tắt; nên đọc nguyên văn nếu muốn nhắc số 457,6 triệu"
+  ],
+  "created": "2026-12-25",
+  "researcher": "quant-historian (Claude)"
+}

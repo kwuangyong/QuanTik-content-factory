@@ -387,6 +387,61 @@
       "tier": "B",
       "cite_short": "Bengen (1994), Journal of Financial Planning",
       "accessed": "2026-11-16"
+    },
+    {
+      "id": "sec-34-70694-2013",
+      "type": "official_report",
+      "title": "In the Matter of Knight Capital Americas LLC, Exchange Act Release No. 34-70694",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "year": 2013,
+      "url": "https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf",
+      "tier": "A",
+      "cite_short": "SEC (2013), Release 34-70694",
+      "accessed": "2026-12-25",
+      "notes": "Đọc nguyên văn các đoạn 1 tới 4 và 12 tới 28. Knight dàn xếp, không thừa nhận cũng không phủ nhận."
+    },
+    {
+      "id": "sec-pr-2013-222",
+      "type": "official_report",
+      "title": "SEC Charges Knight Capital With Violations of Market Access Rule",
+      "authors": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "year": 2013,
+      "url": "https://www.sec.gov/newsroom/press-releases/2013-222",
+      "tier": "A",
+      "cite_short": "SEC (2013), thông cáo 2013-222",
+      "accessed": "2026-12-25"
+    },
+    {
+      "id": "knight-10q-2012q3",
+      "type": "official_report",
+      "title": "Knight Capital Group, Form 10-Q, quý 3 năm 2012",
+      "authors": [
+        "Knight Capital Group, Inc."
+      ],
+      "year": 2012,
+      "url": "https://www.sec.gov/Archives/edgar/data/1060749/000119312512462994/d400391d10q.htm",
+      "tier": "A",
+      "cite_short": "Knight Capital, 10-Q quý 3/2012",
+      "accessed": "2026-12-25",
+      "notes": "Đã đọc phần đầu. Thuyết minh 3 và 4 mới xem qua bản tóm tắt của công cụ."
+    },
+    {
+      "id": "knight-10k-2011",
+      "type": "official_report",
+      "title": "Knight Capital Group, Form 10-K, năm 2011",
+      "authors": [
+        "Knight Capital Group, Inc."
+      ],
+      "year": 2012,
+      "url": "https://www.sec.gov/Archives/edgar/data/1060749/000119312512088684/d273558d10k.htm",
+      "tier": "A",
+      "cite_short": "Knight Capital, 10-K năm 2011",
+      "accessed": "2026-12-25",
+      "notes": "Bảng số liệu mới xem qua bản tóm tắt của công cụ; lãi ròng 2011 khớp bảng vốn chủ trong 10-Q quý 3/2012."
     }
   ]
 }

@@ -10,17 +10,18 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parent/"forex-flash-crash"))
 def _nap(ten, tep): s = importlib.util.spec_from_file_location(ten, tep); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 G = _nap("vf_goc", HERE.parent/"quant-workflow-long/voice_film.py"); BD = _nap("build_phim", HERE/"build.py"); NGA = _nap("giong_j", HERE.parents[1]/"assets/characters/alisa/voice/make_alisa_voice_j.py")
-G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 7.; G.DAT = .80
+G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 6.; G.DAT = .80
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
-G.LANG = {"Bạn có ba giây": 3.4, "Không có người thứ hai": 1.0, "Nó mua, nó bán": .8, "Mọi thứ tệ hơn": 1.4, "Khoảng bốn mươi lăm phút": .8, "Khoan đã. Sửa": 3.4,
-          "Họ lấy luôn": .9, "Ừ nhỉ": 1.0, "Công ty thôi dùng": .8, "Từ giờ, công tắc ấy": 2.6, "Dây của nó vẫn": 3.6, "Cả đời nó": 1.0,
-          "Ra chợ mua cho anh": 2.8, "Vừa mua vừa đếm": 1.0, "Chẳng ai để ý": 1.6, "Cái đếm anh cất": .8, "Một quả. Một quả": 2.6, "Боже мой": 2.2, "Mà sáng hôm ấy": .6,
-          "Bạn ngồi vào ghế": 1.8, "Bạn làm gì trước": 5.0, "Anh cũng bấm": .6, "Осторожно": .9, "Và ở Knight": 7.4, "Dây về đâu": 3.0, "Về chỗ cũ": 2.0, "Mà công tắc": 3.0, "Mình vừa chữa": 1.0,
-          "Hai trăm mười hai": 1.6, "Tăng vù vù": 2.2, "Bán dồn": 2.2, "Dọn xong": 1.2, "Có chứ": 1.0,
-          "Trong thư có": 1.0, "Tới giờ mở cửa": 2.2, "Thế thì phải nhờ": .8,
-          "Có ai đâu": .8, "Cứ ngắt trước": 1.4, "Bạn đoán xem": 7.9, "Chưa tới bảy": .8, "Bảy giây. Bên kia": 1.0, "Con số ấy": 2.6, "Treo biển": 1.4,
-          "Kia. Dễ": 2.4, "Giờ thì sao": 3.2, "Ai mà chẳng": 1.2, "Theo bạn, căn phòng": 10.4, "Giờ thì em": 2.8,
-          "Alisa ơi": .6, "До встречи": 1.8}
+G.CAU, G.DOAN, G.DOI = .22, .5, .36                               # bản 2 chặt nhịp hơn bộ thu gốc (.30, .75, .55)
+G.LANG = {"Bạn có ba giây": 3.3, "Không có người thứ hai": .5, "Nó mua, nó bán": .4, "Mọi thứ tệ hơn": 1.0, "Khoảng bốn mươi lăm phút": .5, "Khoan đã. Sửa": 2.9,
+          "Họ lấy luôn": .5, "Ừ nhỉ": .5, "Công ty thôi dùng": .4, "Từ giờ, công tắc ấy": 1.3, "Dây của nó vẫn": 3.0, "Cả đời nó": .5,
+          "Ra chợ mua cho anh": 2.3, "Vừa mua vừa đếm": .6, "Chẳng ai để ý": .7, "Cái đếm anh cất": .5, "Một quả. Một quả": 2.0, "Боже мой": 1.2, "Mà sáng hôm ấy": .3,
+          "Bạn ngồi vào ghế": 1.4, "Bạn làm gì trước": 4.0, "Anh cũng bấm": .4, "Осторожно": .6, "Và ở Knight": 5.9, "Dây về đâu": 2.3, "Về chỗ cũ": 1.7, "Mà công tắc": 2.2, "Mình vừa chữa": .6,
+          "Hai trăm mười hai": 1.0, "Tăng vù vù": 1.4, "Bán dồn": 1.5, "Dọn xong": .7, "Có chứ": .7,
+          "Trong thư có": .8, "Tới giờ mở cửa": 1.6, "Thế thì phải nhờ": .4,
+          "Có ai đâu": .4, "Cứ ngắt trước": .8, "Bạn đoán xem": 7.5, "Chưa tới bảy": .5, "Bảy giây. Còn sáng": .6, "Con số ấy": 1.8, "Treo biển": .8,
+          "Kia. Dễ": 2.0, "Giờ thì sao": 2.4, "Ai mà chẳng": .6, "Theo bạn, căn phòng": 7.6, "Giờ thì em": 2.6,
+          "Alisa ơi": .4, "До встречи": 1.6}
 DOC = {}                                                         # chữ khó đọc, chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
 
 

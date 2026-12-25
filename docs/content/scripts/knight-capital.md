@@ -53,7 +53,7 @@
 
 *Tối đen. Một tiếng “tách”. Tên phim.*
 
-## 02 • Căn hầm | 00:45
+## 02 • Căn hầm | 00:41
 
 ### Ý duy nhất: một chiếc công tắc bỏ không được dùng lại
 
@@ -89,7 +89,7 @@
 
 **Long:** Cả đời nó chỉ biết mỗi một việc. Đi chợ.
 
-## 03 • Mười quả trứng | 01:39
+## 03 • Mười quả trứng | 01:31
 
 ### Ý duy nhất: đếm đủ thì dừng
 
@@ -127,7 +127,7 @@
 
 **Long:** Khi nào có người bảo em dừng. Mà sáng hôm ấy, chưa ai biết cỗ máy đã dậy.
 
-## 04 • Ghế trực ca | 02:30
+## 04 • Ghế trực ca | 02:17
 
 ### Ý duy nhất: phản xạ hợp lý là gỡ bản mới
 
@@ -181,7 +181,7 @@
 
 **Alisa:** Mình vừa chữa bệnh cho bảy cái máy khỏe.
 
-## 05 • Nghìn quả trứng | 03:38
+## 05 • Nghìn quả trứng | 03:18
 
 ### Ý duy nhất: người thì đi tìm lỗi, máy thì không chờ
 
@@ -223,7 +223,7 @@
 
 **Long:** Có chứ. Chín mươi bảy cái.
 
-## 06 • Thư lúc tám giờ | 04:31
+## 06 • Thư lúc tám giờ | 04:07
 
 ### Ý duy nhất: có báo lỗi, nhưng không ai bị đánh thức
 
@@ -245,7 +245,7 @@
 
 **Long:** Thế thì phải nhờ một thứ không cần đọc thư.
 
-## 07 • Thứ tự ra tay | 05:00
+## 07 • Thứ tự ra tay | 04:34
 
 ### Ý duy nhất: ngắt trước, tìm hiểu sau
 
@@ -271,7 +271,7 @@
 
 **Long:** Chưa tới bảy giây.
 
-**Alisa:** Bảy giây. Bên kia là bốn mươi lăm phút.
+**Alisa:** Bảy giây. Còn sáng hôm ấy là bốn mươi lăm phút.
 
 ### Ý duy nhất: họ có con số, nhưng nó không nối với cái gì
 
@@ -287,7 +287,7 @@
 
 **Alisa:** Treo biển cấm vào, mà quên lắp cửa.
 
-## 08 • Tìm lại | 05:50
+## 08 • Tìm lại | 05:20
 
 ### Ý duy nhất: rồi sẽ có ngày mình nhìn sót
 
@@ -317,7 +317,7 @@
 
 *Tối đen. Hết.*
 
-## 09 • Bonus | 06:24
+## 09 • Bonus | 05:49
 
 *Sau thẻ chữ “Bonus”. Bếp văn phòng QuanTik. Tủ lạnh mở, bên trong toàn trứng.*
 
@@ -352,27 +352,29 @@
 
 ## Phiếu sự thật
 
-SEC chặn máy đọc tự động, nên các dòng dẫn SEC mới được đối chiếu qua trích đoạn của công cụ tìm kiếm. **Cần một người mở lệnh SEC đọc lại trước khi đăng.**
+Các dòng dẫn lệnh SEC đã được đối chiếu với nguyên văn ngày 25/12/2026, có ghi số đoạn. Hồ sơ đầy đủ nằm ở [research/qh-knight-capital](../../../.claude/skills/quantik-video-factory/research/qh-knight-capital/factcheck.json).
 
 | Khẳng định trong lời | Nguồn | Mức |
 | --- | --- | --- |
-| Tám máy, một máy không được chép code mới, không có người thứ hai soát | [1] | Tốt |
-| Công tắc cũ được dùng lại; chương trình cũ (Power Peg) thôi dùng từ 2003 nhưng code vẫn còn | [1] | Tốt |
-| Phần đếm bị dời năm 2005, không thử lại chương trình cũ | [1] | Tốt |
-| Ngày 1/8/2012; hệ thống chạy sai khoảng 45 phút từ lúc mở cửa | [1], [2] | Tốt. Báo chí năm 2012 ghi khoảng 30 phút |
-| Gỡ code mới khỏi bảy máy làm chương trình cũ chạy trên cả bảy máy ấy | [1] | Tốt. Trích đoạn không ghi giờ gỡ, nên phim không đặt mốc giờ |
-| Tìm lỗi trong lúc hệ thống vẫn chạy, không có quy trình ứng phó | [1] | Tốt |
-| 212 lệnh khách, hơn 4 triệu lượt khớp | [1] | Tốt |
-| Lỗ hơn 460 triệu USD | [2] | Tốt. Công ty lúc đầu công bố khoảng 440 triệu USD |
-| Lãi ròng năm 2011 là 115,2 triệu USD | [3] | Tốt |
-| Nhận khoảng 400 triệu USD trong tháng 8/2012 | [4] | Tốt |
-| 97 email từ khoảng 8 giờ, có dòng “Power Peg disabled”, không được thiết kế để báo động, nhân viên thường không xem ngay | [1], [2], [5] | Tốt |
-| Một tài khoản nội bộ có trần 2 triệu USD cho tổng vị thế, không gắn với chốt tự động | [1] | Tốt, hai lượt tra độc lập cùng trích lệnh SEC. Đây không phải trần của cả công ty |
+| Tám máy, một máy không được chép code mới, không có người thứ hai soát | [1] đoạn 15 | Tốt |
+| Công tắc cũ được dùng lại; chương trình cũ (Power Peg) thôi dùng từ 2003 nhưng code vẫn còn | [1] đoạn 13, 14 | Tốt |
+| Phần đếm bị dời năm 2005, không thử lại chương trình cũ | [1] đoạn 14 | Tốt |
+| Ngày 1/8/2012; hệ thống chạy sai khoảng 45 phút từ lúc mở cửa | [1] đoạn 1, 17; [2] | Tốt. Báo chí năm 2012 ghi khoảng 30 phút |
+| Gỡ code mới khỏi bảy máy làm chương trình cũ chạy trên cả bảy máy ấy | [1] đoạn 27 | Tốt. Lệnh không ghi giờ gỡ, nên phim không đặt mốc giờ |
+| Tìm lỗi trong lúc hệ thống vẫn chạy, không có quy trình ứng phó | [1] đoạn 27 | Tốt |
+| 212 lệnh khách, hơn 4 triệu lượt khớp | [1] đoạn 1, 17 | Tốt |
+| Lỗ hơn 460 triệu USD | [1] đoạn 1; [2] | Tốt. Công ty lúc đầu công bố khoảng 440 triệu USD |
+| Lãi ròng năm 2011 là 115,2 triệu USD | [3], [6], [7] | Tốt |
+| Nhận khoảng 400 triệu USD trong tháng 8/2012 | [4], [7] | Tốt |
+| 97 email từ khoảng 8 giờ, có dòng “Power Peg disabled”, không được thiết kế để báo động, nhân viên thường không xem ngay | [1] đoạn 19; [2], [5] | Tốt |
+| Một tài khoản nội bộ có trần 2 triệu USD cho tổng vị thế, không gắn với chốt tự động | [1] đoạn 23, 24 | Tốt. Đây không phải trần của cả công ty |
 
 1. [SEC, Lệnh hành chính 34-70694, 16/10/2013](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)
 2. [SEC, Thông cáo 2013-222](https://www.sec.gov/newsroom/press-releases/2013-222)
 3. [Bloomberg, Knight Shows How to Lose $440 Million in 30 Minutes, 2/8/2012](https://www.bloomberg.com/news/articles/2012-08-02/knight-shows-how-to-lose-440-million-in-30-minutes)
 4. [RTÉ, Knight Capital nhận 400 triệu USD, 6/8/2012](https://www.rte.ie/news/business/2012/0806/332267-knight-capital-to-get-400m-rescue)
 5. [WilmerHale, Tóm tắt lệnh SEC về Knight Capital](https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million)
+6. [Knight Capital Group, báo cáo 10-K năm 2011](https://www.sec.gov/Archives/edgar/data/1060749/000119312512088684/d273558d10k.htm)
+7. [Knight Capital Group, báo cáo 10-Q quý 3/2012](https://www.sec.gov/Archives/edgar/data/1060749/000119312512462994/d400391d10q.htm)
 
 **Không được nói:** Knight bị tấn công hay cố ý gây ra sự cố; một cá nhân cụ thể có lỗi; mất 460 triệu trong đúng 45 phút, vì tiền lỗ hình thành khi dọn hàng thừa; cầu dao chắc chắn đã cứu được Knight.

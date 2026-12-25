@@ -18,8 +18,16 @@ def _sub_nga(s):
 K._sub = lambda s: _sub_nga(s) if any("А" <= c <= "я" for c in s) else _sub_goc(s)
 
 
-def chip(o, s, x=606, y=34, c=WHITE, op=1.): o.t(x, y, s, 36, c, a="r", op=op, stroke=5)
-def nhan(o, s="Minh họa", y=52, op=1.): o.t(606, y, s, 30, "#d8e4de", a="r", op=op, stroke=4)
+@lru_cache(64)
+def _nhan(s, co, c):
+    f = font(co, 0); w = int(f.getlength(s)); im = Image.new("RGBA", (w+36, round(co*1.55))); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, im.width-1, im.height-1), 9, fill=(8, 13, 11, 205)); d.text((im.width/2, im.height/2-1), s, font=f, fill=c, anchor="mm"); return im
+def nhan(o, s="Minh họa", y=34, op=1., c="#e6efe9", co=38, x=608, a="r"):
+    """Nhãn có nền tối, đọc được trên điện thoại. x, y theo lưới 640x360, y là giữa nhãn."""
+    if op <= .03: return
+    im = _nhan(s, co, c); X = round(x*3-im.width*{"r": 1, "m": .5, "l": 0}[a]); Y = round(y*3-im.height/2)
+    if op < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v*op)))
+    o.q.append((im, X, Y)); o.boxes.append((s, X, Y, X+im.width, Y+im.height, op))
+def chip(o, s, x=608, y=34, c=WHITE, op=1.): nhan(o, s, y, op, c, 44, x)
 
 
 # ── đèn và tủ máy ─────────────────────────────────────────────────────────────
@@ -54,10 +62,12 @@ def tram_den():
 
 # ── mặt cắt tòa nhà ───────────────────────────────────────────────────────────
 CX = [320+(x-320)*.955 for x in COT]                             # tâm máy trên hình, đã tính độ sâu
+MDD = [122, 180, 246, 309, 373, 436, 499, 564]                    # mép phải đầu robot, đo trên nền mat_cat
+MEP = [x+19 for x in COT]                                        # mép phải tủ máy tầng trên, chỗ cắm dây
 def _duong(k, q):
     """Đường dây của máy k. q = 1 là đã đấu sang máy mới, q = 0 là còn chạy xuống hầm."""
-    x = CX[k]+29; p = [(45, 86), (45, 46), (x, 46)]; e = ease(q)
-    return p+([(x, 104), (x-8, 104)] if e > .97 else [(x, 214-(214-108)*e)]+([(x-6, 214)] if e < .03 else []))
+    x = max(CX[k]+29, MEP[k]+9); p = [(45, 86), (45, 46), (x, 46)]; e = ease(q)
+    return p+([(x, 104), (MEP[k]-2, 104)] if e > .97 else [(x, 214-(214-108)*e)]+([(MDD[k], 214)] if e < .03 else []))
 def _doan(p, a, b):
     """Phần từ a tới b (0..1) của đường gấp khúc."""
     L = [math.dist(u_, v_) for u_, v_ in zip(p, p[1:])]; T = sum(L); ra = []; s = 0
@@ -74,8 +84,9 @@ def mat_cat(t, q=None, dien=0., mat=None, den_=None, tay=0.):
         p, c = _duong(k, q[k]), XANH if q[k] > .97 else CAM
         if dien > 0 and (s := _doan(p, 0, clamp(dien))): d.line(s, fill=c, width=3, joint="curve"); [d.ellipse((x-2, y-2, x+2, y+2), fill=WHITE) for f in (0, .33, .66) for x, y in _doan(p, (f+t*.35) % 1*clamp(dien), min(1, (f+t*.35) % 1*clamp(dien)+.004))[:1]]
         elif q[k] < .97 and q[k] > .03: x, y = p[-1]; d.rectangle((x-4, y-3, x+4, y+5), fill="#d8c8a0", outline=INK)
+        if q[k] > .97: d.rectangle((MEP[k]-5, 99, MEP[k]+2, 109), fill="#d8c8a0", outline=INK); d.rectangle((MEP[k]-3, 102, MEP[k]-1, 106), fill=XANH if dien > .9 else "#6a5a48")      # phích cắm vào máy
         if den_ and den_[k][1] > 0: den(im, CX[k], 70, *den_[k], r=6)
-        if mat[k] > .03: mat_nho(im, COT[k], 222, mat[k], t+k)
+        if mat[k] > .03: mat_nho(im, CX[k], 222, mat[k], t+k)
     d.rectangle((41, 98 if tay > .5 else 108, 50, 109 if tay > .5 else 119), fill="#ffd8a0" if tay > .5 else "#efe2b8", outline=INK); return im
 def mat_nho(im, x, y, m, t):
     m = m*(0 if int(t*30) % 131 < 5 else 1)
@@ -112,7 +123,7 @@ def bay_trung(im, t, T, dich, tu=(300, 206)):
         q = (t-a)/.26
         if q >= 1: put(im, qua((k*7+k//3) % 4), *dich[k])
         elif q > 0: x, y = dich[k]; put(im, qua(k % 4), tu[0]+(x-tu[0])*q, tu[1]+(y-tu[1])*q-46*math.sin(math.pi*q))
-def bang_gia(o, s, c=WHITE): o.t(442, 56, "Giá trứng", 29, "#cfe0d8"); o.t(442, 80, s, 78, c, mono=1)
+def bang_gia(o, s, c=WHITE): o.t(442, 55, "Giá trứng", 38, "#dcebe4"); o.t(442, 80, s, 78, c, mono=1)
 
 
 # ── thư ───────────────────────────────────────────────────────────────────────

@@ -20,11 +20,21 @@ Long và Alisa kể lại buổi sáng đó bằng một chiếc công tắc cũ
 Trong phim, bạn sẽ gặp
 • Một chiếc công tắc cũ, bỏ không đã lâu
 • Mười quả trứng, và cái đếm bị cất đi mất
-• Năm giây trên ghế trực ca, bạn bấm gì trước?
+• Vài giây trên ghế trực ca, bạn bấm gì trước?
 • Chín mươi bảy bức thư mà thường chẳng ai mở xem ngay
 • Một thứ có sẵn trong nhà bạn, tự ra tay mà không cần hiểu chuyện gì đang xảy ra
 
 Cuối phim có một đoạn bonus trong bếp.
+
+00:00 Ba giây
+00:41 Căn hầm
+01:31 Mười quả trứng
+02:17 Ghế trực ca
+03:18 Nghìn quả trứng
+04:07 Thư lúc tám giờ
+04:34 Thứ tự ra tay
+05:20 Tìm lại
+05:49 Bonus
 
 💬 Ngồi vào ghế trực ca, bạn bấm gì trước? Kể mình nghe ở phần bình luận.
 
@@ -35,6 +45,7 @@ Nguồn chính
 Ủy ban Chứng khoán Mỹ, thông cáo 2013-222: https://www.sec.gov/newsroom/press-releases/2013-222
 WilmerHale, tóm tắt lệnh về Knight Capital: https://www.wilmerhale.com/en/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million
 Bloomberg, 2/8/2012: https://www.bloomberg.com/news/articles/2012-08-02/knight-shows-how-to-lose-440-million-in-30-minutes
+Knight Capital Group, báo cáo quý 3/2012: https://www.sec.gov/Archives/edgar/data/1060749/000119312512462994/d400391d10q.htm
 RTÉ, 6/8/2012: https://www.rte.ie/news/business/2012/0806/332267-knight-capital-to-get-400m-rescue
 
 Công tắc, căn hầm, chợ trứng và cầu dao là cách hình dung, không phải mô tả hệ thống thật. Knight thật vừa mua thừa vừa bán thừa. Con số chưa tới 7 giây là ví dụ giả định, coi lệnh chạy đều. Báo chí lúc đầu ghi khoảng 440 triệu đô và 30 phút, phim dùng số của Ủy ban Chứng khoán Mỹ. Knight Capital dàn xếp với Ủy ban năm 2013, không thừa nhận cũng không phủ nhận kết luận. Phim không do bên nào được nhắc tên tài trợ hay hợp tác. Hình ảnh lịch sử là minh họa, có dùng AI. Long và Alisa là nhân vật dẫn chuyện hư cấu, không đưa lời khuyên đầu tư. Giọng đọc tổng hợp.
