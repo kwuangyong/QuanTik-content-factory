@@ -85,3 +85,32 @@ def _dau_alisa(e, m):
     giu = (y <= 62) | ((x <= 71) & (y <= 70)) | ((y <= 67) & ((x <= 74) | (y <= 69-(x-74)*.36))) | ((x >= 91) & (y <= 69)) | ((x >= 93+(y-70)*1.1) & (y <= 75) & (x >= 93)); a[~giu] = 0; o = Image.new("RGBA", (W, 416)); o.alpha_composite(_than().resize((640, 416), Image.Resampling.NEAREST)); o.alpha_composite(Image.fromarray(a)); d = ImageDraw.Draw(o); [d.rectangle((4*x_, 4*y_, 4*x_+3, 4*y_+3), fill="#5a2226") for x_, y_ in ((70, 68), (71, 68), (72, 68), (73, 68), (74, 68), (75, 68), (76, 68))]; return o
 def alisa_can(t, mat=0, mieng=0):
     im = K.mo("", 300, 60, t=t); e = nang(t, "a"); a = _dau_alisa(3 if chop(t, 1) and mat != 4 else mat, (2 if e > .75 else 1) if e > .3 else mieng); y = round(1.2*math.sin(t*1.2+1))+2; im.alpha_composite(a.crop((0, 0, W-60, H-y)), (60, y)); return im
+
+
+# ── cả người: Long L03 bốn dáng, Alisa A02 mười hai dáng ──────────────────────
+N.SANG.update(san_gach=((.86, .84, .98), "#ffc070", 320, .55), ban_brown=((.92, .88, .84), "#ffc890", 505, .6), coi_da=((.92, .88, .84), "#ffc890", 540, .6), xuong=((1.0, .96, .90), "#ffd8a0", 320, .6))
+# vị trí miệng trên lưới gốc của từng dáng, số cuối là 1 khi bản gốc đang há miệng
+MIENG_O = {"long-dung-noi": (29, 23, 33, 25, 1), "long-dung-nghi": (34, 24, 36, 25, 0), "alisa-dung-01": (49, 28, 53, 31, 1), "alisa-dung-02": (48, 28, 52, 31, 1), "alisa-dung-03": (50, 28, 52, 30, 0), "alisa-dung-05": (49, 28, 52, 29, 1), "alisa-dung-06": (50, 28, 53, 31, 1), "alisa-dung-07": (51, 27, 53, 29, 1), "alisa-dung-09": (49, 26, 53, 28, 1), "alisa-dung-10": (49, 26, 53, 29, 1), "alisa-dung-12": (50, 26, 54, 29, 1)}
+def ha(t, who, giu=0): e = nang(t, who); return 1 if e > .32 or giu and e == 0 else 0
+@lru_cache(128)
+def _nguoi(ten, cao, o_=1, lat=0, mo=None):
+    """mo: 1 há miệng, 0 khép miệng, None giữ nguyên. Chỉ có ở cỡ trung, cỡ nhỏ miệng chưa tới hai ô."""
+    im = Image.open(DAY/f"nv/{ten}-{cao}.png").convert("RGBA")
+    if mo is not None and cao in (138, 160) and ten in MIENG_O:
+        x0, y0, x1, y1, san_ = MIENG_O[ten]; d = ImageDraw.Draw(im); da = im.getpixel((x0-2, y0+1))
+        if mo and not san_: d.rectangle((x0, y0, x1, y1), fill="#a83238"); d.line((x0, y0, x1, y0), fill="#4a1a20")
+        if not mo and san_: d.rectangle((x0, y0, x1, y1), fill=da); d.line((x0+1, (y0+y1)//2, x1-1, (y0+y1)//2), fill="#b0584a")
+    if ten.startswith("long"): im = _diu(im)
+    if lat: im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    return im.resize((im.width*o_, im.height*o_), Image.Resampling.NEAREST) if o_ > 1 else im
+def nhun(t, who, k=0.): return -1 if nang(t, who) > .55 else 0 if math.sin(t*1.7+k) > -.3 else 1       # người nói nhấp nhô theo giọng, người nghe thở nhẹ
+def long_d(im, t, x, y, dang="noi", noi="san_gach", to=0, lat=0, bong=24):
+    """Long cả người, chân ở (x, y). to=1 là cảnh trung, ô pixel gấp đôi."""
+    sp = _nguoi(f"long-dung-{dang}", 160 if to else 112, 2 if to else 1, lat, ha(t, "n") if to else None); N.dat(im, sp, x, y+nhun(t, "n")*(2 if to else 1)*(to or 0), noi, bong)
+def alisa_d(im, t, x, y, dang=5, noi="san_gach", to=0, lat=0, bong=16):
+    sp = _nguoi(f"alisa-dung-{dang:02}", 138 if to else 96, 2 if to else 1, lat, ha(t, "a", dang in (6, 12)) if to else None); N.dat(im, sp, x, y+nhun(t, "a", 1)*(2 if to else 1)*(to or 0), noi, bong)
+@lru_cache(8)
+def _truoc(ten, xa): z = np.load(next(k/f"{ten}_sau.npz" for k in KHO if (k/f"{ten}_sau.npz").exists()))["z"].astype(np.float32); return Image.fromarray(((z < xa)*255).astype(np.uint8))
+def sau_ban(ten, ve, xa=16.95):
+    """Nền có bàn, người do ve(im) vẽ đứng sau bàn: đồ trên bàn che người theo độ sâu thật của cảnh 3D."""
+    n = nen(ten); im = n.copy(); ve(im); im.paste(n, (0, 0), _truoc(ten, xa)); return im

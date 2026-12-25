@@ -1,7 +1,7 @@
 # Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
 **Chủ đề** — Brownian motion, bài mở đầu của giải tích ngẫu nhiên  
-**Trạng thái** — Kịch bản V4, đã có bản thử chương 1, chờ chủ kênh duyệt phong cách.  
+**Trạng thái** — Kịch bản V4, đã có bản thử chương 1 tới 3, chờ chủ kênh duyệt phong cách.  
 **Tiêu đề YouTube** — Một hạt bụi đã thay đổi thế giới tài chính như thế nào?  
 **Bản đọc** — Chỉ đọc dòng Long và Alisa. Long dùng giọng Xuân Vĩnh, Alisa dùng mẫu J. Mốc giờ là ước tính, căn lại theo bản thu.  
 **Trang phục** — Long mặc L03, Alisa mặc A02 trong [bộ trang phục](../../../assets/characters/wardrobe/README.md).

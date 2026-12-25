@@ -1,6 +1,6 @@
 # Brownian motion • Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
-**Tình trạng:** bản thử chương 1, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
+**Tình trạng:** bản thử chương 1 tới 3, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
 
 `CHUONG` trong `build.py` chọn các chương đang dựng. Thêm số chương vào đó rồi viết cảnh tương ứng trong `canh.py`.
 
@@ -37,10 +37,11 @@ python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp
 - Cảnh phân tử tính từng va chạm đàn hồi giữa phân tử và hạt lớn, có thêm lực cản. Cỡ và khối lượng không theo tỷ lệ thật.
 - Đường giá trái phiếu là tọa độ ngang của vệt hạt ở cảnh trước, không phải giá năm 1900.
 
-## Trang phục
+## Trang phục và diễn xuất
 
-Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ nâu). `trang_phuc.py` tạo các lớp trong `nv/`.
+Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ nâu), và muốn hai người làm việc trong cảnh thay vì chỉ cận mặt nói. `trang_phuc.py` tạo mọi lớp trong `nv/`.
 
-- Long tách từ `wardrobe/long/L03.png`. Khung nói hé và chớp mắt được vẽ thêm vì bảng thiết kế không có.
-- Áo A02 được vẽ lại theo lưới của phim, vì bảng thiết kế chỉ có dáng đứng cỡ nhỏ. Alisa giữ mặt gốc của kênh và không đeo kính.
-- Bộ này mới có cận mặt. Chương sau cần dáng đứng thì phải tách thêm.
+- **Cả người:** `long_d(im, t, x, y, dang)` có bốn dáng `noi nghi doc viet`, `alisa_d(...)` có mười hai dáng theo `assets/characters/alisa/frames.csv`. `to=1` là trung cảnh, miệng chạy theo âm lượng. Dáng Alisa là bản gốc đổi màu sang A02.
+- **Đứng sau bàn:** `sau_ban` dùng độ sâu của cảnh 3D để đồ trên bàn che người.
+- **Trước bảng:** `truoc_bang`. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
+- **Cận mặt:** chỉ dùng cho nhịp nhấn. Long tách từ bảng L03, áo Alisa vẽ lại theo lưới của phim.

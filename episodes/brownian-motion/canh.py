@@ -126,9 +126,12 @@ def rung_can(t, seed=8, vet=0.):
 @canh("1.0.2", -.15)
 def _(t, o): return rung_can(t, 8, 1)
 @canh("1.1.0", -.2)
-def _(t, o): return alisa_can(t, 0, 1)
+def _(t, o): return ben_kinh(t, o, 3 if t > moc("1.1.0", .4) else 6, "doc")
+def ben_kinh(t, o, a, l):
+    """Alisa ghé bên kính hiển vi, Long đứng phía kệ sách."""
+    im = sau_ban("ban_brown", lambda q: (alisa_d(q, t, 236, 352, a, "ban_brown", 1, 0, 0), long_d(q, t, 434, 392, l, "ban_brown", 1, 1, 0))); lua(im, 505, 187, t); o.t(606, 40, "Minh họa", 32, WHITE, a="r", stroke=4); return im
 @canh("1.2.0", -.2)
-def _(t, o): return long_can(t, "smile")
+def _(t, o): return ben_kinh(t, o, 3, "noi")
 @canh("1.2.1", -.15)
 def _(t, o):
     im = nen("coi_da"); lua(im, 540, 187, t); d = d_(im); g = np.random.default_rng(int(t*8))
@@ -141,7 +144,9 @@ def hai_kinh(t, o, k=1.):
 @canh("1.2.2", -.15)
 def _(t, o): return hai_kinh(t, o)
 @canh("1.3.0", -.4)
-def _(t, o): return alisa_can(t, 2, 1) if t < moc("1.3.0", .58) else hoi(t, o)
+def _(t, o):
+    if t > moc("1.3.0", .58): return hoi(t, o)
+    im = sau_ban("coi_da", lambda q: (alisa_d(q, t, 214, 352, 7, "coi_da", 1, 0, 0), long_d(q, t, 452, 392, "nghi", "coi_da", 1, 1, 0))); lua(im, 540, 187, t); o.t(606, 40, "Minh họa", 32, WHITE, a="r", stroke=4); return im
 def hoi(t, o):
     im = truong(); a, b = _di(8, 1, 2.3, 34)[int(t*FPS) % 2400, 0]; hat(d_(im), 320+a, 150+b, 15, "#7a4c2a"); d_(im).ellipse((313+a, 141+b, 319+a, 147+b), fill="#c79a6a"); o.t(320, 60, "?", 210, ORANGE, stroke=6, op=ease((t-moc("1.3.0", .62))/.3)); return im
 @canh("1.4.0", -.6)
@@ -251,7 +256,12 @@ def _(t, o):
 @canh("2.0.1", -.02, "cat")
 def _(t, o): q = clamp((t-S("2.0.1"))/(E("2.0.1")-S("2.0.1"))); ghi_perrin(o); return perrin(t, o, 8+41*clamp(q/.55), 48*clamp((q-.62)/.38))
 @canh("2.1.0", -.2)
-def _(t, o): return alisa_can(t, 2, 1) if t < E("2.1.0")+.15 else perrin(t, o, 49, 48)
+def _(t, o):
+    if t > E("2.1.0")+.15: return perrin(t, o, 49, 48)
+    im = truoc_bang(t, 2, "nghi"); d = d_(im); P_ = [(320+(x-320)*.62, 131+(y-146)*.62) for x, y in vet2(1)]; d.line(P_, fill="#e8dfc8", width=1); [d.rectangle((x-1, y-1, x+1, y+1), fill=GOLD) for x, y in P_]; return im
+def truoc_bang(t, a, l):
+    """Long bên trái, Alisa bên phải tấm bảng lớn, cả hai quay vào bảng."""
+    im = nen("xuong"); long_d(im, t, 92, 296, l, "xuong"); alisa_d(im, t, 548, 296, a, "xuong", 0, 1); return im
 @canh("2.2.0", -.1, "cat")
 def _(t, o):
     a = S("2.2.0"); z = 1+3.2*ease((t-a)/1.1); ghi_perrin(o); return perrin(t, o, 49, 48, z, clamp((t-a-1.15)/1.1) or 0.)
@@ -273,7 +283,9 @@ def z_phai(t): a = moc_phai()+.75; return 4**sum(ease((t-a-k*.95)/.7) for k in r
 def soi_phai(t, o):
     im, pt, pp = hai_o(t, o, 64., z_phai(t), (ease((t-moc_phai())/.7), 1.)); o.t(100, 232, f"độ dốc = {float(doc_tron(T0)):.2f}".replace(".", ",").replace("-", "−"), 50, WHITE, stroke=4); return im
 @canh("2.4.0", -.2)
-def _(t, o): return alisa_can(t, 0, 2) if t < moc("2.4.0", .52) else soi_phai(t, o)
+def _(t, o):
+    if t > moc("2.4.0", .52): return soi_phai(t, o)
+    im = truoc_bang(t, 6, "noi"); x, y = brown(T0-1/32, T0+1/32, 13, SEED); y0 = y[len(y)//2]; l = Image.new("RGBA", im.size); ImageDraw.Draw(l).line([(150+340*(a-T0+1/32)*16, 131-(b-y0)*430) for a, b in zip(x, y)], fill=ORANGE, width=2); q = np.asarray(l).copy(); q[:34] = 0; q[230:] = 0; im.alpha_composite(Image.fromarray(q)); return im
 @canh("2.5.0", -.2)
 def _(t, o):
     im = shade(nen("bang_lon"), .62); q = clamp((t-S("2.5.0")+.1)/(E("2.5.0")-S("2.5.0")+.2)); x, y = to_lon(im, q); d = d_(im); d.polygon([(x, y), (x+9, y-20), (x+15, y-16)], fill="#e8b84c", outline=INK); d.polygon([(x, y), (x+3, y-7), (x+5, y-5)], fill=INK); o.t(320, 36, "liền một nét", 66, MINT, op=u(t, "2.5.0", .5)); o.t(600, 262, "Dữ liệu mô phỏng", 28, MO_, a="r"); return im
@@ -290,7 +302,8 @@ def _(t, o):
         else: d.line((cx-7, cy-7, cx+7, cy+7), fill=INK, width=6); d.line((cx-7, cy+7, cx+7, cy-7), fill=INK, width=6); d.line((cx-7, cy-7, cx+7, cy+7), fill=RED, width=3); d.line((cx-7, cy+7, cx+7, cy-7), fill=RED, width=3)
     o.t(320, 36, "không điểm nào có độ dốc", 66, RED, op=ease((t-moc("2.5.1", .62))/.35)); o.t(600, 262, "Mô hình toán học, với xác suất 1", 28, MO_, a="r"); return im
 @canh("2.6.0", -.2)
-def _(t, o): return alisa_can(t, 2, 0)
+def _(t, o):
+    im = truoc_bang(t, 7, "nghi"); x, y = brown(0, 1, 9, SEED); d = d_(im); d.line([(156+328*a, 138-(b-GIUA)*150/CAO) for a, b in zip(x, y)], fill=ORANGE, width=2); o.t(320, 56, "độ dốc = ?", 60, WHITE); return im
 @canh("2.7.0", -.2)
 def _(t, o): return long_can(t, "smile")
 def dong_xu(im, x, y, goc, r=40):
@@ -301,12 +314,133 @@ def _(t, o):
     im = nen("ni"); a = clamp((t-S("2.7.1")+.15)/1.2); y = 150-88*math.sin(math.pi*a); d_(im).ellipse((290+10*(1-a), 186, 350-10*(1-a), 196), fill="#0e3a28"); dong_xu(im, 320, y, (1-a)*(1-a)*26); return im
 
 
+# ── 3 · Đồng xu ───────────────────────────────────────────────────────────────
+XU = [1, -1, -1, 1, 1, -1, 1, 1]                                 # các lần tung nhìn thấy trong sân: ngửa, sấp, sấp...
+O0, OB, SAN = 356, 46, 250                                       # tâm ô số 0, bề rộng một ô, mặt sân
+def so_am(v): return f"{v:+d}".replace("-", "−") if v else "0"
+def san(t, o, sang=0):
+    im = nen("san_gach"); d = d_(im)
+    for k in range(-5, 6):
+        x = O0+OB*k; d.rectangle((x-OB//2+1, 256, x+OB//2-1, 290), fill=ORANGE if k == sang else "#26323e", outline="#6d7a88"); o.t(x, 273, so_am(k), 58, INK if k == sang else "#d9e0e6", mono=1)
+    return im
+def xu_mat(im, o, x, y, goc, mat=None, r=11):
+    c = abs(math.cos(goc)); w = max(2, r*c); d = d_(im); d.ellipse((x-w, y-r+1, x+w, y+r+1), fill="#7a5020"); d.ellipse((x-w, y-r, x+w, y+r), fill="#ffd05a" if mat != -1 else "#c9d2da", outline=INK)
+def lan_tung(): a = S("3.0.0"); b = S("3.0.1"); c = S("3.0.2"); e = S("3.1.0"); return [b+.35, c+.25, E("3.0.2")+.75, e+.5, e+1.35, e+2.2, e+3.05, e+3.9]      # lúc xu chạm tay từng lần
+def san_tung(t, o):
+    """Alisa tung xu, Long nhảy ô theo mặt xu. Mọi vị trí cộng dồn từ XU."""
+    M = lan_tung(); n = sum(t >= m for m in M); vt = sum(XU[:n]); k = vt; q = 1.
+    if n: q = ease((t-M[n-1]-.12)/.36); x = O0+OB*(vt-XU[n-1]*(1-q)); y = SAN-17*math.sin(math.pi*q)
+    else: x, y = O0, SAN
+    im = san(t, o, vt if q > .9 else 99); tiep = next((m for m in M if m > t), None); bay = tiep is not None and tiep-t < .62; alisa_d(im, t, 48, SAN, 9 if bay else 12 if n and t-M[n-1] < .35 else 5)
+    long_d(im, t, x, y, "noi" if nang(t, "n") > .2 or t < S("3.1.0") else "nghi")
+    if bay: p = 1-(tiep-t)/.62; xu_mat(im, o, 72, 188-66*math.sin(math.pi*p), t*24)
+    elif n and t-M[n-1] < .8: xu_mat(im, o, 72, 186, 0, XU[n-1]); o.t(84, 160, "ngửa" if XU[n-1] > 0 else "sấp", 50, GOLD if XU[n-1] > 0 else "#dfe6ec", stroke=5)
+    return im
+@canh("3.0.0", -.2)
+def _(t, o): return san_tung(t, o)
+@canh("3.1.1", -.15)
+def _(t, o):
+    """Các cú đẩy thành cột nhiễu, rồi cộng dồn thành đường đi. Dùng đúng dãy xu ngoài sân rồi tung tiếp."""
+    X_ = np.r_[XU, np.random.default_rng(3).choice((-1, 1), 32)]; n = len(X_); im = shade(nen("bang_lon"), .62); d = d_(im); panel(im, 34, 48, 572, 74, "#0d1f1c", "#3d6a5c"); panel(im, 34, 134, 572, 116, "#0d1f1c", "#3d6a5c"); q = clamp((t-S("3.1.1"))/1.5); w = 540/n
+    for k in range(int(n*q)): x = 50+w*k; h = 24*X_[k]; d.rectangle((x+2, min(85, 85-h), x+w-3, max(85, 85-h)), fill=GOLD if h > 0 else "#9fb4c4")
+    d.line((50, 85, 590, 85), fill="#6d8a80"); o.t(40, 38, "nhiễu: từng cú đẩy", 42, GOLD, a="l"); p = clamp((t-S("3.1.2")+.1)/1.6); W_ = np.r_[0, np.cumsum(X_)]; m = max(1, int(n*p)); d.line((50, 192, 590, 192), fill="#3d5a52")
+    if p > 0: P_ = [(50+w*k, 192-W_[k]*48/max(4, abs(W_).max())) for k in range(m+1)]; duong(im, P_, ORANGE, 2); d.ellipse((P_[-1][0]-3, P_[-1][1]-3, P_[-1][0]+3, P_[-1][1]+3), fill=WHITE, outline=INK)
+    o.t(600, 144, "vị trí: tổng các cú đẩy", 42, ORANGE, a="r", op=ease(p*3)); return im
+@canh("3.2.0", -.2)
+def _(t, o):
+    if t < E("3.2.0")+.1: return san_trung(t, 3 if t > moc("3.2.0", .42) else 10, "nghi")
+    im = san(t, o, 0); alisa_d(im, t, 110, SAN, 5); long_d(im, t, O0, SAN, "nghi"); o.t(O0+4, 104, "100 lần?", 110, ORANGE, stroke=6, op=ease((t-E("3.2.0")-.2)/.35)); return im
+@lru_cache(1)
+def _san_gan(): return nen("san_gach").crop((150, 86, 470, 266)).resize((W, H), Image.Resampling.NEAREST)
+def san_trung(t, a, l, nhay=0):
+    """Trung cảnh ngoài sân: Alisa bên trái, Long bên phải, quay vào nhau, ô pixel gấp đôi."""
+    im = _san_gan().copy(); alisa_d(im, t, 196, 354-nhay, a, "san_gach", 1, 0, 0); long_d(im, t, 438, 396, l, "san_gach", 1, 1, 0); return im
+@canh("3.3.0", -.2)
+def _(t, o): im = san_trung(t, 5, "noi"); o.t(318, 40, "trung bình = 0", 80, MINT, stroke=5, op=u(t, "3.3.0", .7)); return im
+
+
+# cây hai lần tung
+LA = [a+b for a in (1, -1) for b in (1, -1)]
+def cay_xu(t, o, muc, binh=0.):
+    im = shade(nen("bang_lon"), .62); d = d_(im); X0, Y0 = 92, 138; N1 = [(228, 92), (228, 184)]; N2 = [(372, 66), (372, 114), (372, 162), (372, 210)]
+    for k, (x, y) in enumerate(N1):
+        q = clamp(muc-k*.1); q > 0 and d.line((X0, Y0, X0+(x-X0)*q, Y0+(y-Y0)*q), fill=GOLD if k == 0 else "#9fb4c4", width=3)
+    for k, (x, y) in enumerate(N2):
+        a, b = N1[k//2]; q = clamp(muc-1-k*.12); q > 0 and d.line((a, b, a+(x-a)*q, b+(y-b)*q), fill=GOLD if k % 2 == 0 else "#9fb4c4", width=3)
+    for x, y, s, c in [(X0, Y0, "0", 0)]+[(*p, so_am(1-2*k), .8+k*.1) for k, p in enumerate(N1)]+[(*p, so_am(LA[k]), 1.8+k*.12) for k, p in enumerate(N2)]:
+        if muc >= c: d.ellipse((x-17, y-17, x+17, y+17), fill="#16302a", outline=WHITE, width=2); o.t(x, y+1, s, 52, WHITE, mono=1)
+    o.t(150, 76, "ngửa", 36, GOLD, op=clamp(muc*2)); o.t(150, 200, "sấp", 36, "#b9c8d4", op=clamp(muc*2))
+    for k, (x, y) in enumerate(N2):
+        q = clamp(binh*4-k)
+        if q > 0: mui(im, 396, y, 396+48*q, y, MO_, 2); q >= 1 and o.t(478, y+1, str(LA[k]**2), 76, ORANGE, mono=1)
+    return im
+@canh("3.3.1", -.15)
+def _(t, o): return cay_xu(t, o, 2.4*clamp((t-S("3.3.1"))/(E("3.4.0")-S("3.3.1")-.2)))
+@canh("3.4.1", -.02, "cat")
+def _(t, o):
+    im = cay_xu(t, o, 9); k = int(4*clamp((t-S("3.4.1"))/(E("3.4.1")-S("3.4.1")))); d = d_(im)
+    if t < E("3.4.1"): y = (66, 114, 162, 210)[min(3, k)]; d.ellipse((351, y-21, 393, y+21), outline=ORANGE, width=3)
+    o.t(520, 128, "trung bình", 48, WHITE, op=u(t, "3.4.2", .2)); o.t(520, 156, str(sum(LA)//4), 130, MINT, mono=1, op=u(t, "3.4.2", .7)); return im
+@canh("3.4.3", -.15)
+def _(t, o):
+    im = cay_xu(t, o, 9, clamp((t-S("3.4.3")-.3)/(E("3.4.4")-S("3.4.3")-.4))); o.t(560, 226, "bình phương", 40, ORANGE, a="m", op=u(t, "3.4.3", .4)); return im
+@canh("3.5.0", -.15)
+def _(t, o):
+    if t > moc("3.5.0", .5): return vui(t, o)
+    im = cay_xu(t, o, 9, 1.); tb = sum(v*v for v in LA)/4; o.t(566, 116, "trung bình", 42, WHITE, op=u(t, "3.5.0", .1)); o.t(566, 146, f"{tb:.0f}", 150, MINT, mono=1, op=u(t, "3.5.0", .5)); return im
+def vui(t, o):
+    im = san_trung(t, 12, "noi", abs(round(12*math.sin(t*7)))); o.t(318, 40, "2 lần tung = 2", 80, MINT, stroke=6); return im
+
+
+@canh("3.6.0", -.2)
+def _(t, o):
+    im = shade(nen("bang_lon"), .62); o.t(320, 44, "thêm một lần tung, trung bình của bình phương tăng đúng 1", 44, MO_); cong_thuc(o, r"$\frac{(x+1)^2+(x-1)^2}{2}\,=\,x^2+1$", 320, 96, 168, WHITE, u(t, "3.6.0", .2)); d = d_(im); panel(im, 60, 146, 520, 100, "#0d1f1c", "#3d6a5c"); d.line((60, 196, 580, 196), fill="#3d6a5c"); cot = [1, 2, 3, 4, None, 100]
+    o.t(70, 171, "số lần tung", 38, MO_, a="l"); o.t(70, 221, "trung bình bình phương", 30, ORANGE, a="l")
+    for k, v in enumerate(cot):
+        x = 236+62*k; q = ease((t-S("3.6.0")-.9-k*.28)/.3) if k < 4 else u(t, "3.6.1", .1 if k == 4 else .3)
+        if v is None: o.t(x, 171, "...", 60, MO_, op=q); o.t(x, 221, "...", 60, MO_, op=q); continue
+        kq = sum(math.comb(v, j)*(2*j-v)**2 for j in range(v+1))//2**v; o.t(x, 171, str(v), 64, WHITE, mono=1, op=q); o.t(x, 221, str(kq), 64, ORANGE, mono=1, op=q if k < 4 else ease((t-moc("3.6.1", .72))/.3))
+    return im
+
+
+@lru_cache(1)
+def tram_nguoi(): return np.r_[np.zeros((1, 100), int), np.cumsum(np.random.default_rng(100).choice((-1, 1), (100, 100)), 0)]      # 100 bước × 100 người
+@lru_cache(8)
+def _be(c):
+    im = Image.new("RGBA", (9, 13)); d = ImageDraw.Draw(im); d.rectangle((2, 0, 6, 2), fill="#2c2630"); d.rectangle((3, 3, 6, 4), fill="#f0bd92"); d.rectangle((1, 5, 7, 8), fill=c); d.rectangle((2, 9, 3, 11), fill="#6a4a38"); d.rectangle((5, 9, 6, 11), fill="#6a4a38"); d.rectangle((1, 12, 3, 12), fill="#d99a48"); d.rectangle((5, 12, 7, 12), fill="#d99a48"); return im
+def dam_long(t, o, b, vach=0.):
+    """100 Long nhỏ sau b bước. Người đứng cùng chỗ thì xếp chồng lên nhau."""
+    im = shade(nen("san_gach"), .45); d = d_(im); w = 9.4; W_ = tram_nguoi()[b]
+    if vach > 0: l = Image.new("RGBA", im.size); ImageDraw.Draw(l).rectangle((320-10*w-5, 40, 320+10*w+5, SAN), fill=(255, 145, 77, int(56*vach))); im.alpha_composite(l); d = d_(im); [d.line((320+s*(10*w+5), 40, 320+s*(10*w+5), SAN), fill=ORANGE, width=2) for s in (-1, 1)]
+    d.line((20, SAN+1, 620, SAN+1), fill="#d9e0e6", width=2); chong = {}
+    for k in np.argsort(-abs(W_), kind="stable"): v = int(W_[k]); j = chong.get(v, 0); chong[v] = j+1; im.alpha_composite(_be(("#7c7a3c", "#8a8646", "#6c6a34")[k % 3]), (round(320+v*w)-4, SAN-13-min(j, 15)*12))
+    for v in (-20, -10, 0, 10, 20): o.t(320+v*w, 266, so_am(v), 46, ORANGE if abs(v) == 10 and vach > .5 else "#d9e0e6", mono=1)
+    return im
+@canh("3.6.2", -.2)
+def _(t, o):
+    b = round(100*clamp((t-S("3.6.2")+.1)/1.7)); q = ease((t-moc("3.6.2", .95))/.4); im = dam_long(t, o, b, q); r_ = float(np.sqrt((tram_nguoi()[100].astype(float)**2).mean())); o.t(606, 66, f"{b} bước", 56, WHITE, a="r", stroke=5); o.t(606, 40, "Mô phỏng 100 người", 32, WHITE, a="r", stroke=4)
+    o.t(320, 26, "căn của 100 = 10", 64, ORANGE, stroke=5, op=q); o.t(606, 90, f"đo được: {r_:.1f} ô".replace(".", ","), 40, GOLD, a="r", stroke=4, op=q); return im
+@canh("3.7.0", -.2)
+def _(t, o): im = san_trung(t, 6 if t < moc("3.7.0", .4) else 7, "doc"); o.t(318, 40, "100 bước, xa cỡ 10", 80, GOLD, stroke=6, op=ease((t-moc("3.7.0", .5))/.3)); return im
+@canh("3.8.0", -.2)
+def _(t, o):
+    """Dãy ±1 của một người: từng cặp trái dấu bay vào nhau rồi tắt, phần lẻ còn lại là khoảng cách tới nhà."""
+    st = np.diff(tram_nguoi()[:, KE]); im = shade(nen("bang_lon"), .62); d = d_(im); p, a = [k for k in range(100) if st[k] > 0], [k for k in range(100) if st[k] < 0]; cap = min(len(p), len(a)); q = clamp((t-S("3.8.0")-.2)/(E("3.8.0")-S("3.8.0")-.2)); mat_ = set(p[:int(cap*q)])|set(a[:int(cap*q)])
+    for k in range(100): x, y = 70+(k % 20)*26, 66+(k//20)*36; c = GOLD if st[k] > 0 else "#9fb4c4"; tat = k in mat_; d.rectangle((x-9, y-12, x+9, y+12), fill="#17302a" if tat else c, outline="#2c4a42" if tat else INK); o.t(x, y+1, "+" if st[k] > 0 else "−", 46, "#35544c" if tat else INK, mono=1)
+    o.t(320, 36, f"100 bước: {2*cap} bước triệt tiêu, còn lại {abs(len(p)-len(a))}", 48, WHITE, op=ease((q-.97)/.03)); o.t(606, 258, "Một người trong mô phỏng", 28, MO_, a="r"); return im
+KE = int(np.flatnonzero(abs(tram_nguoi()[100]) == 10)[0])       # người dừng đúng ở khoảng cách 10
+@canh("3.8.1", -.2)
+def _(t, o):
+    if t > S("3.8.2")-.15: im = shade(nen("san_gach"), .5); cong_thuc(o, r"$\sqrt{\;n\;}$", 320, 128, 420, ORANGE, ease((t-S("3.8.2")+.1)/.3)); return im
+    return long_can(t, "smile")
+
+
 # ── thẻ chương và thẻ cuối ────────────────────────────────────────────────────
 NEN_THE = {}                                                      # chương nào không khai thì dùng "ni"
 KHE = [(max(l["end"] for l in TL["lines"] if l["end"] <= c["t"]+.01)+.55, c["t"]-.2, c) for c in TL["chapters"][1:]]
 def the_chuong(g, t, o): a, b, c = g; q = ease((t-a)/.25)*ease((b-t)/.2); im = shade(nen(NEN_THE.get(c["c"], "ni")), .62); o.t(320, 124, f"{c['c']:02}", 150, ORANGE, mono=1, op=q, stroke=5); o.t(320, 176, c["name"], 84, WHITE, op=q, stroke=4); return im
 def the_cuoi(t, o):
-    q = ease((t-TL["end"])/.5); im = shade(nen("ni"), .74); o.t(320, 120, "Bản thử chương 1 và 2 • Chương sau", 50, ORANGE, op=q); o.t(320, 156, "Đồng xu", 110, WHITE, op=q, stroke=4)
+    q = ease((t-TL["end"])/.5); im = shade(nen("ni"), .74); o.t(320, 120, "Bản thử chương 1 tới 3 • Chương sau", 50, ORANGE, op=q); o.t(320, 156, "Bước dài bao nhiêu?", 110, WHITE, op=q, stroke=4)
     for y, s in ((222, "Long và Alisa là nhân vật dẫn chuyện hư cấu. Giọng đọc tổng hợp, hình minh họa có dùng AI."), (238, "Nội dung giáo dục về phương pháp định lượng, không phải khuyến nghị mua bán chứng khoán."), (254, "Kết quả mô hình phụ thuộc giả định và dữ liệu; hiệu suất quá khứ không đảm bảo tương lai.")): o.t(320, y, s, 32, SUB, op=q)
     return im
 CANH.sort(key=lambda c: c[0])

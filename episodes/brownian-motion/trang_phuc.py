@@ -56,7 +56,31 @@ def alisa():
     d.polygon([(75, 69), (92, 66), (94, 77), (74, 78)], fill=KEM, outline=V_); [d.line((x, 71-(x-75)//6, x, 75), fill=KEM2) for x in range(78, 92, 3)]; d.line((76, 77, 92, 76), fill=KEM3); d.line((76, 70, 91, 67), fill=KEM2); return im
 
 
+DANG_LONG = dict(noi=(40, 80, 315, 800), nghi=(318, 80, 570, 800), doc=(620, 80, 875, 800), viet=(930, 80, 1205, 800))
+def long_dung_():
+    """Bốn dáng cả người của L03, hai cỡ: 112 ô cho cảnh rộng, 160 ô cho cảnh trung."""
+    s = Image.open(TU/"long/L03.png")
+    for ten, q in DANG_LONG.items():
+        a = got(bo_nen(s.crop(q))); a = a.crop(a.getbbox())
+        for cao in (112, 160): got(thu_nho(a, cao)).save(RA/f"long-dung-{ten}-{cao}.png")
+
+
+def doi_mau(im):
+    """Đổi Alisa gốc sang A02: blazer kem thành kẻ nâu, nơ navy thành cổ lọ kem, váy navy thành nâu than. Khung 224x336."""
+    a = np.asarray(im.convert("RGBA")).copy(); s = a[..., :3].astype(float); r, g, b = s[..., 0], s[..., 1], s[..., 2]; L = s.mean(-1); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; co = a[..., 3] > 0; bao = np.ptp(s, axis=-1)
+    ao = co & (yy > 78) & (yy < 172) & (r >= g) & (g >= b-4) & (L > 118) & (bao < np.where(L > 205, 62, 46)); m, n = label(ao); c = np.bincount(m.ravel()); c[0] = 0; ao = np.isin(m, np.flatnonzero(c > 14))
+    k = np.clip((L-110)/140, 0, 1)[..., None]; mau_ = np.array(rgb("#3f2a28"))*(1-k)+np.array(rgb("#8a604e"))*k; ke = ((xx+yy//9) % 17 < 2) | ((yy-xx//12) % 16 < 2); mau_[ke] = mau_[ke]*.45+np.array(rgb("#b98056"))*.55; s[ao] = mau_[ao]
+    navy = co & (b > r+8) & (L < 120) & (yy > 74); no = navy & (yy < 122) & (xx > 84) & (xx < 128); vay = navy & (yy >= 122) & (yy < 216); s[no] = np.array(rgb("#cdbfa8"))+(L[no][:, None]-40)*.9; s[vay] = np.array(rgb("#41343a"))*(.55+L[vay][:, None]/95)
+    a[..., :3] = s.clip(0, 255); return Image.fromarray(a.astype(np.uint8))
+def alisa_dung():
+    """Mười hai dáng của Alisa gốc, đổi sang A02, hai cỡ: 96 ô và 138 ô. Giữ nguyên khổ ô để chân không trượt khi đổi dáng."""
+    for k in range(1, 13):
+        im = doi_mau(Image.open(K.ROOT/f"assets/characters/alisa/hd/{k:02}.png")); bang = {}
+        for cao in (96, 138): h = round(336*cao/322); z = im.resize((round(224*h/336), h), Image.Resampling.BOX); b = np.asarray(z).copy(); b[..., 3] = (b[..., 3] > 127)*255; Image.fromarray(b).save(RA/f"alisa-dung-{k:02}-{cao}.png")
+
+
 if __name__ == "__main__":
     RA.mkdir(exist_ok=True); L = long_(); F_ = net_mat(L[0], L[1]); F_["laugh"] = L[2]
     for k, l in F_.items(): l.save(RA/f"long-{k}.png")
     alisa().save(RA/"alisa-than.png")
+    long_dung_(); alisa_dung()

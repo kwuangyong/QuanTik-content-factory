@@ -65,4 +65,22 @@ def giay_perrin():
     den(-4, -6, 5, 780, "#ffd6a4", .6); den(5, -5, 2, 300, "#8fc0e8", .8); return s
 
 
-NOI = dict(giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)
+BAC = 250                                                        # mặt bậc đá nơi nhân vật đứng, theo điểm ảnh dọc
+def san_gach():
+    """Sân gạch buổi tối. Bậc đá cao tới y = 250, mặt trước chừa phẳng để vẽ vạch số từ y = 256 tới 292."""
+    s = moi(); troi("#24345a", .55); z0 = Z(BAC); g = random.Random(3)
+    mat(0, 60, 14, 110, 60, vl_anh(anh_troi([(0, "#0c1638"), (.5, "#24366a"), (1, "#6a5a86")], may=.35, seed=12, sao=170), 1.1)).visible_shadow = False; cau(X(520, 40), 40, Z(48, 40), 1.5, vl("#fff2cc", phat=5), 1, 3).visible_shadow = False
+    hop(0, 6, z0, 26, .4, 2.5, vl("#8a5a48", .85, van=.16, co=3))                                # tường gạch
+    for j in range(7):
+        for k in range(-13, 14): hop(k*.98+(j % 2)*.49, 5.78, z0+.06+j*.35, .9, .06, .29, vl(g.choice(("#7a5a5c", "#6c5052", "#836264", "#64484c")), .85, van=.12, co=6))
+    hop(0, 5.9, z0+2.5, 26.4, .7, .14, vl("#5a4438", .8))
+    for px in (150, 470): x = X(px, 5.6); hop(x, 5.7, z0+.0, 1.5, .2, 2.05, vl("#4a2f22", .6, van=.2)); hop(x, 5.62, z0+1.0, 1.1, .06, .8, vl("#ffcf80", .5, phat=2.6)); [hop(x+a*.55, 5.58, z0+1.0, .06, .06, .8, vl("#3a241a", .6)) for a in (-1, 0, 1)]
+    hop(0, 1.6, -.6, 26, 8.6, z0+.6, vl("#6f7a86", .8, van=.12, co=2)); [hop(a, -2.0+b*1.25, z0-.01, 1.18, 1.18, .02, vl(g.choice(("#8a8f98", "#7b828e", "#969aa0", "#727a88")), .7, van=.10, co=5)) for a in np.arange(-11, 11.1, 1.25) for b in range(7)]
+    hop(0, -2.72, -.6, 26, .06, z0+.6, vl("#39424e", .9, van=.06, co=2)); hop(0, -2.8, z0-.05, 26, .22, .08, vl("#a3a8ae", .7, van=.1, co=4))
+    ong([(X(-10, 3), 3, Z(52, 3)), (X(110, 3), 3, Z(84, 3)), (X(230, 3), 3, Z(62, 3)), (X(330, 3), 3, Z(90, 3)), (X(440, 3), 3, Z(60, 3)), (X(550, 3), 3, Z(88, 3)), (X(660, 3), 3, Z(56, 3))], .02, vl("#1a1a20", .6))
+    for px, py in ((60, 78), (110, 88), (170, 78), (280, 82), (330, 94), (385, 82), (495, 78), (550, 92), (605, 78)): cau(X(px, 3), 2.95, Z(py, 3), .13, vl("#ffc070", phat=16), 1.2, 2); den(X(px, 3), 2.4, Z(py, 3)-.1, 60, "#ffb060", .12)
+    cay(X(24, 4), 4, z0, 2.6, "#7a4030"); cay(X(618, 4), 4, z0, 2.2, "#7a4030"); den(-4, -6, z0+5, 520, "#ffcf9a", .8); den(5, -5, z0+4, 380, "#8fb0f0", .9); return s
+
+
+PHOI = dict(san_gach=-.85)
+NOI = dict(san_gach=san_gach, giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)

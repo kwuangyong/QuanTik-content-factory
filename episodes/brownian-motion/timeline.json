@@ -1,6 +1,6 @@
 {
- "total": 99.28,
- "end": 93.28,
+ "total": 153.23,
+ "end": 147.23,
  "chapters": [
   {
    "c": 1,
@@ -11,6 +11,11 @@
    "c": 2,
    "t": 48.546,
    "name": "Kính lúp"
+  },
+  {
+   "c": 3,
+   "t": 95.478,
+   "name": "Đồng xu"
   }
  ],
  "lines": [
@@ -244,6 +249,160 @@
    "text": "Chỉ cần một đồng xu.",
    "start": 92.148,
    "end": 93.278
+  },
+  {
+   "id": "3.0.0",
+   "who": "t",
+   "text": "Em tung đi.",
+   "start": 95.478,
+   "end": 96.14
+  },
+  {
+   "id": "3.0.1",
+   "who": "t",
+   "text": "Ngửa thì anh bước sang phải một ô.",
+   "start": 96.44,
+   "end": 98.025
+  },
+  {
+   "id": "3.0.2",
+   "who": "t",
+   "text": "Sấp thì bước sang trái.",
+   "start": 98.325,
+   "end": 99.507
+  },
+  {
+   "id": "3.1.0",
+   "who": "n",
+   "text": "Mỗi lần tung là một cú đẩy chẳng nhớ gì về cú trước.",
+   "start": 101.107,
+   "end": 103.474
+  },
+  {
+   "id": "3.1.1",
+   "who": "n",
+   "text": "Trong toán, ta gọi những cú đẩy ấy là nhiễu.",
+   "start": 103.774,
+   "end": 105.807
+  },
+  {
+   "id": "3.1.2",
+   "who": "n",
+   "text": "Cộng chúng lại, ta có vị trí của anh.",
+   "start": 106.107,
+   "end": 108.076
+  },
+  {
+   "id": "3.2.0",
+   "who": "a",
+   "text": "Trái phải đều như nhau. Vậy tung một trăm lần thì anh vẫn đứng ở đây chứ?",
+   "start": 108.626,
+   "end": 112.717
+  },
+  {
+   "id": "3.3.0",
+   "who": "n",
+   "text": "Trung bình thì đúng là số không.",
+   "start": 115.717,
+   "end": 117.12
+  },
+  {
+   "id": "3.3.1",
+   "who": "n",
+   "text": "Nhưng thử với hai lần tung trước đã.",
+   "start": 117.42,
+   "end": 118.969
+  },
+  {
+   "id": "3.4.0",
+   "who": "n",
+   "text": "Có bốn khả năng ngang nhau.",
+   "start": 119.719,
+   "end": 120.888
+  },
+  {
+   "id": "3.4.1",
+   "who": "n",
+   "text": "Cộng hai, không, không, và trừ hai.",
+   "start": 121.188,
+   "end": 122.865
+  },
+  {
+   "id": "3.4.2",
+   "who": "n",
+   "text": "Lấy trung bình thì chúng triệt tiêu nhau.",
+   "start": 123.165,
+   "end": 124.729
+  },
+  {
+   "id": "3.4.3",
+   "who": "n",
+   "text": "Nên ta bình phương lên cho mất dấu.",
+   "start": 125.529,
+   "end": 127.121
+  },
+  {
+   "id": "3.4.4",
+   "who": "n",
+   "text": "Bốn, không, không, bốn.",
+   "start": 127.421,
+   "end": 128.303
+  },
+  {
+   "id": "3.5.0",
+   "who": "a",
+   "text": "Trung bình là hai. Đúng bằng số lần tung!",
+   "start": 128.853,
+   "end": 131.196
+  },
+  {
+   "id": "3.6.0",
+   "who": "n",
+   "text": "Và quy luật ấy cứ thế đi tiếp.",
+   "start": 131.746,
+   "end": 133.169
+  },
+  {
+   "id": "3.6.1",
+   "who": "n",
+   "text": "Tung một trăm lần, trung bình của bình phương là một trăm.",
+   "start": 133.469,
+   "end": 135.882
+  },
+  {
+   "id": "3.6.2",
+   "who": "n",
+   "text": "Lấy căn, anh thường cách nhà cỡ mười ô.",
+   "start": 136.182,
+   "end": 138.063
+  },
+  {
+   "id": "3.7.0",
+   "who": "a",
+   "text": "Đi một trăm bước mà chỉ xa cỡ mười bước.",
+   "start": 139.663,
+   "end": 141.766
+  },
+  {
+   "id": "3.8.0",
+   "who": "t",
+   "text": "Vì phần lớn số bước triệt tiêu lẫn nhau.",
+   "start": 142.316,
+   "end": 144.204
+  },
+  {
+   "id": "3.8.1",
+   "who": "t",
+   "text": "Nhớ chữ căn này nhé.",
+   "start": 144.504,
+   "end": 145.511
+  },
+  {
+   "id": "3.8.2",
+   "who": "t",
+   "text": "Cả câu chuyện nằm ở nó.",
+   "start": 146.111,
+   "end": 147.229
   }
  ]
 }
