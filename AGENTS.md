@@ -5,6 +5,8 @@ Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việ
 
 > **Trước khi viết kịch bản, caption hoặc hook:** đọc [luật nội dung và quy trình duyệt](docs/luat-noi-dung.md) cùng [quy định nội dung QuanTik và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md). Nghiên cứu gốc nằm trong `docs/research/`.
 >
+> **CỔNG BẮT BUỘC trước khi viết kịch bản video:** đọc hết [giáo trình thumbnail và hook](docs/giao-trinh-thumbnail-hook.md), gồm ràng buộc, điều kiện loại và thang điểm. Video YouTube dài đọc thêm [khung làm video YouTube](docs/khung-youtube.md). Sau đó điền [phiếu cổng kịch bản](docs/giao-trinh-thumbnail-hook.md#cổng-kịch-bản-bắt-buộc-cho-ai) và đưa phiếu cho người dùng cùng kịch bản. Chưa có phiếu đạt thì không viết thân bài và không dựng.
+>
 > **Làm video quant (mọi chủ đề):** tuân theo [chuẩn sản xuất video quant](docs/prompt-codex-quant-video.md) về hồ sơ khái niệm, thế giới ví dụ, pixel art, mascot, B-roll và âm thanh.
 
 ## Repo này làm gì

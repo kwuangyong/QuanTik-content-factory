@@ -12,7 +12,8 @@ machine learning, kiểm định chiến lược, thực thi, dữ liệu…), b
 hiểu được trực giác, người có nền tảng học thêm được cơ chế thật, và không ai bị dạy sai.
 
 BƯỚC 0 — ĐỌC TRƯỚC KHI LÀM
-AGENTS.md → .claude/skills/quantik-video-factory/SKILL.md → docs/luat-noi-dung.md →
+AGENTS.md → .claude/skills/quantik-video-factory/SKILL.md → docs/giao-trinh-thumbnail-hook.md (điền phiếu cổng kịch bản
+trước khi viết) → docs/luat-noi-dung.md →
 .claude/skills/quantik-video-factory/brand/compliance.md → brand/identity.md →
 docs/quy-trinh-san-xuat-quant-edu.md → knowledge/ và knowledge/episodes.csv (để tái dùng, không làm trùng).
 Quant Edu thì đọc thêm QUANT_EDU.md và lấy các tập đã duyệt làm chuẩn tham chiếu.

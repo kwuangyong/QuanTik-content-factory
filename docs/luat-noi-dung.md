@@ -2,6 +2,8 @@
 
 Rút từ `docs/research/playbook-quantik-vn.md`, `playbook-1`, `playbook-3` (2026-11-29). Bổ sung cho `brand/compliance.md`, không thay.
 
+> **Trước khi viết kịch bản:** đọc [giáo trình thumbnail và hook](giao-trinh-thumbnail-hook.md) và điền phiếu cổng kịch bản ở đầu file đó.
+
 ## Quy trình cho mỗi tập Quant Edu
 
 Phân công theo [quy trình nhóm sản xuất](quy-trinh-san-xuat-quant-edu.md). Dùng sprite mascot của chủ kênh được ghi trong tài liệu đó khi storyboard có người dẫn.

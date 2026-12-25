@@ -22,7 +22,7 @@ Viết lời đọc thành câu ngắn theo từng chuyển động, đánh dấ
 
 ## Ba mốc duyệt
 
-1. **Kịch bản và storyboard.** Terra bàn giao các cảnh, lời đọc, phác thảo, nguồn và cách dùng mascot. Astra kiểm tra mạch quiz, giả định, phép tính và cách bố trí trước khi Sol dựng.
+1. **Kịch bản và storyboard.** Terra điền [phiếu cổng kịch bản](giao-trinh-thumbnail-hook.md#cổng-kịch-bản-bắt-buộc-cho-ai) trước khi viết. Astra trả lại nếu thiếu phiếu hoặc phiếu chưa đạt. Terra bàn giao các cảnh, lời đọc, phác thảo, nguồn và cách dùng mascot. Astra kiểm tra mạch quiz, giả định, phép tính và cách bố trí trước khi Sol dựng.
 2. **Bản dựng.** Sol gửi bản có tiếng cùng các mốc cần xem. Astra đối chiếu chart với lời đọc và số nguồn, kiểm tra nhịp lật đáp án, phụ đề, chuyển động mascot và khả năng đọc trên điện thoại. Khi cần sửa, Sol gửi lại chính mốc đó.
 3. **Bản bàn giao.** Astra xem bản xuất, thumbnail, caption, phiếu QA và các khai báo áp dụng. Ghi kết luận và tình trạng từng tập trong lộ trình. Duyệt sản xuất là một bước nội bộ. Khi đăng, chủ kênh xác nhận tài khoản, phiên bản video và cài đặt đăng.
 

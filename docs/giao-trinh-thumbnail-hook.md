@@ -15,6 +15,43 @@ Bản 1, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md
 | [7](#bài-7-chấm-điểm-và-sửa-hook) | Chấm điểm và sửa hook |
 | [8](#bài-8-đo-sau-khi-đăng) | Đo sau khi đăng |
 
+## Cổng kịch bản bắt buộc cho AI
+
+Mọi AI (Claude Code, Codex, Cursor…) làm đủ các bước này **trước khi viết thân kịch bản hoặc dựng video**:
+
+1. Đọc hết file này, [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md). Video YouTube dài đọc thêm [khung YouTube](khung-youtube.md).
+2. Chốt một câu hỏi chính, tiêu đề, 2 ý tưởng thumbnail và 3 hook.
+3. Kiểm tra điều kiện loại ở [Bài 2](#bài-2-ràng-buộc-của-thumbnail) và [Bài 5](#bài-5-ràng-buộc-và-cấu-trúc-hook-intro). Dính một mục là làm lại.
+4. Chấm theo [Bài 4](#bài-4-chấm-điểm-thumbnail) và [Bài 7](#bài-7-chấm-điểm-và-sửa-hook). Ghi lý do cho hai tiêu chí thấp nhất, không nâng điểm cho đủ.
+5. Bản tốt nhất đạt **từ 80 điểm** mới viết tiếp. Sau 3 vòng vẫn dưới 80 thì dừng và hỏi người dùng, kèm bản tốt nhất.
+6. Lưu phiếu cùng kịch bản và đưa phiếu cho người dùng. Khi dựng xong, chấm lại trên hình thật.
+
+```text
+PHIẾU CỔNG KỊCH BẢN
+Video / định dạng:
+Đã đọc: [ ] giáo trình  [ ] luật nội dung  [ ] quy định nội dung  [ ] khung YouTube (video dài)
+Câu hỏi chính:
+Tiêu đề:
+Video trả lời câu hỏi ở:
+Thumbnail A:                         Điểm:    /100
+Thumbnail B:                         Điểm:    /100
+Hook 1:                              Điểm:    /100
+Hook 2:                              Điểm:    /100
+Hook 3:                              Điểm:    /100
+Chọn thumbnail và hook:
+Điều kiện loại thumbnail: ĐẠT / LOẠI
+Điều kiện loại hook:      ĐẠT / LOẠI
+Hai tiêu chí thấp nhất và lý do:
+Số cần nguồn hoặc cần code tính:
+KẾT LUẬN: ĐƯỢC VIẾT / LÀM LẠI / HỎI NGƯỜI DÙNG
+```
+
+**Phạm vi khi các file khác nhau**
+- **Ảnh ngang 16:9 cho YouTube dài:** theo giáo trình này.
+- **Ảnh dọc 9:16 của series "Học Quant cùng QuanTik":** bố cục, số tập, câu miễn trừ và URL theo [quy chuẩn thumbnail](../.claude/skills/quantik-video-factory/brand/thumbnail.md). Mức 0–4 chữ và danh sách "không đưa vào" ở Bài 2 không áp dụng.
+- **Hook TikTok và Shorts:** quiz vẫn là mặc định, nhưng phải khớp tiêu đề và qua điều kiện loại ở Bài 5.
+- **Pháp lý:** luật nội dung và quy định nội dung luôn được ưu tiên.
+
 **Độ tin cậy.** Mỗi con số trong tài liệu thuộc một trong ba loại:
 - **Chính thức:** lấy từ YouTube Help, có link ở cuối. Mình đọc qua kết quả tìm kiếm vì mạng của phiên làm việc chặn trang gốc, nên hãy mở link kiểm tra lại trước khi trích dẫn.
 - **Đo trên kênh:** dữ liệu vidIQ và YouTube Analytics của @quantikvn. Mẫu rất nhỏ, dưới 100 view mỗi video.

@@ -1,5 +1,7 @@
 # Thumbnail QuanTik: quy chuẩn thiết kế
 
+**Phạm vi:** file này quyết định bố cục ảnh **dọc 9:16 của series "Học Quant cùng QuanTik"**. Ảnh **ngang 16:9 cho YouTube dài** theo [giáo trình thumbnail](../../../../docs/giao-trinh-thumbnail-hook.md).
+
 Đọc file này trước khi làm hoặc sửa thumbnail (người hoặc agent: Claude Code, Codex…).
 Ảnh mẫu đã duyệt: `brand/thumbnail-refs/` (`sharpe.jpg`, `monte-carlo.jpg`, `tutorial-a-z.jpg`).
 Code: `pipeline/thumbnail.py`. Lệnh:
