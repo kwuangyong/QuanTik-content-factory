@@ -1,0 +1,425 @@
+# Giáo trình thumbnail và hook intro cho QuanTik
+
+Bản 1, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md), [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md).
+
+**Học xong, bạn làm được 4 việc:** loại nhanh thumbnail lỗi, chấm điểm hai bản để chọn, viết 30 giây đầu đúng lời hứa của tiêu đề, và đọc số liệu để biết sửa chỗ nào.
+
+| Bài | Nội dung |
+|---|---|
+| [1](#bài-1-thumbnail-tiêu-đề-và-hook-là-một-lời-hứa) | Thumbnail, tiêu đề và hook là một lời hứa |
+| [2](#bài-2-ràng-buộc-của-thumbnail) | Ràng buộc của thumbnail |
+| [3](#bài-3-thiết-kế-thumbnail) | Thiết kế thumbnail |
+| [4](#bài-4-chấm-điểm-thumbnail) | Chấm điểm thumbnail |
+| [5](#bài-5-ràng-buộc-và-cấu-trúc-hook-intro) | Ràng buộc và cấu trúc hook intro |
+| [6](#bài-6-sáu-mẫu-hook-cho-quantik) | Sáu mẫu hook cho QuanTik |
+| [7](#bài-7-chấm-điểm-và-sửa-hook) | Chấm điểm và sửa hook |
+| [8](#bài-8-đo-sau-khi-đăng) | Đo sau khi đăng |
+
+**Độ tin cậy.** Mỗi con số trong tài liệu thuộc một trong ba loại:
+- **Chính thức:** lấy từ YouTube Help, có link ở cuối. Mình đọc qua kết quả tìm kiếm vì mạng của phiên làm việc chặn trang gốc, nên hãy mở link kiểm tra lại trước khi trích dẫn.
+- **Đo trên kênh:** dữ liệu vidIQ và YouTube Analytics của @quantikvn. Mẫu rất nhỏ, dưới 100 view mỗi video.
+- **Tiêu chuẩn nội bộ:** thang điểm và ngưỡng do QuanTik đặt để làm việc nhất quán. Chúng không dự đoán được số view.
+
+---
+
+## Bài 1. Thumbnail, tiêu đề và hook là một lời hứa
+
+| Thành phần | Nhiệm vụ | Câu người xem tự hỏi |
+|---|---|---|
+| Thumbnail | Làm họ dừng lại | "Cái gì thế kia?" |
+| Tiêu đề | Làm rõ câu hỏi | "Câu này có đáng biết không?" |
+| Hook | Xác nhận họ đã bấm đúng | "Video này có trả lời thật không?" |
+
+Ba phần phải nói về **cùng một câu hỏi**, nhưng mỗi phần thêm một thông tin mới.
+
+**Ví dụ khớp**
+- Thumbnail: con kiến đứng trước quả bom
+- Tiêu đề: Vì Sao Người Bình Thường Không Nên Trading
+- Hook: "Nó giống một con kiến đang đòi đánh nhau với một quả bom nguyên tử."
+
+**Ví dụ lệch**
+- Tiêu đề: Một Ngày Làm Quant Sẽ Như Thế Nào
+- Hook hiện tại: "Hai đường giá mở cửa bằng nhau, đóng cửa bằng nhau..."
+- Người xem chờ cảnh đi làm, nhưng nhận một câu đố về đường giá.
+
+**Bài tập:** viết câu hỏi của video thành một câu dưới 12 chữ. Che thumbnail, tiêu đề và hook, rồi lần lượt mở từng phần. Phần nào không nói về câu hỏi đó thì làm lại.
+
+---
+
+## Bài 2. Ràng buộc của thumbnail
+
+### Kỹ thuật
+
+| Mục | Video dài | Shorts | Loại |
+|---|---|---|---|
+| Kích thước khuyến nghị | 3840×2160 | 2160×3840 | Chính thức |
+| Tối thiểu | Rộng 640 px | Cao 640 px | Chính thức |
+| Tỷ lệ | 16:9 | 9:16 | Chính thức |
+| Định dạng nên dùng | JPG hoặc PNG | JPG hoặc PNG | Chính thức |
+| Dung lượng | Tối đa 50 MB trên máy tính | Kiểm tra trong Studio | Chính thức |
+
+Nếu công cụ chỉ xuất 1280×720 thì vẫn dùng được, vì cao hơn mức tối thiểu. Giới hạn khi tải lên từ điện thoại được các nguồn ghi khác nhau, nên tải từ máy tính cho chắc.
+
+### Điều kiện loại ngay
+
+Dính một mục là không đăng, không cần chấm điểm:
+
+1. Hứa điều video không trả lời, hoặc cho thấy sự kiện không có trong video.
+2. Dùng số không có nguồn hoặc không do code tính.
+3. Gợi ý lợi nhuận chắc chắn, gọi mua bán, hoặc có cụm từ trong danh sách cấm.
+4. Trình bày kết quả mô phỏng như kết quả thật.
+5. Dùng ảnh, logo hoặc gương mặt khi chưa rõ quyền sử dụng.
+6. Không đọc được chữ chính khi thu còn 160 px chiều ngang.
+7. Thông tin quan trọng nằm ở góc dưới phải, nơi thời lượng video che mất.
+
+### Ràng buộc thiết kế của QuanTik
+
+| Mục | Mức cho phép |
+|---|---|
+| Chủ thể chính | Đúng 1, chiếm khoảng 40–50% khung |
+| Vật chứng | Tối đa 1 |
+| Chữ | 0–4 chữ. Một con số tính là một chữ |
+| Số dòng chữ | Tối đa 2 |
+| Chiều cao chữ chính | Ít nhất khoảng 12% chiều cao khung |
+| Màu chủ đạo | Tối đa 3, giữ cam `#ff914d` làm điểm nhấn |
+| Dấu hiệu nhận diện | Pixel art hoặc nhân vật quen thuộc. Logo nhỏ hoặc bỏ |
+| Không đưa vào | URL, câu miễn trừ, tên series, công thức nhỏ |
+
+Câu miễn trừ và nhãn "dữ liệu mô phỏng" vẫn bắt buộc trong video và mô tả.
+
+**Bài tập:** lấy một thumbnail cũ, xóa từng chi tiết. Nếu xóa xong mà câu chuyện không đổi thì bỏ hẳn chi tiết đó.
+
+---
+
+## Bài 3. Thiết kế thumbnail
+
+### Công thức
+
+`1 chủ thể + 1 vật chứng + 1 điều chưa giải thích được`
+
+Người xem cần hiểu **cảnh gì đang diễn ra**, nhưng chưa biết **vì sao**.
+
+### Năm bố cục nên dùng
+
+| Bố cục | Khi nào dùng | Ví dụ QuanTik |
+|---|---|---|
+| **Đối đầu** | Hai bên chênh lệch rõ | Kiến và quả bom |
+| **Vật chứng phóng to** | Có một chi tiết đáng ngờ | Kính lúp soi một cột volume |
+| **Trước và sau** | Một thay đổi nhỏ gây kết quả lớn | Hai dự báo, chỉ khác dữ liệu ngày mai |
+| **Con số lớn** | Con số tự nó gây sốc và có nguồn | 45 phút, 440 triệu đô |
+| **Khoảnh khắc sai lầm** | Kể chuyện một người hoặc một công ty | Nhân viên nhìn màn hình đỏ, tay trên nút tắt |
+
+### Chữ trên thumbnail
+
+Chữ phải thêm thông tin mà tiêu đề chưa có.
+
+| Tiêu đề | Chữ yếu | Chữ tốt hơn |
+|---|---|---|
+| Vì Sao Người Bình Thường Không Nên Trading | VÌ SAO NGƯỜI BÌNH THƯỜNG KHÔNG NÊN TRADING? | BẠN Ở ĐÂY |
+| Một Ngày Làm Quant Sẽ Như Thế Nào | MỘT NGÀY CỦA QUANT | AI XÓA LỆNH? |
+| Volume Có Thật Sự Lộ Dấu Chân Cá Mập? | VOLUME CÁ MẬP | CÁI NÀO THẬT? |
+
+### Quy trình 30 phút
+
+1. **5 phút:** viết 10 ý tưởng, mỗi ý một câu "ai đang làm gì với cái gì".
+2. **5 phút:** phác 3 ý khác hẳn nhau bằng khối đen trắng.
+3. **10 phút:** dựng 2 bản tốt nhất.
+4. **5 phút:** thu còn 160 px, chuyển sang trắng đen, đặt cạnh 6 thumbnail cùng chủ đề.
+5. **5 phút:** cho một người ngoài ngành nhìn 1 giây rồi hỏi hai câu: "Bạn thấy gì?" và "Bạn đoán video nói gì?"
+
+**Bài tập:** làm 3 bản phác cho video volume, dùng ba bố cục khác nhau.
+
+---
+
+## Bài 4. Chấm điểm thumbnail
+
+Qua hết điều kiện loại ở Bài 2 rồi mới chấm.
+
+| Tiêu chí | Điểm | Điểm cao | Điểm thấp |
+|---|---|---|---|
+| Hiểu trong 1 giây | 25 | Người lạ tả đúng cảnh | Phải giải thích |
+| Tạo tò mò | 20 | Có một mâu thuẫn hoặc chi tiết lạ | Chỉ minh họa chủ đề |
+| Một tiêu điểm | 15 | Mắt đến đúng một chỗ | Nhiều vật cùng tranh chú ý |
+| Đọc được khi nhỏ | 15 | Rõ ở 160 px | Mất chữ, mất chủ thể |
+| Bổ sung cho tiêu đề | 15 | Thêm thông tin mới | Chép lại tiêu đề |
+| Nhận diện và khác biệt | 10 | Nhận ra QuanTik, nổi giữa kết quả khác | Giống ảnh chứng khoán có sẵn |
+
+| Tổng | Quyết định |
+|---|---|
+| 80–100 | Dùng được |
+| 65–79 | Sửa hai tiêu chí thấp nhất rồi chấm lại |
+| Dưới 65 | Đổi ý tưởng, không chỉnh màu hay font |
+
+Nếu "Hiểu trong 1 giây" dưới 15 thì làm lại, dù tổng điểm cao.
+
+### Chấm thử thumbnail đang có
+
+Đây là đánh giá bằng mắt, không phải dự đoán lượt xem. Thứ tự cột: Hiểu, Tò mò, Tiêu điểm, Cỡ nhỏ, Bổ sung, Nhận diện.
+
+| Thumbnail | Điểm từng phần | Tổng | Nhận xét |
+|---|---|---|---|
+| <img src="https://i.ytimg.com/vi/I2zgYWR4ixA/mqdefault.jpg" width="200" alt="Jim Simons và 66%/năm"> | 22 · 17 · 14 · 13 · 12 · 8 | **86** | Một mặt người, một con số. Nên bỏ các công thức nhỏ |
+| <img src="https://i.ytimg.com/vi/mcj8kyfsh6o/mqdefault.jpg" width="200" alt="1 giây kiếm được bao nhiêu"> | 20 · 15 · 12 · 14 · 7 · 8 | **76** | "1 giây" rất rõ. Chữ lặp tiêu đề. Núi tiền dễ gợi lời hứa làm giàu, trong khi video kết luận vào lệnh mọi giây vẫn lỗ |
+| <img src="https://i.ytimg.com/vi/aEUOAE12gSs/mqdefault.jpg" width="200" alt="Vì sao người bình thường không nên trading"> | 21 · 13 · 11 · 14 · 5 · 9 | **73** | Biểu cảm rõ nhưng chép nguyên tiêu đề. Thử kiến và quả bom |
+| <img src="https://i.ytimg.com/vi/jSANwCvO1XY/mqdefault.jpg" width="200" alt="Ngày mai và kính lúp"> | 15 · 15 · 13 · 13 · 11 · 6 | **73** | Vật chứng tốt, thiếu nhân vật và thiếu dấu hiệu "có lỗi" |
+| <img src="https://i.ytimg.com/vi/QPB2mERyQVo/mqdefault.jpg" width="200" alt="80 AI 1 quỹ"> | 16 · 14 · 9 · 12 · 11 · 9 | **71** | Quá nhiều vật: két, chìa khóa, tiền, 4 robot. Giữ một robot và chiếc két khóa |
+| <img src="https://i.ytimg.com/vi/S6u4njXkkJY/mqdefault.jpg" width="200" alt="Một ngày của quant"> | 18 · 9 · 12 · 13 · 6 · 9 | **67** | Đẹp, dễ hiểu, nhưng chưa có chuyện gì xảy ra |
+| <img src="https://i.ytimg.com/vi/gGYcQRbcPI4/mqdefault.jpg" width="200" alt="100 thiên tài"> | 8 · 11 · 4 · 5 · 9 · 8 | **45** | Nhiều dòng chữ, nhân vật nhỏ, có cả URL. Làm lại từ đầu |
+
+"Một Ngày Làm Quant" chỉ được 67 điểm nhưng là video có nhiều view nhất trong 20 giờ đầu. Chủ đề, nguồn phân phối và quảng cáo đều có thể tạo khác biệt. Dùng thang điểm để tránh lỗi, không dùng để kết luận thay số liệu.
+
+### Phiếu chấm
+
+```text
+Video:
+Câu hỏi của video:
+Điều kiện loại: ĐẠT / LOẠI (lý do)
+
+                        Bản A   Bản B
+Hiểu trong 1 giây  /25
+Tạo tò mò          /20
+Một tiêu điểm      /15
+Đọc được khi nhỏ   /15
+Bổ sung tiêu đề    /15
+Nhận diện          /10
+TỔNG               /100
+
+Người lạ nhìn 1 giây nói gì:
+Hai chỗ cần sửa:
+```
+
+**Bài tập:** hai người chấm độc lập cùng một thumbnail. Tiêu chí nào lệch quá 5 điểm thì nói rõ lý do trước khi sửa.
+
+---
+
+## Bài 5. Ràng buộc và cấu trúc hook intro
+
+YouTube đo phần mở đầu bằng **tỷ lệ người còn xem sau 30 giây**. Tỷ lệ cao có thể cho thấy phần mở đầu khớp với tiêu đề và thumbnail, và giữ được sự chú ý. YouTube xếp video còn từ 50% người xem trở lên vào nhóm trên mức thường.
+
+### Kênh đang ở đâu
+
+| Video | Còn xem ở giây 30 | Đoạn rơi mạnh nhất |
+|---|---|---|
+| AI lập quỹ hedge fund | khoảng 54% | 0:05–0:30 |
+| 100 thiên tài | khoảng 44% | 0:03–0:17 |
+| Thuật toán biết trước tương lai | khoảng 41% | 0:04–0:22 |
+
+Số được đọc từ đường giữ chân, làm tròn. Đường này cho biết người xem rời đi lúc nào, không cho biết vì sao. Hai trong ba video có phần lớn view đến từ quảng cáo, nên hành vi có thể khác người xem tự nhiên.
+
+**Mục tiêu nội bộ:** 5 video tới đạt 55%, sau đó hướng tới 65%.
+
+### Cấu trúc 30 giây
+
+| Thời điểm | Phải có | Kiểm tra |
+|---|---|---|
+| **0–5s: Xác nhận** | Đúng vật, người hoặc con số đã hứa | Tắt tiếng vẫn nhận ra chủ đề |
+| **5–12s: Mâu thuẫn** | Điều nhiều người tin và chi tiết làm nó lung lay | Có chữ "nhưng" thật trong logic |
+| **12–20s: Cái giá** | Vì sao tin sai thì có hậu quả | Nói được "nếu sai thì..." |
+| **20–30s: Đường đi** | Cách sẽ kiểm tra, rồi bắt đầu ngay | Giây 30 đã ở trong thí nghiệm hoặc câu chuyện |
+
+Lời đọc trong các video hiện tại khoảng 3,5–4 tiếng mỗi giây. 30 giây tương đương khoảng 105–120 tiếng; nên viết 85–100 tiếng để hình có chỗ thở.
+
+### Điều kiện loại ngay
+
+1. Mở bằng lời chào, logo, giới thiệu kênh hoặc tên chương.
+2. Sau 5 giây vẫn chưa chạm vào chủ đề của tiêu đề.
+3. Có hơn một thuật ngữ mới trong 30 giây đầu.
+4. Hứa "điều bất ngờ" mà không cho thấy chi tiết nào cụ thể.
+5. Đặt nhiều hơn một câu hỏi chính.
+6. Dùng số mà video không chứng minh hoặc không có nguồn.
+7. Phần sau không trả lời câu hỏi đã mở.
+
+Quiz A/B trong [luật nội dung](luat-noi-dung.md) vẫn dùng được, với điều kiện câu đố nói đúng về tiêu đề. Nếu không, dời câu đố vào thân bài.
+
+### Hook cho Shorts
+
+| Thời điểm | Việc cần làm |
+|---|---|
+| 0–1s | Hình kết quả hoặc vật lạ, đang chuyển động |
+| 1–3s | Câu hỏi hoặc mâu thuẫn, dưới 12 tiếng |
+| 3–8s | Đáp án nhiều người sẽ chọn |
+| Từ giây 8 | Bắt đầu phép thử |
+
+**Bài tập:** chép lời 30 giây đầu của một video cũ. Gạch bỏ mọi câu mà khi xóa đi, người xem vẫn hiểu phần sau.
+
+---
+
+## Bài 6. Sáu mẫu hook cho QuanTik
+
+Phần trong ngoặc nhọn phải do code tính hoặc lấy từ nguồn đã kiểm tra.
+
+**1. Bằng chứng trước**
+> Đây là {vật chứng}. Nhiều người tin nó cho biết {niềm tin}. Mình thử trên {dữ liệu}, và {chi tiết bất ngờ, chưa giải thích}.
+
+**2. Một thay đổi nhỏ**
+> Mình chỉ đổi đúng {một thứ}. Kết quả nhảy từ {A} sang {B}. Nếu không phát hiện, {hậu quả}.
+
+**3. Đếm giờ tai nạn**
+> {Giờ}, {ngày}. {Công ty} bật hệ thống. {Thời gian} sau, họ mất {số tiền}. Lỗi nằm ở {gợi ý}.
+
+**4. Đối đầu không cân sức**
+> Bên này là {người xem có gì}. Bên kia là {đối thủ có gì}. Vậy bạn còn cửa nào?
+
+**5. Lời thú nhận**
+> Mình đã {việc sai nhỏ}. Nhờ vậy kết quả đẹp lên. Đây là chỗ mình tự lừa mình.
+
+**6. Đúng mà vẫn thua**
+> Bạn đoán đúng {điều gì}. Tài khoản vẫn âm. Phần tiền đó đi đâu?
+
+Mẫu 5 chỉ dùng cho nhân vật hư cấu đã ghi rõ, hoặc việc chủ kênh thật sự đã làm.
+
+---
+
+## Bài 7. Chấm điểm và sửa hook
+
+| Tiêu chí | Điểm | Điểm cao |
+|---|---|---|
+| Khớp tiêu đề và thumbnail | 25 | 5 giây đầu xác nhận đúng lời hứa |
+| Cụ thể | 20 | Có người, vật, con số hoặc hành động nhìn thấy được |
+| Mâu thuẫn và cái giá | 20 | Người xem biết điều gì sẽ sai nếu bỏ qua |
+| Dễ hiểu | 15 | Người ngoài ngành hiểu sau một lần nghe |
+| Hình kể chuyện | 10 | Tắt tiếng vẫn theo được |
+| Vào việc nhanh | 10 | Giây 30 đã bắt đầu kiểm tra hoặc kể chuyện |
+
+80 điểm trở lên thì dựng. Từ 65 đến 79 thì sửa hai tiêu chí thấp nhất. Dưới 65 thì viết lại. "Khớp tiêu đề" dưới 15 thì luôn viết lại.
+
+### Chấm thử lời mở đầu đang có
+
+Chỉ chấm trên lời thoại, chưa chấm hình, nên tổng là 90. Thứ tự: Khớp, Cụ thể, Mâu thuẫn, Dễ hiểu, Vào việc.
+
+| Video | Điểm từng phần | Tổng /90 | Nhận xét |
+|---|---|---|---|
+| Người bình thường không nên trading | 22 · 16 · 17 · 12 · 7 | **74** | Hình ảnh kiến và bom rất mạnh. Các ví dụ sau đó hơi dài |
+| Biết trước 1 giây | 17 · 16 · 13 · 10 · 5 | **61** | Có chi tiết thật, nhưng đi qua ba mốc lịch sử rồi mới nhắc lại câu hỏi |
+| 100 thiên tài | 17 · 12 · 13 · 11 · 4 | **57** | "Chính mình cũng không ngờ" chưa cụ thể. Tên chương cắt ngang ở giây 16 |
+| AI lập quỹ | 13 · 14 · 15 · 8 · 6 | **56** | Chuyển từ AI sang bài toán phần trăm quá sớm |
+| Thuật toán biết trước tương lai | 17 · 10 · 13 · 6 · 6 | **52** | Ý tưởng mạnh, nhưng "bảng lợi suất", máy A, máy B xuất hiện dồn dập |
+| Một ngày làm quant | 8 · 12 · 11 · 7 · 5 | **43** | Câu đố không khớp lời hứa về một ngày đi làm |
+
+### Bốn bản viết lại
+
+**Một Ngày Làm Quant** (mẫu 5, nhân vật hư cấu)
+```text
+[Màn hình: hai trang kết quả, một trang bị kéo ra khỏi khung]
+Chiều nay mình phải báo cáo một chiến lược. Tối qua, nó thua chỉ số.
+[Bấm đổi một điều kiện, đường kết quả đổi màu]
+Mình thêm đúng một điều kiện, và nó thắng. Rồi mình giấu trang cũ đi.
+[Alisa đặt ly cà phê xuống, nhìn màn hình]
+Trước giờ họp, trợ lý mới hỏi một câu làm mình phải mở lại trang đó.
+```
+
+**Thuật toán biết trước tương lai** (mẫu 2)
+```text
+[Che nửa phải biểu đồ, chỉ để lại hôm nay]
+Máy bảo khả năng thị trường hôm nay đang yên là 76%.
+[Chỉ sửa một ô của ngày mai, con số hôm nay đổi ngay]
+Mình không đụng vào hôm nay. Mình chỉ sửa dữ liệu ngày mai. Con số rơi xuống 1,5%.
+Nếu một báo cáo giao dịch dính lỗi này, nó đang được xem trước đáp án.
+Giờ mình tìm chỗ đáp án lọt vào.
+```
+
+**100 thiên tài** (mẫu 1)
+```text
+[100 người buôn, tất cả sáng đèn]
+100 người buôn này đều biết chính xác giá trị món hàng.
+[Con số lợi thế về 0]
+Vậy lợi thế của mỗi người còn bao nhiêu? Bằng không.
+[40 người tắt đèn]
+Sau 12 vòng, 40 người thôi trả tiền để biết tin. Vì sao biết ít hơn lại hợp lý hơn?
+Mình chạy lại phiên chợ từ vòng đầu.
+```
+
+**AI lập quỹ** (mẫu 1)
+```text
+[Sơ đồ quỹ, két mở ra với nhãn "vốn giả lập"]
+Đây là bản thiết kế một quỹ có 80 vai trò AI, với 1 triệu đô vốn giả lập.
+[Đường tài sản đi xuống]
+Mình chạy thử luật của quỹ trên ba tháng dữ liệu thị trường thật. Có lúc nó lỗ hơn 47.000 đô.
+Cuối kỳ, nó đứng trên hay dưới S&P 500?
+[Bấm chạy từ ngày đầu tiên]
+```
+
+Video AI cần nói rõ ngay từ đầu rằng 80 AI là **bản thiết kế**, còn phần chạy thử dùng Python. Nếu không, người xem có thể hiểu nhầm rằng 80 AI đã thật sự giao dịch.
+
+Các con số trên lấy từ lời thoại của video. Đối chiếu lại với file tính trước khi thu.
+
+### Phiếu chấm
+
+```text
+Tiêu đề:
+5 giây đầu người xem thấy gì:
+Câu hỏi chính duy nhất:
+Giây nào video trả lời:
+Điều kiện loại: ĐẠT / LOẠI (lý do)
+
+Khớp tiêu đề và thumbnail  /25
+Cụ thể                     /20
+Mâu thuẫn và cái giá       /20
+Dễ hiểu                    /15
+Hình kể chuyện             /10
+Vào việc nhanh             /10
+TỔNG                       /100
+```
+
+**Bài tập:** viết 3 hook cho video volume bằng mẫu 1, 2 và 6. Đọc to, chấm, rồi chỉ dựng bản cao điểm nhất.
+
+---
+
+## Bài 8. Đo sau khi đăng
+
+### Đọc hai chỉ số cùng nhau
+
+| Tỷ lệ nhấp | Còn xem ở giây 30 | Nghĩa có thể là | Làm gì |
+|---|---|---|---|
+| Thấp | Cao | Video tốt nhưng ít người muốn bấm | Đổi thumbnail trước, tiêu đề sau |
+| Cao | Thấp | Lời hứa mạnh hơn phần mở đầu | Viết lại 30 giây đầu cho video sau. Có thể cắt đoạn thừa trong Studio |
+| Thấp | Thấp | Chủ đề hoặc cách đóng gói chưa đúng người | Đổi góc nhìn |
+| Cao | Cao | Đúng hướng | Làm tập tiếp theo cùng câu hỏi |
+
+"Cao" và "thấp" so với **mức thường của chính kênh**, trong cùng nguồn view. Tỷ lệ nhấp ở trang chủ và ở tìm kiếm khác nhau, còn view quảng cáo cần tách riêng.
+
+### Thử thumbnail
+
+- Tính năng thử của YouTube so được tối đa 3 tiêu đề hoặc thumbnail và chọn theo **thời gian xem**, không chỉ theo lượt nhấp.
+- Không dùng được cho Shorts, video riêng tư và video dành cho trẻ em.
+- Đổi tiêu đề hoặc thumbnail giữa chừng sẽ làm phép thử dừng.
+- Kênh còn ít lượt hiển thị nên phép thử dễ không có kết quả rõ. Khi đó giữ bản tốt hơn theo phiếu chấm và ghi "chưa kết luận".
+- Thử hai **ý tưởng** khác nhau, không thử hai màu nền.
+
+### Nhật ký mỗi video
+
+```text
+Video:                     Ngày đăng:
+Bố cục thumbnail:          Điểm:
+Mẫu hook:                  Điểm:
+Sau 7 ngày
+  View tự nhiên / quảng cáo:
+  Hiển thị:                Tỷ lệ nhấp:
+  Còn xem ở giây 30:       Đoạn rơi mạnh nhất:
+  Trên màn hình lúc đó có gì:
+Một điều giữ lại:
+Một điều đổi ở video sau:
+```
+
+Sau 5 video, xem lại điểm chấm có đi cùng kết quả không. Tiêu chí nào không giúp phân biệt video tốt và chưa tốt thì sửa trọng số.
+
+---
+
+## Lộ trình tập trong 2 tuần
+
+| Ngày | Việc |
+|---|---|
+| 1–2 | Đọc Bài 1–4. Chấm lại 7 thumbnail và so với bảng mẫu |
+| 3–4 | Làm lại thumbnail "100 thiên tài", 2 ý tưởng |
+| 5–6 | Đọc Bài 5–7. Viết 3 hook cho video volume |
+| 7–10 | Dựng video volume với thumbnail và hook đạt từ 80 điểm |
+| 11 | Đăng, ghi nhật ký |
+| 14 | Đọc số liệu ban đầu, chưa kết luận nếu ít view. Đủ 7 ngày sau khi đăng thì điền nốt nhật ký |
+
+## Nguồn
+
+- [YouTube Help: thêm thumbnail tùy chỉnh](https://support.google.com/youtube/answer/72431)
+- [YouTube Help: đo các khoảnh khắc giữ chân chính](https://support.google.com/youtube/answer/9314415)
+- [YouTube Help: thử nghiệm A/B tiêu đề và thumbnail](https://support.google.com/youtube/answer/16391400)
+- [YouTube Help: spam, hành vi lừa đảo và nội dung gây hiểu lầm](https://support.google.com/youtube/answer/2801973)
+- Dữ liệu kênh @quantikvn qua vidIQ, lấy ngày 25/12/2026

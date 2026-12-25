@@ -39,7 +39,7 @@ Mỗi tuần: 1–2 video dài, 2–3 Shorts cắt từ video dài. Mỗi Short 
 - Không mở bằng lời chào, logo, định nghĩa hay câu đố lạc khỏi tiêu đề.
 - Mỗi đoạn chỉ thêm một thuật ngữ mới. Trực giác trước, công thức sau.
 - Đổi hình khi ý đổi. Cứ 15–20 giây có một câu hỏi hoặc kết quả mới.
-- Hai video đã đo còn 52–54% người xem sau khoảng 22–30 giây. Mốc thử tiếp theo: 65% ở giây 30.
+- Ba video đã đo còn khoảng 41–54% người xem ở giây 30. Mốc thử tiếp theo: 55%, sau đó 65%.
 
 **Shorts (25–45 giây):** 0–2 giây câu hỏi kèm hình kết quả → 2–8 giây đáp án nhiều người tin → 8–30 giây phép thử → kết luận. Câu cuối nối về câu đầu.
 
@@ -61,6 +61,8 @@ Mỗi tuần: 1–2 video dài, 2–3 Shorts cắt từ video dài. Mỗi Short 
 | Trải nghiệm | Một Ngày Làm Quant: Từ Ly Cà Phê Đến Lệnh Bị Lỗi |
 
 ## 4. Thumbnail
+
+Ràng buộc, thang chấm điểm và ví dụ sửa: [giáo trình thumbnail và hook](giao-trinh-thumbnail-hook.md).
 
 **Công thức:** `1 chủ thể lớn + 1 vật chứng + 2–4 chữ`
 
