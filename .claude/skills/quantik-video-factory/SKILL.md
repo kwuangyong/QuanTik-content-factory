@@ -29,7 +29,7 @@ episodes/                episode JSON đã viết (ghi đè mặc định của 
 
 > **Bắt buộc trước khi viết kịch bản/caption/hook:** đọc `docs/luat-noi-dung.md` ở gốc repo (quiz + triple hook, giữ chân, cụm từ cấm). Nghiên cứu gốc: `docs/research/`.
 
-> **Cổng bắt buộc trước khi viết kịch bản hoặc dựng:** đọc hết [giáo trình thumbnail và hook](../../../docs/giao-trinh-thumbnail-hook.md) và điền phiếu cổng kịch bản ở đầu file đó. Hook và ý tưởng thumbnail đạt từ 80 điểm, không dính điều kiện loại, mới viết thân bài. Áp dụng cả khi dùng `video_defaults` có sẵn. Video YouTube dài đọc thêm [khung YouTube](../../../docs/khung-youtube.md).
+> **Cổng bắt buộc trước khi viết kịch bản hoặc dựng:** đọc hết [giáo trình thumbnail, hook và CTA](../../../docs/giao-trinh-thumbnail-hook.md) và điền phiếu cổng kịch bản ở đầu file đó. Hook, ý tưởng thumbnail và CTA đạt từ 80 điểm, không dính điều kiện loại, mới viết thân bài. Áp dụng cả khi dùng `video_defaults` có sẵn. Video YouTube dài đọc thêm [khung YouTube](../../../docs/khung-youtube.md).
 
 > Khi dựng một tập Quant Edu, đọc [quy trình nhóm sản xuất](../../../docs/quy-trinh-san-xuat-quant-edu.md) để phân vai Terra, Sol và Astra, tra sprite mascot của chủ kênh và bàn giao qua từng mốc duyệt.
 

@@ -22,7 +22,7 @@ Phân công theo [quy trình nhóm sản xuất](quy-trinh-san-xuat-quant-edu.md
 ## B. Giữ chân
 4. Re-hook mỗi 15–20 s (một câu hỏi mới hoặc một con số bất ngờ).
 5. Nối ý bằng "nhưng / vì vậy", không liệt kê "và rồi".
-6. CTA cuối: hỏi ý kiến / gợi lưu lại; không dẫn sang nhóm nhận tín hiệu.
+6. CTA và cách nói thẳng với người xem theo [Bài 9](giao-trinh-thumbnail-hook.md#bài-9-cta-và-phá-vỡ-bức-tường-thứ-tư). CTA cuối: hỏi ý kiến / gợi lưu lại; không dẫn sang nhóm nhận tín hiệu.
 
 ## C. Pháp lý + nền tảng
 7. Không khuyến nghị đầu tư: cấm "nên mua", "bán ngay", "vào lệnh", "mua đáy", "cắt lỗ ở…".

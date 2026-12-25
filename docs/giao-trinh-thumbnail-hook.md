@@ -1,8 +1,8 @@
-# Giáo trình thumbnail và hook intro cho QuanTik
+# Giáo trình thumbnail, hook intro và CTA cho QuanTik
 
-Bản 1, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md), [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md).
+Bản 2, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md), [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md).
 
-**Học xong, bạn làm được 4 việc:** loại nhanh thumbnail lỗi, chấm điểm hai bản để chọn, viết 30 giây đầu đúng lời hứa của tiêu đề, và đọc số liệu để biết sửa chỗ nào.
+**Học xong, bạn làm được 5 việc:** loại nhanh thumbnail lỗi, chấm điểm hai bản để chọn, viết 30 giây đầu đúng lời hứa của tiêu đề, mời người xem tương tác đúng lúc, và đọc số liệu để biết sửa chỗ nào.
 
 | Bài | Nội dung |
 |---|---|
@@ -14,16 +14,17 @@ Bản 1, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md
 | [6](#bài-6-sáu-mẫu-hook-cho-quantik) | Sáu mẫu hook cho QuanTik |
 | [7](#bài-7-chấm-điểm-và-sửa-hook) | Chấm điểm và sửa hook |
 | [8](#bài-8-đo-sau-khi-đăng) | Đo sau khi đăng |
+| [9](#bài-9-cta-và-phá-vỡ-bức-tường-thứ-tư) | CTA và phá vỡ bức tường thứ tư |
 
 ## Cổng kịch bản bắt buộc cho AI
 
 Mọi AI (Claude Code, Codex, Cursor…) làm đủ các bước này **trước khi viết thân kịch bản hoặc dựng video**:
 
 1. Đọc hết file này, [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md). Video YouTube dài đọc thêm [khung YouTube](khung-youtube.md).
-2. Chốt một câu hỏi chính, tiêu đề, 2 ý tưởng thumbnail và 3 hook.
-3. Kiểm tra điều kiện loại ở [Bài 2](#bài-2-ràng-buộc-của-thumbnail) và [Bài 5](#bài-5-ràng-buộc-và-cấu-trúc-hook-intro). Dính một mục là làm lại.
-4. Chấm theo [Bài 4](#bài-4-chấm-điểm-thumbnail) và [Bài 7](#bài-7-chấm-điểm-và-sửa-hook). Ghi lý do cho hai tiêu chí thấp nhất, không nâng điểm cho đủ.
-5. Bản tốt nhất đạt **từ 80 điểm** mới viết tiếp. Sau 3 vòng vẫn dưới 80 thì dừng và hỏi người dùng, kèm bản tốt nhất.
+2. Chốt một câu hỏi chính, tiêu đề, 2 ý tưởng thumbnail, 3 hook, cùng các CTA và điểm phá tường theo [Bài 9](#bài-9-cta-và-phá-vỡ-bức-tường-thứ-tư).
+3. Kiểm tra điều kiện loại ở [Bài 2](#bài-2-ràng-buộc-của-thumbnail), [Bài 5](#bài-5-ràng-buộc-và-cấu-trúc-hook-intro) và Bài 9. Dính một mục là làm lại.
+4. Chấm theo [Bài 4](#bài-4-chấm-điểm-thumbnail), [Bài 7](#bài-7-chấm-điểm-và-sửa-hook) và Bài 9. Ghi lý do cho hai tiêu chí thấp nhất, không nâng điểm cho đủ.
+5. Thumbnail, hook và từng CTA được chọn đều đạt **từ 80 điểm** mới viết tiếp. Sau 3 vòng vẫn dưới 80 thì dừng và hỏi người dùng, kèm bản tốt nhất.
 6. Lưu phiếu cùng kịch bản và đưa phiếu cho người dùng. Khi dựng xong, chấm lại trên hình thật.
 
 ```text
@@ -39,8 +40,12 @@ Hook 1:                              Điểm:    /100
 Hook 2:                              Điểm:    /100
 Hook 3:                              Điểm:    /100
 Chọn thumbnail và hook:
+CTA (giây, hành động, câu nói, điểm từng câu):
+Phá tường (giây, kỹ thuật, cảnh đổi thế nào):
+Câu hỏi cho bình luận ghim:
 Điều kiện loại thumbnail: ĐẠT / LOẠI
 Điều kiện loại hook:      ĐẠT / LOẠI
+Điều kiện loại CTA:       ĐẠT / LOẠI
 Hai tiêu chí thấp nhất và lý do:
 Số cần nguồn hoặc cần code tính:
 KẾT LUẬN: ĐƯỢC VIẾT / LÀM LẠI / HỎI NGƯỜI DÙNG
@@ -434,11 +439,163 @@ Sau 7 ngày
   Hiển thị:                Tỷ lệ nhấp:
   Còn xem ở giây 30:       Đoạn rơi mạnh nhất:
   Trên màn hình lúc đó có gì:
+  Bình luận / thích / chia sẻ / sub mới:
+  Giữ chân ở giây đặt CTA:
 Một điều giữ lại:
 Một điều đổi ở video sau:
 ```
 
 Sau 5 video, xem lại điểm chấm có đi cùng kết quả không. Tiêu chí nào không giúp phân biệt video tốt và chưa tốt thì sửa trọng số.
+
+---
+
+## Bài 9. CTA và phá vỡ bức tường thứ tư
+
+### Vấn đề đang có
+
+Đo trên kênh, mẫu nhỏ:
+
+| Video | CTA hoặc câu hỏi cuối | Người còn xem lúc đó |
+|---|---|---|
+| AI lập quỹ | 7:59, "Thả tim và theo dõi" | khoảng 7% |
+| Thuật toán biết trước tương lai | 5:54, câu hỏi về lỗ hổng phép thử | khoảng 12% |
+| 100 thiên tài | 4:08–4:24, bình luận và lưu video | khoảng 15% |
+
+Ở giây 30, ba video này còn 41–54% người xem. Lời mời tương tác đến khi phần lớn đã rời đi. Tính đến 25/12/2026, các video công khai chưa có bình luận nào.
+
+**Nguyên tắc:** cho người xem một điều có ích, rồi mời họ làm **một việc nhỏ gắn với điều vừa xem**.
+
+### Mỗi hành động cần một lý do riêng
+
+| Hành động | Người xem làm khi | Câu yếu | Câu tốt hơn |
+|---|---|---|---|
+| **Bình luận** | Có phe để chọn hoặc chuyện để kể | "Bình luận bên dưới nhé" | "Bạn chọn A hay B? Gõ một chữ trước khi mình bấm chạy." |
+| **Thích** | Vừa nhận được giá trị | "Cho mình xin một like" | "Nếu bạn cũng từng tin điều này, thả một like để mình biết không chỉ có mình." |
+| **Chia sẻ** | Nghĩ ngay đến một người cụ thể | "Chia sẻ video nhé" | "Gửi cho người bạn hay khoe bản backtest đẹp. Hỏi họ đã trừ phí chưa." |
+| **Lưu** | Sẽ cần dùng lại | "Nhớ lưu video" | "Lưu lại ba câu này, lần tới đọc báo cáo thì mang ra hỏi." |
+| **Theo dõi** | Muốn biết chuyện tiếp theo | "Đăng ký kênh ủng hộ mình" | "Tập sau mình thử đúng cách này với RSI. Theo dõi để xem nó có sống sót không." |
+
+Lời hứa "tập sau" chỉ dùng khi tập đó đã có trong kế hoạch.
+
+### Đặt ở đâu
+
+**Video dài, tối đa 3 lời mời, mỗi lần một hành động**
+
+| Vị trí | Hành động | Cách làm |
+|---|---|---|
+| 0:30–1:30, trước kết quả đầu tiên | Bình luận | Cho đoán A/B, dưới 6 giây, rồi chạy ngay |
+| Ngay sau kết quả bất ngờ nhất | Thích **hoặc** chia sẻ | Một câu, hình vẫn tiếp tục |
+| 20 giây cuối | Theo dõi hoặc xem video tiếp | Gọi tên câu hỏi của đúng một video tiếp theo |
+
+- Không đặt CTA trong 30 giây đầu. Câu đoán A/B trong hook được phép, nếu chưa đòi bình luận.
+- Không ngắt lúc đang giải thích hoặc ngay trước đáp án chính quá 6 giây.
+- Bình luận ghim lặp lại câu hỏi A/B.
+
+**Shorts, đúng 1 lời mời bằng lời:** câu đoán ở giây 3–8 **hoặc** câu cuối dưới 3 giây. Ưu tiên câu cuối nối về câu đầu để người xem lặp lại tự nhiên.
+
+**Thẻ cuối** vẫn giữ câu mặc định của chủ kênh: "Thả tim và theo dõi QuanTik để học một kiến thức quant mỗi ngày". Đây là chữ trên màn hình, nên lời đọc nên là câu gắn với nội dung tập. Thẻ này không tính vào số lời mời ở trên.
+
+### Câu hỏi bình luận tốt
+
+Đạt đủ 4 điều:
+1. Trả lời được trong 5 giây, bằng một chữ hoặc một con số.
+2. Người chưa biết quant vẫn trả lời được.
+3. Có ít nhất hai đáp án hợp lý.
+4. Người xem không thấy xấu hổ khi trả lời sai.
+
+| Khó trả lời | Dễ trả lời |
+|---|---|
+| "Kể một chỗ mà phép thử có thể bỏ sót." | "Bạn tin máy nào? A hay B?" |
+| "Bạn nghĩ thị trường gần với bến cá nào?" | "Bạn trả tiền để biết tin, hay đứng nhìn bảng giá?" |
+| "Bản kiểm định của bạn khớp ở mid hay bid/ask?" | "Backtest của bạn đã trừ phí chưa? Rồi hay chưa?" |
+
+Sau khi đăng, trả lời mọi bình luận trong 24 giờ đầu bằng một câu hỏi tiếp. Bình luận hay thì đưa vào tập sau, xin phép nếu hiện tên.
+
+### Phá vỡ bức tường thứ tư
+
+Nhân vật nhận ra người xem đang ở đó, rồi **để điều đó làm thay đổi cảnh**. Chỉ nói "bạn" thì chưa đủ.
+
+| Kỹ thuật | Ví dụ cho QuanTik | Dùng để |
+|---|---|---|
+| **Giao việc** | "Che nửa phải màn hình đi. Phần bên trái có đổi không?" | Người xem tự kiểm tra |
+| **Bắt bài** | "Bạn vừa nhìn đường màu xanh trước, đúng không? Mình cố tình tô nó đậm hơn." | Dạy một thiên kiến |
+| **Mời đứng chung phe** | Alisa quay sang người xem: "Đừng nói với anh ấy nhé. Trang kia vẫn còn trong thùng rác." | Tạo bí mật chung |
+| **Chờ thật** | Nhân vật khoanh tay nhìn ra ngoài 2 giây: "Mình đợi. Chọn đi." | Cho người xem thời gian đoán |
+| **Chạm vào giao diện** | Nhân vật chỉ xuống dưới khung: "Viết con số của bạn ở dưới kia, trước khi mình mở két." | Dẫn tự nhiên đến bình luận |
+| **Thú nhận cách dựng** | "Biểu đồ vừa rồi mình chọn vì nó đẹp nhất. Đây là 99 cái còn lại." | Tăng tin cậy, dạy về chọn mẫu |
+
+"Bắt bài" chỉ dùng khi điều đoán gần như chắc đúng, hoặc hình đã được dựng để dẫn mắt. Ví dụ 99 biểu đồ chỉ dùng khi đã thật sự chạy 100 lần.
+
+**Công thức 4 nhịp:**
+`dừng cảnh (0,3–0,5s) → nhìn thẳng → giao một việc → cảnh thay đổi vì việc đó`
+
+**Cách dựng**
+- Tắt hoặc hạ nhạc khi nhân vật quay ra. Mặt nhân vật gần hơn cảnh trước.
+- Sprite nhìn thẳng ống kính. Ánh mắt hoặc tay chỉ vào chỗ cần nhìn.
+- Shorts: tay chỉ và chữ vẫn nằm trong vùng an toàn, không bị nút của nền tảng che.
+- Video dài: 2–3 lần. Shorts: tối đa 1 lần. Mỗi lần khác kỹ thuật.
+- Dùng ở điểm đoán, điểm lật hoặc điểm kết. Tránh giữa phép tính nhiều bước.
+
+### Ghép CTA với bức tường thứ tư
+
+**Trước kết quả, kéo bình luận**
+```text
+[Nhạc dừng. Nhân vật đặt tay lên nút CHẠY rồi quay ra]
+Khoan. Bạn chọn trước đi, A hay B?
+[Hai ô A và B sáng lên, đợi 2 giây]
+Viết ở dưới kia rồi thì không được sửa nhé. Mình cũng vậy.
+[Bấm CHẠY]
+```
+
+**Sau cú lật, kéo chia sẻ**
+```text
+[Alisa nhìn bản backtest đẹp, rồi nhìn ra người xem]
+Bạn đang nghĩ đến một người hay khoe đường lãi thế này đúng không?
+Gửi cho họ. Chỉ cần hỏi: "Đã trừ phí chưa?"
+```
+
+**Cuối video, kéo theo dõi**
+```text
+[Nhân vật tắt đèn, đi ra, rồi quay lại]
+À, bạn vẫn còn ở đây.
+Vậy xem luôn cái này. [Kéo tấm bảng RSI vào khung]
+Tập sau đến lượt nó. Theo dõi để xem nó có qua được không.
+```
+
+### Điều kiện loại ngay
+
+1. Gộp "like, share, comment, đăng ký" trong một câu.
+2. Đe dọa, năn nỉ, hoặc giữ đáp án để đổi lấy tương tác.
+3. Mời đổi sub, đổi like, tặng quà để lấy tương tác hoặc dùng bình luận giả.
+4. Mời viết mã cổ phiếu để nhận nhận định, hoặc dẫn sang nhóm tín hiệu.
+5. Nói "nhiều bạn đã hỏi" khi chưa có ai hỏi.
+6. Hỏi số tiền lỗ, thông tin tài khoản hoặc điều riêng tư.
+7. Phá tường mà cảnh không đổi gì sau đó.
+
+### Chấm điểm
+
+| Tiêu chí | Điểm | Điểm cao |
+|---|---|---|
+| Gắn với nội dung vừa xem | 25 | Không thể bê nguyên sang video khác |
+| Dễ làm | 20 | Xong trong 5 giây |
+| Đúng lúc | 20 | Ngay trước đáp án hoặc ngay sau giá trị |
+| Có lý do cho người xem | 15 | Họ được đoán, thể hiện mình hoặc giúp bạn bè |
+| Nhân vật và hình tham gia | 10 | Có hành động, cảnh thay đổi theo |
+| Ngắn, giữ được mạch | 10 | Dưới 6 giây, nối thẳng sang ý sau |
+
+Từ 80 thì dùng, 65–79 thì sửa, dưới 65 thì viết lại.
+
+### Đo sau 7 ngày
+
+Tính trên lượt xem có tương tác, tách view quảng cáo:
+
+`tỷ lệ = số hành động / lượt xem có tương tác × 100`
+
+Ghi riêng cho bình luận, thích, chia sẻ và sub mới. Xem đường giữ chân ở đúng giây đặt CTA: nếu rơi mạnh hơn đoạn trước và sau, rút ngắn hoặc dời đi.
+
+Mốc đầu tiên: mỗi video dài có **3 bình luận từ người xem thật**, sau đó so với trung vị 5 video gần nhất của kênh. Đây là mốc nội bộ. Mỗi video chỉ thử đổi một CTA.
+
+**Bài tập:** lấy một video cũ, viết 1 câu đoán A/B, 1 câu chia sẻ và 1 câu theo dõi. Thay tên chủ đề bằng chủ đề khác. Câu nào vẫn dùng được nguyên thì quá chung, viết lại.
 
 ---
 

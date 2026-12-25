@@ -36,6 +36,8 @@ Mỗi tuần: 1–2 video dài, 2–3 Shorts cắt từ video dài. Mỗi Short 
 | 5:00 đến gần cuối | Trả lời thẳng câu hỏi trong tiêu đề, nêu giới hạn |
 | 20 giây cuối | Một câu mang về và gợi đúng một video tiếp theo |
 
+Vị trí CTA và điểm nói thẳng với người xem: [Bài 9 của giáo trình](giao-trinh-thumbnail-hook.md#bài-9-cta-và-phá-vỡ-bức-tường-thứ-tư).
+
 - Không mở bằng lời chào, logo, định nghĩa hay câu đố lạc khỏi tiêu đề.
 - Mỗi đoạn chỉ thêm một thuật ngữ mới. Trực giác trước, công thức sau.
 - Đổi hình khi ý đổi. Cứ 15–20 giây có một câu hỏi hoặc kết quả mới.
