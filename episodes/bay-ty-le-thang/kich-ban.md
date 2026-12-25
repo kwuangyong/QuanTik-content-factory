@@ -111,9 +111,9 @@
 **Alisa:** Vậy cứ thấy thắng 90% là xấu ạ?
 **Anh:** Không. Cũng kích thước lãi lỗ ấy, nếu thắng thật được 95%, thì mỗi trăm lệnh trung bình dư 40 điểm.
 **Anh:** Cái khó là biết nó thật. Xem một trăm lệnh, con số 90% có thể lệch chừng 6 điểm phần trăm về mỗi phía. Mà máy A sống hay chết chỉ cách nhau có một.
-**Anh:** Muốn sai số nhỏ cỡ một điểm phần trăm, em cần chừng 3500 lệnh độc lập với nhau.
+**Anh:** Muốn sai số nhỏ cỡ một điểm phần trăm, em cần chừng 3.500 lệnh độc lập với nhau.
 
-## 5:43 | Trả lại tờ giấy
+## 5:44 | Trả lại tờ giấy
 > Tờ giấy đầu video dán lên bảng, mười ô mở hết. Ba câu hỏi viết tay bên cạnh. Alisa úp hai biển tỷ lệ thắng xuống, thay bằng biển "ĐANG CÓ / CẦN CÓ".
 
 **Anh:** Vậy thắng 90% mà vẫn lỗ được không? Được. Mình vừa làm bằng một đồng xu và hai cái cửa.

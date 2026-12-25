@@ -8,7 +8,7 @@ Video / định dạng: Bẫy tỷ lệ thắng / YouTube dài 16:9, ước tín
 Đã đọc: [x] giáo trình  [x] luật nội dung  [x] quy định nội dung  [x] khung YouTube
 Câu hỏi chính: Vì sao thắng 90% số lệnh mà vẫn lỗ?
 Tiêu đề: Thắng 90% Số Lệnh Mà Vẫn Lỗ? Mình Dựng Thử Bằng Đồng Xu
-Video trả lời câu hỏi ở: 1:28 (phép cộng 10 lệnh), 2:48 (vạch hòa vốn 91%), 5:43 (chốt)
+Video trả lời câu hỏi ở: 1:28 (phép cộng 10 lệnh), 2:48 (vạch hòa vốn 91%), 5:44 (chốt)
 Thumbnail A: tờ giấy 9 ô xanh, ngón cái che ô thứ mười, ánh đỏ rỉ ra. Chữ "CÒN Ô NÀY?"      86/100 (22·18·13·13·13·7)
 Thumbnail B: nhân vật đứng sát cửa xanh trên đầu cầu thang, dưới chân là hố sâu. Chữ "TUNG XU THÔI"  80/100 (18·16·12·13·13·8)
 Hook 1 (mẫu 1, bằng chứng trước): 9 ô xanh, tổng âm 1, "mình tung đồng xu"          88/100 (24·18·16·13·9·8)
@@ -23,7 +23,7 @@ Phá tường:
   0:10 cấp 3, tạo bí mật: anh bị thấy đang che ô thứ mười → lật úp tờ giấy
   0:32 cấp 2, chờ thật: khoanh tay đợi người xem chọn → máy A được mở
   1:30 cấp 3, bị lộ: Alisa nhìn người xem → anh phải nhấc tay, phép cộng bắt đầu
-  Trả lại ở 5:43: tờ giấy dán lên bảng, đủ mười ô
+  Trả lại ở 5:44: tờ giấy dán lên bảng, đủ mười ô
 Câu hỏi cho bình luận ghim: Máy A thắng 90%, máy B thắng 40%, bạn chọn máy nào?
 Điều kiện loại thumbnail: ĐẠT trên ý tưởng, kiểm lại ở 160 px khi có hình
 Điều kiện loại hook:      ĐẠT

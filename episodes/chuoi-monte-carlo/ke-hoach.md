@@ -51,4 +51,4 @@ Làm tập 1 và 2 trước rồi xem số liệu sau 7 ngày. Tập 3, 4 và 7 
 
 ## Bước tiếp theo
 
-Chưa viết lời cho tập nào. Tiếp theo: điền phiếu cổng rồi viết kịch bản tập 1.
+Tập 1 đã có [kịch bản](tap-1/kich-ban.md), [phiếu cổng](tap-1/phieu.md) và [phần đăng](tap-1/dang-youtube.md), chờ chủ kênh duyệt. Sau đó: dựng tập 1, hoặc điền phiếu tập 2.
