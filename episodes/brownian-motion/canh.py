@@ -343,7 +343,7 @@ def _(t, o):
     """Các cú đẩy thành cột nhiễu, rồi cộng dồn thành đường đi. Dùng đúng dãy xu ngoài sân rồi tung tiếp."""
     X_ = np.r_[XU, np.random.default_rng(3).choice((-1, 1), 32)]; n = len(X_); im = shade(nen("bang_lon"), .62); d = d_(im); panel(im, 34, 48, 572, 74, "#0d1f1c", "#3d6a5c"); panel(im, 34, 134, 572, 116, "#0d1f1c", "#3d6a5c"); q = clamp((t-S("3.1.1"))/1.5); w = 540/n
     for k in range(int(n*q)): x = 50+w*k; h = 24*X_[k]; d.rectangle((x+2, min(85, 85-h), x+w-3, max(85, 85-h)), fill=GOLD if h > 0 else "#9fb4c4")
-    d.line((50, 85, 590, 85), fill="#6d8a80"); o.t(40, 38, "nhiễu: từng cú đẩy", 42, GOLD, a="l"); p = clamp((t-S("3.1.2")+.1)/1.6); W_ = np.r_[0, np.cumsum(X_)]; m = max(1, int(n*p)); d.line((50, 192, 590, 192), fill="#3d5a52")
+    d.line((50, 85, 590, 85), fill="#6d8a80"); o.t(600, 38, "nhiễu: từng cú đẩy", 42, GOLD, a="r"); p = clamp((t-S("3.1.2")+.1)/1.6); W_ = np.r_[0, np.cumsum(X_)]; m = max(1, int(n*p)); d.line((50, 192, 590, 192), fill="#3d5a52")
     if p > 0: P_ = [(50+w*k, 192-W_[k]*48/max(4, abs(W_).max())) for k in range(m+1)]; duong(im, P_, ORANGE, 2); d.ellipse((P_[-1][0]-3, P_[-1][1]-3, P_[-1][0]+3, P_[-1][1]+3), fill=WHITE, outline=INK)
     o.t(600, 144, "vị trí: tổng các cú đẩy", 42, ORANGE, a="r", op=ease(p*3)); return im
 @canh("3.2.0", -.2)
@@ -429,9 +429,16 @@ def _(t, o):
     for k in range(100): x, y = 70+(k % 20)*26, 66+(k//20)*36; c = GOLD if st[k] > 0 else "#9fb4c4"; tat = k in mat_; d.rectangle((x-9, y-12, x+9, y+12), fill="#17302a" if tat else c, outline="#2c4a42" if tat else INK); o.t(x, y+1, "+" if st[k] > 0 else "−", 46, "#35544c" if tat else INK, mono=1)
     o.t(320, 36, f"100 bước: {2*cap} bước triệt tiêu, còn lại {abs(len(p)-len(a))}", 48, WHITE, op=ease((q-.97)/.03)); o.t(606, 258, "Một người trong mô phỏng", 28, MO_, a="r"); return im
 KE = int(np.flatnonzero(abs(tram_nguoi()[100]) == 10)[0])       # người dừng đúng ở khoảng cách 10
+def net_can(q):
+    """Vẽ dần dấu căn theo chiều dài nét."""
+    P_ = [(232, 150), (250, 138), (276, 206), (312, 64), (430, 64), (430, 78)]; D_ = [math.dist(a, b) for a, b in zip(P_, P_[1:])]; con = sum(D_)*max(q, .02); ra = [P_[0]]
+    for a, b, l in zip(P_, P_[1:], D_):
+        k = min(1, con/l); ra.append((a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k)); con -= l
+        if con <= 0: break
+    return ra
 @canh("3.8.1", -.2)
 def _(t, o):
-    if t > S("3.8.2")-.15: im = shade(nen("san_gach"), .5); cong_thuc(o, r"$\sqrt{\;n\;}$", 320, 128, 420, ORANGE, ease((t-S("3.8.2")+.1)/.3)); return im
+    if t > S("3.8.2")-.15: im = shade(nen("san_gach"), .5); q = ease((t-S("3.8.2")+.1)/.5); duong(im, [(232, 150), (250, 138), (276, 206), (312, 64), (430, 64), (430, 78)], ORANGE, 9, 1.) if q >= 1 else duong(im, net_can(q), ORANGE, 9, 1.); o.t(372, 142, "n", 330, ORANGE, stroke=6, op=ease((t-S("3.8.2")-.3)/.25)); return im
     return long_can(t, "smile")
 
 
