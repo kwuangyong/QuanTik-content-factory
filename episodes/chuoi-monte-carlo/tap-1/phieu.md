@@ -1,6 +1,6 @@
 # Phiếu cổng và hồ sơ · Monte Carlo tập 1: vụ ném kim
 
-Tình trạng: kịch bản bản 2, chờ chủ kênh duyệt, chưa dựng. Bản 1 (Long và Alisa ném phi tiêu) đã bỏ theo yêu cầu ngày 25/12/2026.
+Tình trạng: chủ kênh duyệt lời ngày 25/12/2026. Bản thử ba chương đầu ở [episodes/nem-kim](../../nem-kim/README.md). Bản 1 (Long và Alisa ném phi tiêu) đã bỏ theo yêu cầu ngày 25/12/2026.
 
 **Hình thức:** phim tài liệu một giọng kể. Không nhân vật dẫn chuyện, không đối thoại, không kể chuyện chủ kênh.
 

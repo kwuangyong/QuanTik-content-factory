@@ -52,12 +52,14 @@ v["can_nem_nghin_ty"], v["can_trieu_nam"] = can / 1e12, can / (365.25 * 86400) /
 
 # Mẹo dừng đúng lúc: cứ 213 lần lại nhìn, ra 355/113 thì dừng, tối đa 16 lượt nhìn
 def dung(luot, nguoi=200_000):
-    s, xong = np.zeros(nguoi, int), np.zeros(nguoi, bool)
+    s, xong, cong = np.zeros(nguoi, int), np.zeros(nguoi, bool), []
     for k in range(1, luot + 1):
         s += rng.binomial(KHOI, p, nguoi)
         xong |= s == 113 * k
-    return 100 * xong.mean()
-v["dung_16"], v["luot"] = dung(N // KHOI), N // KHOI
+        cong.append(100 * xong.mean())
+    return cong
+cua = dung(N // KHOI)                           # xác suất đã gặp 355/113 sau từng lượt nhìn
+v["dung_16"], v["luot"] = cua[-1], N // KHOI
 
 # Cùng mẹo ấy với chiến lược tung xu: 1.000 lệnh, thắng thua 1 điểm, không phí
 L, M = 1000, 20_000
@@ -69,4 +71,8 @@ v["bt_nguong"] = 2 * ceil(2 * sqrt(L) / 2)                      # điểm lãi t
 
 v = {k: round(x, 9) if isinstance(x, float) else (float(x) if isinstance(x, np.floating) else x) for k, x in v.items()}
 Path(__file__).with_name("values.json").write_text(json.dumps(v, indent=2) + "\n")
+# Dữ liệu gốc để phim vẽ đúng những con số trên
+nhin = z[:, 99::10] >= 2
+np.savez_compressed(Path(__file__).with_name("mau.npz"), nguoi_x=xs.astype(np.int16), nguoi_pi=ps, cua=np.array(cua),
+                    xu=s[:400].astype(np.int16), xu_cuoi=(z[:, -1] >= 2)[:400], xu_dung=np.where(nhin.any(1), 100 + 10 * nhin.argmax(1), 0)[:400])
 print(json.dumps(v, indent=1))

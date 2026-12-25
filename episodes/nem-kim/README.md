@@ -1,0 +1,33 @@
+# Vụ ném kim 1901 · Monte Carlo tập 1
+
+**Tình trạng:** bản thử ba chương đầu, chờ chủ kênh duyệt phong cách. Lời cả phim đã duyệt ngày 25/12/2026, nằm ở [script.md](script.md). Nguồn và bảng số ở [phiếu](../chuoi-monte-carlo/tap-1/phieu.md).
+
+Một giọng kể (Xuân Vĩnh), không nhân vật. Dựng bằng skill `phim-pixel`.
+
+`CHUONG` trong `build.py` là số chương đang dựng. Dựng cả phim thì đặt 10, rồi viết các cảnh từ chương 4 trong `canh.py`.
+
+```bash
+bash .claude/skills/phim-pixel/scripts/chuan_bi.sh
+```
+
+```bash
+cd episodes/nem-kim && python3 voice_film.py synth 0 1 && python3 voice_film.py check && python3 voice_film.py soat
+```
+
+```bash
+python3 am_thanh.py && python3 soat.py /tmp/soat && python3 film.py xuat
+```
+
+Phim ra ở `social-output/nem-kim/`, thư mục này không đưa lên git.
+
+## Bối cảnh
+
+`hibit/canh_3d.py` dựng mặt giấy, cuốn sổ và tủ hồ sơ. Ngăn kéo thứ ba không nhãn để dành cho chương 7.
+
+```bash
+python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp/render 64 && python3 ../../.claude/skills/hibit-pixel/scripts/xuat.py /tmp/render nen ban_vach=.08:0 giay_so=.08:0 tu_ho_so=.3:.15
+```
+
+## Mô phỏng
+
+Kim trên hình rơi theo vị trí và góc ngẫu nhiên, seed 1901, đúng tỷ lệ kim 2,5 và vạch 3. Cây màu cam là cây chạm vạch. Hình vẽ tối đa 460 cây cho dễ nhìn; bộ đếm 3.408 và 1.808 là số Lazzarini công bố, không phải số cây trên hình.
