@@ -17,6 +17,7 @@ Long đeo kính tròn đen. Alisa không kính, dùng gương mặt từ [sprite
 - [L05 · Dáng thân thiện](long/L05.png) Bốn tư thế và bốn biểu cảm.
 - [A01–A06 · Sáu phong cách](alisa/A01-A06.png) A01 varsity đỏ · A02 blazer kẻ nâu · A03 jacket olive · A04 suit đen · A05 beanie và tai nghe · A06 cardigan xanh. Kính của A02 chỉ có trong bản thử.
 - [A01–A06 · Biến thể váy, quần short và tất](alisa/A01-A06-variants.png) Giữ mã theo áo khoác để so sánh với bảng trên.
+- [A07 phối 02 · 12 tư thế đã tách nền](../alisa-a07/) Dùng ngay trong bộ dựng, có hộp phi tiêu, tấm bảng và khăn cam.
 - [A07 · City Varsity](alisa/A07.png) Áo varsity navy và tất trắng trơn. Các số dưới ảnh là mã phối tất riêng của bảng.
 - [S01–S06 · Bảng đối chiếu chất liệu](alisa/S01-S06.png) Chỉ tham khảo phần tất. S01 đen + trắng trên gối · S02 da + trắng cổ ngắn · S03 trắng + dệt cao · S04 đen + trắng nhún · S05 da bóng + trắng trên gối · S06 trắng + cổ ngắn. Dùng kính của Long như bảng đầu khi dựng.
 - [Biến thể thể thao](alisa/A07-sport.png) Tất trắng kẻ sọc navy với ba màu quần tất.

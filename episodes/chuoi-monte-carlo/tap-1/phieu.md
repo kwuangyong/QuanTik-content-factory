@@ -2,6 +2,8 @@
 
 Tình trạng: hồ sơ, kịch bản, chỉ dẫn hình. Chờ chủ kênh duyệt, chưa dựng.
 
+Trang phục: Alisa mặc [A07 phối 02](../../../assets/characters/alisa-a07/). Đề xuất Long mặc L01 varsity đỏ, chờ chốt.
+
 ```text
 PHIẾU CỔNG KỊCH BẢN
 Video / định dạng: Monte Carlo tập 1 / YouTube dài 16:9, ước tính khoảng 6 phút theo nhịp đọc
