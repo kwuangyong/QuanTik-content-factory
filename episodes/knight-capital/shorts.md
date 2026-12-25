@@ -87,8 +87,8 @@ knight capital, knight capital glitch, knight capital 2012, software bug, algori
 
 | Nội dung | Giờ đăng |
 | --- | --- |
-| Short 1 | 25/12/2026, 18:00 |
-| Short 2 | 26/12/2026, 18:00 |
-| Short 3 | 27/12/2026, 18:00 |
+| [Short 1](https://youtu.be/DprhLuyj7aE) | 25/12/2026, 18:00, đã hẹn |
+| [Short 2](https://youtu.be/D05GlTkuYcY) | 26/12/2026, 18:00, đã hẹn |
+| [Short 3](https://youtu.be/WzkUod0Xp6k) | 27/12/2026, 18:00, đã hẹn |
 
 Phim dài do chủ kênh tự tải và tự mở công khai. Nên mở trước Short 1, vì cả ba Shorts đều dẫn tới phim.
