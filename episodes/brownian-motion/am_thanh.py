@@ -22,10 +22,14 @@ FX.update(role=lambda: fade(filt(noise(.05), [1500, 7000], "band")*np.exp(-T(.05
 
 
 FX.update(giot=lambda: fade(np.sin(TAU*np.cumsum(np.linspace(520, 1250, int(.11*SR)))/SR)*np.exp(-T(.11)*26)[:int(.11*SR)], .002, .02))
+def riro(giay=6., a=5., b=9000.):
+    """Tiếng xu nhanh dần: nhịp tăng từ a tới b lần mỗi giây, từng tiếng keng tan vào nhau thành tiếng rì rào."""
+    n = int(giay*SR); g = np.random.default_rng(4); nhip = a*(b/a)**(np.linspace(0, 1, n)**.9); k = g.random(n) < nhip/SR; x = np.zeros(n); x[k] = g.uniform(.5, 1., k.sum())*g.choice((-1, 1), k.sum())/np.sqrt(np.maximum(1, nhip[k]/18)); keng = sum(tone(f, .09, 60)*v for f, v in ((2600, .5), (3900, .35), (5300, .2))); return fade(fftconvolve(x, keng)[:n], .01, .5)
+FX.update(riro=riro, no=lambda: fade(filt(noise(1.1), [40, 900], "band")*np.exp(-T(1.1)*4.5)+tone(48, 1.1, 4)*1.3, .001, .3), xep=lambda: fade(np.sin(TAU*np.cumsum(np.linspace(620, 90, int(.7*SR)))/SR)*np.exp(-T(.7)*3)[:int(.7*SR)], .003, .1), can=lambda: fade(np.r_[filt(noise(.05), [300, 3000], "band"), tone(170, .16, 26)*1.1], .0005, .03))
 def soan(C, tot, het):
-    """Bản phối chương 1 tới 3. Nhạc tắt ở câu hỏi "Vậy cái gì đẩy nó?", cuối chương 1 và lúc kính lúp soi đường gai."""
+    """Bản phối chương 1 tới 4. Nhạc tắt ở câu hỏi "Vậy cái gì đẩy nó?", cuối chương 1, lúc kính lúp soi đường gai và lúc xu tung một triệu lần."""
     m = lambda i, q: S(i)+(E(i)-S(i))*q
-    nhac_ = [("mo", 0, S("1.3.0")), ("lab", S("1.4.0")-.5, S("1.5.0")-.3), ("mach", S("1.5.0")-.3, S("1.7.0")-.2), ("mo", X.ch(2)-1.3, S("2.2.1")-.2), ("lab", S("2.2.1")-.2, E("2.3.4")+.3), ("toan", S("2.5.0")-.2, S("2.7.1")-.1), ("mo", X.ch(3)-1.3, S("3.2.0")), ("lab", S("3.3.0")-.2, S("3.6.2")-.2), ("mach", S("3.6.2")-.2, E("3.7.0")+.2), ("toan", S("3.8.1")-.1, tot)]
+    nhac_ = [("mo", 0, S("1.3.0")), ("lab", S("1.4.0")-.5, S("1.5.0")-.3), ("mach", S("1.5.0")-.3, S("1.7.0")-.2), ("mo", X.ch(2)-1.3, S("2.2.1")-.2), ("lab", S("2.2.1")-.2, E("2.3.4")+.3), ("toan", S("2.5.0")-.2, S("2.7.1")-.1), ("mo", X.ch(3)-1.3, S("3.2.0")), ("lab", S("3.3.0")-.2, S("3.6.2")-.2), ("mach", S("3.6.2")-.2, E("3.7.0")+.2), ("toan", S("3.8.1")-.1, X.ch(4)-1.3), ("mach", X.ch(4)-1.3, S("4.3.2")+.7), ("toan", S("4.4.0")-.3, S("4.5.0")-.1), ("lab", S("4.5.0")-.1, S("4.7.0")-.2), ("mo", S("4.9.0")+.8, tot)]
     nen_ = [("phong", 0, het, .5)]
     p1 = E("2.3.4")+1.1
     hieu = [("tram_", g[0]+.05, .9) for g in C.KHE]+[("giot", .25, .8), ("giot", .7, .5), ("whoosh", S("1.0.0")+1.1, .45), ("stamp", S("1.0.0")+1.35, .5), ("paper", m("1.0.0", .56), .6), ("pop", S("1.0.1")+.3, .5), ("pop", m("1.0.1", .55), .5), ("giot", S("1.0.2"), .7), ("role", S("1.2.1")+.25, .6), ("role", S("1.2.1")+.7, .6), ("role", S("1.2.1")+1.15, .6), ("giot", S("1.2.2")+.9, .8), ("giot", m("1.3.0", .62), .7), ("paper", S("1.4.0")-.35, .6), ("stamp", S("1.4.0")-.2, .5), ("ding", m("1.4.0", .75), .4), ("whoosh", S("1.4.1")-.2, .5), ("pop", m("1.4.2", .72), .5), ("phinh", S("1.5.0")-.1, .4), ("whoosh", S("1.5.1")-.25, .5), ("pop", m("1.5.1", .6), .5), ("paper", S("1.5.2")-.15, .6), ("stamp", S("1.5.2")+.1, .5), ("giot", S("1.7.0"), .8), ("tick", S("1.7.1")+1.4, .8), 
@@ -33,7 +37,10 @@ def soan(C, tot, het):
             ("whoosh", S("2.3.1")+.1, .5), ("whoosh", S("2.3.2")+.05, .5), ("ding", S("2.3.3")+.5, .5), ("whoosh", E("2.3.4")+.35, .4), *[(k, p1+j*.95, g) for j in range(3) for k, g in (("whoosh", .6), ("dut", .7))], ("pop", S("2.5.0")+.5, .5), *[("sai", S("2.5.1")+.92+(E("2.5.1")-S("2.5.1")-.9)*j/5, .4) for j in range(5)], ("xu", S("2.7.1")-.1, .9), ("coin", S("2.7.1")+1., .8),
             *[(k, z+dz, g) for z in C.lan_tung() for k, dz, g in (("xu", -.62, .6), ("coin", 0., .5), ("role", .46, .6))], *[("tick", S("3.1.1")+k*.075, .25) for k in range(20)], ("whoosh", S("3.1.2"), .4), ("pop", E("3.2.0")+.2, .7), ("ding", S("3.3.0")+.7, .4),
             *[("pop", S("3.3.1")+k*(E("3.4.0")-S("3.3.1"))/4, .4) for k in (1, 3)], *[("tick", S("3.4.1")+k*(E("3.4.1")-S("3.4.1"))/4, .6) for k in range(4)], ("ding", S("3.4.2")+.7, .5), *[("pop", S("3.4.3")+.5+k*(E("3.4.4")-S("3.4.3")-.4)/4, .5) for k in range(4)], ("duoc", S("3.5.0")+.5, .6),
-            *[("tick", S("3.6.0")+.9+k*.28, .5) for k in range(4)], ("ding", m("3.6.1", .72), .5), *[("role", S("3.6.2")+k*.17, .35) for k in range(10)], ("chuong", m("3.6.2", .95), .5), *[("phinh", S("3.8.0")+.2+k*.12, .3) for k in range(14)], ("tram_", S("3.8.2")-.1, .8)]
+            *[("tick", S("3.6.0")+.9+k*.28, .5) for k in range(4)], ("ding", m("3.6.1", .72), .5), *[("role", S("3.6.2")+k*.17, .35) for k in range(10)], ("chuong", m("3.6.2", .95), .5), *[("phinh", S("3.8.0")+.2+k*.12, .3) for k in range(14)], ("tram_", S("3.8.2")-.1, .8),
+            ("giot", S("4.0.0")-.1, .7), ("whoosh", S("4.0.1")-.1, .4), *[("can", S(i)-.05, .8) for i in ("4.0.3", "4.0.4", "4.0.5")], *[("coin", S("4.0.3")+k*.16, .35) for k in range(5)], ("whoosh", m("4.1.0", .56), .8), *[("role", m("4.1.0", .56)+k*.07, .35) for k in range(7)], *[("pop", S("4.2.1")+k*.15, .5) for k in range(3)],
+            ("pop", S("4.3.0")-.1, .5), ("phinh", S("4.3.1"), .4), ("no", S("4.3.2")+.85, 1.5), ("dut", S("4.3.2")+.9, .8), ("pop", S("4.4.0")-.1, .5), ("xep", S("4.4.2")+.35, .8), ("sai", S("4.4.2")+1.1, .5), ("pop", m("4.5.0", .58), .6), ("ding", S("4.6.0")+.5, .6), ("cong_tac", S("4.6.1")+.4, .6), ("cong_tac", m("4.6.1", .62), .6),
+            ("riro", S("4.7.0")-.05, 1.1), ("chuong", m("4.7.1", .62), .5), ("tram_", m("4.9.0", .45), .7)]
     return nhac_, nen_, hieu
 
 

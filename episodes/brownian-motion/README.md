@@ -1,6 +1,6 @@
 # Brownian motion • Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
-**Tình trạng:** bản thử chương 1 tới 3, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
+**Tình trạng:** bản thử chương 1 tới 4, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
 
 `CHUONG` trong `build.py` chọn các chương đang dựng. Thêm số chương vào đó rồi viết cảnh tương ứng trong `canh.py`.
 
@@ -43,5 +43,6 @@ Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ n�
 
 - **Cả người:** `long_d(im, t, x, y, dang)` có bốn dáng `noi nghi doc viet`, `alisa_d(...)` có mười hai dáng theo `assets/characters/alisa/frames.csv`. `to=1` là trung cảnh, miệng chạy theo âm lượng. Dáng Alisa ghép từ bản gốc và bảng A02: váy dài, tất, giày cắt thẳng từ bảng, blazer kẻ, cổ lọ và kính tròn vẽ theo bảng.
 - **Đứng sau bàn:** `sau_ban` dùng độ sâu của cảnh 3D để đồ trên bàn che người.
-- **Trước bảng:** `truoc_bang`. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
+- **Trước bảng:** `truoc_bang`. **Phòng máy:** `may` cho cảnh rộng, `may_gan` cho trung cảnh. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
 - **Cận mặt:** chỉ dùng cho nhịp nhấn. Long tách từ bảng L03, áo Alisa vẽ lại theo lưới của phim.
+- Đường ở chương 4 lấy từ 14 người, mỗi người một triệu lần tung. Với số lần tung ít hơn, dãy được trích từ chính đường ấy mỗi khi nó đi đủ một bước √Δt, nên vẫn là các lần tung ±1 công bằng. Kết quả lưu ở `social-output/brownian-motion/work/xu4.npz`.

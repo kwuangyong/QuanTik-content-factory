@@ -82,5 +82,21 @@ def san_gach():
     cay(X(24, 4), 4, z0, 2.6, "#7a4030"); cay(X(618, 4), 4, z0, 2.2, "#7a4030"); den(-4, -6, z0+5, 520, "#ffcf9a", .8); den(5, -5, z0+4, 380, "#8fb0f0", .9); return s
 
 
-PHOI = dict(san_gach=-.85)
-NOI = dict(san_gach=san_gach, giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)
+MH = (176, 40, 464, 190)                                         # màn hình phẳng của máy, để phim vẽ đường đi
+BD = (232, 204, 408, 232)                                        # ô số đếm
+def phong_may():
+    """Phòng máy tung xu: tủ đồng có màn hình, phễu xu, bánh răng, ống dẫn. Cần gạt do phim vẽ ở (520, 236)."""
+    s = moi(); troi("#33405c", .42); hop(0, 4, 0, 18, .2, 8, vl("#3a3f52", .9, van=.10, co=1.4)); [hop(a, 3.86, 0, .1, .1, 8, vl("#2c3040", .8)) for a in np.arange(-8, 8.1, 1.6)]; [hop(a, 1, -.06, .78, 9, .06, vl(("#6a4630", "#5c3c2a")[k % 2], .4, van=.3, co=3, keo=(6, .5, 1))) for k, a in enumerate(np.arange(-8, 8.2, .8))]
+    d, th, x = DONG(), vl("#3c5560", .4, .6), X(320, .6); hop(x, 1.0, 0, 5.9, 1.1, 4.62, vl("#4a2f22", .45, van=.25, co=2, keo=(1, 1, 4)), 0, .05); hop(x, .98, 0, 6.1, 1.2, .22, d, 0, .03); hop(x, .98, 4.6, 6.1, 1.2, .14, d, 0, .03)
+    for q, m in ((MH, "#0c1c1a"), (BD, "#1a1210")): cx, cz, w, h = khung_px(q, .4); hop(cx, .46, cz-h/2-.09, w+.18, .06, h+.18, d, 0, .02); mat(cx, .42, cz, w, h, vl(m, .9))
+    for px, py in ((186, 218), (208, 218), (432, 218), (454, 218)): tru(X(px, .4), .44, Z(py, .4), .10, .07, d, truc="y", n=20).location.y = .38; cau(X(px, .36), .34, Z(py, .36), .05, vl("#ff9a4a" if px in (186, 454) else "#6fe0b0", phat=5), 1, 2)
+    tru(x, 1.0, 4.74, .16, .42, d, .75, n=28); tru(x, 1.0, 5.14, .76, .05, d, n=28)
+    def rang(px, py, r, y): g = tru(X(px, y), y, Z(py, y), r, .12, d, truc="y", n=30); [hop(X(px, y)+r*1.06*math.cos(a), y+.06, Z(py, y)+r*1.06*math.sin(a)-.05, .11, .11, .11, d) for a in np.linspace(0, math.tau, int(r*24), 0)]; tru(X(px, y), y-.05, Z(py, y), r*.3, .2, th, truc="y", n=16)
+    rang(120, 108, .62, 2.6); rang(86, 160, .4, 2.6); rang(526, 96, .7, 2.6); rang(576, 146, .42, 2.6)
+    for p in ([(X(40, 3), 3, 0), (X(40, 3), 3, Z(60, 3)), (X(150, 3), 3, Z(60, 3))], [(X(606, 3), 3, 0), (X(606, 3), 3, Z(44, 3)), (X(480, 3), 3, Z(44, 3))]): ong(p, .09, th)
+    hop(X(520), .3, 0, .62, .5, .34, th, 0, .03); hop(X(520), .3, .34, .44, .4, .06, d, 0, .02); g = random.Random(5); [tru(X(px)+g.uniform(-.2, .2), -.1+g.uniform(-.2, .3), .0+.05*(k % 5), .11, .045, d, n=16) for px in (212, 250) for k in range(14)]
+    den(-3.4, -5, 4.6, 780, "#ffc890", .5); den(5, -4, 3.4, 460, "#7fb0ec", .8); den(x, -.9, 3.4, 60, "#7fe0c0", .4); return s
+
+
+PHOI = dict(san_gach=-.85, phong_may=.55)
+NOI = dict(phong_may=phong_may, san_gach=san_gach, giay_perrin=giay_perrin, ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)

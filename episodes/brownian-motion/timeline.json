@@ -1,6 +1,6 @@
 {
- "total": 152.83,
- "end": 146.83,
+ "total": 208.45,
+ "end": 202.45,
  "chapters": [
   {
    "c": 1,
@@ -9,13 +9,18 @@
   },
   {
    "c": 2,
-   "t": 48.325,
+   "t": 49.361,
    "name": "Kính lúp"
   },
   {
    "c": 3,
-   "t": 95.257,
+   "t": 96.187,
    "name": "Đồng xu"
+  },
+  {
+   "c": 4,
+   "t": 150.81,
+   "name": "Bước dài bao nhiêu?"
   }
  ],
  "lines": [
@@ -24,385 +29,539 @@
    "who": "n",
    "text": "Mùa hè năm một tám hai bảy, nhà thực vật học Robert Brown soi phấn hoa trong nước.",
    "start": 1.0,
-   "end": 5.14
+   "end": 4.83
   },
   {
    "id": "1.0.1",
    "who": "n",
    "text": "Bên trong những hạt phấn ấy có các hạt nhỏ hơn nhiều.",
-   "start": 5.44,
-   "end": 7.611
+   "start": 5.13,
+   "end": 7.683
   },
   {
    "id": "1.0.2",
    "who": "n",
    "text": "Và chúng cứ rung mãi không thôi.",
-   "start": 7.911,
-   "end": 9.241
+   "start": 7.983,
+   "end": 9.472
   },
   {
    "id": "1.1.0",
    "who": "a",
    "text": "Chắc chúng còn sống?",
-   "start": 9.791,
-   "end": 10.858
+   "start": 10.022,
+   "end": 10.873
   },
   {
    "id": "1.2.0",
    "who": "t",
    "text": "Một phỏng đoán rất tự nhiên.",
-   "start": 11.408,
-   "end": 12.651
+   "start": 11.423,
+   "end": 12.7
   },
   {
    "id": "1.2.1",
    "who": "t",
    "text": "Nhưng rồi Brown thử cả những chất chưa từng sống.",
-   "start": 12.951,
-   "end": 14.908
+   "start": 13.0,
+   "end": 15.128
   },
   {
    "id": "1.2.2",
    "who": "t",
    "text": "Nghiền đủ nhỏ, thả vào nước, chúng vẫn rung.",
-   "start": 15.208,
-   "end": 17.168
+   "start": 15.428,
+   "end": 17.343
   },
   {
    "id": "1.3.0",
    "who": "a",
    "text": "Không sống, mà cũng không chịu đứng yên. Vậy cái gì đẩy nó?",
-   "start": 17.718,
-   "end": 21.268
+   "start": 17.893,
+   "end": 20.659
   },
   {
    "id": "1.4.0",
    "who": "n",
    "text": "Năm một chín không năm, Albert Einstein đưa ra lời giải bằng toán.",
-   "start": 22.268,
-   "end": 25.694
+   "start": 21.659,
+   "end": 24.424
   },
   {
    "id": "1.4.1",
    "who": "n",
    "text": "Nước gồm vô số phân tử luôn chuyển động.",
-   "start": 25.994,
-   "end": 27.661
+   "start": 24.724,
+   "end": 26.639
   },
   {
    "id": "1.4.2",
    "who": "n",
    "text": "Chúng đập vào hạt từ mọi phía, và mỗi khoảnh khắc lại có một phía thắng thế.",
-   "start": 27.961,
-   "end": 31.537
+   "start": 26.939,
+   "end": 30.556
   },
   {
    "id": "1.5.0",
    "who": "n",
    "text": "Nhưng câu chuyện không dừng ở giọt nước.",
-   "start": 32.737,
-   "end": 34.241
+   "start": 31.756,
+   "end": 33.459
   },
   {
    "id": "1.5.1",
    "who": "n",
    "text": "Cùng một ý tưởng ấy đã được dùng để mô tả giá trái phiếu.",
-   "start": 34.541,
-   "end": 37.025
+   "start": 33.759,
+   "end": 36.737
   },
   {
    "id": "1.5.2",
    "who": "n",
    "text": "Rồi nó đi vào một trong những công thức nổi tiếng nhất của ngành tài chính.",
-   "start": 37.325,
-   "end": 40.137
+   "start": 37.037,
+   "end": 40.441
   },
   {
    "id": "1.6.0",
    "who": "a",
    "text": "Từ một hạt bụi á?",
-   "start": 40.687,
-   "end": 41.776
+   "start": 40.991,
+   "end": 42.055
   },
   {
    "id": "1.7.0",
    "who": "n",
    "text": "Từ một hạt bụi.",
-   "start": 42.326,
-   "end": 43.096
+   "start": 42.605,
+   "end": 43.456
   },
   {
    "id": "1.7.1",
    "who": "n",
    "text": "Và đường đi của nó phá hỏng một thứ mà bạn học từ hồi phổ thông.",
-   "start": 43.396,
-   "end": 46.125
+   "start": 43.756,
+   "end": 47.161
   },
   {
    "id": "2.0.0",
    "who": "n",
    "text": "Jean Perrin đo chuyển động ấy trong phòng thí nghiệm.",
-   "start": 48.325,
-   "end": 50.382
+   "start": 49.361,
+   "end": 51.488
   },
   {
    "id": "2.0.1",
    "who": "n",
    "text": "Ông chấm vị trí của hạt sau những khoảng thời gian bằng nhau, rồi nối các chấm lại.",
-   "start": 50.682,
-   "end": 54.811
+   "start": 51.788,
+   "end": 55.618
   },
   {
    "id": "2.1.0",
    "who": "a",
    "text": "Nếu ông ấy chấm dày hơn thì sao?",
-   "start": 55.361,
-   "end": 57.291
+   "start": 56.168,
+   "end": 57.87
   },
   {
    "id": "2.2.0",
    "who": "n",
    "text": "Thì mỗi đoạn thẳng lại vỡ ra thành một đường gấp khúc khác.",
-   "start": 58.291,
-   "end": 60.541
+   "start": 58.87,
+   "end": 61.636
   },
   {
    "id": "2.2.1",
    "who": "n",
    "text": "Để thấy chuyện đó lạ đến đâu, mình đặt cạnh nó một đường cong bình thường.",
-   "start": 60.841,
-   "end": 64.28
+   "start": 61.936,
+   "end": 65.34
   },
   {
    "id": "2.3.0",
    "who": "n",
    "text": "Đường cong bạn từng vẽ ở trường đây.",
-   "start": 65.03,
-   "end": 66.604
+   "start": 66.09,
+   "end": 67.793
   },
   {
    "id": "2.3.1",
    "who": "n",
    "text": "Phóng to một điểm.",
-   "start": 66.904,
-   "end": 67.814
+   "start": 68.093,
+   "end": 68.944
   },
   {
    "id": "2.3.2",
    "who": "n",
    "text": "Phóng to nữa.",
-   "start": 68.114,
-   "end": 69.03
+   "start": 69.244,
+   "end": 69.944
   },
   {
    "id": "2.3.3",
    "who": "n",
    "text": "Nó thẳng ra.",
-   "start": 69.33,
-   "end": 70.039
+   "start": 70.244,
+   "end": 70.944
   },
   {
    "id": "2.3.4",
    "who": "n",
    "text": "Đạo hàm chính là độ dốc của đoạn thẳng ấy.",
-   "start": 70.939,
-   "end": 72.77
+   "start": 71.844,
+   "end": 73.971
   },
   {
    "id": "2.4.0",
    "who": "a",
    "text": "Ơ, bên này có thẳng ra đâu anh. Càng soi càng dựng đứng.",
-   "start": 77.77,
-   "end": 81.315
+   "start": 78.971,
+   "end": 81.737
   },
   {
    "id": "2.5.0",
    "who": "n",
    "text": "Đường này không đứt chỗ nào.",
-   "start": 81.865,
-   "end": 83.017
+   "start": 82.287,
+   "end": 83.564
   },
   {
    "id": "2.5.1",
    "who": "n",
    "text": "Nhưng trong mô hình toán học của nó, em sẽ không tìm được một điểm nào có độ dốc.",
-   "start": 83.317,
-   "end": 86.946
+   "start": 83.864,
+   "end": 87.906
   },
   {
    "id": "2.6.0",
    "who": "a",
    "text": "Không có độ dốc thì tính toán kiểu gì?",
-   "start": 87.496,
-   "end": 89.478
+   "start": 88.456,
+   "end": 90.371
   },
   {
    "id": "2.7.0",
    "who": "t",
    "text": "Muốn biết, mình tự làm ra nó đã.",
-   "start": 90.028,
-   "end": 91.628
+   "start": 90.921,
+   "end": 92.623
   },
   {
    "id": "2.7.1",
    "who": "t",
    "text": "Chỉ cần một đồng xu.",
-   "start": 91.928,
-   "end": 93.057
+   "start": 92.923,
+   "end": 93.987
   },
   {
    "id": "3.0.0",
    "who": "t",
    "text": "Em tung đi.",
-   "start": 95.257,
-   "end": 95.919
+   "start": 96.187,
+   "end": 96.887
   },
   {
    "id": "3.0.1",
    "who": "t",
    "text": "Ngửa thì anh bước sang phải một ô.",
-   "start": 96.219,
-   "end": 97.739
+   "start": 97.187,
+   "end": 98.889
   },
   {
    "id": "3.0.2",
    "who": "t",
    "text": "Sấp thì bước sang trái.",
-   "start": 98.039,
-   "end": 99.189
+   "start": 99.189,
+   "end": 100.253
   },
   {
    "id": "3.1.0",
    "who": "n",
    "text": "Mỗi lần tung là một cú đẩy chẳng nhớ gì về cú trước.",
-   "start": 100.789,
-   "end": 103.156
+   "start": 101.853,
+   "end": 104.619
   },
   {
    "id": "3.1.1",
    "who": "n",
    "text": "Trong toán, ta gọi những cú đẩy ấy là nhiễu.",
-   "start": 103.456,
-   "end": 105.489
+   "start": 104.919,
+   "end": 107.047
   },
   {
    "id": "3.1.2",
    "who": "n",
    "text": "Cộng chúng lại, ta có vị trí của anh.",
-   "start": 105.789,
-   "end": 107.929
+   "start": 107.347,
+   "end": 109.262
   },
   {
    "id": "3.2.0",
    "who": "a",
    "text": "Trái phải đều như nhau. Vậy tung một trăm lần thì anh vẫn đứng ở đây chứ?",
-   "start": 108.479,
-   "end": 112.57
+   "start": 109.812,
+   "end": 113.429
   },
   {
    "id": "3.3.0",
    "who": "n",
    "text": "Trung bình thì đúng là số không.",
-   "start": 115.57,
-   "end": 116.972
+   "start": 116.429,
+   "end": 117.918
   },
   {
    "id": "3.3.1",
    "who": "n",
    "text": "Nhưng thử với hai lần tung trước đã.",
-   "start": 117.272,
-   "end": 118.738
+   "start": 118.218,
+   "end": 119.92
   },
   {
    "id": "3.4.0",
    "who": "n",
    "text": "Có bốn khả năng ngang nhau.",
-   "start": 119.488,
-   "end": 120.656
+   "start": 120.67,
+   "end": 121.947
   },
   {
    "id": "3.4.1",
    "who": "n",
    "text": "Cộng hai, không, không, và trừ hai.",
-   "start": 120.956,
-   "end": 122.417
+   "start": 122.247,
+   "end": 123.736
   },
   {
    "id": "3.4.2",
    "who": "n",
    "text": "Lấy trung bình thì chúng triệt tiêu nhau.",
-   "start": 122.717,
-   "end": 124.281
+   "start": 124.036,
+   "end": 125.738
   },
   {
    "id": "3.4.3",
    "who": "n",
    "text": "Nên ta bình phương lên cho mất dấu.",
-   "start": 125.081,
-   "end": 126.673
+   "start": 126.538,
+   "end": 128.24
   },
   {
    "id": "3.4.4",
    "who": "n",
    "text": "Bốn, không, không, bốn.",
-   "start": 126.973,
-   "end": 128.279
+   "start": 128.54,
+   "end": 129.391
   },
   {
    "id": "3.5.0",
    "who": "a",
    "text": "Trung bình là hai. Đúng bằng số lần tung!",
-   "start": 128.829,
-   "end": 131.172
+   "start": 129.941,
+   "end": 131.856
   },
   {
    "id": "3.6.0",
    "who": "n",
    "text": "Và quy luật ấy cứ thế đi tiếp.",
-   "start": 131.722,
-   "end": 133.144
+   "start": 132.406,
+   "end": 134.109
   },
   {
    "id": "3.6.1",
    "who": "n",
    "text": "Tung một trăm lần, trung bình của bình phương là một trăm.",
-   "start": 133.444,
-   "end": 135.858
+   "start": 134.409,
+   "end": 136.962
   },
   {
    "id": "3.6.2",
    "who": "n",
    "text": "Lấy căn, anh thường cách nhà cỡ mười ô.",
-   "start": 136.158,
-   "end": 138.039
+   "start": 137.262,
+   "end": 139.177
   },
   {
    "id": "3.7.0",
    "who": "a",
    "text": "Đi một trăm bước mà chỉ xa cỡ mười bước.",
-   "start": 139.639,
-   "end": 141.741
+   "start": 140.777,
+   "end": 142.904
   },
   {
    "id": "3.8.0",
    "who": "t",
    "text": "Vì phần lớn số bước triệt tiêu lẫn nhau.",
-   "start": 142.291,
-   "end": 143.96
+   "start": 143.454,
+   "end": 145.369
   },
   {
    "id": "3.8.1",
    "who": "t",
    "text": "Nhớ chữ căn này nhé.",
-   "start": 144.26,
-   "end": 145.11
+   "start": 145.669,
+   "end": 146.733
   },
   {
    "id": "3.8.2",
    "who": "t",
    "text": "Cả câu chuyện nằm ở nó.",
-   "start": 145.71,
-   "end": 146.829
+   "start": 147.333,
+   "end": 148.61
+  },
+  {
+   "id": "4.0.0",
+   "who": "n",
+   "text": "Hạt trong nước đâu có đợi ai tung xu.",
+   "start": 150.81,
+   "end": 152.724
+  },
+  {
+   "id": "4.0.1",
+   "who": "n",
+   "text": "Nó bị đẩy liên tục.",
+   "start": 153.024,
+   "end": 154.088
+  },
+  {
+   "id": "4.0.2",
+   "who": "n",
+   "text": "Vậy ta giữ nguyên một giây, nhưng tung nhanh hơn.",
+   "start": 154.388,
+   "end": 156.516
+  },
+  {
+   "id": "4.0.3",
+   "who": "n",
+   "text": "Một trăm lần.",
+   "start": 156.816,
+   "end": 157.516
+  },
+  {
+   "id": "4.0.4",
+   "who": "n",
+   "text": "Mười nghìn lần.",
+   "start": 157.816,
+   "end": 158.516
+  },
+  {
+   "id": "4.0.5",
+   "who": "n",
+   "text": "Một triệu lần.",
+   "start": 158.816,
+   "end": 159.516
+  },
+  {
+   "id": "4.1.0",
+   "who": "a",
+   "text": "Thế mỗi bước phải ngắn lại chứ anh? Không thì anh bay ra khỏi màn hình mất.",
+   "start": 160.316,
+   "end": 163.933
+  },
+  {
+   "id": "4.2.0",
+   "who": "t",
+   "text": "Ngắn lại bao nhiêu mới là câu hỏi.",
+   "start": 164.483,
+   "end": 166.185
+  },
+  {
+   "id": "4.2.1",
+   "who": "t",
+   "text": "Mình thử ba cách.",
+   "start": 166.485,
+   "end": 167.336
+  },
+  {
+   "id": "4.3.0",
+   "who": "n",
+   "text": "Cách một, giữ nguyên độ dài bước.",
+   "start": 167.886,
+   "end": 169.376
+  },
+  {
+   "id": "4.3.1",
+   "who": "n",
+   "text": "Tung càng nhanh, anh đi càng xa.",
+   "start": 169.676,
+   "end": 171.165
+  },
+  {
+   "id": "4.3.2",
+   "who": "n",
+   "text": "Tung nhanh vô hạn thì đường nổ tung.",
+   "start": 171.465,
+   "end": 173.167
+  },
+  {
+   "id": "4.4.0",
+   "who": "n",
+   "text": "Cách hai, thời gian chia nhỏ bao nhiêu, bước cũng chia nhỏ bấy nhiêu.",
+   "start": 174.167,
+   "end": 177.146
+  },
+  {
+   "id": "4.4.1",
+   "who": "n",
+   "text": "Nghe rất hợp lý.",
+   "start": 177.446,
+   "end": 178.297
+  },
+  {
+   "id": "4.4.2",
+   "who": "n",
+   "text": "Nhưng đường lại xẹp xuống, nằm im.",
+   "start": 178.597,
+   "end": 180.086
+  },
+  {
+   "id": "4.5.0",
+   "who": "a",
+   "text": "Một cách thì nổ, một cách thì chết. Phải có gì ở giữa.",
+   "start": 181.086,
+   "end": 183.852
+  },
+  {
+   "id": "4.6.0",
+   "who": "n",
+   "text": "Ở giữa là căn bậc hai.",
+   "start": 185.852,
+   "end": 187.129
+  },
+  {
+   "id": "4.6.1",
+   "who": "n",
+   "text": "Thời gian chia cho một trăm, bước chỉ chia cho mười.",
+   "start": 187.429,
+   "end": 189.769
+  },
+  {
+   "id": "4.7.0",
+   "who": "n",
+   "text": "Nhìn này. Một trăm lần tung. Mười nghìn. Một triệu.",
+   "start": 190.519,
+   "end": 192.647
+  },
+  {
+   "id": "4.7.1",
+   "who": "n",
+   "text": "Đường càng lúc càng mịn, nhưng độ tỏa vẫn đứng yên.",
+   "start": 193.247,
+   "end": 195.587
+  },
+  {
+   "id": "4.8.0",
+   "who": "a",
+   "text": "Em không còn nghe ra tiếng đồng xu nữa.",
+   "start": 196.787,
+   "end": 198.702
+  },
+  {
+   "id": "4.9.0",
+   "who": "t",
+   "text": "Vì nó đã thành một thứ khác rồi.",
+   "start": 199.252,
+   "end": 200.954
   }
  ]
 }

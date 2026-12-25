@@ -11,7 +11,8 @@ _b = importlib.util.spec_from_file_location("build_phim", HERE/"build.py"); BD =
 G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voice"; G.LUOT = {"a": 3, "t": 1, "n": 1}; G.THE_CUOI = 6.; G.DAT = .80
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
 G.LANG = {"Chúng đập vào hạt từ mọi phía": 1.2, "Không sống, mà cũng": 1., "Nếu ông ấy chấm dày": 1., "Nó thẳng ra": .9, "Đạo hàm chính là": 5.,
-          "Sấp thì bước sang trái": 1.6, "Trái phải đều như nhau": 3., "Lấy trung bình thì chúng": .8, "Lấy căn, anh thường": 1.6, "Nhớ chữ căn này": .6}   # giây lặng thêm sau câu bắt đầu như vậy
+          "Sấp thì bước sang trái": 1.6, "Trái phải đều như nhau": 3., "Lấy trung bình thì chúng": .8, "Lấy căn, anh thường": 1.6, "Nhớ chữ căn này": .6,
+          "Một triệu lần": .8, "Tung nhanh vô hạn": 1., "Nhưng đường lại xẹp": 1., "Một cách thì nổ": 2., "Nhìn này": .6, "Đường càng lúc càng mịn": 1.2, "Vì nó đã thành": 1.5}   # giây lặng thêm sau câu bắt đầu như vậy
 DOC = {"Jean Perrin": "Giăng Pê-ranh"}                                                         # chữ khó đọc: {"Eminem": "Em mi nem"}. Chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
 
 
