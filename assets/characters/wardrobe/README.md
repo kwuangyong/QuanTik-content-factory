@@ -12,6 +12,7 @@ Long đeo kính tròn đen. Alisa không kính, dùng gương mặt từ [sprite
 - [L00 · L05 · L07](long/L00-L05-L07.png) Bản phác đầu tiên. L07 là sơ mi khoác kem, mũ lưỡi trai ngược và sổ tay.
 - [L08 · Sơ mi khoác kem](long/L08.png) Phương án thư sinh, không mũ, phong cách cinematic.
 - [L01 · L03 · L05 — Dáng dẫn chuyện](long/L01-L03-L05.png) Biểu cảm tiết chế cho các cảnh phân tích.
+- [L01 · 12 tư thế đã tách nền](../long-l01/) Dùng ngay trong bộ dựng, có khăn bịt mắt cam, phi tiêu và đồng xu.
 - [L01 · Dáng thân thiện](long/L01.png) Bốn tư thế và bốn biểu cảm.
 - [L03 · Dáng thân thiện](long/L03.png) Bốn tư thế và bốn biểu cảm.
 - [L05 · Dáng thân thiện](long/L05.png) Bốn tư thế và bốn biểu cảm.

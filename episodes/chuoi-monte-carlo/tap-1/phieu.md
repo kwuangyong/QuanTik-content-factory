@@ -2,7 +2,7 @@
 
 Tình trạng: hồ sơ, kịch bản, chỉ dẫn hình. Chờ chủ kênh duyệt, chưa dựng.
 
-Trang phục: Alisa mặc [A07 phối 02](../../../assets/characters/alisa-a07/). Đề xuất Long mặc L01 varsity đỏ, chờ chốt.
+Trang phục: Alisa mặc [A07 phối 02](../../../assets/characters/alisa-a07/). Long mặc [L01 varsity đỏ](../../../assets/characters/long-l01/).
 
 ```text
 PHIẾU CỔNG KỊCH BẢN
