@@ -1,6 +1,6 @@
 {
- "total": 99.27,
- "end": 93.27,
+ "total": 99.28,
+ "end": 93.28,
  "chapters": [
   {
    "c": 1,
@@ -138,112 +138,112 @@
    "who": "n",
    "text": "Jean Perrin đo chuyển động ấy trong phòng thí nghiệm.",
    "start": 48.546,
-   "end": 50.598
+   "end": 50.603
   },
   {
    "id": "2.0.1",
    "who": "n",
    "text": "Ông chấm vị trí của hạt sau những khoảng thời gian bằng nhau, rồi nối các chấm lại.",
-   "start": 50.898,
-   "end": 55.026
+   "start": 50.903,
+   "end": 55.031
   },
   {
    "id": "2.1.0",
    "who": "a",
    "text": "Nếu ông ấy chấm dày hơn thì sao?",
-   "start": 55.576,
-   "end": 57.507
+   "start": 55.581,
+   "end": 57.512
   },
   {
    "id": "2.2.0",
    "who": "n",
    "text": "Thì mỗi đoạn thẳng lại vỡ ra thành một đường gấp khúc khác.",
-   "start": 58.507,
-   "end": 60.757
+   "start": 58.512,
+   "end": 60.762
   },
   {
    "id": "2.2.1",
    "who": "n",
    "text": "Để thấy chuyện đó lạ đến đâu, mình đặt cạnh nó một đường cong bình thường.",
-   "start": 61.057,
-   "end": 64.495
+   "start": 61.062,
+   "end": 64.5
   },
   {
    "id": "2.3.0",
    "who": "n",
    "text": "Đường cong bạn từng vẽ ở trường đây.",
-   "start": 65.245,
-   "end": 66.819
+   "start": 65.25,
+   "end": 66.824
   },
   {
    "id": "2.3.1",
    "who": "n",
    "text": "Phóng to một điểm.",
-   "start": 67.119,
-   "end": 68.029
+   "start": 67.124,
+   "end": 68.035
   },
   {
    "id": "2.3.2",
    "who": "n",
    "text": "Phóng to nữa.",
-   "start": 68.329,
-   "end": 69.245
+   "start": 68.335,
+   "end": 69.251
   },
   {
    "id": "2.3.3",
    "who": "n",
    "text": "Nó thẳng ra.",
-   "start": 69.545,
-   "end": 70.255
+   "start": 69.551,
+   "end": 70.26
   },
   {
    "id": "2.3.4",
    "who": "n",
    "text": "Đạo hàm chính là độ dốc của đoạn thẳng ấy.",
-   "start": 71.155,
-   "end": 72.985
+   "start": 71.16,
+   "end": 72.991
   },
   {
    "id": "2.4.0",
    "who": "a",
    "text": "Ơ, bên này có thẳng ra đâu anh. Càng soi càng dựng đứng.",
-   "start": 77.985,
-   "end": 81.53
+   "start": 77.991,
+   "end": 81.535
   },
   {
    "id": "2.5.0",
    "who": "n",
    "text": "Đường này không đứt chỗ nào.",
-   "start": 82.08,
-   "end": 83.233
+   "start": 82.085,
+   "end": 83.238
   },
   {
    "id": "2.5.1",
    "who": "n",
    "text": "Nhưng trong mô hình toán học của nó, em sẽ không tìm được một điểm nào có độ dốc.",
-   "start": 83.533,
-   "end": 87.161
+   "start": 83.538,
+   "end": 87.167
   },
   {
    "id": "2.6.0",
    "who": "a",
    "text": "Không có độ dốc thì tính toán kiểu gì?",
-   "start": 87.711,
-   "end": 89.694
+   "start": 87.717,
+   "end": 89.699
   },
   {
    "id": "2.7.0",
    "who": "t",
    "text": "Muốn biết, mình tự làm ra nó đã.",
-   "start": 90.244,
-   "end": 91.843
+   "start": 90.249,
+   "end": 91.848
   },
   {
    "id": "2.7.1",
    "who": "t",
    "text": "Chỉ cần một đồng xu.",
-   "start": 92.143,
-   "end": 93.273
+   "start": 92.148,
+   "end": 93.278
   }
  ]
 }
