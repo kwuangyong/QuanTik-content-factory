@@ -18,7 +18,7 @@ trước khi viết) → docs/luat-noi-dung.md →
 docs/quy-trinh-san-xuat-quant-edu.md → knowledge/ và knowledge/episodes.csv (để tái dùng, không làm trùng).
 Quant Edu thì đọc thêm QUANT_EDU.md và lấy các tập đã duyệt làm chuẩn tham chiếu.
 Luật bất biến: giáo dục, không gọi mua/bán, không hứa lợi nhuận, có miễn trừ, mọi số do code tính (placeholder),
-video sản phẩm dùng mã bịa, giọng Hải Đăng, output vào social-output/<id>/.
+video sản phẩm dùng mã bịa, giọng Xuân Vĩnh, output vào social-output/<id>/.
 
 ═══════════════ PHẦN A. HỒ SƠ KHÁI NIỆM (làm trước khi viết một chữ kịch bản) ═══════════════
 Lập "concept dossier" cho chủ đề, lưu cạnh storyboard. Không đủ mục thì chưa được viết kịch bản.

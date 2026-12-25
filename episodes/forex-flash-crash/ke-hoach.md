@@ -15,7 +15,7 @@ Bản ngang 1920×1080, 30 fps, 12–15 phút, giọng Xuân Vĩnh. Lưới pixe
 | GBP 07/10/2016 | Dễ bịa đường giá, dễ quy tội cho HFT | Không vẽ tick. Thẻ sự kiện chỉ có ngày và “khoảng 9%”. Vòng xoáy nằm ở cảnh riêng, nhãn “Cơ chế minh họa” |
 | Vòng xoáy thanh khoản vẽ bằng mũi tên | Người có nền tảng thấy hời hợt | Chạy mô phỏng thật trong `sim.py`, cùng chuỗi lệnh, một bên độ sâu cố định, một bên độ sâu co theo biến động |
 | Cụm cấm “bán ngay” xuất hiện hai lần trong lời kể | QA của repo chặn | Đổi thành “bán luôn”, nghĩa không đổi |
-| README ghi Hải Đăng, yêu cầu mới ghi Xuân Vĩnh | Hai chỉ dẫn mâu thuẫn | Theo yêu cầu mới nhất, dùng Xuân Vĩnh |
+| README ghi giọng khác, yêu cầu mới ghi Xuân Vĩnh | Hai chỉ dẫn mâu thuẫn | Theo yêu cầu mới nhất, dùng Xuân Vĩnh |
 
 ## Thế giới ví dụ
 

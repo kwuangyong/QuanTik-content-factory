@@ -9,6 +9,8 @@ QuanTik làm nội dung **giáo dục về phương pháp định lượng**. Vi
 - Dùng dữ liệu thật của một mã **để minh hoạ cách tính** (ghi nguồn, khoảng thời gian), kèm câu “không phải khuyến nghị”.
 - So sánh khái niệm (“Sharpe cao chưa chắc lãi nhiều hơn”), kể chuyện lịch sử có nguồn (LTCM, Medallion).
 - Giới thiệu tính năng QuanTik đúng như sản phẩm đang có (xem `identity.md`).
+- Nhắc tới người, hãng, sự kiện thì kèm ảnh: ảnh có giấy phép mở (public domain, CC0, CC BY, CC BY-SA) ghi tác giả +
+  giấy phép trên màn hình, hoặc ảnh minh hoạ tạo bằng code ghi rõ "minh hoạ" (`knowledge/images/README.md`).
 
 ## Không được làm
 
@@ -18,6 +20,7 @@ QuanTik làm nội dung **giáo dục về phương pháp định lượng**. Vi
 - Dùng số không do code tính ra hoặc không có nguồn (qa/check_numbers.py chặn).
 - Nhắc giá gói/ưu đãi mà chưa đối chiếu trang `/plans` hiện tại.
 - Dùng nhạc, ảnh, meme template có bản quyền khi chưa có giấy phép.
+- Tạo ảnh trông như ảnh chụp thật của một người có thật (kể cả bằng AI). Ảnh minh hoạ phải là đồ hoạ và ghi "minh hoạ".
 
 ## Cụm cấm
 
@@ -59,6 +62,11 @@ tất tay
 làm giàu nhanh
 siêu cổ phiếu
 lợi nhuận khủng
+kiếm tiền dễ dàng
+thu nhập thụ động đảm bảo
+cam kết thu nhập
+bí mật làm giàu
+không cần làm gì vẫn có tiền
 ```
 
 ## Câu miễn trừ
@@ -80,8 +88,58 @@ Số không do code tính (ví dụ LTCM lỗ bao nhiêu) phải nằm trong `fa
 - Dùng hình, nhạc, footage và giọng có quyền sử dụng. Ghi nguồn và điều kiện giấy phép. Với hình hoặc âm thanh tổng hợp giống thật, kiểm tra yêu cầu khai báo của nền tảng và dùng tùy chọn khai báo gốc khi thuộc diện áp dụng. Ghi rõ “Giọng đọc tổng hợp” trong caption khi dùng TTS của QuanTik.
 - Nếu có tài trợ, affiliate, quảng bá sản phẩm hoặc chạy quảng cáo, kiểm tra mục khai báo thương mại và chính sách quảng cáo tài chính áp dụng cho đúng thị trường trước khi đăng.
 
+### Chuẩn riêng cho YouTube
+
+Tra cứu ngày 24/12/2026 qua kết quả tìm kiếm của trang trợ giúp YouTube, chưa mở được trang gốc. Đối chiếu lại trước khi bật kiếm tiền.
+
+- **Nhân vật AI nói về tài chính.** Kênh dùng nhân vật do AI tạo để đưa thông tin về chủ đề nhạy cảm, gồm hướng dẫn tài chính và mẹo đầu tư, có thể không được kiếm tiền. Vì vậy người kể và Alisa không được tự nhận là chuyên gia tư vấn, không khuyên người xem làm gì với tiền của họ. Ghi rõ nhân vật hư cấu trên thẻ cuối và trong mô tả. Ưu tiên có giọng hoặc hình người thật của QuanTik ở một phần nội dung của kênh.
+- **Nội dung sản xuất hàng loạt.** Mỗi video cần câu chuyện, ví dụ và cách trình bày riêng. Không thay chủ đề vào cùng một khuôn rồi đăng liên tục.
+- **Tiêu đề, ảnh bìa, mô tả.** Chỉ hứa điều video có thật. Tránh con số lời lãi, hình tiền, biểu cảm hoảng loạn không liên quan nội dung.
+- **Thẻ tag.** Đặt trong ô Thẻ. Không dán danh sách tag vào mô tả, không dùng tag không liên quan.
+- **Khai báo AI.** Dùng mục AI use khi giọng hoặc hình giống thật. Theo YouTube, khai báo không làm giảm phạm vi hiển thị hay khả năng kiếm tiền.
+- **Đối tượng xem.** Phim hoạt hình pixel dành cho người lớn phải chọn không dành cho trẻ em.
+
 ### Nguồn chính thức để đối chiếu
 
+- YouTube: [Chính sách kiếm tiền](https://support.google.com/youtube/answer/1311392) · [Hình thu nhỏ](https://support.google.com/youtube/answer/9229980) · [Thẻ tag](https://support.google.com/youtube/answer/146402) · [Nội dung thân thiện với nhà quảng cáo](https://support.google.com/youtube/answer/6162278)
 - TikTok áp dụng quy định về lừa đảo, hành vi gây hiểu lầm và ghi nhãn nội dung AI có hình ảnh hoặc âm thanh giống thật. [Lừa đảo và gian lận](https://newsroom.tiktok.com/how-tiktok-protects-our-community-from-frauds-and-scams?lang=en) · [Khai báo nội dung AI](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content) · [Khai báo nội dung thương mại](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service)
 - YouTube áp dụng chính sách về hành vi lừa đảo, tiêu đề và ảnh bìa gây hiểu lầm. Kiểm tra mục **AI use** trong Studio cho nội dung tổng hợp có tính chân thực thuộc diện khai báo. [Spam và lừa đảo](https://support.google.com/youtube/answer/2801973) · [Khai báo AI](https://support.google.com/youtube/answer/14328491)
 - Facebook và Instagram áp dụng Tiêu chuẩn cộng đồng của Meta. Dùng công cụ khai báo khi đăng video chân thực hoặc âm thanh nghe như thật được tạo hay chỉnh sửa bằng công cụ số theo hướng dẫn của Meta. [Tiêu chuẩn cộng đồng](https://transparency.meta.com/policies/community-standards/) · [Chính sách ghi nhãn AI](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/)
+
+## Nội dung tiếng Anh (IG / YouTube Shorts quốc tế)
+
+Episode có `"lang": "en"` dùng cùng ranh giới như trên. Cụm cấm tiếng Việt vẫn quét, cộng thêm danh sách dưới đây.
+Chủ đề tài chính cá nhân (tiết kiệm, lãi kép, độc lập tài chính) chỉ minh hoạ cơ chế bằng mô phỏng có giả định ghi rõ,
+không hứa "nghỉ hưu sớm", không chỉ sản phẩm đầu tư cụ thể.
+
+## Banned phrases
+
+```text
+buy now
+sell now
+guaranteed returns
+guaranteed return
+guaranteed profit
+guaranteed income
+risk-free returns
+can't lose
+cannot lose
+never lose
+100% win
+double your account
+double your money
+get rich quick
+to the moon
+price target
+strong buy
+must buy
+quit your job now
+retire early guaranteed
+financial advice from
+```
+
+## Disclaimer
+
+```text
+Educational content about quantitative methods, not financial advice or a recommendation to buy or sell any security. Model results depend on assumptions and data; past performance does not guarantee future results.
+```
