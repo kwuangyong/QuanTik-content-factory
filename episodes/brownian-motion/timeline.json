@@ -1,6 +1,6 @@
 {
- "total": 208.45,
- "end": 202.45,
+ "total": 271.01,
+ "end": 265.01,
  "chapters": [
   {
    "c": 1,
@@ -21,6 +21,11 @@
    "c": 4,
    "t": 150.81,
    "name": "Bước dài bao nhiêu?"
+  },
+  {
+   "c": 5,
+   "t": 203.154,
+   "name": "Một cái tên"
   }
  ],
  "lines": [
@@ -562,6 +567,146 @@
    "text": "Vì nó đã thành một thứ khác rồi.",
    "start": 199.252,
    "end": 200.954
+  },
+  {
+   "id": "5.0.0",
+   "who": "n",
+   "text": "Thứ còn lại, khi thời gian giữa hai lần tung tiến về không, là Brownian motion.",
+   "start": 203.154,
+   "end": 206.559
+  },
+  {
+   "id": "5.0.1",
+   "who": "n",
+   "text": "Tiếng Việt gọi là chuyển động Brown.",
+   "start": 206.859,
+   "end": 208.348
+  },
+  {
+   "id": "5.1.0",
+   "who": "n",
+   "text": "Nó bắt đầu từ số không.",
+   "start": 209.148,
+   "end": 210.424
+  },
+  {
+   "id": "5.1.1",
+   "who": "n",
+   "text": "Đoạn sắp tới không phụ thuộc đoạn đã qua.",
+   "start": 210.724,
+   "end": 212.639
+  },
+  {
+   "id": "5.1.2",
+   "who": "n",
+   "text": "Trong một khoảng thời gian, độ dịch chuyển tuân theo hình chuông, và phương sai bằng đúng độ dài khoảng thời gian ấy.",
+   "start": 212.939,
+   "end": 217.833
+  },
+  {
+   "id": "5.1.3",
+   "who": "n",
+   "text": "Cuối cùng, đường đi không đứt nét.",
+   "start": 218.633,
+   "end": 220.122
+  },
+  {
+   "id": "5.2.0",
+   "who": "a",
+   "text": "Khoan. Đồng xu chỉ có hai mặt. Hình chuông ở đâu ra?",
+   "start": 220.672,
+   "end": 223.226
+  },
+  {
+   "id": "5.3.0",
+   "who": "n",
+   "text": "Từ việc cộng rất nhiều cú đẩy nhỏ.",
+   "start": 223.776,
+   "end": 225.478
+  },
+  {
+   "id": "5.3.1",
+   "who": "n",
+   "text": "Đó là định lý giới hạn trung tâm.",
+   "start": 225.778,
+   "end": 227.48
+  },
+  {
+   "id": "5.3.2",
+   "who": "n",
+   "text": "Hai mặt xu cộng lại đủ nhiều lần thì ra một quả chuông.",
+   "start": 227.78,
+   "end": 230.546
+  },
+  {
+   "id": "5.4.0",
+   "who": "n",
+   "text": "Điều thú vị là năm năm trước bài báo của Einstein, một người ở Paris đã dùng cùng ý tưởng cho một thứ khác.",
+   "start": 231.546,
+   "end": 236.652
+  },
+  {
+   "id": "5.4.1",
+   "who": "n",
+   "text": "Tháng ba năm một chín trăm, Louis Bachelier bảo vệ luận án về đầu cơ.",
+   "start": 236.952,
+   "end": 240.144
+  },
+  {
+   "id": "5.4.2",
+   "who": "n",
+   "text": "Hạt bụi của ông là giá trái phiếu.",
+   "start": 240.444,
+   "end": 242.146
+  },
+  {
+   "id": "5.5.0",
+   "who": "a",
+   "text": "Vậy chữ căn kia cũng nằm trong giá à?",
+   "start": 242.696,
+   "end": 244.611
+  },
+  {
+   "id": "5.6.0",
+   "who": "t",
+   "text": "Trong mô hình của ông thì có.",
+   "start": 245.161,
+   "end": 246.65
+  },
+  {
+   "id": "5.6.1",
+   "who": "t",
+   "text": "Nếu mỗi ngày là một cú đẩy độc lập, cùng cỡ, thì bốn ngày rung gấp đôi một ngày.",
+   "start": 246.95,
+   "end": 250.993
+  },
+  {
+   "id": "5.6.2",
+   "who": "t",
+   "text": "Không phải gấp bốn.",
+   "start": 251.293,
+   "end": 252.144
+  },
+  {
+   "id": "5.7.0",
+   "who": "n",
+   "text": "Đến năm một chín hai ba, Norbert Wiener dựng cho nó một nền toán học chặt chẽ.",
+   "start": 252.944,
+   "end": 256.561
+  },
+  {
+   "id": "5.7.1",
+   "who": "n",
+   "text": "Vì thế người ta thường ký hiệu nó bằng chữ W.",
+   "start": 256.861,
+   "end": 259.201
+  },
+  {
+   "id": "5.8.0",
+   "who": "a",
+   "text": "Có tên, có nền móng rồi. Vậy mình đem nó đi tính đạo hàm được chưa?",
+   "start": 260.001,
+   "end": 263.405
   }
  ]
 }

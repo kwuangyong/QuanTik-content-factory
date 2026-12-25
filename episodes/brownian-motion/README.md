@@ -1,6 +1,6 @@
 # Brownian motion • Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
-**Tình trạng:** bản thử chương 1 tới 4, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
+**Tình trạng:** bản thử chương 1 tới 5, chờ chủ kênh duyệt phong cách. Kịch bản: [brownian-motion.md](../../docs/content/scripts/brownian-motion.md).
 
 `CHUONG` trong `build.py` chọn các chương đang dựng. Thêm số chương vào đó rồi viết cảnh tương ứng trong `canh.py`.
 
@@ -30,6 +30,9 @@ python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp
 |---|---|---|
 | `anh/robert-brown.jpg` | [Robert Brown.jpg](https://commons.wikimedia.org/wiki/File:Robert_Brown.jpg), Rudolph Hoffmann, 1859, Library of Congress | Public domain |
 | `anh/einstein.jpg` | [Einstein patentoffice full.jpg](https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg), Lucien Chavan, 1904 hoặc 1905, Historical Museum of Berne | Public domain |
+| `anh/jean-perrin.jpg` | [Jean Perrin 1926.jpg](https://commons.wikimedia.org/wiki/File:Jean_Perrin_1926.jpg), Agence Meurisse, 1926, Bibliothèque nationale de France | Public domain |
+| `anh/norbert-wiener.jpg` | [Norbert wiener.jpg](https://commons.wikimedia.org/wiki/File:Norbert_wiener.jpg), Konrad Jacobs, Mathematisches Forschungsinstitut Oberwolfach | CC BY-SA 2.0 DE, phải ghi tên tác giả và giấy phép trong mô tả video |
+| `anh/louis-bachelier.jpg` | [LouisBachelier.jpg](https://commons.wikimedia.org/wiki/File:LouisBachelier.jpg), không rõ người chụp, khoảng 1890 | Public domain theo phỏng đoán của người đăng, nên kiểm tra lại trước khi đăng |
 
 ## Mô phỏng
 

@@ -12,7 +12,8 @@ G.HERE, G.OUT = HERE, G.ROOT/"social-output"/HERE.name; G.WAVS = G.OUT/"work/voi
 # Khoảng lặng theo chỉ dẫn hình trong kịch bản, đặt sau câu bắt đầu như dưới đây
 G.LANG = {"Chúng đập vào hạt từ mọi phía": 1.2, "Không sống, mà cũng": 1., "Nếu ông ấy chấm dày": 1., "Nó thẳng ra": .9, "Đạo hàm chính là": 5.,
           "Sấp thì bước sang trái": 1.6, "Trái phải đều như nhau": 3., "Lấy trung bình thì chúng": .8, "Lấy căn, anh thường": 1.6, "Nhớ chữ căn này": .6,
-          "Một triệu lần": .8, "Tung nhanh vô hạn": 1., "Nhưng đường lại xẹp": 1., "Một cách thì nổ": 2., "Nhìn này": .6, "Đường càng lúc càng mịn": 1.2, "Vì nó đã thành": 1.5}   # giây lặng thêm sau câu bắt đầu như vậy
+          "Một triệu lần": .8, "Tung nhanh vô hạn": 1., "Nhưng đường lại xẹp": 1., "Một cách thì nổ": 2., "Nhìn này": .6, "Đường càng lúc càng mịn": 1.2, "Vì nó đã thành": 1.5,
+          "Tiếng Việt gọi là": .8, "Trong một khoảng thời gian": .8, "Hai mặt xu cộng lại": 1., "Không phải gấp bốn": .8, "Vì thế người ta thường": .8, "Có tên, có nền móng": 1.6}   # giây lặng thêm sau câu bắt đầu như vậy
 DOC = {"Jean Perrin": "Giăng Pê-ranh"}                                                         # chữ khó đọc: {"Eminem": "Em mi nem"}. Chỉ đổi lời gửi vào máy đọc, phụ đề giữ nguyên
 
 
