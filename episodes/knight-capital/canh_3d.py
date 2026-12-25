@@ -164,5 +164,28 @@ def tu_trung():
     den(x, .1, zt-.5, 90, "#eafcff", .5); den(x, -1.2, 2.4, 90, "#dff4ff", .9); den(-5, -4, 4.4, 260, "#ffb878", .5); den(5, -3.6, 3.6, 170, "#7fa8e0", .8); return s
 
 
-NOI = {f.__name__: f for f in (phong_may, mat_cat, cong_tac_tat, cong_tac_bat, ham, cho, truc, truc_bam, may_dem, ban_thu, cau_dao, cau_dao_nhay, phong_tuong, phong_tuong_cd, phong_tuong_nhay, tu_trung)}
-PHOI = dict(cho=-.55, phong_may=.7, mat_cat=.7, cong_tac_tat=.6, cong_tac_bat=.6, ham=1.5, truc=.5, truc_bam=.5, may_dem=.3, ban_thu=.8, cau_dao=.4, cau_dao_nhay=.4, phong_tuong=1., phong_tuong_cd=1., phong_tuong_nhay=1.)
+def bia_canh():
+    """Cảnh riêng cho ảnh bìa. Cỗ máy trồi lên từ hầm ở bên phải, mắt tâm (424, 122) và (532, 122), miệng (430, 196)-(526, 220). Đèn báo ở (46+62k, 150), k từ 0 tới 4. Bên trái chừa chỗ cho chữ và nhân vật."""
+    s = moi(); troi("#22304c", .55); hop(0, 4, 0, 24, .2, 9, vl("#28505e", .85, van=.16, co=1.)); hop(0, 1, -.08, 24, 12, .08, vl("#33444e", .16, .35, van=.14, co=1.6)); [hop(X(q, 3.86), 3.86, 0, .09, .06, 8, vl("#1b323b", .8)) for q in range(-60, 720, 58)]
+    hop(0, 3.6, Z(26, 3.6), 22, .4, .22, vl("#3a4a56", .4, .6)); [ong([(X(q, 3.4), 3.4, Z(26, 3.4)), (X(q, 3.4), 3.4, Z(120, 3.4))], .035, DEN_()) for q in (46, 108, 170, 232, 294)]
+    for q in (46, 108, 170, 232, 294): tu_may(q, 2.6, 0, Z(176, 2.6), 1.02); x = X(q, 2.7); tru(x, 2.8, Z(168, 2.8), .2, .1, THEP(), .17); cau(x, 2.8, Z(154, 2.8), .2, vl("#7d8a8c", .12, 0, .12), 1.05, 3)
+    # màn hình lớn sau lưng máy, đường giá rơi
+    a, z, w, h = khung_px((330, 40, 640, 178), 3.6); hop(a, 3.7, z-h/2-.1, w+.2, .12, h+.2, DEN_()); mat(a, 3.6, z, w, h, vl("#0a2228", .9, phat=.5))
+    # lỗ thủng trên sàn và gạch vụn
+    g = random.Random(5); c = vl("#7a6a58", .7, .25, van=.4, co=2.2, go=.4); c2 = vl("#6a5a4a", .7, .25, van=.4, co=3); x = X(478)
+    for k in range(30): a_ = math.pi*(.02+.96*k/29); o = hop(x+3.1*math.cos(a_)+g.uniform(-.2, .2), .2-1.5*math.sin(a_)*.8+g.uniform(-.15, .15), g.uniform(-.05, .1), g.uniform(.3, .7), g.uniform(.25, .5), g.uniform(.12, .4), vl(g.choice(("#4a5862", "#5c3a2e", "#6a4434", "#3c4850")), .9, van=.2, co=5), g.uniform(-1, 1), .02); o.rotation_euler = (g.uniform(-.5, .5), g.uniform(-.5, .5), g.uniform(-1, 1))
+    # cỗ máy
+    hop(x, 1.1, 0, 4.5, 1.8, Z(182, .2), c2, 0, .1); hop(x, 1.1, Z(232, .2), 4.0, 1.5, Z(56, .3)-Z(232, .2), c, 0, .14); hop(x, .32, Z(66, .3), 3.7, .06, .1, DONG())
+    for q in (424, 532): a, b = X(q, .3), Z(122, .3); tru(a, 0, b, .78, .18, DONG(), truc="y", n=40).location = (a, .24, b); tru(a, 0, b, .58, .12, vl("#17120f", .8), truc="y", n=40).location = (a, .15, b)
+    for q, k in ((424, 1), (532, -1)): o = hop(0, 0, -.1, 1.5, .3, .24, vl("#4a3d34", .6, .4, van=.3, co=4), 0, .03); o.location = (X(q, 0), -.02, Z(93, 0)); o.rotation_euler = (0, math.radians(17*k), 0)
+    a, z, w, h = khung_px((426, 194, 530, 222), .2); hop(a, .2, z-h/2, w, .1, h, vl("#ff7a1c", .5, 0, 1.6)); [hop(X(426+q, .1), .06, z-h/2, .07, .08, h, vl("#2a201a", .6, .3)) for q in range(8, 104, 17)]; hop(a, .2, z+h/2, w+.2, .16, .1, DONG()); hop(a, .2, z-h/2-.1, w+.2, .16, .1, DONG())
+    [tru(X(q, .2), .2, Z(p_, .2), .07, .1, DONG(), truc="y", n=10) for q in (378, 578) for p_ in (74, 176)]; [tru(x+q, .9, Z(56, .3), .2, .9, vl("#8a5a38", .5, .6, van=.3)) for q in (-1.1, 1.1)]; ong([(x, 1, Z(58)), (x, 1, Z(30)), (x-.3, 1.2, 9)], .1, DEN_())
+    def tay(V, r=.2):
+        ong(V, r, vl("#5a4c40", .5, .5, van=.3, co=4)); [cau(*v, r*1.5, DONG(), 1, 2) for v in V[:-1]]; a, y, z = V[-1]; cau(a, y, z, r*1.7, vl("#4a3d34", .5, .5), 1, 2)
+        for g_ in (-48, 0, 48): t = math.radians(g_); q = [(a, y, z), (a+.5*math.sin(t), y-.1, z+.45*math.cos(t)), (a+.42*math.sin(t*.8), y-.3, z+.92*math.cos(t*.6))]; ong(q, r*.55, DONG()); cau(*q[1], r*.7, DONG(), 1, 1)
+    tay([(X(362, .2), .2, Z(212, .2)), (X(322, -.6), -.6, Z(238, -.6)), (X(338, -.9), -.9, Z(182, -.9))]); tay([(X(596, .2), .2, Z(212, .2)), (X(632, -.4), -.4, Z(190, -.4)), (X(618, -.7), -.7, Z(120, -.7))])
+    den(X(470), -5, 1.4, 520, "#ffa050", .3); den(X(470), -4, 7, 420, "#ffd8a0", .5); den(X(640), 2.2, 5, 420, "#ff5a3c", .5); den(X(336), 1.8, 4.6, 260, "#58c8f0", .5); den(-7, -4, 5, 460, "#7fc8e8", .8); den(X(170), .6, 4.6, 240, "#ff9a50", .6); return s
+
+
+NOI = {f.__name__: f for f in (bia_canh, phong_may, mat_cat, cong_tac_tat, cong_tac_bat, ham, cho, truc, truc_bam, may_dem, ban_thu, cau_dao, cau_dao_nhay, phong_tuong, phong_tuong_cd, phong_tuong_nhay, tu_trung)}
+PHOI = dict(bia_canh=.7, cho=-.55, phong_may=.7, mat_cat=.7, cong_tac_tat=.6, cong_tac_bat=.6, ham=1.5, truc=.5, truc_bam=.5, may_dem=.3, ban_thu=.8, cau_dao=.4, cau_dao_nhay=.4, phong_tuong=1., phong_tuong_cd=1., phong_tuong_nhay=1.)
