@@ -1,7 +1,8 @@
-# BROWNIAN MOTION • Bài mở đầu của giải tích ngẫu nhiên
+# Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
-**Trạng thái** — Kịch bản V1, chờ chủ kênh duyệt lời. Chưa dựng.  
-**Tiêu đề YouTube** — Để trống, Codex viết. Xem ràng buộc ở phần ghi chú cuối tệp.  
+**Chủ đề** — Brownian motion, bài mở đầu của giải tích ngẫu nhiên  
+**Trạng thái** — Kịch bản V2, chờ chủ kênh duyệt lời. Chưa dựng.  
+**Tiêu đề YouTube** — Một hạt bụi đã thay đổi thế giới tài chính như thế nào?  
 **Bản đọc** — Chỉ đọc dòng Long và Alisa. Long dùng giọng Xuân Vĩnh, Alisa dùng mẫu J. Mốc giờ là ước tính, căn lại theo bản thu.
 
 ## 01 • Kính lúp | 00:00
@@ -26,9 +27,15 @@
 
 **Alisa:** Đường gì mà kỳ vậy?
 
-**Long:** Người ta gặp nó lần đầu trong một giọt nước.
+*Đường cam thu nhỏ lại, hóa thành vệt đi của một hạt bụi trong nước. Rồi thành đường giá trên bảng điện.*
 
-## 02 • Trong giọt nước | 00:29
+**Long:** Đường đi của một hạt bụi trong nước. Bảy mươi ba năm sau, có người dùng cùng một ý tưởng để mô tả giá trái phiếu. Thêm bảy mươi ba năm nữa, ý tưởng ấy nằm trong một trong những công thức nổi tiếng nhất của ngành tài chính.
+
+**Alisa:** Một hạt bụi mà đi xa vậy sao?
+
+**Long:** Muốn biết nó đi bằng cách nào, mình quay lại giọt nước.
+
+## 02 • Trong giọt nước | 00:46
 
 *Bàn làm việc ở London. Kính hiển vi một thấu kính bằng đồng, ngọn nến, giọt nước trên lam kính. Nhãn “Minh họa”. Thẻ ảnh Robert Brown kèm nguồn.*
 
@@ -58,7 +65,7 @@
 
 **Long:** Muốn hiểu đường này, mình tự làm ra nó. Chỉ cần một đồng xu.
 
-## 03 • Đồng xu | 01:25
+## 03 • Đồng xu | 01:42
 
 *Sân gạch buổi tối, vạch số trải sang hai bên. Long đứng ở số 0. Alisa cầm đồng xu.*
 
@@ -88,7 +95,7 @@
 
 **Long:** Vì phần lớn số bước triệt tiêu lẫn nhau. Nhớ chữ căn này nhé. Cả câu chuyện nằm ở nó.
 
-## 04 • Bước dài bao nhiêu? | 02:20
+## 04 • Bước dài bao nhiêu? | 02:37
 
 *Đồng hồ cát một giây. Thanh trượt “số lần tung” ở dưới. Các ô gạch nhỏ dần.*
 
@@ -120,7 +127,7 @@
 
 **Long:** Vì nó đã thành một thứ khác rồi.
 
-## 05 • Một cái tên | 03:13
+## 05 • Một cái tên | 03:30
 
 *Tiếng rì rào giữ nền. Đường cam chạy ngang khung hình rộng. Hiện chữ “Brownian motion”.*
 
@@ -150,7 +157,7 @@
 
 **Alisa:** Có tên, có nền móng rồi. Vậy mình đem nó đi tính đạo hàm được chưa?
 
-## 06 • Ba chiếc đồng hồ | 04:22
+## 06 • Ba chiếc đồng hồ | 04:39
 
 *Phòng máy. Ba đồng hồ kim gắn trên tường: ĐỘ DỐC, ĐỘ DÀI, TỔNG BÌNH PHƯƠNG. Dưới là thanh trượt số bước. Không nhạc.*
 
@@ -184,7 +191,7 @@
 
 **Alisa:** Còn ở đây thì không được bỏ.
 
-## 07 • Phần không chịu biến mất | 05:15
+## 07 • Phần không chịu biến mất | 05:32
 
 *Bàn gỗ. Một hình vuông bằng gạch, cạnh ghi W. Long đẩy cạnh ra thêm một chút.*
 
@@ -220,13 +227,49 @@
 
 **Long:** Kiyosi Itô xây phép tích phân cho những con đường như thế vào năm một chín bốn bốn. Rồi năm một chín năm mốt, ông công bố công thức đổi biến tổng quát. Ngày nay ta gọi nó là công thức Itô. Giải tích ngẫu nhiên bước vào từ cánh cửa này.
 
-## 08 • Trở lại kính lúp | 06:33
+**Alisa:** Đẹp thật. Nhưng thế giới tài chính cần ô vuông ấy để làm gì?
+
+## 08 • Hạt bụi vào Phố Wall | 06:54
+
+*Thư viện MIT, bóng lưng một người rút tập luận án cũ khỏi kệ. Nhãn “Minh họa”. Bưu thiếp rơi trên bàn.*
+
+**Long:** Luận án của Bachelier từng ít được giới kinh tế chú ý. Đến giữa thế kỷ hai mươi, nhà thống kê Jimmie Savage gửi bưu thiếp hỏi bạn bè xem có ai biết người này không. Một tấm đến tay Paul Samuelson, ở MIT.
+
+*Đường giá của Bachelier chạm vạch 0 rồi chui xuống dưới. Alisa nghiêng đầu.*
+
+**Alisa:** Khoan, giá trong mô hình này rơi xuống dưới số không được kìa.
+
+**Long:** Samuelson cũng thấy chỗ đó không ổn với giá cổ phiếu. Ông để Brownian motion tác động theo tỷ lệ phần trăm thay vì theo số tiền. Giá khi ấy luôn dương. Người ta gọi nó là Brownian motion hình học.
+
+*Một chiếc vé giấy trên bàn: “Quyền mua ở giá 100”. Nhãn “Ví dụ giả định”.*
+
+**Long:** Giờ đến câu hỏi khó. Đây là một tấm vé cho em quyền mua ở giá đã hẹn, vào một ngày trong tương lai. Người ta gọi nó là quyền chọn. Tấm vé này đáng giá bao nhiêu?
+
+**Alisa:** Thì phải đoán được giá sẽ lên hay xuống chứ?
+
+*Đường cong giá trị tấm vé. Một cú rung nhỏ của giá tách thành hai mảnh: đoạn dốc màu xanh và mảnh cong màu cam. Mảnh cam khớp hình với ô góc ở chương 7.*
+
+**Long:** Nhìn tấm vé qua công thức Itô nhé. Khi giá rung một chút, giá trị tấm vé đổi theo hai phần. Một phần đi theo độ dốc, lúc lên lúc xuống. Phần kia đến từ ô vuông ở góc.
+
+**Alisa:** Ô góc thì lúc nào cũng cộng. Và mình biết trước tổng của nó!
+
+*Đặt lên bàn cân: một bên là đoạn dốc của tấm vé, bên kia là lượng cổ phiếu tương ứng. Hai phần rung ngược chiều, triệt tiêu. Mảnh cam còn lại, đứng yên.*
+
+**Long:** Đúng rồi. Phần lên xuống có thể được cân lại bằng một lượng cổ phiếu vừa đủ, chỉnh liên tục. Thứ còn lại chỉ phụ thuộc vào thời gian và độ rung, không cần đoán giá sẽ đi hướng nào.
+
+*Trang đầu hai bài báo năm 1973. Phương trình lướt qua, chỉ vế chứa đạo hàm bậc hai sáng cam.*
+
+**Long:** Năm một chín bảy ba, Fischer Black và Myron Scholes công bố công thức định giá quyền chọn. Cùng năm, Robert Merton mở rộng lý thuyết ấy. Ô vuông suýt bị bỏ đi nằm ngay giữa phương trình của họ.
+
+**Alisa:** Vậy hạt bụi không giúp người ta đoán được giá. Nó giúp người ta định giá sự không chắc chắn.
+
+## 09 • Trở lại kính lúp | 08:20
 
 *Giá chạy trên màn hình phòng làm việc. Một cú nhảy giá hở hẳn một đoạn. Nhãn “Dữ liệu mô phỏng”.*
 
-**Alisa:** Vậy giá ngoài thị trường là Brownian motion hả anh?
+**Alisa:** Thế là giá ngoài thị trường đúng y như Brownian motion hả anh?
 
-**Long:** Không hẳn. Giá thật có lúc nhảy cóc, có lúc yên rồi bỗng dữ dội. Ngay cả hạt bụi thật, nếu soi đủ ngắn, cũng có quán tính. Brownian motion là mô hình. Nó giống một cây thước thẳng. Ngoài đời chẳng có gì thẳng hoàn hảo, nhưng ta vẫn cần cây thước để biết thứ khác cong bao nhiêu.
+**Long:** Không hẳn. Giá thật có lúc nhảy cóc, có lúc yên rồi bỗng dữ dội. Giao dịch thì mất phí, và chẳng ai chỉnh được liên tục. Ngay cả hạt bụi thật, nếu soi đủ ngắn, cũng có quán tính. Brownian motion là mô hình. Nó giống một cây thước thẳng. Ngoài đời chẳng có gì thẳng hoàn hảo, nhưng ta vẫn cần cây thước để biết thứ khác cong bao nhiêu.
 
 *Trở lại đúng khung hình đầu phim. Đường cam, chiếc kính lúp, cùng vị trí.*
 
@@ -238,7 +281,7 @@
 
 *Dòng (dW)² = dt hiện ra trong mặt kính lúp. Tắt nhạc. Giữ ba giây.*
 
-**Long:** Cả một ngành toán học bắt đầu từ ô vuông nhỏ mà ta suýt bỏ đi.
+**Long:** Một hạt bụi không chịu đứng yên. Một ô vuông nhỏ suýt bị bỏ đi. Và từ đó, người ta học được cách tính toán với thứ mình không đoán trước được.
 
 *Thẻ cuối: “Thả tim và theo dõi QuanTik để học một kiến thức quant mỗi ngày” và câu miễn trừ đầy đủ theo compliance.md. Không đọc.*
 
@@ -246,12 +289,13 @@
 
 ## Ghi chú sản xuất • Không đọc
 
-### Cho người viết tiêu đề
+### Giữ đúng lời hứa của tiêu đề
 
-- Lời hứa của phim: một đường cong liền nét nhưng không có đạo hàm, và ô vuông nhỏ bị bỏ quên mở ra giải tích ngẫu nhiên.
-- Không viết như thể Brownian motion dự báo được giá, không hứa lợi nhuận.
-- Không viết "phấn hoa nhảy múa": Brown quan sát các hạt bên trong hạt phấn.
-- Không viết rằng Einstein phát hiện ra chuyển động này. Brown cũng không phải người duy nhất từng thấy nó.
+- "Thay đổi" ở đây là cách mô hình hóa rủi ro và định giá quyền chọn. Mô tả và thumbnail không viết như thể Brownian motion dự báo được giá.
+- "Hạt bụi" là cách gọi hình ảnh. Brown quan sát các hạt bên trong hạt phấn, rồi cả hạt vô cơ.
+- Bachelier xây mô hình của mình riêng, không lấy từ thí nghiệm của Brown. Chương 5 nói "cùng ý tưởng", không nói ông học từ Brown.
+- Mốc ở chương 1: 1827 + 73 = 1900 và 1900 + 73 = 1973.
+- Chương 8 giả định độ rung đã biết, không phí, chỉnh danh mục liên tục. Merton có cách suy ra công thức với giả định nhẹ hơn. Quyền chọn chỉ là ví dụ toán, không gợi ý giao dịch.
 
 ### Số trên hình, tính lại bằng code khi dựng
 
@@ -284,6 +328,7 @@ Thiếu ảnh thì dùng bóng lưng và đồ vật pixel, ghi "Minh họa". Kh
 1. Kính lúp, chương 1.
 2. Ba cách chọn bước, chương 4.
 3. Bốn ô góc, chương 7.
+4. Tấm vé và ô góc, chương 8.
 
 ## Nguồn đối chiếu
 
@@ -296,3 +341,6 @@ Các mốc dưới đây mới đối chiếu qua tóm tắt tìm kiếm. Mở v
 5. [Courtault và cộng sự • Louis Bachelier on the Centenary of Théorie de la Spéculation](https://www2.math.uconn.edu/~gordina/Bachelier100years.pdf). Bảo vệ ngày 29/3/1900, trái phiếu rente.
 6. [Watanabe • Lịch sử giải tích ngẫu nhiên của Itô](https://emis.univie.ac.at/journals/JEHPS/juin2009/Watanabe.pdf)
 7. [Danh mục công trình của Itô](https://www.kurims.kyoto-u.ac.jp/~kenkyubu/past-director/ito/ito-kiyosi-bibl.html). Tích phân 1944, công thức đổi biến 1951.
+8. [Davis • Louis Bachelier's Theory of Speculation](https://www.ma.imperial.ac.uk/~ajacquie/IC_AMDP/IC_AMDP_Docs/Literature/Davis_Bachelier.pdf) và [Circulation and Reception](https://arxiv.org/pdf/2611.28384). Bưu thiếp của Savage, Samuelson, Brownian motion hình học.
+9. [Merton, 1973 • Theory of Rational Option Pricing](https://ideas.repec.org/a/rje/bellje/v4y1973ispringp141-183.html)
+10. [Harvard Business School • Robert C. Merton và công thức định giá quyền chọn](https://www.library.hbs.edu/hc/exhibits/merton/about/formula.html)
