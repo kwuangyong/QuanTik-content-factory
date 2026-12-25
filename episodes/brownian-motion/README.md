@@ -53,7 +53,7 @@ Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ n�
 - **Trước bảng:** `truoc_bang`. **Phòng máy:** `may` cho cảnh rộng, `may_gan` cho trung cảnh. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
 - **Cận mặt:** chỉ dùng cho nhịp nhấn. Long tách từ bảng L03, áo Alisa vẽ lại theo lưới của phim.
 - Đường ở chương 4 lấy từ 14 người, mỗi người một triệu lần tung. Với số lần tung ít hơn, dãy được trích từ chính đường ấy mỗi khi nó đi đủ một bước √Δt, nên vẫn là các lần tung ±1 công bằng. Kết quả lưu ở `social-output/brownian-motion/work/xu4.npz`.
-- Ảnh bìa: `python3 anh_bia.py <tệp ra>`.
+- Ảnh bìa: `python3 anh_bia.py <thư mục ra>`.
 - Chương 6 và 7 đo trên cùng các đường tung xu ở chương 4: độ dốc và độ dài mỗi bước tăng theo √n, tổng bình phương luôn bằng 1.
 - Chương 8 dùng công thức Black–Scholes với giá hẹn 100, độ rung 30% một năm, thời hạn 6 tháng, lãi suất 0. Đây là ví dụ giả định. Phần cân bằng cổ phiếu chỉnh 4.000 lần và không tính phí.
 - Đường giá có cú nhảy ở chương 9 là dữ liệu sinh ra, có seed cố định.
