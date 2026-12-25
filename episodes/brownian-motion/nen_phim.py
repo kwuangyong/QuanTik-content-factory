@@ -93,7 +93,7 @@ def alisa_can(t, mat=0, mieng=0):
 # ── cả người: Long L03 bốn dáng, Alisa A02 mười hai dáng ──────────────────────
 N.SANG.update(san_gach=((.86, .84, .98), "#ffc070", 320, .55), ban_brown=((.92, .88, .84), "#ffc890", 505, .6), coi_da=((.92, .88, .84), "#ffc890", 540, .6), xuong=((1.0, .96, .90), "#ffd8a0", 320, .6))
 # vị trí miệng trên lưới gốc của từng dáng, số cuối là 1 khi bản gốc đang há miệng
-MIENG_O = {"long-dung-noi": (29, 23, 33, 25, 1), "long-dung-nghi": (34, 24, 36, 25, 0), "alisa-dung-01": (49, 28, 53, 31, 1), "alisa-dung-02": (48, 28, 52, 31, 1), "alisa-dung-03": (50, 28, 52, 30, 0), "alisa-dung-05": (49, 28, 52, 29, 1), "alisa-dung-06": (50, 28, 53, 31, 1), "alisa-dung-07": (51, 27, 53, 29, 1), "alisa-dung-09": (49, 26, 53, 28, 1), "alisa-dung-10": (49, 26, 53, 29, 1), "alisa-dung-12": (50, 26, 54, 29, 1)}
+MIENG_O = {"long-dung-dung": (30, 23, 32, 24, 0), "long-dung-chi": (48, 23, 50, 24, 0), "long-dung-khoanh": (28, 23, 30, 24, 0), "long-dung-kinh": (33, 22, 35, 23, 0), "long-dung-vay": (34, 23, 38, 25, 1), "long-dung-moi": (41, 23, 44, 25, 1), "long-dung-giang": (51, 23, 54, 25, 1), "alisa-dung-01": (49, 28, 53, 31, 1), "alisa-dung-02": (48, 28, 52, 31, 1), "alisa-dung-03": (50, 28, 52, 30, 0), "alisa-dung-05": (49, 28, 52, 29, 1), "alisa-dung-06": (50, 28, 53, 31, 1), "alisa-dung-07": (51, 27, 53, 29, 1), "alisa-dung-09": (49, 26, 53, 28, 1), "alisa-dung-10": (49, 26, 53, 29, 1), "alisa-dung-12": (50, 26, 54, 29, 1)}
 def ha(t, who, giu=0): e = nang(t, who); return 1 if e > .32 or giu and e == 0 else 0
 @lru_cache(128)
 def _nguoi(ten, cao, o_=1, lat=0, mo=None):
@@ -107,9 +107,25 @@ def _nguoi(ten, cao, o_=1, lat=0, mo=None):
     if lat: im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     return im.resize((im.width*o_, im.height*o_), Image.Resampling.NEAREST) if o_ > 1 else im
 def nhun(t, who, k=0.): return -1 if nang(t, who) > .55 else 0 if math.sin(t*1.7+k) > -.3 else 1       # người nói nhấp nhô theo giọng, người nghe thở nhẹ
-def long_d(im, t, x, y, dang="noi", noi="san_gach", to=0, lat=0, bong=24):
-    """Long cả người, chân ở (x, y). to=1 là cảnh trung, ô pixel gấp đôi."""
-    sp = _nguoi(f"long-dung-{dang}", 160 if to else 112, 2 if to else 1, lat, ha(t, "n") if to else None); N.dat(im, sp, x, y+nhun(t, "n")*(2 if to else 1)*(to or 0), noi, bong)
+# Cử chỉ của Long. "noi" đổi động tác theo nhịp lời, các vai khác đổi chậm hơn lúc nghe. Không dáng nào cầm sách.
+CU_CHI = dict(noi=("giang", "moi", "chi", "giang", "kinh", "moi", "giang", "chi"), nghi=("chong", "kinh", "chong", "khoanh"), doc=("khoanh", "dung", "kinh", "dung"), viet=("dung", "chong", "khoanh"))
+@lru_cache(4096)
+def _nhip(ma, dai): return sum(ord(c) for c in ma) % 8, max(1, round(dai/1.25))
+def cu_chi(t, vai):
+    """Trả (dáng, số giây từ lần đổi dáng gần nhất)."""
+    B = CU_CHI[vai]; l = K.dang(t)
+    if vai == "noi":
+        if not l or l["who"] == "a": return "dung", 1.
+        g0, n = _nhip(l["id"], l["end"]-l["start"]); d = (l["end"]-l["start"]+.1)/n; k = min(n-1, int((t-l["start"]+.05)/d)); return B[(g0+k) % len(B)], t-l["start"]+.05-k*d
+    k = int(t/2.1); return B[k % len(B)], t-k*2.1
+def buoc(t): return ("di1", "dung", "di2", "dung")[int(t/.15) % 4]
+def long_d(im, t, x, y, dang="noi", noi="san_gach", to=0, lat=0, bong=24, vao=None):
+    """Long cả người, chân ở (x, y). dang là vai trong CU_CHI hoặc tên một dáng. to=1 là trung cảnh.
+    vao = (giây bắt đầu, khoảng dịch, số giây): anh bước vào chỗ đứng."""
+    moi_ = 1.
+    if vao and t < vao[0]+vao[2]: q = clamp((t-vao[0])/vao[2]); x += vao[1]*(1-q); dang = buoc(t); lat = int(vao[1] > 0)
+    elif dang in CU_CHI: dang, moi_ = cu_chi(t, dang)
+    sp = _nguoi(f"long-dung-{dang}", 160 if to else 112, 2 if to else 1, lat, ha(t, "n") if to else None); nay_ = round(3*(1-moi_/.12))*(2 if to else 1) if moi_ < .12 else 0; N.dat(im, sp, x, y+nhun(t, "n")*(2 if to else 1)*(to or 0)-nay_, noi, bong)
 def alisa_d(im, t, x, y, dang=5, noi="san_gach", to=0, lat=0, bong=16):
     sp = _nguoi(f"alisa-dung-{dang:02}", 138 if to else 96, 2 if to else 1, lat, ha(t, "a", dang in (6, 12)) if to else None); N.dat(im, sp, x, y+nhun(t, "a", 1)*(2 if to else 1)*(to or 0), noi, bong)
 @lru_cache(8)

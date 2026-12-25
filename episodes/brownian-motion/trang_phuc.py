@@ -91,8 +91,39 @@ def alisa_dung():
             d.line((M[0][0]-R1, M[0][1], M[0][0]-R1-3, M[0][1]+1), fill=den_); z.save(RA/f"alisa-dung-{k:02}-{cao}.png")
 
 
+OLIVE = ("#2a2616", "#544c26", "#776a36", "#8d7f45")           # bốn bậc màu của jacket L03
+def _doi(s, m, bac, lo, hi):
+    """Đổi màu vùng m theo độ sáng, từ bậc tối nhất tới sáng nhất."""
+    L = np.clip((s[m].mean(-1)-lo)/(hi-lo), 0, 1); B = np.array([rgb(b) for b in bac], float); k = L*(len(B)-1); a = np.floor(k).astype(int).clip(0, len(B)-2); s[m] = B[a]*(1-(k-a))[:, None]+B[a+1]*(k-a)[:, None]
+def tu_goc(k):
+    """Dáng thứ k của Long gốc, đổi hoodie kem thành jacket olive có mũ kem, quần nâu, giày vàng."""
+    a = np.asarray(Image.open(LONG/"body.png").convert("RGBA").crop((k % 4*384, k//4*512, k % 4*384+384, k//4*512+512))).copy(); s = a[..., :3].astype(float); r, g, b = s[..., 0], s[..., 1], s[..., 2]; L = s.mean(-1); co = a[..., 3] > 127; yy, xx = np.mgrid[0:512, 0:384]; tr = np.flatnonzero(co.any(1))[0]; cot = np.flatnonzero(co[tr+20:tr+60].any(0)); dau_ = cot.mean()
+    kem = co & (L > 70) & (r >= g) & (g >= b) & (r-b < 78) & (yy > tr+84) & (yy < tr+275); da = co & (r-b >= 62) & (L > 120) & (r > 215); kem &= ~da; m, _ = label(kem); c = np.bincount(m.ravel()); c[0] = 0; kem = np.isin(m, np.flatnonzero(c > 90)); mu = kem & (((xx-dau_-4)/54)**2+((yy-tr-98)/36)**2 < 1)
+    quan = co & (yy > tr+232) & (yy < tr+446) & (L > 30) & (abs(r-b) < 40) & ~kem & (L < 130); giay = co & (yy > tr+414) & (L > 118)
+    _doi(s, kem & ~mu, OLIVE, 90, 238); _doi(s, quan, ("#2c1c16", "#4c3428", "#7a5442", "#8d6450"), 32, 92); _doi(s, giay, ("#7a4a1c", "#b87a2c", "#e0a048", "#f0b860"), 120, 236); a[..., :3] = s.clip(0, 255); return Image.fromarray(a)
+def tu_varsity(k, q, dich, cat_tay=None, xoa=226):
+    """Dáng varsity L01 đổi sang L03: áo đỏ thành olive, quần jean thành nâu, đầu và mũ áo ghép từ L03 đang nói."""
+    s0 = Image.open(TU/"long/L01.png"); im = bo_nen(s0.crop(q)); a = np.asarray(im).copy(); s = a[..., :3].astype(float); r, g, b = s[..., 0], s[..., 1], s[..., 2]; L = s.mean(-1); co = a[..., 3] > 0; yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    do_ = co & (r > g*1.45) & (r > b*1.35) & (L < 150) & (L > 24) & (yy < 380) & ~((r > 170) & (g > 105)); soc = co & (L > 165) & (yy > 95) & (yy < 380) & (r-b < 66); from scipy.ndimage import binary_dilation as no_ra; gan = no_ra(do_, iterations=9); m, _ = label(soc); c = np.bincount(m.ravel()); c[0] = 0; nho = np.isin(m, np.flatnonzero((c > 0) & (c < 2600))) & gan
+    thun = np.isin(m, np.flatnonzero(c >= 2600)) & (yy > 100) & (yy < 380); thun |= no_ra(thun, iterations=5) & co & (L > 120) & (r-b < 60) & ~do_ & ~nho; jean = co & (b > r+6) & (yy > 300) & (L > 34); giay = co & (yy > 640) & (L > 40); _doi(s, do_, OLIVE[:3], 30, 100); _doi(s, nho, (OLIVE[2], OLIVE[3]), 165, 240); _doi(s, thun, ("#1e1b22", "#322e36", "#423d47"), 130, 245); _doi(s, jean, ("#2c1c16", "#4c3428", "#7a5442", "#946a56"), 40, 160); _doi(s, giay, ("#5a3414", "#b87a2c", "#e0a048", "#f0b860"), 40, 236); a[..., :3] = s.clip(0, 255)
+    if cat_tay: x0, y0, x1, y1 = cat_tay; a[y0:y1, x0:x1, 3] = 0
+    n = Image.fromarray(a); d = bo_nen(Image.open(TU/"long/L03.png").crop((40, 80, 315, 800))); h = np.asarray(d).copy(); hy, hx = np.mgrid[0:h.shape[0], 0:h.shape[1]]; vien = 158-abs(hx-120)*.10; h[(hy > vien) | (hx < 44) | (hx > 222)] = 0; f_, _ = label(h[..., 3] > 0); c = np.bincount(f_.ravel()); c[0] = 0; h[f_ != c.argmax()] = 0; b_ = np.asarray(n).copy(); b_[:dich[1]+118, :][(np.mgrid[0:dich[1]+118, 0:b_.shape[1]][1] > dich[0]+70) & (np.mgrid[0:dich[1]+118, 0:b_.shape[1]][1] < dich[0]+xoa) & (np.mgrid[0:dich[1]+118, 0:b_.shape[1]][0] < dich[1]+112)] = 0; n = Image.fromarray(b_); w = Image.new("RGBA", (n.width+80, n.height+30)); w.alpha_composite(n, (40, 15)); w.alpha_composite(Image.fromarray(h), (40+dich[0], 15+dich[1])); return w
+def can_chan(im, cao, hong=False):
+    """Thu về cao ô rồi chèn lề để tâm bàn chân (hoặc hông, với dáng bước) nằm đúng giữa ảnh."""
+    im = im.crop(im.getbbox()); z = got(thu_nho(im, cao)); al = np.asarray(z)[..., 3] > 0; hg = al[int(cao*.52):int(cao*.6)] if hong else al[int(cao*.93):]; x = np.flatnonzero(hg.any(0)); tam = (x.min()+x.max()+1)/2; le = math.ceil(max(tam, z.width-tam)); n = Image.new("RGBA", (2*le, cao)); n.alpha_composite(z, (round(le-tam), 0)); return n
+def long_them():
+    """Mười dáng tay không: bảy dáng từ Long gốc, ba dáng từ bảng varsity."""
+    for k, ten in enumerate(("dung", "chi", "di1", "di2", "chong", "khoanh", "kinh")):
+        im = tu_goc(k)
+        for cao in (112, 160): can_chan(im, cao, ten in ("di1", "di2")).save(RA/f"long-dung-{ten}-{cao}.png")
+    for ten, k, q, dich, cat_, xoa in (("vay", 0, (30, 80, 300, 800), (-2, 0), (232, 70, 270, 118), 206), ("moi", 1, (320, 80, 630, 800), (-22, 2), (185, 40, 310, 165), 226), ("giang", 2, (620, 80, 940, 800), (10, 6), None, 246)):
+        im = tu_varsity(k, q, dich, cat_, xoa)
+        for cao in (112, 160): can_chan(im, cao).save(RA/f"long-dung-{ten}-{cao}.png")
+
+
 if __name__ == "__main__":
     RA.mkdir(exist_ok=True); L = long_(); F_ = net_mat(L[0], L[1]); F_["laugh"] = L[2]
     for k, l in F_.items(): l.save(RA/f"long-{k}.png")
     alisa().save(RA/"alisa-than.png")
     long_dung_(); alisa_dung()
+    long_them()

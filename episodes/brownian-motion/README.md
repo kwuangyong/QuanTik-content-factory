@@ -46,7 +46,9 @@ python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp
 
 Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ nâu), và muốn hai người làm việc trong cảnh thay vì chỉ cận mặt nói. `trang_phuc.py` tạo mọi lớp trong `nv/`.
 
-- **Cả người:** `long_d(im, t, x, y, dang)` có bốn dáng `noi nghi doc viet`, `alisa_d(...)` có mười hai dáng theo `assets/characters/alisa/frames.csv`. `to=1` là trung cảnh, miệng chạy theo âm lượng. Dáng Alisa ghép từ bản gốc và bảng A02: váy dài, tất, giày cắt thẳng từ bảng, blazer kẻ, cổ lọ và kính tròn vẽ theo bảng.
+- **Long:** `long_d(im, t, x, y, vai)`. Vai `noi nghi doc viet` tự đổi cử chỉ theo `CU_CHI` trong `nen_phim.py`, hoặc gọi thẳng một dáng: `dung chi di1 di2 chong khoanh kinh vay moi giang`. `vao=(giây, khoảng dịch, số giây)` cho anh bước vào cảnh. Bảy dáng lấy từ Long gốc, ba dáng từ bảng varsity L01, tất cả đổi sang L03. Chủ kênh không muốn anh cầm sách.
+- **Alisa:** `alisa_d(...)` có mười hai dáng theo `assets/characters/alisa/frames.csv`, ghép từ bản gốc và bảng A02: váy dài, tất, giày cắt thẳng từ bảng, blazer kẻ, cổ lọ và kính tròn vẽ theo bảng.
+- `to=1` là trung cảnh, miệng chạy theo âm lượng.
 - **Đứng sau bàn:** `sau_ban` dùng độ sâu của cảnh 3D để đồ trên bàn che người.
 - **Trước bảng:** `truoc_bang`. **Phòng máy:** `may` cho cảnh rộng, `may_gan` cho trung cảnh. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
 - **Cận mặt:** chỉ dùng cho nhịp nhấn. Long tách từ bảng L03, áo Alisa vẽ lại theo lưới của phim.
