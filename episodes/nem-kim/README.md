@@ -1,6 +1,6 @@
 # Vụ ném kim 1901 · Monte Carlo tập 1
 
-**Tình trạng:** bản thử ba chương đầu, chờ chủ kênh duyệt phong cách. Lời cả phim đã duyệt ngày 25/12/2026, nằm ở [script.md](script.md). Nguồn và bảng số ở [phiếu](../chuoi-monte-carlo/tap-1/phieu.md).
+**Tình trạng:** chủ kênh duyệt phong cách qua bản thử ba chương đầu, đang dựng đủ mười chương. Lời cả phim đã duyệt ngày 25/12/2026, nằm ở [script.md](script.md). Nguồn và bảng số ở [phiếu](../chuoi-monte-carlo/tap-1/phieu.md).
 
 Một giọng kể (Xuân Vĩnh), không nhân vật. Dựng bằng skill `phim-pixel`.
 
