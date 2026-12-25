@@ -1,6 +1,6 @@
-# Giáo trình thumbnail, hook intro và CTA cho QuanTik
+# Giáo trình thumbnail, hook intro, CTA và phá bức tường thứ tư
 
-Bản 2, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md), [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md).
+Bản 3, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md), [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md).
 
 **Học xong, bạn làm được 5 việc:** loại nhanh thumbnail lỗi, chấm điểm hai bản để chọn, viết 30 giây đầu đúng lời hứa của tiêu đề, mời người xem tương tác đúng lúc, và đọc số liệu để biết sửa chỗ nào.
 
@@ -14,15 +14,16 @@ Bản 2, ngày 25/12/2026. Đi cùng [khung làm video YouTube](khung-youtube.md
 | [6](#bài-6-sáu-mẫu-hook-cho-quantik) | Sáu mẫu hook cho QuanTik |
 | [7](#bài-7-chấm-điểm-và-sửa-hook) | Chấm điểm và sửa hook |
 | [8](#bài-8-đo-sau-khi-đăng) | Đo sau khi đăng |
-| [9](#bài-9-cta-và-phá-vỡ-bức-tường-thứ-tư) | CTA và phá vỡ bức tường thứ tư |
+| [9](#bài-9-cta-kéo-tương-tác) | CTA kéo tương tác |
+| [10](#bài-10-phá-vỡ-bức-tường-thứ-tư) | Phá vỡ bức tường thứ tư |
 
 ## Cổng kịch bản bắt buộc cho AI
 
 Mọi AI (Claude Code, Codex, Cursor…) làm đủ các bước này **trước khi viết thân kịch bản hoặc dựng video**:
 
 1. Đọc hết file này, [luật nội dung](luat-noi-dung.md) và [quy định nội dung](../.claude/skills/quantik-video-factory/brand/compliance.md). Video YouTube dài đọc thêm [khung YouTube](khung-youtube.md).
-2. Chốt một câu hỏi chính, tiêu đề, 2 ý tưởng thumbnail, 3 hook, cùng các CTA và điểm phá tường theo [Bài 9](#bài-9-cta-và-phá-vỡ-bức-tường-thứ-tư).
-3. Kiểm tra điều kiện loại ở [Bài 2](#bài-2-ràng-buộc-của-thumbnail), [Bài 5](#bài-5-ràng-buộc-và-cấu-trúc-hook-intro) và Bài 9. Dính một mục là làm lại.
+2. Chốt một câu hỏi chính, tiêu đề, 2 ý tưởng thumbnail, 3 hook, các CTA theo [Bài 9](#bài-9-cta-kéo-tương-tác) và điểm phá tường theo [Bài 10](#bài-10-phá-vỡ-bức-tường-thứ-tư).
+3. Kiểm tra điều kiện loại ở [Bài 2](#bài-2-ràng-buộc-của-thumbnail), [Bài 5](#bài-5-ràng-buộc-và-cấu-trúc-hook-intro), Bài 9 và Bài 10. Dính một mục là làm lại.
 4. Chấm theo [Bài 4](#bài-4-chấm-điểm-thumbnail), [Bài 7](#bài-7-chấm-điểm-và-sửa-hook) và Bài 9. Ghi lý do cho hai tiêu chí thấp nhất, không nâng điểm cho đủ.
 5. Thumbnail, hook và từng CTA được chọn đều đạt **từ 80 điểm** mới viết tiếp. Sau 3 vòng vẫn dưới 80 thì dừng và hỏi người dùng, kèm bản tốt nhất.
 6. Lưu phiếu cùng kịch bản và đưa phiếu cho người dùng. Khi dựng xong, chấm lại trên hình thật.
@@ -41,11 +42,12 @@ Hook 2:                              Điểm:    /100
 Hook 3:                              Điểm:    /100
 Chọn thumbnail và hook:
 CTA (giây, hành động, câu nói, điểm từng câu):
-Phá tường (giây, kỹ thuật, cảnh đổi thế nào):
+Phá tường (giây, cấp 1–3, kỹ thuật, cảnh đổi thế nào):
 Câu hỏi cho bình luận ghim:
 Điều kiện loại thumbnail: ĐẠT / LOẠI
 Điều kiện loại hook:      ĐẠT / LOẠI
 Điều kiện loại CTA:       ĐẠT / LOẠI
+Điều kiện loại phá tường: ĐẠT / LOẠI / KHÔNG DÙNG
 Hai tiêu chí thấp nhất và lý do:
 Số cần nguồn hoặc cần code tính:
 KẾT LUẬN: ĐƯỢC VIẾT / LÀM LẠI / HỎI NGƯỜI DÙNG
@@ -449,7 +451,7 @@ Sau 5 video, xem lại điểm chấm có đi cùng kết quả không. Tiêu ch
 
 ---
 
-## Bài 9. CTA và phá vỡ bức tường thứ tư
+## Bài 9. CTA kéo tương tác
 
 ### Vấn đề đang có
 
@@ -511,31 +513,6 @@ Lời hứa "tập sau" chỉ dùng khi tập đó đã có trong kế hoạch.
 
 Sau khi đăng, trả lời mọi bình luận trong 24 giờ đầu bằng một câu hỏi tiếp. Bình luận hay thì đưa vào tập sau, xin phép nếu hiện tên.
 
-### Phá vỡ bức tường thứ tư
-
-Nhân vật nhận ra người xem đang ở đó, rồi **để điều đó làm thay đổi cảnh**. Chỉ nói "bạn" thì chưa đủ.
-
-| Kỹ thuật | Ví dụ cho QuanTik | Dùng để |
-|---|---|---|
-| **Giao việc** | "Che nửa phải màn hình đi. Phần bên trái có đổi không?" | Người xem tự kiểm tra |
-| **Bắt bài** | "Bạn vừa nhìn đường màu xanh trước, đúng không? Mình cố tình tô nó đậm hơn." | Dạy một thiên kiến |
-| **Mời đứng chung phe** | Alisa quay sang người xem: "Đừng nói với anh ấy nhé. Trang kia vẫn còn trong thùng rác." | Tạo bí mật chung |
-| **Chờ thật** | Nhân vật khoanh tay nhìn ra ngoài 2 giây: "Mình đợi. Chọn đi." | Cho người xem thời gian đoán |
-| **Chạm vào giao diện** | Nhân vật chỉ xuống dưới khung: "Viết con số của bạn ở dưới kia, trước khi mình mở két." | Dẫn tự nhiên đến bình luận |
-| **Thú nhận cách dựng** | "Biểu đồ vừa rồi mình chọn vì nó đẹp nhất. Đây là 99 cái còn lại." | Tăng tin cậy, dạy về chọn mẫu |
-
-"Bắt bài" chỉ dùng khi điều đoán gần như chắc đúng, hoặc hình đã được dựng để dẫn mắt. Ví dụ 99 biểu đồ chỉ dùng khi đã thật sự chạy 100 lần.
-
-**Công thức 4 nhịp:**
-`dừng cảnh (0,3–0,5s) → nhìn thẳng → giao một việc → cảnh thay đổi vì việc đó`
-
-**Cách dựng**
-- Tắt hoặc hạ nhạc khi nhân vật quay ra. Mặt nhân vật gần hơn cảnh trước.
-- Sprite nhìn thẳng ống kính. Ánh mắt hoặc tay chỉ vào chỗ cần nhìn.
-- Shorts: tay chỉ và chữ vẫn nằm trong vùng an toàn, không bị nút của nền tảng che.
-- Video dài: 2–3 lần. Shorts: tối đa 1 lần. Mỗi lần khác kỹ thuật.
-- Dùng ở điểm đoán, điểm lật hoặc điểm kết. Tránh giữa phép tính nhiều bước.
-
 ### Ghép CTA với bức tường thứ tư
 
 **Trước kết quả, kéo bình luận**
@@ -570,7 +547,6 @@ Tập sau đến lượt nó. Theo dõi để xem nó có qua được không.
 4. Mời viết mã cổ phiếu để nhận nhận định, hoặc dẫn sang nhóm tín hiệu.
 5. Nói "nhiều bạn đã hỏi" khi chưa có ai hỏi.
 6. Hỏi số tiền lỗ, thông tin tài khoản hoặc điều riêng tư.
-7. Phá tường mà cảnh không đổi gì sau đó.
 
 ### Chấm điểm
 
@@ -596,6 +572,100 @@ Ghi riêng cho bình luận, thích, chia sẻ và sub mới. Xem đường gi�
 Mốc đầu tiên: mỗi video dài có **3 bình luận từ người xem thật**, sau đó so với trung vị 5 video gần nhất của kênh. Đây là mốc nội bộ. Mỗi video chỉ thử đổi một CTA.
 
 **Bài tập:** lấy một video cũ, viết 1 câu đoán A/B, 1 câu chia sẻ và 1 câu theo dõi. Thay tên chủ đề bằng chủ đề khác. Câu nào vẫn dùng được nguyên thì quá chung, viết lại.
+
+---
+
+## Bài 10. Phá vỡ bức tường thứ tư
+
+Nhân vật **biết có người đang xem, và sự có mặt của người đó làm câu chuyện đổi hướng**. Chỉ gọi "bạn" mới là xưng hô.
+
+### Ba cấp độ
+
+| Cấp | Nhân vật làm gì | Ví dụ |
+|---|---|---|
+| 1. Nhìn thấy | Quay ra nói với người xem | "Bạn thấy số này lạ không?" |
+| 2. Giao việc | Bắt người xem làm một việc | "Lấy tay che nửa phải màn hình đi." |
+| 3. Kéo vào truyện | Người xem thành đồng phạm, nhân chứng hoặc trọng tài | "Bạn thấy mình giấu trang đó rồi. Đừng nói với Alisa." |
+
+Video dài có nhân vật cần ít nhất một lần ở cấp 3. Shorts chỉ cần cấp 2.
+
+### Vai cố định của nhân vật
+
+- **Nhân vật chính:** hay tự tin quá, lén thú nhận với người xem.
+- **Alisa:** bắt quả tang, rồi hỏi người xem đứng về phía ai.
+
+Giữ vai giống nhau qua các tập để người xem chờ khoảnh khắc này.
+
+### Sáu kỹ thuật
+
+| Kỹ thuật | Ví dụ cho QuanTik | Dùng để |
+|---|---|---|
+| **Giao việc** | "Che nửa phải màn hình đi. Phần bên trái có đổi không?" | Người xem tự kiểm tra |
+| **Bắt bài** | "Bạn vừa nhìn đường màu xanh trước, đúng không? Mình cố tình tô nó đậm hơn." | Dạy một thiên kiến |
+| **Mời đứng chung phe** | Alisa quay sang người xem: "Đừng nói với anh ấy nhé. Trang kia vẫn còn trong thùng rác." | Tạo bí mật chung |
+| **Chờ thật** | Nhân vật khoanh tay nhìn ra ngoài 2 giây: "Mình đợi. Chọn đi." | Cho người xem thời gian đoán |
+| **Chạm vào giao diện** | Nhân vật chỉ xuống dưới khung: "Viết con số của bạn ở dưới kia, trước khi mình mở két." | Dẫn tự nhiên đến bình luận |
+| **Thú nhận cách dựng** | "Biểu đồ vừa rồi mình chọn vì nó đẹp nhất. Đây là 99 cái còn lại." | Tăng tin cậy, dạy về chọn mẫu |
+
+"Bắt bài" chỉ dùng khi điều đoán gần như chắc đúng, hoặc hình đã được dựng để dẫn mắt. Ví dụ 99 biểu đồ chỉ dùng khi đã thật sự chạy 100 lần.
+
+### Công thức 4 nhịp
+
+`dừng cảnh (0,3–0,5s) → nhìn thẳng → giao một việc hoặc kéo vào truyện → cảnh thay đổi vì việc đó`
+
+### Cách dựng
+
+1. Dừng nhạc, chart và nhân vật nền 0,3–0,5 giây.
+2. Mắt quay ra trước, đầu quay sau. Dùng sprite nhìn thẳng ống kính; chưa có thì vẽ thêm, giữ đúng nhận diện mascot.
+3. Đưa mặt lại gần hơn cảnh trước. Mắt hoặc tay chỉ vào chỗ cần nhìn.
+4. Hạ giọng, nói như chỉ có hai người.
+5. Im thật 1–2 giây sau câu hỏi.
+6. Cảnh phải đổi vì câu trả lời hoặc sự im lặng đó.
+
+Với Shorts, tay chỉ và chữ nằm trong vùng an toàn.
+
+### Chuỗi ba lần: thấy, bị lộ, khai ra
+
+Video dài nên nối các lần phá tường thành một câu chuyện nhỏ. Ví dụ cho "Một Ngày Làm Quant", nhân vật hư cấu:
+
+**1. Tạo bí mật, khoảng giây 20**
+```text
+[Nhân vật kéo trang kết quả xấu ra khỏi khung, rồi khựng lại]
+[Tắt nhạc. Từ từ quay ra ống kính]
+...Bạn thấy rồi à?
+[Kéo trang giấy che ống kính, màn hình tối nửa giây]
+Coi như chưa thấy nhé.
+```
+
+**2. Bí mật bị lộ, giữa video**
+```text
+[Alisa nhìn bản kết quả đẹp, rồi nhìn ra người xem]
+Anh ấy giấu gì đúng không?
+[Đợi 2 giây. Nhân vật chính phía sau lắc đầu lia lịa]
+Bạn im lặng thế là em hiểu rồi.
+```
+
+**3. Trả lại, cuối video**
+```text
+[Nhân vật đặt trang xấu lên bàn họp, nhìn ra ống kính]
+Rồi, mình khai rồi đấy.
+Còn bạn, có bản backtest nào đang giấu không? Có hay không, gõ một chữ thôi.
+```
+
+### Giới hạn
+
+- Video dài: 2–3 lần, mỗi lần khác kỹ thuật. Shorts: tối đa 1 lần.
+- Đặt ở điểm đoán, điểm lật hoặc điểm kết. Tránh giữa phép tính nhiều bước.
+
+### Điều kiện loại ngay
+
+1. Bỏ câu nói với người xem đi mà cảnh vẫn y nguyên.
+2. Chỉ dùng để xin tương tác, chưa tạo khoảnh khắc nào.
+3. Đoán bừa hoặc làm người xem xấu hổ, như "bạn đang thua lỗ đúng không".
+4. Mở bí mật mà không trả lại trước khi video kết thúc.
+5. Nhân vật nói dối về dữ liệu mà video không đính chính.
+
+**Bài tập:** chọn một video cũ, viết chuỗi ba lần phá tường dưới 60 tiếng tổng cộng. Đọc bỏ các câu đó: nếu câu chuyện không mất gì thì viết lại.
 
 ---
 
