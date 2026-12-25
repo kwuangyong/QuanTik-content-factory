@@ -1,6 +1,6 @@
 {
- "total": 350.62,
- "end": 344.62,
+ "total": 350.48,
+ "end": 344.48,
  "chapters": [
   {
    "c": 1,
@@ -9,47 +9,47 @@
   },
   {
    "c": 2,
-   "t": 29.051,
+   "t": 27.636,
    "name": "May hay mánh"
   },
   {
    "c": 3,
-   "t": 51.782,
+   "t": 49.536,
    "name": "Bẻ cong cây kim"
   },
   {
    "c": 4,
-   "t": 94.274,
+   "t": 94.923,
    "name": "Phép chia của Lazzarini"
   },
   {
    "c": 5,
-   "t": 112.491,
+   "t": 113.298,
    "name": "Một nghìn người ném lại"
   },
   {
    "c": 6,
-   "t": 152.943,
+   "t": 152.705,
    "name": "Con số 213"
   },
   {
    "c": 7,
-   "t": 199.701,
+   "t": 199.056,
    "name": "Ngăn kéo thứ ba"
   },
   {
    "c": 8,
-   "t": 242.619,
+   "t": 241.126,
    "name": "Cũng mẹo ấy, trên biểu đồ lãi lỗ"
   },
   {
    "c": 9,
-   "t": 285.349,
+   "t": 285.065,
    "name": "Trò ném bừa thành công cụ thật"
   },
   {
    "c": 10,
-   "t": 321.623,
+   "t": 322.344,
    "name": "Con số xấu hơn"
   }
  ],
@@ -59,756 +59,756 @@
    "who": "n",
    "text": "Năm 1901, một người Ý tên Mario Lazzarini công bố một thí nghiệm lạ.",
    "start": 1.0,
-   "end": 6.106
+   "end": 5.424
   },
   {
    "id": "1.0.1",
    "who": "n",
-   "text": "Ông kể rằng một cây kim đã được ném xuống mặt phẳng kẻ vạch, 3.408 lần.",
-   "start": 6.406,
-   "end": 10.874
+   "text": "Ông kể rằng một cây kim đã được thả xuống những vạch song song, 3.408 lần.",
+   "start": 5.724,
+   "end": 9.819
   },
   {
    "id": "1.1.0",
    "who": "n",
    "text": "Rồi ông đếm số lần kim chạm vạch, làm một phép chia, và ra số Pi.",
-   "start": 11.624,
-   "end": 15.029
+   "start": 10.569,
+   "end": 14.139
   },
   {
    "id": "1.1.1",
    "who": "n",
    "text": "Đúng đến sáu chữ số sau dấu phẩy.",
-   "start": 15.329,
-   "end": 17.031
+   "start": 14.439,
+   "end": 16.06
   },
   {
    "id": "1.2.0",
    "who": "n",
    "text": "Nhưng thử cho thêm một cây kim chạm vạch.",
-   "start": 18.631,
-   "end": 20.546
+   "start": 17.66,
+   "end": 19.274
   },
   {
    "id": "1.2.1",
    "who": "n",
    "text": "Chỉ một cây.",
-   "start": 20.846,
-   "end": 21.546
+   "start": 19.574,
+   "end": 20.377
   },
   {
    "id": "1.2.2",
    "who": "n",
    "text": "Kết quả hỏng ngay ở hàng phần nghìn.",
-   "start": 21.846,
-   "end": 23.548
+   "start": 20.677,
+   "end": 22.146
   },
   {
    "id": "1.3.0",
    "who": "n",
    "text": "Hơn ba nghìn lần ném bừa, mà không lệch nổi một cây.",
-   "start": 24.298,
-   "end": 26.851
+   "start": 22.896,
+   "end": 25.436
   },
   {
    "id": "2.0.0",
    "who": "n",
    "text": "Vụ này nằm trong hồ sơ toán học hơn một thế kỷ.",
-   "start": 29.051,
-   "end": 31.604
+   "start": 27.636,
+   "end": 29.754
   },
   {
    "id": "2.0.1",
    "who": "n",
    "text": "Có người kể nó như một phép màu.",
-   "start": 31.904,
-   "end": 33.606
+   "start": 30.054,
+   "end": 31.506
   },
   {
    "id": "2.0.2",
    "who": "n",
    "text": "Có người coi nó là một trò gian lận.",
-   "start": 33.906,
-   "end": 35.821
+   "start": 31.806,
+   "end": 33.309
   },
   {
    "id": "2.1.0",
    "who": "n",
    "text": "A, ông ấy gặp may.",
-   "start": 36.571,
-   "end": 37.635
+   "start": 34.059,
+   "end": 35.244
   },
   {
    "id": "2.1.1",
    "who": "n",
    "text": "B, có mánh.",
-   "start": 37.935,
-   "end": 38.635
+   "start": 35.544,
+   "end": 36.241
   },
   {
    "id": "2.1.2",
    "who": "n",
    "text": "Bạn nghiêng về bên nào, gõ một chữ rồi hãy xem tiếp.",
-   "start": 38.935,
-   "end": 41.488
+   "start": 36.541,
+   "end": 39.141
   },
   {
    "id": "2.2.0",
    "who": "n",
    "text": "Nhưng để xử, phải hiểu một chuyện vô lý trước đã.",
-   "start": 44.088,
-   "end": 46.429
+   "start": 41.741,
+   "end": 43.904
   },
   {
    "id": "2.2.1",
    "who": "n",
    "text": "Kim thì thẳng, vạch cũng thẳng.",
-   "start": 46.729,
-   "end": 48.005
+   "start": 44.204,
+   "end": 45.584
   },
   {
    "id": "2.2.2",
    "who": "n",
    "text": "Số Pi chui ra từ đâu?",
-   "start": 48.305,
-   "end": 49.582
+   "start": 45.884,
+   "end": 47.336
   },
   {
    "id": "3.0.0",
    "who": "n",
    "text": "Bài toán này do Buffon, một nhà tự nhiên học người Pháp, nêu ra từ thế kỷ mười tám.",
-   "start": 51.782,
-   "end": 56.037
+   "start": 49.536,
+   "end": 54.033
   },
   {
    "id": "3.0.1",
    "who": "n",
    "text": "Lời giải đẹp nhất thì đến sau đó hơn trăm năm.",
-   "start": 56.337,
-   "end": 58.678
+   "start": 54.333,
+   "end": 56.377
   },
   {
    "id": "3.0.2",
    "who": "n",
    "text": "Mẹo của nó là bẻ cong cây kim.",
-   "start": 58.978,
-   "end": 60.68
+   "start": 56.677,
+   "end": 58.156
   },
   {
    "id": "3.1.0",
    "who": "n",
    "text": "Lấy một sợi thép, uốn thành vòng tròn có đường kính đúng bằng khoảng cách hai vạch.",
-   "start": 61.43,
-   "end": 65.047
+   "start": 58.906,
+   "end": 62.51
   },
   {
    "id": "3.1.1",
    "who": "n",
    "text": "Thả nó xuống đâu, nó cũng cắt vạch đúng hai lần.",
-   "start": 65.347,
-   "end": 67.687
+   "start": 62.81,
+   "end": 64.956
   },
   {
    "id": "3.1.2",
    "who": "n",
    "text": "Lần nào cũng vậy.",
-   "start": 67.987,
-   "end": 68.838
+   "start": 65.256,
+   "end": 66.055
   },
   {
    "id": "3.2.0",
    "who": "n",
-   "text": "Giờ cắt vòng tròn thành nhiều mẩu nhỏ.",
-   "start": 70.438,
-   "end": 72.14
+   "text": "Giờ cắt vòng tròn thành nhiều mẩu nhỏ bằng nhau.",
+   "start": 67.655,
+   "end": 69.688
   },
   {
    "id": "3.2.1",
    "who": "n",
    "text": "Mẩu nào cũng có cơ hội chạm vạch như nhau, nên tính trung bình, số lần chạm chỉ phụ thuộc vào tổng chiều dài.",
-   "start": 72.44,
-   "end": 77.547
+   "start": 69.988,
+   "end": 74.846
   },
   {
    "id": "3.2.2",
    "who": "n",
    "text": "Uốn cong hay duỗi thẳng đều thế.",
-   "start": 77.847,
-   "end": 79.336
+   "start": 75.146,
+   "end": 76.59
   },
   {
    "id": "3.3.0",
    "who": "n",
-   "text": "Vòng tròn dài ba lần Pi, được hai lần chạm.",
-   "start": 80.086,
-   "end": 82.214
+   "text": "Hai vạch cách nhau ba xăng ti mét, nên vòng tròn dài ba lần Pi, được hai lần chạm.",
+   "start": 77.34,
+   "end": 81.62
   },
   {
    "id": "3.3.1",
    "who": "n",
-   "text": "Cây kim dài hai phẩy năm, chia theo tỷ lệ, được năm phần ba Pi. Khoảng 53%.",
-   "start": 82.514,
-   "end": 86.982
+   "text": "Cây kim dài hai phẩy năm, chia theo tỷ lệ thì khả năng chạm là năm chia cho ba lần Pi. Khoảng 53%.",
+   "start": 81.92,
+   "end": 87.802
   },
   {
    "id": "3.4.0",
    "who": "n",
    "text": "Pi không chui ra từ cây kim.",
-   "start": 87.732,
-   "end": 89.221
+   "start": 88.552,
+   "end": 90.291
   },
   {
    "id": "3.4.1",
    "who": "n",
    "text": "Nó nằm trong vòng tròn mà cây kim từng là một mẩu.",
-   "start": 89.521,
-   "end": 92.074
+   "start": 90.591,
+   "end": 92.723
   },
   {
    "id": "4.0.0",
    "who": "n",
    "text": "Lật ngược lại, chỉ cần đếm là ra Pi.",
-   "start": 94.274,
-   "end": 96.189
+   "start": 94.923,
+   "end": 96.999
   },
   {
    "id": "4.0.1",
    "who": "n",
    "text": "Lấy năm nhân số lần ném, chia cho ba nhân số lần chạm.",
-   "start": 96.489,
-   "end": 99.255
+   "start": 97.299,
+   "end": 100.257
   },
   {
    "id": "4.1.0",
    "who": "n",
    "text": "Lazzarini ném 3.408 lần, chạm 1.808 lần.",
-   "start": 100.005,
-   "end": 104.261
+   "start": 101.007,
+   "end": 105.103
   },
   {
    "id": "4.1.1",
    "who": "n",
    "text": "Bấm máy: 3,1415929.",
-   "start": 104.561,
-   "end": 106.901
+   "start": 105.403,
+   "end": 107.695
   },
   {
    "id": "4.2.0",
    "who": "n",
    "text": "Công thức không sai chỗ nào.",
-   "start": 107.651,
-   "end": 108.928
+   "start": 108.445,
+   "end": 109.729
   },
   {
    "id": "4.2.1",
    "who": "n",
    "text": "Vậy thử ném lại xem.",
-   "start": 109.228,
-   "end": 110.291
+   "start": 110.029,
+   "end": 111.098
   },
   {
    "id": "5.0.0",
    "who": "n",
    "text": "Trên máy, một nghìn người ảo cùng làm đúng thí nghiệm đó.",
-   "start": 112.491,
-   "end": 115.045
+   "start": 113.298,
+   "end": 116.019
   },
   {
    "id": "5.0.1",
    "who": "n",
    "text": "Mỗi người 3.408 lần ném.",
-   "start": 115.345,
-   "end": 117.472
+   "start": 116.319,
+   "end": 118.202
   },
   {
    "id": "5.1.0",
    "who": "n",
    "text": "Người thấp nhất ra 3,00.",
-   "start": 118.222,
-   "end": 119.924
+   "start": 118.952,
+   "end": 120.501
   },
   {
    "id": "5.1.1",
    "who": "n",
    "text": "Người cao nhất ra 3,30.",
-   "start": 120.224,
-   "end": 121.927
+   "start": 120.801,
+   "end": 122.283
   },
   {
    "id": "5.1.2",
    "who": "n",
    "text": "Lệch khỏi Pi chừng 0,05 là chuyện thường.",
-   "start": 122.227,
-   "end": 124.567
+   "start": 122.583,
+   "end": 125.043
   },
   {
    "id": "5.2.0",
    "who": "n",
    "text": "Trong một nghìn người, chỉ 14 người chạm vạch đúng 1.808 lần.",
-   "start": 125.317,
-   "end": 129.147
+   "start": 125.793,
+   "end": 129.857
   },
   {
    "id": "5.3.0",
    "who": "n",
    "text": "Ném nhiều hơn thì có chuẩn hơn không?",
-   "start": 130.747,
-   "end": 132.449
+   "start": 131.457,
+   "end": 133.092
   },
   {
    "id": "5.3.1",
    "who": "n",
    "text": "Có, nhưng đắt.",
-   "start": 132.749,
-   "end": 133.449
+   "start": 133.392,
+   "end": 134.059
   },
   {
    "id": "5.3.2",
    "who": "n",
    "text": "Ném gấp bốn lần, độ lệch mới giảm một nửa.",
-   "start": 133.749,
-   "end": 135.877
+   "start": 134.359,
+   "end": 136.578
   },
   {
    "id": "5.3.3",
    "who": "n",
    "text": "Vận may lần này bù cho vận rủi lần kia, mà không bao giờ bù hết.",
-   "start": 136.177,
-   "end": 139.581
+   "start": 136.878,
+   "end": 140.173
   },
   {
    "id": "5.4.0",
    "who": "n",
-   "text": "Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném khoảng 121 nghìn tỷ lần.",
-   "start": 140.331,
-   "end": 146.076
+   "text": "Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném hơn 120 nghìn tỷ lần.",
+   "start": 140.923,
+   "end": 146.028
   },
   {
    "id": "5.4.1",
    "who": "n",
    "text": "Mỗi giây một lần, mất gần bốn triệu năm.",
-   "start": 146.376,
-   "end": 148.29
+   "start": 146.328,
+   "end": 148.28
   },
   {
    "id": "5.5.0",
    "who": "n",
    "text": "Ông ấy làm xong trong một bài báo.",
-   "start": 149.04,
-   "end": 150.743
+   "start": 149.03,
+   "end": 150.505
   },
   {
    "id": "6.0.0",
    "who": "n",
    "text": "Manh mối nằm ở chính con số 3.408.",
-   "start": 152.943,
-   "end": 155.709
+   "start": 152.705,
+   "end": 155.079
   },
   {
    "id": "6.0.1",
    "who": "n",
-   "text": "Sao không phải ba nghìn cho tròn?",
-   "start": 156.009,
-   "end": 157.498
+   "text": "Sao lại là một con số lẻ như vậy?",
+   "start": 155.379,
+   "end": 156.846
   },
   {
    "id": "6.1.0",
    "who": "n",
    "text": "3.408 bằng mười sáu lần 213.",
-   "start": 158.248,
-   "end": 161.227
+   "start": 157.596,
+   "end": 160.089
   },
   {
    "id": "6.1.1",
    "who": "n",
    "text": "Và có một phân số rất gần Pi, nổi tiếng từ trước đó lâu rồi: 355 chia 113.",
-   "start": 161.527,
-   "end": 166.846
+   "start": 160.389,
+   "end": 166.31
   },
   {
    "id": "6.2.0",
    "who": "n",
    "text": "Với đúng cỡ kim và khoảng vạch ông chọn, cứ ném 213 lần mà chạm đúng 113, là ra phân số ấy.",
-   "start": 167.596,
-   "end": 173.553
+   "start": 167.06,
+   "end": 173.081
   },
   {
    "id": "6.3.0",
    "who": "n",
    "text": "Vậy thì chẳng cần ném siêu.",
-   "start": 174.303,
-   "end": 175.58
+   "start": 173.831,
+   "end": 175.113
   },
   {
    "id": "6.3.1",
    "who": "n",
    "text": "Ném 213 lần, nhìn kết quả.",
-   "start": 175.88,
-   "end": 177.795
+   "start": 175.413,
+   "end": 177.254
   },
   {
    "id": "6.3.2",
    "who": "n",
    "text": "Đẹp thì dừng, đem đăng.",
-   "start": 178.095,
-   "end": 179.159
+   "start": 177.554,
+   "end": 178.873
   },
   {
    "id": "6.3.3",
    "who": "n",
    "text": "Chưa đẹp thì ném thêm 213 lần nữa, rồi lại nhìn.",
-   "start": 179.459,
-   "end": 182.437
+   "start": 179.173,
+   "end": 182.238
   },
   {
    "id": "6.4.0",
    "who": "n",
    "text": "Máy thử mẹo đó hai trăm nghìn lượt.",
-   "start": 183.187,
-   "end": 184.889
+   "start": 182.988,
+   "end": 184.374
   },
   {
    "id": "6.4.1",
    "who": "n",
    "text": "Trong mười sáu lần nhìn, khả năng gặp đúng con số thần kỳ là bao nhiêu?",
-   "start": 185.189,
-   "end": 188.594
+   "start": 184.674,
+   "end": 187.837
   },
   {
    "id": "6.5.0",
    "who": "n",
    "text": "29%. Gần ba phần mười.",
-   "start": 190.194,
-   "end": 192.109
+   "start": 189.437,
+   "end": 191.568
   },
   {
    "id": "6.6.0",
    "who": "n",
    "text": "Không sửa một con số nào.",
-   "start": 192.859,
-   "end": 194.135
+   "start": 192.318,
+   "end": 193.566
   },
   {
    "id": "6.6.1",
    "who": "n",
    "text": "Không bịa một lần ném nào.",
-   "start": 194.435,
-   "end": 195.712
+   "start": 193.866,
+   "end": 195.096
   },
   {
    "id": "6.6.2",
    "who": "n",
    "text": "Chỉ cần được tự chọn lúc dừng.",
-   "start": 196.012,
-   "end": 197.501
+   "start": 195.396,
+   "end": 196.856
   },
   {
    "id": "7.0.0",
    "who": "n",
    "text": "Vậy là B? Khoan.",
-   "start": 199.701,
-   "end": 200.552
+   "start": 199.056,
+   "end": 199.848
   },
   {
    "id": "7.0.1",
    "who": "n",
-   "text": "Ba phần mười thì vẫn có thể là một người thật thà, dừng tay đúng lúc.",
-   "start": 200.852,
-   "end": 204.256
+   "text": "Ba phần mười thì vẫn có thể là một người thật thà, nhìn đúng lúc rồi ghi lại.",
+   "start": 200.148,
+   "end": 204.135
   },
   {
    "id": "7.1.0",
    "who": "n",
    "text": "Năm 1994, nhà toán học Lee Badger soi kỹ hơn.",
-   "start": 205.006,
-   "end": 208.623
+   "start": 204.885,
+   "end": 208.558
   },
   {
    "id": "7.1.1",
    "who": "n",
-   "text": "Lazzarini có ghi lại cả các số đếm giữa chừng.",
-   "start": 208.923,
-   "end": 211.689
+   "text": "Lazzarini còn ghi lại số đếm ở nhiều mốc khác.",
+   "start": 208.858,
+   "end": 211.266
   },
   {
    "id": "7.1.2",
    "who": "n",
-   "text": "Chúng bám sát lý thuyết suốt dọc đường, sát đến mức may rủi thật khó làm nổi.",
-   "start": 211.989,
-   "end": 215.606
+   "text": "Mốc nào cũng bám sát lý thuyết, sát đến mức may rủi thật khó làm nổi.",
+   "start": 211.566,
+   "end": 215.018
   },
   {
    "id": "7.2.0",
    "who": "n",
-   "text": "Gần như chắc là kết quả được sắp đặt.",
-   "start": 216.356,
-   "end": 218.271
+   "text": "Theo Badger, gần như chắc là kết quả được sắp đặt.",
+   "start": 215.768,
+   "end": 218.147
   },
   {
    "id": "7.2.1",
    "who": "n",
    "text": "Nhưng sắp đặt để lừa ai?",
-   "start": 218.571,
-   "end": 219.848
+   "start": 218.447,
+   "end": 219.525
   },
   {
    "id": "7.3.0",
    "who": "n",
    "text": "Một nhà báo khoa học Hà Lan, Hans van Maanen, để ý hai chi tiết.",
-   "start": 221.448,
-   "end": 224.852
+   "start": 221.125,
+   "end": 224.399
   },
   {
    "id": "7.3.1",
    "who": "n",
    "text": "Bài viết đăng trên một tờ tạp chí cho giáo viên.",
-   "start": 225.152,
-   "end": 227.493
+   "start": 224.699,
+   "end": 226.813
   },
   {
    "id": "7.3.2",
    "who": "n",
    "text": "Và cỗ máy ném kim mà Lazzarini khoe trong bài, đọc kỹ thì không thể chạy được.",
-   "start": 227.793,
-   "end": 232.048
+   "start": 227.113,
+   "end": 231.329
   },
   {
    "id": "7.4.0",
    "who": "n",
    "text": "Có thể ông ấy chẳng định lừa ai cả.",
-   "start": 232.798,
-   "end": 234.713
+   "start": 232.079,
+   "end": 233.609
   },
   {
    "id": "7.4.1",
    "who": "n",
    "text": "Có thể đó là một câu đùa dành cho người đọc kỹ.",
-   "start": 235.013,
-   "end": 237.566
+   "start": 233.909,
+   "end": 236.0
   },
   {
    "id": "7.4.2",
    "who": "n",
    "text": "Rồi người ta chép lại suốt mấy chục năm, mà quên cười.",
-   "start": 237.866,
-   "end": 240.419
+   "start": 236.3,
+   "end": 238.926
   },
   {
    "id": "8.0.0",
    "who": "n",
    "text": "Chuyện năm 1901 nghe xa.",
-   "start": 242.619,
-   "end": 244.747
+   "start": 241.126,
+   "end": 242.923
   },
   {
    "id": "8.0.1",
    "who": "n",
    "text": "Nhưng mẹo dừng đúng lúc thì ngày nào cũng có người dùng, nhiều khi không biết mình đang dùng.",
-   "start": 245.047,
-   "end": 249.089
+   "start": 243.223,
+   "end": 247.212
   },
   {
    "id": "8.1.0",
    "who": "n",
    "text": "Lấy một chiến lược chỉ biết tung đồng xu.",
-   "start": 249.839,
-   "end": 251.754
+   "start": 247.962,
+   "end": 249.709
   },
   {
    "id": "8.1.1",
    "who": "n",
    "text": "Một nghìn lệnh, mỗi lệnh được hoặc mất một điểm.",
-   "start": 252.054,
-   "end": 254.182
+   "start": 250.009,
+   "end": 252.304
   },
   {
    "id": "8.1.2",
    "who": "n",
    "text": "Nó chẳng có tài cán gì.",
-   "start": 254.482,
-   "end": 255.759
+   "start": 252.604,
+   "end": 253.841
   },
   {
    "id": "8.2.0",
    "who": "n",
    "text": "Đặt trước luật: chạy đủ một nghìn lệnh mới được nhìn, lãi từ 64 điểm mới gọi là đẹp.",
-   "start": 256.509,
-   "end": 260.977
+   "start": 254.591,
+   "end": 259.404
   },
   {
    "id": "8.2.1",
    "who": "n",
    "text": "Chỉ 2,4% số lần thử lọt qua.",
-   "start": 261.277,
-   "end": 263.617
+   "start": 259.704,
+   "end": 262.437
   },
   {
    "id": "8.3.0",
    "who": "n",
    "text": "Đổi một điều thôi.",
-   "start": 264.367,
-   "end": 265.218
+   "start": 263.187,
+   "end": 264.087
   },
   {
    "id": "8.3.1",
    "who": "n",
    "text": "Từ lệnh thứ một trăm, cứ mười lệnh lại nhìn một lần.",
-   "start": 265.518,
-   "end": 268.071
+   "start": 264.387,
+   "end": 266.804
   },
   {
    "id": "8.3.2",
    "who": "n",
    "text": "Lúc nào đẹp ngang mức ấy, xét theo số lệnh đã chạy, thì chụp màn hình rồi dừng.",
-   "start": 268.371,
-   "end": 272.201
+   "start": 267.104,
+   "end": 271.487
   },
   {
    "id": "8.4.0",
    "who": "n",
    "text": "13%. Hơn năm lần.",
-   "start": 273.801,
-   "end": 275.29
+   "start": 273.087,
+   "end": 274.759
   },
   {
    "id": "8.4.1",
    "who": "n",
    "text": "Vẫn đồng xu ấy.",
-   "start": 275.59,
-   "end": 276.441
+   "start": 275.059,
+   "end": 275.94
   },
   {
    "id": "8.5.0",
    "who": "n",
    "text": "Nên khi ai đó đưa bạn một kết quả chạy thử tuyệt đẹp, gửi họ câu chuyện cây kim này, kèm một câu hỏi: ai chọn lúc dừng?",
-   "start": 277.191,
-   "end": 283.149
+   "start": 276.69,
+   "end": 282.865
   },
   {
    "id": "9.0.0",
    "who": "n",
    "text": "Dù vậy, ném bừa rồi đếm không phải trò bịp.",
-   "start": 285.349,
-   "end": 287.477
+   "start": 285.065,
+   "end": 287.299
   },
   {
    "id": "9.0.1",
    "who": "n",
    "text": "Năm 1946, nhà toán học Stanislaw Ulam nằm dưỡng bệnh, chơi xếp bài, và tự hỏi khả năng thắng một ván là bao nhiêu.",
-   "start": 287.777,
-   "end": 294.798
+   "start": 287.599,
+   "end": 294.775
   },
   {
    "id": "9.1.0",
    "who": "n",
    "text": "Tính thẳng thì quá rối.",
-   "start": 295.548,
-   "end": 296.612
+   "start": 295.525,
+   "end": 296.558
   },
   {
    "id": "9.1.1",
    "who": "n",
    "text": "Vậy sao không chơi thật nhiều ván rồi đếm?",
-   "start": 296.912,
-   "end": 298.827
+   "start": 296.858,
+   "end": 298.647
   },
   {
    "id": "9.2.0",
    "who": "n",
    "text": "Ông đem ý đó kể cho John von Neumann.",
-   "start": 299.577,
-   "end": 301.704
+   "start": 299.397,
+   "end": 301.413
   },
   {
    "id": "9.2.1",
    "who": "n",
    "text": "Hai năm sau, một trong những máy tính điện tử đầu tiên chạy đúng kiểu đếm ấy, để lần theo đường đi của hạt neutron trong nghiên cứu vũ khí hạt nhân.",
-   "start": 302.004,
-   "end": 309.026
+   "start": 301.713,
+   "end": 308.801
   },
   {
    "id": "9.3.0",
    "who": "n",
    "text": "Người ta đặt cho nó tên một nơi nổi tiếng vì sòng bạc: Monte Carlo.",
-   "start": 309.776,
-   "end": 313.393
+   "start": 309.551,
+   "end": 313.017
   },
   {
    "id": "9.4.0",
    "who": "n",
-   "text": "Khác Lazzarini ở chỗ nào?",
-   "start": 314.143,
-   "end": 315.845
+   "text": "Nhưng muốn dùng cho đàng hoàng thì có hai điều kiện.",
+   "start": 313.767,
+   "end": 316.07
   },
   {
    "id": "9.4.1",
    "who": "n",
-   "text": "Số lần chạy định trước.",
-   "start": 316.145,
-   "end": 317.209
+   "text": "Số lần chạy phải định trước.",
+   "start": 316.37,
+   "end": 317.929
   },
   {
    "id": "9.4.2",
    "who": "n",
-   "text": "Và kết quả nào cũng đi kèm sai số.",
-   "start": 317.509,
-   "end": 319.423
+   "text": "Và kết quả nào cũng phải đi kèm sai số.",
+   "start": 318.229,
+   "end": 320.144
   },
   {
    "id": "10.0.0",
    "who": "n",
    "text": "Trong một nghìn người ném kim ban nãy, người đầu tiên ra 3,145.",
-   "start": 321.623,
-   "end": 325.24
+   "start": 322.344,
+   "end": 325.885
   },
   {
    "id": "10.0.1",
    "who": "n",
    "text": "Cộng trừ không phẩy không năm.",
-   "start": 325.54,
-   "end": 326.817
+   "start": 326.185,
+   "end": 327.252
   },
   {
    "id": "10.1.0",
    "who": "n",
    "text": "Đặt cạnh con số của Lazzarini, nó xấu hẳn.",
-   "start": 327.567,
-   "end": 330.12
+   "start": 328.002,
+   "end": 330.728
   },
   {
    "id": "10.1.1",
    "who": "n",
    "text": "Nhưng nó nói luôn cho bạn biết nó thường sai cỡ nào.",
-   "start": 330.42,
-   "end": 332.973
+   "start": 331.028,
+   "end": 333.236
   },
   {
    "id": "10.1.2",
    "who": "n",
    "text": "Con số đẹp kia thì không.",
-   "start": 333.273,
-   "end": 334.55
+   "start": 333.536,
+   "end": 334.762
   },
   {
    "id": "10.2.0",
    "who": "n",
    "text": "Tập sau, cây kim nhường chỗ cho đường giá.",
-   "start": 336.15,
-   "end": 338.065
+   "start": 336.362,
+   "end": 338.626
   },
   {
    "id": "10.2.1",
    "who": "n",
    "text": "Có một đám đông tính trung bình thì lãi đậm, mà hai phần ba lại lỗ.",
-   "start": 338.365,
-   "end": 341.769
+   "start": 338.926,
+   "end": 342.155
   },
   {
    "id": "10.2.2",
    "who": "n",
    "text": "Theo dõi kênh để xem số tiền ấy nằm ở túi ai.",
-   "start": 342.069,
-   "end": 344.622
+   "start": 342.455,
+   "end": 344.482
   }
  ]
 }

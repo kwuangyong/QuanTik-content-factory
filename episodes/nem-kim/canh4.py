@@ -366,7 +366,7 @@ def ve_kim_gia(t, o):
     P0 = np.array([(DAU_KIM[0]+(k/BUOC-.5)*DAI*math.cos(DAU_KIM[2]), DAU_KIM[1]+(k/BUOC-.5)*DAI*math.sin(DAU_KIM[2])) for k in range(BUOC+1)]); P1 = np.array(toa(dam_dong()[0][MOT])); P = P0*(1-q)+P1*q
     if q <= 0: kim(im, *DAU_KIM, 0, CHAM)
     else: net(im, [tuple(p) for p in P], mix(CHAM, WHITE, q), 2, bong=w < .5)
-    may(o, t, b, c, 2.6, 1., 330, 128, 320, 180); nhan(o, "Dữ liệu mô phỏng, thang log", op=ease((t-c+.2)/.3)); return shade(im, 1-ease((t-a)/.4), "#04070f") if t < a+.4 else im
+    may(o, t, b, c, 2.6, 1., 330, 128, 320, 180); nhan(o, "Dữ liệu mô phỏng", op=ease((t-c+.2)/.3)); return shade(im, 1-ease((t-a)/.4), "#04070f") if t < a+.4 else im
 DAU_KIM = (322, 134, 1.02)                                       # đúng cây kim của khung hình đầu tiên trong canh.py
 assert cham(*DAU_KIM[1:]), "cây kim mở đầu phải chạm vạch"
 def moc_dam(): a = S("10.2.1"); return a-.1, tai("10.2.1", "lãi đậm", .5), tai("10.2.1", "hai phần ba", .68)
@@ -375,7 +375,7 @@ def ve_dam(t, o):
     lop = _lop_dam(0) if m <= 0 else _lop_dam(1) if m >= 1 else Image.blend(_lop_dam(0), _lop_dam(1), m); im.alpha_composite(lop.crop((0, 0, x, H))); net(im, toa(L[MOT]), mix(mix(WHITE, "#8fa4bc", ease(q*2)), RED, m), 2 if q < .5 else 1, bong=False); ImageDraw.Draw(im).line((GX0, GY, GX1, GY), fill="#e8eef4", width=2)
     P = [p for p in toa(tb) if p[0] <= x]; len(P) > 1 and duong(im, P, ORANGE, 3); n = ease((t-b+.15)/.25); o.t(530, toa(tb)[-1][1]-3, "trung bình", 48, ORANGE, a="l", w=78, stroke=4, op=n); o.t(530, GY+5, "xuất phát", 44, WHITE, a="l", w=76, stroke=4, op=ease((t-a-.2)/.3))
     if m > .3: d = ImageDraw.Draw(im); y1 = GY+12+(270-GY-12)*m; d.line((534, GY+16, 540, GY+16, 540, y1, 534, y1), fill=RED, width=2); o.t(546, 208, f"{round(duoi*3)}/3", 96, RED, a="l", stroke=4, op=m)
-    nhan(o, "Dữ liệu mô phỏng, thang log"); return im
+    nhan(o, "Dữ liệu mô phỏng"); o.t(604, 34, "thang log", 30, SUB, a="r", stroke=4); return im
 
 
 TUI = [70, 170, 270, 370, 470, 570]                              # tâm sáu túi hàng trước
