@@ -1,7 +1,7 @@
 # Một hạt bụi đã thay đổi thế giới tài chính như thế nào?
 
 **Chủ đề** — Brownian motion, bài mở đầu của giải tích ngẫu nhiên  
-**Trạng thái** — Kịch bản V4, chờ chủ kênh duyệt lời. Chưa dựng.  
+**Trạng thái** — Kịch bản V4, đã có bản thử chương 1, chờ chủ kênh duyệt phong cách.  
 **Tiêu đề YouTube** — Một hạt bụi đã thay đổi thế giới tài chính như thế nào?  
 **Bản đọc** — Chỉ đọc dòng Long và Alisa. Long dùng giọng Xuân Vĩnh, Alisa dùng mẫu J. Mốc giờ là ước tính, căn lại theo bản thu.
 
@@ -313,7 +313,8 @@
 | Albert Einstein | [Einstein patentoffice full.jpg](https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg), Lucien Chavan, 1904 hoặc 1905 | Commons ghi Public domain |
 | Kiyosi Itô | [Kiyoshi Ito 1954.jpg](https://commons.wikimedia.org/wiki/File:Kiyoshi_Ito_1954.jpg), gia đình Itô cung cấp | Commons ghi Public domain |
 | Louis Bachelier | [LouisBachelier.jpg](https://pl.wikipedia.com/wiki/Plik:LouisBachelier.jpg), khoảng 1890 | Public domain do người đăng phỏng đoán, cần kiểm tra |
-| Robert Brown, Norbert Wiener, hình vẽ của Perrin | Chưa có | Chủ kênh gửi kèm link trang File: |
+| Robert Brown | [Robert Brown.jpg](https://commons.wikimedia.org/wiki/File:Robert_Brown.jpg), Rudolph Hoffmann, 1859 | Commons ghi Public domain |
+| Norbert Wiener, hình vẽ của Perrin | Chưa có | Chủ kênh gửi kèm link trang File: |
 
 Thiếu ảnh thì dùng bóng lưng và đồ vật pixel, ghi "Minh họa". Không vẽ lại mặt người thật, không cho người thật nói lời thoại.
 

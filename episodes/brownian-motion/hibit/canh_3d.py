@@ -1,0 +1,60 @@
+"""Bối cảnh 3D của phim: bàn Robert Brown 1827, cối nghiền đá, sàn giao dịch Paris 1900. Render bằng skill hibit-pixel."""
+from do_nghe import *
+
+DONG = lambda: vl("#d09a3e", .26, .9)
+GO = lambda c="#6e4328": vl(c, .42, van=.36, co=2.4, keo=(.5, 6, 6))
+def giay(x, y, z, w, d, q=0., c="#efe6d2"): return hop(x, y, z, w, d, .012, vl(c, .9), q)
+
+
+def nha_xua(cua=(60, 30, 236, 214)):
+    """Phòng làm việc xưa, nhìn gần mặt bàn. Mặt bàn ở z = 1,0, cửa sổ bên trái, kệ sách bên phải."""
+    s = moi(); troi("#3a4a66", .42); hop(0, 3.2, 0, 18, .2, 8, vl("#35544f", .9, van=.10, co=1.2)); x, z, w, h = khung_px(cua, 3.); mat(x, 3.02, z, w, h, vl_anh(anh_troi([(0, "#6f9ec4"), (.55, "#c9d8d0"), (1, "#f2dcae")], may=.45, seed=5), 1.5)); k = vl("#e8dcc4", .6)
+    for a in (-.5, 0, .5): hop(x+a*w, 2.95, z-h/2, .09, .12, h, k)
+    for b in (-.5, -.02, .5): hop(x, 2.94, z+b*h-.04, w+.1, .14, .09, k)
+    hop(x, 2.8, z-h/2-.12, w+.3, .4, .08, k)
+    for b in (1.6, 2.75): hop(X(520, 2.8), 2.8, b, 2.7, .36, .07, GO("#5a3826")); sach(X(520, 2.8)-1.25, X(520, 2.8)+1.2, 2.75, b+.07, (.55, .85), .95)
+    hop(0, .2, .86, 14, 2.7, .16, GO("#7a4a2c"), 0, .03); hop(0, -1.0, -3, 16, .1, 3.88, GO("#3a2418")); return s
+def nen_(x, y, z=1.02, cao=.62):
+    tru(x, y, z, .24, .05, DONG(), .2); tru(x, y, z+.05, .06, .12, DONG(), .08); tru(x, y, z+.15, .062, cao, vl("#f0e6cc", .5)); q = cau(x, y, z+.27+cao, .055, vl("#ffd890", phat=46), 2.1, 2); den(x, y-.12, z+.42+cao, 95, "#ffab5c", .08); den(x, y-1.1, z+.7+cao, 60, "#ffab5c", .3); return q
+
+
+def kinh_hien_vi(x, y, z=1.02):
+    """Kính hiển vi một thấu kính: trụ đồng, bàn soi, tay đỡ mắt kính, gương dưới."""
+    d = DONG(); hop(x, y, z, 1.25, .8, .14, GO("#4a2a1c"), 0, .03); tru(x+.28, y, z+.14, .13, .06, d); tru(x+.28, y, z+.2, .055, 1.62, d); cau(x+.28, y, z+1.86, .09, d); hop(x-.02, y, z+.92, .78, .46, .05, d, 0, .015); hop(x-.12, y-.02, z+.97, .5, .16, .02, vl("#cfe8ec", .1, phat=.35)); cau(x-.14, y-.03, z+1.0, .05, vl("#bff0ff", .1, phat=2.2), .5, 2)
+    hop(x+.02, y, z+1.38, .62, .09, .06, d, 0, .01); tru(x-.2, y, z+1.29, .15, .2, d, .12); tru(x-.2, y, z+1.49, .10, .07, vl("#2a2020", .4)); tru(x+.36, y-.05, z+1.2, .10, .08, d, truc="x"); g = tru(x-.14, y, z+.4, .2, .035, vl("#e8f4f8", .08, .9)); g.rotation_euler = (math.radians(38), 0, 0); [hop(x-.14+a*.22, y, z+.14, .03, .06, .32, d) for a in (-1, 1)]
+
+
+def ban_brown():
+    s = nha_xua(); co = set(s.objects); kinh_hien_vi(0, 0, 0); g = bpy.data.objects.new("g", None); s.collection.objects.link(g)
+    for o in set(s.objects)-co-{g}: o.parent = g
+    g.location = (X(338), -.3, 1.02); g.scale = (1.5,)*3; nen_(X(505), -.2)
+    tru(X(180), .25, 1.02, .16, .42, vl("#6a9ab0", .25, van=.1), .11); g = random.Random(4)
+    for k in range(6):
+        a = g.uniform(-.34, .34); h = g.uniform(.55, .95); p = (X(180)+a, .25+g.uniform(-.1, .1), 1.4+h); ong([(X(180), .25, 1.35), (X(180)+a*.5, .25, 1.4+h*.6), p], .016, vl("#4c8a50", .6))
+        for j in range(4): q = cau(p[0]+.085*math.cos(j*math.pi/2+k), p[1]-.03, p[2]+.085*math.sin(j*math.pi/2+k), .078, vl("#d873b4", .6), .8, 1)
+        cau(*p, .04, vl("#ffe08a", .5), 1, 1)
+    giay(X(236), -.75, 1.025, .8, .5, .16); giay(X(436), -.8, 1.025, .85, .5, -.12); giay(X(444), -.78, 1.04, .8, .48, .05, "#f6efdd"); hop(X(585), .1, 1.02, .9, .6, .15, vl("#8a3a34", .6), .1, .02); hop(X(585), .1, 1.17, .8, .55, .13, vl("#2f5a70", .6), -.08, .02)
+    den(-4.5, 1.2, 4.2, 520, "#cfe4ff", .8); den(3, -6, 4.5, 420, "#ffd2a0", .8); return s
+
+
+def coi_da():
+    s = nha_xua((20, 24, 150, 190)); m = vl("#c9c2b4", .5, van=.12, co=6); x = X(320); tru(x, -.3, 1.02, .34, .14, m, .28); tru(x, -.3, 1.16, .30, .62, m, .62, n=28); tru(x, -.3, 1.74, .53, .05, vl("#5c564e", .9), .55, n=28)
+    ong([(x+.12, -.32, 1.72), (x+.62, -.36, 2.62)], .085, vl("#e8e0d0", .4)); cau(x+.64, -.36, 2.66, .13, vl("#e8e0d0", .4)); g = random.Random(8)
+    for a, r, c in ((-1.55, .27, "#8f8a94"), (-1.12, .19, "#b08a6a"), (-1.95, .17, "#6f8a86"), (1.25, .21, "#a09a90"), (1.65, .3, "#7a7488"), (2.05, .16, "#b89a70")): o = cau(x+a, -.45+g.uniform(-.15, .15), 1.02+r*.6, r, vl(c, .8, van=.35, co=5, go=.5), .78, 1); o.rotation_euler = (g.uniform(0, 3), g.uniform(0, 3), 0); [setattr(p, "use_smooth", False) for p in o.data.polygons]
+    [cau(x+g.gauss(0, .75), -.85+g.uniform(-.1, .2), 1.03, g.uniform(.015, .035), vl("#cfc6b6", .9), .6, 1) for _ in range(46)]; nen_(X(540), .1); giay(X(170), -.8, 1.025, .8, .5, .2)
+    den(-4.5, 1., 4.2, 480, "#cfe4ff", .8); den(2, -6, 4.8, 520, "#ffd2a0", .8); return s
+
+
+BANG = (150, 40, 490, 206)                                       # vùng bảng phẳng để vẽ đường giá
+def san_paris():
+    """Sàn giao dịch Paris, tưởng tượng lại: hàng cột, vòm kính, bảng lớn, người đứng nhìn từ sau."""
+    s = moi(); troi("#7a86a0", .5); da = vl("#cdb796", .7, van=.08, co=2); hop(0, 2, -.05, 30, 34, .05, vl("#8a7560", .3, van=.18, co=1.5)); hop(0, 9, 0, 30, .3, 12, vl("#a88f72", .85, van=.06, co=1))
+    for k in range(-4, 5):
+        a = k*2.7; tru(a, 6.6, .5, .36, 5.6, da, .32, n=18); hop(a, 6.6, 0, .95, .95, .5, da); hop(a, 6.6, 6.1, .95, .95, .3, da)
+        if k < 4: mat(a+1.35, 8.8, 3.6, 1.35, 3.6, vl_anh(anh_troi([(0, "#8fb4d0"), (1, "#f6e2b4")], may=.4, seed=20+k), 1.5)); tru(a+1.35, 8.78, 5.4, .675, .02, vl("#8fb4d0", phat=.9), truc="y", n=20)
+    hop(0, 6.6, 6.4, 30, 1.1, .5, da); hop(0, 6.6, 6.9, 30, .8, .9, vl("#b9a07e", .8)); x, z, w, h = khung_px(BANG, 1.6); hop(x, 1.75, z-h/2-.12, w+.26, .12, h+.24, GO("#5a3422"), 0, .03); mat(x, 1.66, z, w, h, vl("#234a40", .95)); [hop(x+a*w*.42, 1.8, 0, .12, .12, z-h/2, GO("#5a3422")) for a in (-1, 1)]
+    for px, y, ao, toc in ((70, .1, "#2c3040", "#2a1c16"), (118, .7, "#4a3a34", "#4a3020"), (560, .2, "#34303c", "#1e1816"), (606, .8, "#2a3a40", "#6a4a30"), (520, 1.0, "#3e3430", "#241a16")): nguoi(X(px, y), y, .34, ao, toc, 1.); tru(X(px, y), y, 1.72, .21, .02, vl("#14141a", .5)); tru(X(px, y), y, 1.72, .135, .3, vl("#14141a", .5), .135)
+    den(-4, -6, 6, 900, "#ffe0b4", .7); den(5, -4, 5, 520, "#a8c4e8", .8); den(0, 4, 5.4, 500, "#fff0d0", 1.); return s
+
+
+NOI = dict(ban_brown=ban_brown, coi_da=coi_da, san_paris=san_paris)
