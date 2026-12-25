@@ -1,109 +1,102 @@
-# Ném bừa 1 triệu phi tiêu, vì sao lại ra số Pi?
+# Ném kim 3.408 lần ra đúng số Pi: vì sao lại đáng ngờ?
 
 > File `kich-ban.md` do `build.py` sinh từ `kich-ban.tpl.md`. Sửa ở file tpl, không sửa file sinh ra.
+> Phim tài liệu một giọng kể. Không có Long, Alisa, không đối thoại.
 > Mốc giờ ước tính theo 3,75 tiếng/giây cộng khoảng nghỉ; căn lại theo giọng thật khi dựng.
-> Nhãn "Dữ liệu mô phỏng" hiện ở mọi cảnh có số.
+> Cảnh mô phỏng gắn nhãn "Dữ liệu mô phỏng". Cảnh năm 1901 gắn nhãn "Minh họa".
 
-## 0:00 | Người bịt mắt
-> Khung đầu: phi tiêu bay thẳng vào ống kính, cắm phập lên bảng vuông có vẽ hình tròn. Nhân vật bịt khăn, ném liên tục. Bảng kín dần, bộ đếm chạy tới 1.000.000. Con số 3,142 hiện to.
+## 0:00 | Cây kim năm 1901
+> Bàn tay thả một cây kim. Kim xoay chậm, rơi xuống sàn kẻ vạch, nẩy lên, nằm yên. Tiếp theo hàng loạt cây kim. Con số 3,1415929 được đóng dấu lên trang giấy ố. Rồi một cây kim nhích nửa phân, con số sụp.
 
-**Long:** Mình bịt mắt, ném bừa một triệu mũi phi tiêu. Rồi mình đếm.
-**Long:** Ra 3,142. Gần đúng số Pi.
-[Anh kéo khăn lên một chút để nhìn. Nhạc tắt. Mắt anh chạm ống kính]
-**Long:** Ờ... bạn thấy mình hé mắt à? Lần này thì không. Lần trước thì có.
-[Anh lấy chân đẩy một tấm bảng khác ra sau cánh cửa]
-**Long:** Người ta dùng đúng kiểu ném bừa này để ước lượng rủi ro. Mà nếu ném sai cách, càng ném nhiều, bạn càng tin chắc vào một con số sai.
-**Long:** Nên mình ném lại từ mũi đầu tiên.
+**Lời:** Năm 1901, một người Ý tên Mario Lazzarini công bố một thí nghiệm lạ. Ông kể rằng một cây kim đã được ném xuống mặt phẳng kẻ vạch, 3.408 lần.
+**Lời:** Rồi ông đếm số lần kim chạm vạch, làm một phép chia, và ra số Pi. Đúng đến sáu chữ số sau dấu phẩy.
+(nghỉ 1s)
+**Lời:** Nhưng thử cho thêm một cây kim chạm vạch. Chỉ một cây. Kết quả hỏng ngay ở hàng phần nghìn.
+**Lời:** Hơn ba nghìn lần ném bừa, mà không lệch nổi một cây.
 
-## 0:22 | Chọn trước khi ném
-> Alisa bước vào với hộp phi tiêu. Hai ô A, B sáng ở cạnh dưới khung.
+## 0:27 | May hay mánh
+> Hồ sơ vụ án mở ra trên bàn gỗ: cây kim, tờ giấy kẻ vạch, bảng đếm. Hai ngăn kéo A và B.
 
-**Alisa:** Em mang thêm phi tiêu đây. Ơ, sau cửa có gì thế anh?
-**Long:** Có gì đâu em.
-[Alisa liếc cánh cửa. Anh bước sang đứng chắn]
-**Alisa:** Anh ném một trăm mũi trước đi. Lỡ chưa chuẩn thì ném gấp đôi, là chuẩn gấp đôi.
-**Long:** Có chắc không? Bạn đoán giúp nhé. Muốn chuẩn gấp đôi thì phải ném gấp mấy? Gấp đôi thì gõ A, gấp bốn thì gõ B.
-(nghỉ 2s) [Anh cầm phi tiêu, đứng nhìn ra ngoài đợi thật]
-**Long:** Chọn xong rồi thì mình ném.
+**Lời:** Vụ này nằm trong hồ sơ toán học hơn một thế kỷ. Có người kể nó như một phép màu. Có người coi nó là một trò gian lận.
+**Lời:** A, ông ấy gặp may. B, có mánh. Bạn nghiêng về bên nào, gõ một chữ rồi hãy xem tiếp.
+(nghỉ 2s)
+**Lời:** Nhưng để xử, phải hiểu một chuyện vô lý trước đã. Kim thì thẳng, vạch cũng thẳng. Số Pi chui ra từ đâu?
 
-## 0:43 | Pi nằm sẵn trên tấm bảng
-> 100 mũi cắm lần lượt. Mũi trong hình tròn màu cam, mũi ngoài màu xám. Phép tính hiện từng dòng. Sau đó tấm bảng xoay phẳng, hình tròn bán kính 1 trong hình vuông cạnh 2, tô diện tích.
+## 0:49 | Bẻ cong cây kim
+> Sàn gỗ ghép ván. Kim dài 2,5 xăng ti mét, vạch cách nhau 3. Kim tan ra thành sợi dây rồi uốn thành vòng tròn vừa khít hai vạch. Vòng tròn rơi ở nhiều vị trí, hai điểm cắt luôn sáng. Sau đó cắt vòng tròn thành từng đoạn dài bằng cây kim.
 
-**Long:** Một trăm mũi. 82 mũi rơi trong hình tròn. Lấy 82 chia một trăm, nhân bốn, được 3,28.
-**Alisa:** Cũng hơi giống Pi. Nhưng sao lại nhân bốn?
-**Long:** Em nhìn tấm bảng. Hình tròn bán kính bằng một, diện tích của nó đúng bằng Pi. Hình vuông ôm bên ngoài, cạnh bằng hai, diện tích bằng bốn.
-**Long:** Vậy hình tròn chiếm Pi phần bốn tấm bảng, khoảng 78,5%. Ném đều khắp bảng thì cũng chừng ấy mũi rơi vào trong.
-**Alisa:** À. Pi có sẵn trong hình rồi. Phi tiêu chỉ đi đo diện tích hộ mình.
-**Long:** Đúng thế. Mỗi mũi là một câu hỏi rất ngớ ngẩn: trong hay ngoài? Hỏi đủ nhiều thì ra diện tích.
-**Alisa:** Vậy một trăm mũi ra 3,28, lệch nhiều quá. Anh ném mười nghìn mũi đi.
-**Long:** Được. 7.826 mũi ở trong. Chia mười nghìn, nhân bốn, ra 3,130.
-**Alisa:** Gần hơn hẳn rồi.
-**Long:** Còn một triệu mũi thì như em thấy ở đầu phim, 3,142. Càng ném nhiều, tỷ lệ trúng càng bám sát tỷ lệ diện tích. Người ta gọi đó là luật số lớn.
-**Alisa:** Nhưng người bịt mắt thật làm gì ném đều khắp bảng được.
-**Long:** Không ném được đâu. Ở đây là máy chọn điểm hộ mình, chỗ nào trên bảng cũng có cơ hội như nhau. Em nhớ câu đó nhé, lát nữa cần tới.
+**Lời:** Bài toán này do Buffon, một nhà tự nhiên học người Pháp, nêu ra từ thế kỷ mười tám. Lời giải đẹp nhất thì đến sau đó hơn trăm năm. Mẹo của nó là bẻ cong cây kim.
+**Lời:** Lấy một sợi thép, uốn thành vòng tròn có đường kính đúng bằng khoảng cách hai vạch. Thả nó xuống đâu, nó cũng cắt vạch đúng hai lần. Lần nào cũng vậy.
+(nghỉ 1s) [Vòng tròn rơi năm chỗ khác nhau, mỗi chỗ hai điểm sáng]
+**Lời:** Giờ cắt vòng tròn thành nhiều mẩu nhỏ. Mẩu nào cũng có cơ hội chạm vạch như nhau, nên tính trung bình, số lần chạm chỉ phụ thuộc vào tổng chiều dài. Uốn cong hay duỗi thẳng đều thế.
+**Lời:** Vòng tròn dài ba lần Pi, được hai lần chạm. Cây kim dài hai phẩy năm, chia theo tỷ lệ, được năm phần ba Pi. Khoảng 53%.
+**Lời:** Pi không chui ra từ cây kim. Nó nằm trong vòng tròn mà cây kim từng là một mẩu.
 
-## 1:57 | Ném thêm bao nhiêu
-> Hai nhóm người ảo: mỗi người ném lại từ đầu, chấm kết quả tản quanh vạch Pi. Đám chấm bó lại khi số mũi tăng 1.000 → 4.000 → 16.000. Bảng ba dòng hiện từng dòng.
+## 1:34 | Phép chia của Lazzarini
+> Phép tính viết tay, hiện từng dòng, tắt nhạc. 5 × 3.408 = 17.040. 3 × 1.808 = 5.424. Chia ra 3,1415929. Gạch chân sáu chữ số đúng.
 
-**Alisa:** Giờ mình xem A hay B đi. Ném thêm thì chuẩn hơn bao nhiêu?
-**Long:** Một lần ném có thể gặp may. Nên mình cho rất nhiều người, mỗi người ném một nghìn mũi. Kết quả của họ thường lệch khỏi Pi khoảng 0,052.
-**Long:** Ném gấp bốn, lệch còn 0,026. Gấp bốn lần nữa, còn 0,013.
-**Alisa:** Mỗi lần gấp bốn mới giảm được một nửa. Vậy là B.
-**Long:** B. Ai chọn A cũng dễ hiểu, vì nghe nó công bằng hơn.
-**Alisa:** Sao nó keo kiệt thế ạ?
-**Long:** Em tung xu đi. Ngửa bước sang phải, sấp bước sang trái. Một trăm lần, bước trái với bước phải triệt tiêu nhau gần hết. Em thường chỉ lệch chừng 10 bước.
-**Long:** Tung bốn trăm lần, em lệch chừng 20 bước. Số lần gấp bốn, phần lệch chỉ gấp đôi. Chia đều ra cho từng lần tung thì sai số còn một nửa.
-**Long:** Ném phi tiêu cũng vậy. May rủi của mũi này bù cho mũi kia, nhưng không bao giờ bù hết.
-**Alisa:** Thế muốn thêm một chữ số đúng, tức là chuẩn gấp mười?
-**Long:** Ném gấp một trăm lần. Nói thật, để tính Pi thì đây là một cách rất tệ.
+**Lời:** Lật ngược lại, chỉ cần đếm là ra Pi. Lấy năm nhân số lần ném, chia cho ba nhân số lần chạm.
+**Lời:** Lazzarini ném 3.408 lần, chạm 1.808 lần. Bấm máy: 3,1415929.
+**Lời:** Công thức không sai chỗ nào. Vậy thử ném lại xem.
 
-## 2:58 | Ván bài của Ulam
-> Phòng bệnh pixel, đêm, một người ngồi xếp bài trên khay. Nhãn "Minh họa". Thẻ: "Stanislaw Ulam · 1946". Các ván bài chạy song song, ván thắng sáng lên.
+## 1:51 | Một nghìn người ném lại
+> Một nghìn ô vuông nhỏ, mỗi ô một người đang ném. Kết quả rơi xuống thành đống cát quanh vạch Pi. Đánh dấu dải 3,00 đến 3,30. Mười bốn hạt sáng lên. Rồi đống cát hẹp dần khi số lần ném tăng gấp bốn, gấp bốn.
 
-**Alisa:** Tệ thì người ta còn dùng làm gì?
-**Long:** Vì có những câu chẳng ai tính thẳng ra nổi. Năm 1946, nhà toán học Stanislaw Ulam đang dưỡng bệnh, ngồi chơi xếp bài một mình. Ông muốn biết khả năng thắng một ván là bao nhiêu.
-**Alisa:** Thì ngồi tính các cách chia bài.
-**Long:** Nhiều đến mức tính không xuể. Vậy thử cách khác. Cứ chia bài thật nhiều ván rồi đếm xem thắng mấy ván.
-**Alisa:** Trong hay ngoài. Thắng hay thua. Vẫn là tấm bảng ấy.
-**Long:** Cách làm đó về sau mang tên một nơi có sòng bạc nổi tiếng: Monte Carlo.
+**Lời:** Trên máy, một nghìn người ảo cùng làm đúng thí nghiệm đó. Mỗi người 3.408 lần ném.
+**Lời:** Người thấp nhất ra 3,00. Người cao nhất ra 3,30. Lệch khỏi Pi chừng 0,05 là chuyện thường.
+**Lời:** Trong một nghìn người, chỉ 14 người chạm vạch đúng 1.808 lần.
+(nghỉ 1s)
+**Lời:** Ném nhiều hơn thì có chuẩn hơn không? Có, nhưng đắt. Ném gấp bốn lần, độ lệch mới giảm một nửa. Vận may lần này bù cho vận rủi lần kia, mà không bao giờ bù hết.
+**Lời:** Cứ theo giá ấy, muốn độ lệch thường gặp nhỏ như của Lazzarini, phải ném khoảng 121 nghìn tỷ lần. Mỗi giây một lần, mất gần bốn triệu năm.
+**Lời:** Ông ấy làm xong trong một bài báo.
 
-## 3:28 | Đổi tấm bảng thành câu hỏi về rủi ro
-> Bảng phi tiêu gập lại thành biểu đồ. 10.000 đường mờ xuất phát từ 0, đường nào chạm vạch −10 thì đổi đỏ. Bên cạnh là ba dòng code thật, sáng từng dòng: tạo đường, xem điểm thấp nhất, lấy tỷ lệ.
+## 2:34 | Con số 213
+> Trang hồ sơ. Số 3.408 tách thành 16 khối bằng nhau, mỗi khối 213. Phân số 355/113 hiện ra, khớp vào từng khối. Mười sáu cánh cửa trên một hành lang, sau mỗi cửa là một lần nhìn kết quả.
 
-**Long:** Giờ mình hỏi một câu gần với tiền bạc hơn. Tung xu một trăm lần, mỗi lần được hoặc mất một điểm. Khả năng có lúc nào đó em âm tới mười điểm là bao nhiêu?
-**Alisa:** Trò này công bằng mà. Chắc chừng một phần mười?
-(nghỉ 1s) [Anh gõ phím. Các đường bung ra]
-**Long:** Ba dòng code. Tạo mười nghìn người chơi. Nhìn điểm thấp nhất của từng người. Đếm.
-[Từng dòng code sáng lên đúng lúc được nhắc, đường tương ứng trên biểu đồ sáng theo]
-**Alisa:** Ở đây mỗi người chơi là một mũi phi tiêu?
-**Long:** Đúng rồi. Từng chạm vạch thì tính là trong, chưa chạm thì là ngoài. Lấy số trong chia tổng số người.
-**Long:** 3.271 người từng chạm vạch âm mười. Tức là khoảng 33%.
-**Alisa:** Gần một phần ba? Mà trò này có thiên vị ai đâu.
-**Long:** Còn nếu chỉ nhìn lúc kết thúc, thì chỉ 19% số người đang ở mức đó hoặc thấp hơn. Nhiều người đã xuống tận đáy rồi leo lên lại. Bảng tổng kết cuối kỳ không kể cho em đoạn ấy.
-**Alisa:** Sao anh biết máy đếm đúng?
-**Long:** Vì mình cố tình chọn câu có công thức để kiểm tra. Công thức ra 32%. Mười nghìn người thì lệch cỡ một điểm phần trăm là bình thường.
-**Long:** Giờ em đổi luật đi. Thua ba lần thì nghỉ, thắng thì tăng cược, thêm phí. Công thức cũ bỏ đi hết. Còn ba dòng code thì chỉ sửa dòng đầu.
+**Lời:** Manh mối nằm ở chính con số 3.408. Sao không phải ba nghìn cho tròn?
+**Lời:** 3.408 bằng mười sáu lần 213. Và có một phân số rất gần Pi, nổi tiếng từ trước đó lâu rồi: 355 chia 113.
+**Lời:** Với đúng cỡ kim và khoảng vạch ông chọn, cứ ném 213 lần mà chạm đúng 113, là ra phân số ấy.
+**Lời:** Vậy thì chẳng cần ném siêu. Ném 213 lần, nhìn kết quả. Đẹp thì dừng, đem đăng. Chưa đẹp thì ném thêm 213 lần nữa, rồi lại nhìn.
+**Lời:** Máy thử mẹo đó hai trăm nghìn lượt. Trong mười sáu lần nhìn, khả năng gặp đúng con số thần kỳ là bao nhiêu?
+(nghỉ 1s) [Các cánh cửa mở lần lượt, một số sáng xanh]
+**Lời:** 29%. Gần ba phần mười.
+**Lời:** Không sửa một con số nào. Không bịa một lần ném nào. Chỉ cần được tự chọn lúc dừng.
 
-## 4:37 | Tấm bảng sau cánh cửa
-> Alisa dựa vào cánh cửa, tấm bảng giấu ở đầu phim đổ ra. Phi tiêu dồn dày ở tâm, bốn góc gần như trống. Con số 3,796 viết ở góc bảng. Nhạc tắt.
+## 3:21 | Ngăn kéo thứ ba
+> Hai ngăn A và B cùng mở. Trang hồ sơ thứ hai: các số đếm giữa chừng bám sát đường dự đoán. Bản vẽ cỗ máy ném kim hiện lên, bánh răng quay rồi kẹt cứng. Một ngăn kéo thứ ba, không nhãn, tự trượt ra.
 
-[Tiếng "rầm". Alisa nhặt tấm bảng lên]
-**Alisa:** Anh ơi, tấm này là gì? Cũng một triệu mũi, mà ghi 3,796.
-[Alisa quay ra nhìn người xem. Nghỉ 1s. Anh từ từ kéo khăn che kín mắt mình]
-**Alisa:** Bạn ấy biết từ đầu rồi phải không?
-**Long:** Rồi, mình hé mắt. Hé mắt thì tay tự ngắm vào giữa. Mũi nào cũng dồn về tâm, góc bảng chẳng còn mấy.
-**Alisa:** Vậy ném thêm một triệu mũi nữa cho nó về đúng.
-**Long:** Không về đâu em. Ném thêm thì nó càng bám chặt vào 3,8. Tính theo số mũi, sai số chỉ chừng một phần nghìn. Nhìn vào đó, ai cũng tưởng là rất chuẩn.
-**Alisa:** Trong khi nó lệch hẳn hơn nửa đơn vị.
-**Long:** Có hai kiểu sai. Run tay thì ném nhiều sẽ bù được. Ngắm lệch thì ném bao nhiêu cũng vẫn lệch.
-**Long:** Trò tung xu lúc nãy cũng thế. Mình giả định các lần tung chẳng liên quan gì nhau. Thị trường thật có những ngày xấu kéo theo nhau. Giả định sai thì mười nghìn người chơi kia cùng sai một kiểu.
-**Long:** Nếu bạn có người quen hay nói "mình chạy mô phỏng một triệu lần rồi", gửi họ tấm bảng này. Hỏi họ: lúc ném có hé mắt không?
+**Lời:** Vậy là B? Khoan. Ba phần mười thì vẫn có thể là một người thật thà, dừng tay đúng lúc.
+**Lời:** Năm 1994, nhà toán học Lee Badger soi kỹ hơn. Lazzarini có ghi lại cả các số đếm giữa chừng. Chúng bám sát lý thuyết suốt dọc đường, sát đến mức may rủi thật khó làm nổi.
+**Lời:** Gần như chắc là kết quả được sắp đặt. Nhưng sắp đặt để lừa ai?
+(nghỉ 1s)
+**Lời:** Một nhà báo khoa học Hà Lan, Hans van Maanen, để ý hai chi tiết. Bài viết đăng trên một tờ tạp chí cho giáo viên. Và cỗ máy ném kim mà Lazzarini khoe trong bài, đọc kỹ thì không thể chạy được.
+**Lời:** Có thể ông ấy chẳng định lừa ai cả. Có thể đó là một câu đùa dành cho người đọc kỹ. Rồi người ta chép lại suốt mấy chục năm, mà quên cười.
 
-## 5:33 | Trả khăn
-> Hai tấm bảng treo cạnh nhau, 3,142 và 3,796. Anh tháo khăn, đặt vào tay Alisa. Phía sau, phi tiêu trên bảng tuột ra, bay thành các đường giá.
+## 4:04 | Cũng mẹo ấy, trên biểu đồ lãi lỗ
+> Mặt giấy kẻ vạch biến thành lưới biểu đồ. Cây kim thành đường lãi lỗ. 20.000 đường tung xu mờ. Một khung máy ảnh trượt dọc trục thời gian, chụp đúng lúc đường lên đỉnh rồi cắt phần sau.
 
-**Long:** Vậy vì sao ném bừa lại ra số Pi? Vì Pi nằm sẵn trong hình, còn ném đều thì đo được diện tích.
-**Long:** Khăn đây, em giữ hộ. Lần sau thấy một kết quả mô phỏng, hỏi trước đã: họ ném kiểu gì? Rồi mới hỏi ném bao nhiêu mũi.
-**Alisa:** Thế nếu thay phi tiêu bằng đường giá thì sao?
-**Long:** Thì có chuyện lạ. Tính trung bình cả đám đang lãi đậm, mà phần đông lại lỗ. Tập sau mình mở ra xem, theo dõi để đoán cùng Alisa nhé.
+**Lời:** Chuyện năm 1901 nghe xa. Nhưng mẹo dừng đúng lúc thì ngày nào cũng có người dùng, nhiều khi không biết mình đang dùng.
+**Lời:** Lấy một chiến lược chỉ biết tung đồng xu. Một nghìn lệnh, mỗi lệnh được hoặc mất một điểm. Nó chẳng có tài cán gì.
+**Lời:** Đặt trước luật: chạy đủ một nghìn lệnh mới được nhìn, lãi từ 64 điểm mới gọi là đẹp. Chỉ 2,4% số lần thử lọt qua.
+**Lời:** Đổi một điều thôi. Từ lệnh thứ một trăm, cứ mười lệnh lại nhìn một lần. Lúc nào đẹp ngang mức ấy, xét theo số lệnh đã chạy, thì chụp màn hình rồi dừng.
+(nghỉ 1s)
+**Lời:** 13%. Hơn năm lần. Vẫn đồng xu ấy.
+**Lời:** Nên khi ai đó đưa bạn một kết quả chạy thử tuyệt đẹp, gửi họ câu chuyện cây kim này, kèm một câu hỏi: ai chọn lúc dừng?
+
+## 4:50 | Trò ném bừa thành công cụ thật
+> Phòng bệnh ban đêm, bàn xếp bài, không thấy mặt người. Lá bài lật nhanh dần, hóa thành dãy đèn của ENIAC. Hạt neutron đi ngoằn ngoèo trên nền đen. Thẻ "1946", "1948".
+
+**Lời:** Dù vậy, ném bừa rồi đếm không phải trò bịp. Năm 1946, nhà toán học Stanislaw Ulam nằm dưỡng bệnh, chơi xếp bài, và tự hỏi khả năng thắng một ván là bao nhiêu.
+**Lời:** Tính thẳng thì quá rối. Vậy sao không chơi thật nhiều ván rồi đếm?
+**Lời:** Ông đem ý đó kể cho John von Neumann. Hai năm sau, một trong những máy tính điện tử đầu tiên chạy đúng kiểu đếm ấy, để lần theo đường đi của hạt neutron trong nghiên cứu vũ khí hạt nhân.
+**Lời:** Người ta đặt cho nó tên một nơi nổi tiếng vì sòng bạc: Monte Carlo.
+**Lời:** Khác Lazzarini ở chỗ nào? Số lần chạy định trước. Và kết quả nào cũng đi kèm sai số.
+
+## 5:25 | Con số xấu hơn
+> Hai tờ giấy cạnh nhau. Bên trái 3,1415929, chữ đẹp, không ghi gì thêm. Bên phải 3,145 ± 0,05, chữ nguệch ngoạc. Đèn tắt dần ở tờ bên trái.
+
+**Lời:** Trong một nghìn người ném kim ban nãy, người đầu tiên ra 3,145. Cộng trừ không phẩy không năm.
+**Lời:** Đặt cạnh con số của Lazzarini, nó xấu hẳn. Nhưng nó nói luôn cho bạn biết nó thường sai cỡ nào. Con số đẹp kia thì không.
+(nghỉ 1s)
+**Lời:** Tập sau, cây kim nhường chỗ cho đường giá. Có một đám đông tính trung bình thì lãi đậm, mà hai phần ba lại lỗ. Theo dõi kênh để xem số tiền ấy nằm ở túi ai.
 [Thẻ cuối và câu miễn trừ]

@@ -1,83 +1,71 @@
-# Phiếu cổng và hồ sơ khái niệm · Monte Carlo tập 1
+# Phiếu cổng và hồ sơ · Monte Carlo tập 1: vụ ném kim
 
-Tình trạng: hồ sơ, kịch bản, chỉ dẫn hình. Chờ chủ kênh duyệt, chưa dựng.
+Tình trạng: kịch bản bản 2, chờ chủ kênh duyệt, chưa dựng. Bản 1 (Long và Alisa ném phi tiêu) đã bỏ theo yêu cầu ngày 25/12/2026.
 
-Trang phục: Alisa mặc [A07 phối 02](../../../assets/characters/alisa-a07/). Long mặc [L01 varsity đỏ](../../../assets/characters/long-l01/).
+**Hình thức:** phim tài liệu một giọng kể. Không nhân vật dẫn chuyện, không đối thoại, không kể chuyện chủ kênh.
 
 ```text
 PHIẾU CỔNG KỊCH BẢN
-Video / định dạng: Monte Carlo tập 1 / YouTube dài 16:9, ước tính khoảng 6 phút theo nhịp đọc
+Video / định dạng: Monte Carlo tập 1 / YouTube dài 16:9, ước tính 6–7 phút khi có khoảng hình
 Đã đọc: [x] giáo trình  [x] luật nội dung  [x] quy định nội dung  [x] khung YouTube
-Câu hỏi chính: Vì sao ném bừa lại ra số Pi?
-Tiêu đề: Ném Bừa 1 Triệu Phi Tiêu, Vì Sao Lại Ra Số Pi?
-Video trả lời câu hỏi ở: 0:43 (Pi nằm sẵn trong hình), 5:33 (chốt)
-Thumbnail A: nhân vật bịt mắt vung tay ném, tấm bảng tròn chi chít phi tiêu. Chữ "3,14?"       86/100 (22·18·12·14·11·9)
-Thumbnail B: hai tấm bảng cạnh nhau, một tấm phi tiêu dồn vào tâm. Chữ "TẤM NÀO SAI?"          80/100 (17·18·11·13·14·7)
-Hook 1 (mẫu 1, bằng chứng trước): bịt mắt ném, đếm ra 3,142, rồi bị thấy hé mắt               87/100 (24·18·15·13·9·8)
-Hook 2 (mẫu 2, một thay đổi nhỏ): "Mình chỉ hé mắt một chút. Pi nhảy từ 3,14 lên 3,80"         80/100 (19·18·14·12·9·8)
-Hook 3 (mẫu 6): "Ném thêm một triệu mũi. Con số vẫn sai"                                       72/100 (16·14·16·12·7·7)
-Chọn: thumbnail A + hook 1. Ý của hook 2 dành cho cú lật ở 4:37
+Câu hỏi chính: Vì sao một kết quả đẹp lại đáng ngờ?
+Tiêu đề: Ném Kim 3.408 Lần Ra Đúng Số Pi: Vì Sao Lại Đáng Ngờ?
+Video trả lời câu hỏi ở: 2:34 (mẹo dừng đúng lúc), 3:21 (lật lần hai), 5:25 (chốt)
+Thumbnail A: một cây kim nằm chạm vạch trên giấy ố, bóng kim kéo dài. Chữ "3,1415929?"           86/100 (21·19·14·13·12·7)
+Thumbnail B: sàn đầy kim, một cây màu cam đứng thẳng giữa. Chữ "ĐẸP QUÁ MỨC"                     82/100 (18·17·13·13·14·7)
+Hook 1 (mẫu 1): cây kim rơi, đúng sáu chữ số, thêm một cây là hỏng                                90/100 (24·19·16·13·9·9)
+Hook 2 (mẫu 6): "Không sửa con số nào. Kết quả vẫn là giả"                                        79/100 (19·14·18·13·7·8)
+Hook 3 (mẫu 3): "Mỗi giây một lần, mất bốn triệu năm. Ông ấy làm xong trong một bài báo"          84/100 (20·18·15·14·8·9)
+Chọn: thumbnail A + hook 1. Ý của hook 3 dùng ở 1:51
 CTA:
-  0:32 bình luận, "Gấp đôi thì gõ A, gấp bốn thì gõ B"                                       86/100 (21·19·18·12·7·9)
-  5:25 chia sẻ, "Hỏi họ: lúc ném có hé mắt không?"                                          85/100 (23·16·18·13·7·8)
-  5:50 theo dõi, tập 2 về trung bình lãi mà đa số lỗ                                         83/100 (20·18·17·13·7·8)
-Phá tường:
-  0:10 cấp 3, tạo bí mật: người xem thấy anh hé mắt, anh giấu tấm bảng thứ hai
-  0:32 cấp 2, giao việc: chọn trước, anh đứng đợi, rồi mới ném
-  4:37 cấp 3, bị lộ: Alisa hỏi người xem, tấm bảng bị lôi ra, câu chuyện rẽ sang cú lật
-  Trả lại ở 5:33: anh đưa khăn bịt mắt cho Alisa giữ
-Câu hỏi cho bình luận ghim: Muốn chuẩn gấp đôi thì ném gấp đôi (A) hay gấp bốn (B)?
+  0:35 bình luận, may (A) hay mánh (B)                                                            87/100 (23·19·19·12·6·8)
+  4:42 chia sẻ, "ai chọn lúc dừng?"                                                               85/100 (23·16·18·13·7·8)
+  5:40 theo dõi, tập 2 về trung bình lãi mà hai phần ba lỗ                                        82/100 (19·18·17·13·7·8)
+Phá tường: KHÔNG DÙNG, phim không có nhân vật
+Câu hỏi cho bình luận ghim: May hay mánh? A hoặc B, viết trước khi xem tới đoạn con số 213.
 Điều kiện loại thumbnail: ĐẠT trên ý tưởng, kiểm lại ở 160 px khi có hình
 Điều kiện loại hook:      ĐẠT
 Điều kiện loại CTA:       ĐẠT (không CTA nào trong 30 giây đầu)
-Điều kiện loại phá tường: ĐẠT
 Hai tiêu chí thấp nhất và lý do:
-  Thumbnail A "bổ sung tiêu đề" 11/15: tiêu đề đã nhắc Pi, chữ 3,14 chỉ thêm dấu hỏi
-  Hook 1 "mâu thuẫn và cái giá" 15/20: cái giá nói bằng lời, chưa có hình
-Số cần nguồn hoặc cần code tính: số do sim.py tính; năm 1946 và chuyện xếp bài cần nguồn (xem dưới)
+  Thumbnail "nhận diện" 7/10: không có nhân vật quen, chỉ còn pixel art và màu cam
+  Hook "mâu thuẫn và cái giá" 16/20: cái giá với người xem tới 4:04 mới nói rõ
+Số cần nguồn hoặc cần code tính: xem hai bảng dưới
 KẾT LUẬN: ĐƯỢC VIẾT
 ```
 
-Điểm tự chấm trên ý tưởng. Chấm lại trên hình thật. Chưa đo lượt tìm riêng cho chủ đề này; tập chọn theo bản đồ của chủ kênh.
+Điểm tự chấm trên ý tưởng. Chấm lại trên hình thật.
 
-## Hồ sơ khái niệm
+## Dữ kiện và nguồn
 
-| Mục | Nội dung |
+Đọc qua trích đoạn tìm kiếm vì mạng phiên này chặn các trang gốc. **Mở trang gốc đối chiếu trước khi thu giọng.**
+
+| Dữ kiện | Nguồn |
 |---|---|
-| Câu hỏi gốc | Khi không tính thẳng được đáp án thì ước lượng bằng cách nào? |
-| Cơ chế | Tạo mẫu ngẫu nhiên đúng luật, đếm phần thỏa điều kiện, chia cho tổng |
-| Vì sao ra Pi | Hình tròn bán kính 1 có diện tích π, hình vuông bao quanh có diện tích 4 |
-| Tính tay | 82 mũi trúng trên 100: 82/100 × 4 = 3,28 |
-| Sai số | 4·√(p(1−p)/n), p = π/4. Ném gấp 4 thì sai số còn một nửa |
-| Giới hạn | Mẫu lệch luật thì ném thêm không cứu được. Sai số ngẫu nhiên co lại, độ lệch thì không |
-| Hiểu lầm | Chạy nhiều lần là đúng; mô phỏng là dự báo; Monte Carlo là cách tốt để tính Pi |
-| Nối bài | Sau: thay phi tiêu bằng đường giá (tập 2), ném khôn hơn (tập 3) |
-| Người mới nhớ | Ném nhiều làm hết run tay, không chữa được ngắm lệch |
-| Người có nền nhớ | Phân biệt sai số ngẫu nhiên với độ lệch của mô hình |
+| Lazzarini 1901, 3.408 lần, 1.808 lần chạm, kim 25 mm, vạch 30 mm | [Lototsky, USC](https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2023/06/BuffonNeedle.pdf), [Wikipedia](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem) |
+| 3.408 = 16 × 213, mẹo nhìn sau mỗi 213 lần | Lototsky, như trên |
+| Khả năng dừng đúng lúc khoảng 0,3 (trong 18 lượt) | [Nature 370, 323](https://www.nature.com/articles/370323a0.pdf). Code ra 29% cho 16 lượt |
+| Badger 1994 xét số đếm giữa chừng, kết luận gần như chắc bị sắp đặt | Badger, *Mathematics Magazine* 67 (1994), 83–91, qua [Nature](https://www.nature.com/articles/370323a0.pdf) và [Wikipedia](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem) |
+| Van Maanen: tạp chí cho giáo viên, cỗ máy không thể chạy | [Wikipedia](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem), xem thêm [van Erp](https://www.pepijnvanerp.nl/2018/09/lazzarini-buffons-needle-pi/) |
+| Buffon nêu bài toán 1733; lời giải uốn cong của Barbier 1860 | [Wikipedia, Buffon's noodle](https://en.wikipedia.org/wiki/Buffon%27s_noodle) |
+| Ulam 1946; von Neumann; ENIAC 1948; khuếch tán neutron | [LANL](https://www.lanl.gov/media/publications/actinide-research-quarterly/1123-hitting-the-jackpot-the-birth-of-the-monte-carlo-method), [arXiv 2103.06260](https://arxiv.org/pdf/2103.06260) |
 
-### Ánh xạ
+Các nguồn ghi khác nhau về tháng ENIAC chạy lần đầu và người đặt tên Monte Carlo, nên phim chỉ nói "hai năm sau" và "người ta đặt tên". Phim không nói Buffon dùng kim để tính Pi, vì có nghiên cứu cho rằng ông không làm vậy.
 
-| Mô hình | Trong phim |
+## Số do code tính
+
+| Số | Ý nghĩa |
 |---|---|
-| Phân phối đầu vào | Cách ném: bịt mắt là đều khắp bảng, hé mắt là dồn vào tâm |
-| Một mẫu | Một mũi phi tiêu |
-| Hàm chỉ thị | Mũi rơi trong hình tròn |
-| Giả định sai | Khăn bịt mắt bị hé |
+| 3,00 đến 3,30; 14 người | 1.000 người ảo, mỗi người ném 3.408 lần; 14 người chạm đúng 1.808 lần |
+| 121 nghìn tỷ lần | Để độ lệch thường gặp bằng độ lệch của Lazzarini (2,7 phần mười triệu) |
+| 29% | Gặp đúng 355/113 trong tối đa 16 lần nhìn |
+| 2,4% và 13% | Chiến lược tung xu, không phí. "Đẹp" là vượt 2 lần độ lệch chuẩn, tức 64 điểm ở lệnh 1.000. Nhìn một lần ở cuối, so với nhìn mỗi 10 lệnh từ lệnh 100 |
 
-**Chỗ ẩn dụ gãy:** người bịt mắt thật không ném đều khắp bảng. Trong phim "bịt mắt" nghĩa là máy chọn điểm đều; Alisa nói thẳng chỗ này ở 0:43.
-
-## Nguồn lịch sử
-
-- Ulam nảy ra ý tưởng năm 1946 khi dưỡng bệnh và chơi xếp bài, muốn biết khả năng thắng một ván: [LANL, Hitting the Jackpot](https://www.lanl.gov/media/publications/actinide-research-quarterly/1123-hitting-the-jackpot-the-birth-of-the-monte-carlo-method), [Metropolis, 1987](https://mcnpx.lanl.gov/pdf_files/Article_1987_LAS_Metropolis_125--130.pdf).
-- **Cần mở trang gốc đối chiếu trước khi dựng.** Mạng phiên này chặn lanl.gov nên mới đọc qua trích đoạn tìm kiếm. Các trích đoạn ghi khác nhau về người đặt tên, nên phim không nói ai đặt tên.
-- [OSTI](https://www.osti.gov/home/osti-collections-monte-carlo-methods.html) ghi Fermi đã dùng cách tương tự khoảng 15 năm trước, nên phim không nói Ulam là người đầu tiên.
-- Chưa có ảnh Ulam rõ giấy phép. Vẽ bàn bài pixel và ghi "Minh họa".
+**Giới hạn:** "bốn triệu năm" tính theo độ lệch thường gặp; ra đúng một lần nhờ may thì dễ hơn nhiều, phim nói rõ ở đoạn 14 người và đoạn 29%.
 
 ## Âm thanh
 
-- Nhạc nhẹ: mở đầu, ném phi tiêu, chuyện xếp bài, cảnh cuối. Tắt hẳn khi bị thấy hé mắt.
-- Chỉ giọng và tiếng tick: phép cộng 82 mũi, bảng sai số, code.
-- SFX: phi tiêu cắm gỗ, đếm số, xào bài, xu lật, tấm bảng đổ.
+- Nhạc điều tra, thưa. Tắt hẳn ở phép tính 1:34 và hai con số 29%, 13%.
+- SFX: kim rơi trên gỗ, dấu mộc, ngăn kéo, bánh răng kẹt, màn trập máy ảnh, xào bài.
 
 ## Dựng lại số và kịch bản
 

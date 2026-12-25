@@ -6,7 +6,7 @@ Mọi số dưới đây do `sim.py` tính trên dữ liệu mô phỏng, seed 2
 
 | Tập | Tầng | Tiêu đề nháp | Phép thử và kết quả |
 |---|---|---|---|
-| 1 | Crude Monte Carlo | Ném Bừa 1 Triệu Phi Tiêu, Vì Sao Lại Ra Số Pi? | 100 mũi: 3,28. 1 triệu mũi: 3,142. Ném gấp 4 thì sai số chỉ giảm một nửa |
+| 1 | Crude Monte Carlo | Ném Kim 3.408 Lần Ra Đúng Số Pi: Vì Sao Lại Đáng Ngờ? | Vụ Lazzarini 1901. Chỉ cần được chọn lúc dừng là có 29% cơ hội ra kết quả thần kỳ |
 | 2 | Stochastic Simulation | Trung Bình Lãi 171%, Sao 66% Số Người Lại Lỗ? | GBM 10 năm, xu hướng 10%, biến động 60%. Trung bình 2,71 lần vốn, người đứng giữa còn 0,45 |
 | 3 | Variance Reduction | Cùng 10.000 Lần Thử, Sao Máy Này Đoán Chuẩn Hơn? | Sai số nhỏ hơn 1,3 lần (đối xứng), 2,4 lần (biến kiểm soát), 133 lần (phân tầng, bài toán 1 chiều) |
 | 4 | Advanced Sampling | Ngẫu Nhiên Thật Lại Thua Ngẫu Nhiên Giả? | 4.096 điểm, 5 chiều: Sobol xáo trộn sai số nhỏ hơn khoảng 26 lần, Latin Hypercube 2,5 lần |
@@ -14,11 +14,13 @@ Mọi số dưới đây do `sim.py` tính trên dữ liệu mô phỏng, seed 2
 | 6 | Advanced Computational Finance | Quyền Được Đổi Ý Đáng Giá Bao Nhiêu? | Put kiểu Mỹ 4,48 so với kiểu Âu 3,84. Phần chênh 0,63 là giá của quyền thực hiện sớm |
 | 7 | High-Performance Monte Carlo | Cùng Một Phép Tính, Sao Máy Mình Nhanh Gấp 30 Lần? | 1 triệu lần thử: vòng lặp 0,48 giây, vector hóa 0,016 giây trên máy chạy thử. Đo lại trên máy quay |
 
+**Hình thức cả chuỗi:** phim tài liệu một giọng kể, mỗi tập một câu chuyện hoặc vụ việc có thật. Không dùng Long, Alisa, đối thoại hay chuyện của chủ kênh.
+
 ## Chia nội dung từng tập
 
 | Tập | Mở bằng | Khái niệm chính | Chỉ nhắc, không giảng |
 |---|---|---|---|
-| 1 | Người bịt mắt ném phi tiêu lên bảng vuông có hình tròn | Lấy mẫu, luật số lớn, sai số giảm theo căn bậc hai | Định lý giới hạn trung tâm, tích phân số |
+| 1 | Một cây kim rơi xuống giấy kẻ vạch năm 1901 | Lấy mẫu, luật số lớn, sai số giảm theo căn bậc hai, chọn lúc dừng | Ulam, ENIAC |
 | 2 | Một nghìn con thuyền rời cùng một bến | Bước ngẫu nhiên, GBM, trung bình khác trung vị | Euler lệch 0,032, Milstein lệch 0,002 so với nghiệm đúng (1 năm, 50 bước) |
 | 3 | Hai người cân cùng một bao gạo | Biến kiểm soát | Đối xứng, phân tầng, lấy mẫu trọng số |
 | 4 | Rải hạt giống xuống ruộng: tung tay hay cắm theo ô | Điểm ngẫu nhiên vón cục, dãy Sobol | Halton, Latin Hypercube, QMC ngẫu nhiên hóa |
@@ -28,8 +30,8 @@ Mọi số dưới đây do `sim.py` tính trên dữ liệu mô phỏng, seed 2
 
 ## Mạch nối
 
-1. Ném bừa cũng ra đáp án, **nhưng** muốn chuẩn gấp đôi phải ném gấp bốn.
-2. Thay phi tiêu bằng đường giá, **nhưng** số trung bình lại đánh lừa.
+1. Ném kim cũng ra đáp án, **nhưng** muốn chuẩn gấp đôi phải ném gấp bốn.
+2. Thay cây kim bằng đường giá, **nhưng** số trung bình lại đánh lừa.
 3. Ném nhiều thì tốn, **vì vậy** tìm cách ném khôn hơn.
 4. Nếu chọn được chỗ ném thì sao? Ngẫu nhiên không còn là lựa chọn tốt nhất.
 5. **Nhưng** có những tấm bảng không ai vẽ được viền, **vì vậy** phải vừa đi vừa dò.
