@@ -41,7 +41,7 @@ python3 ../../.claude/skills/hibit-pixel/scripts/render.py hibit/canh_3d.py /tmp
 
 Chủ kênh chọn **Long L03** (jacket olive) và **Alisa A02** (blazer kẻ nâu), và muốn hai người làm việc trong cảnh thay vì chỉ cận mặt nói. `trang_phuc.py` tạo mọi lớp trong `nv/`.
 
-- **Cả người:** `long_d(im, t, x, y, dang)` có bốn dáng `noi nghi doc viet`, `alisa_d(...)` có mười hai dáng theo `assets/characters/alisa/frames.csv`. `to=1` là trung cảnh, miệng chạy theo âm lượng. Dáng Alisa là bản gốc đổi màu sang A02.
+- **Cả người:** `long_d(im, t, x, y, dang)` có bốn dáng `noi nghi doc viet`, `alisa_d(...)` có mười hai dáng theo `assets/characters/alisa/frames.csv`. `to=1` là trung cảnh, miệng chạy theo âm lượng. Dáng Alisa ghép từ bản gốc và bảng A02: váy dài, tất, giày cắt thẳng từ bảng, blazer kẻ, cổ lọ và kính tròn vẽ theo bảng.
 - **Đứng sau bàn:** `sau_ban` dùng độ sâu của cảnh 3D để đồ trên bàn che người.
 - **Trước bảng:** `truoc_bang`. **Ngoài sân:** `san_tung` cho cảnh rộng, `san_trung` cho trung cảnh.
 - **Cận mặt:** chỉ dùng cho nhịp nhấn. Long tách từ bảng L03, áo Alisa vẽ lại theo lưới của phim.

@@ -3,7 +3,7 @@
 python3 trang_phuc.py    ra nv/long-*.png và nv/alisa-than.png, đều trên lưới gốc 160x90, phóng 4 lần khi dựng
 Long: tách nền từ wardrobe/long/L03.png. Bảng gốc không có khung nói hé và chớp mắt nên hai khung đó được vẽ thêm.
 Alisa: bảng A02 chỉ có dáng đứng cầm sách, phóng lên sẽ lệch cỡ pixel, nên blazer kẻ và cổ lọ được vẽ lại theo lưới của phim với màu lấy từ
-bảng. Dáng vai dựa trên áo A07. Mặt, mắt, miệng Alisa vẫn là bản gốc của kênh và không đeo kính, theo wardrobe/README.md.
+bảng. Dáng vai dựa trên áo A07. Mặt, mắt, miệng Alisa vẫn là bản gốc của kênh, đeo kính tròn như bảng A02 theo yêu cầu của chủ kênh.
 """
 from nen_phim import *
 from scipy.ndimage import label
@@ -65,18 +65,30 @@ def long_dung_():
         for cao in (112, 160): got(thu_nho(a, cao)).save(RA/f"long-dung-{ten}-{cao}.png")
 
 
-def doi_mau(im):
-    """Đổi Alisa gốc sang A02: blazer kem thành kẻ nâu, nơ navy thành cổ lọ kem, váy navy thành nâu than. Khung 224x336."""
-    a = np.asarray(im.convert("RGBA")).copy(); s = a[..., :3].astype(float); r, g, b = s[..., 0], s[..., 1], s[..., 2]; L = s.mean(-1); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; co = a[..., 3] > 0; bao = np.ptp(s, axis=-1)
-    ao = co & (yy > 78) & (yy < 172) & (r >= g) & (g >= b-4) & (L > 118) & (bao < np.where(L > 205, 62, 46)); m, n = label(ao); c = np.bincount(m.ravel()); c[0] = 0; ao = np.isin(m, np.flatnonzero(c > 14))
-    k = np.clip((L-110)/140, 0, 1)[..., None]; mau_ = np.array(rgb("#3f2a28"))*(1-k)+np.array(rgb("#8a604e"))*k; ke = ((xx+yy//9) % 17 < 2) | ((yy-xx//12) % 16 < 2); mau_[ke] = mau_[ke]*.45+np.array(rgb("#b98056"))*.55; s[ao] = mau_[ao]
-    navy = co & (b > r+8) & (L < 120) & (yy > 74); no = navy & (yy < 122) & (xx > 84) & (xx < 128); vay = navy & (yy >= 122) & (yy < 216); s[no] = np.array(rgb("#cdbfa8"))+(L[no][:, None]-40)*.9; s[vay] = np.array(rgb("#41343a"))*(.55+L[vay][:, None]/95)
-    a[..., :3] = s.clip(0, 255); return Image.fromarray(a.astype(np.uint8))
+# tâm hai mắt của từng dáng trên khổ 224x336, để đặt kính tròn. Dáng 11 che một bên mắt
+MAT = {1: (108, 54, 128, 48), 2: (108, 54, 128, 48), 3: (107, 54, 129, 48), 4: (120, 63, 140, 67), 5: (107, 52, 128, 46), 6: (108, 53, 129, 47), 7: (107, 53, 128, 47), 8: (110, 52, 131, 46), 9: (108, 53, 129, 47), 10: (107, 52, 128, 46), 11: (112, 58), 12: (110, 50, 132, 45)}
+def nua_duoi():
+    """Váy xếp ly dài, tất và giày lười, cắt thẳng từ bảng A02."""
+    a = np.asarray(Image.open(TU/"alisa/A01-A06.png").convert("RGB").crop((284, 462, 500, 908))).astype(int); m, _ = label(np.abs(a-np.array([255, 243, 224])).max(-1) < 22); vien = set(m[0])|set(m[-1])|set(m[:, 0])|set(m[:, -1]); k = ~np.isin(m, list(vien-{0})); f, _ = label(k, np.ones((3, 3))); c = np.bincount(f.ravel()); c[0] = 0
+    im = Image.fromarray(np.dstack([a, (f == c.argmax())*255]).astype(np.uint8)); return im.crop(im.getbbox()).resize((92, 194), Image.Resampling.BOX)
+def a02(k):
+    """Dáng thứ k của Alisa gốc mặc đủ bộ A02. Trả ảnh 224x336 và mặt nạ blazer để kẻ vải ở cỡ cuối."""
+    a = np.asarray(Image.open(K.ROOT/f"assets/characters/alisa/hd/{k:02}.png").convert("RGBA")).copy(); s = a[..., :3].astype(float); r, g, b = s[..., 0], s[..., 1], s[..., 2]; L = s.mean(-1); yy, xx = np.mgrid[0:336, 0:224]; co = a[..., 3] > 127
+    ao = co & (yy > 77) & (yy < 178) & (r >= g-2) & (g >= b-6) & (L > 112) & (r-b < 66); m, _ = label(ao); c = np.bincount(m.ravel()); c[0] = 0; ao = np.isin(m, np.flatnonzero(c > 60)); from_ = np.clip((L-140)/95, 0, 1)[..., None]; s[ao] = (np.array(rgb("#46302c"))*(1-from_)+np.array(rgb("#7a5444"))*from_)[ao]
+    navy = co & (b > r+6) & (L < 125) & (yy > 74); no = navy & (yy < 126) & (xx > 84) & (xx < 132); no |= co & (L < 78) & (b >= r-6) & (yy > 79) & (yy < 118) & (xx > 97) & (xx < 126); s[no] = np.array(rgb("#e9decb"))+(L[no][:, None]-48)*.22; giua = navy & ~no & (yy < 170); s[giua] = np.array(rgb("#3d3238"))*(.7+L[giua][:, None]/150)
+    from scipy.ndimage import binary_dilation as no_ra
+    tay_ = co & ~ao & (r-b > 60) & (yy > 100) & (yy < 180) & (L > 60); m, _ = label(tay_); c = np.bincount(m.ravel()); c[0] = 0; tay_ = np.isin(m, np.flatnonzero(c > 40)); giu = co & ((yy < 146) | ((yy < 182) & no_ra(ao | tay_, iterations=2))); a[..., :3] = s.clip(0, 255); a[..., 3] = giu*255
+    n = Image.new("RGBA", (224, 336)); d = nua_duoi(); hem = np.flatnonzero((ao & (yy > 148)).any(0)); tam = (hem.min()+hem.max())/2 if len(hem) else 119; n.alpha_composite(d, (round(tam-d.width/2), 336-d.height)); n.alpha_composite(Image.fromarray(a)); return n, Image.fromarray((ao*255).astype(np.uint8))
 def alisa_dung():
-    """Mười hai dáng của Alisa gốc, đổi sang A02, hai cỡ: 96 ô và 138 ô. Giữ nguyên khổ ô để chân không trượt khi đổi dáng."""
+    """Mười hai dáng, hai cỡ: 96 ô và 138 ô. Giữ nguyên khổ ô để chân không trượt khi đổi dáng. Vải kẻ và kính vẽ ở cỡ cuối cho sắc nét."""
     for k in range(1, 13):
-        im = doi_mau(Image.open(K.ROOT/f"assets/characters/alisa/hd/{k:02}.png")); bang = {}
-        for cao in (96, 138): h = round(336*cao/322); z = im.resize((round(224*h/336), h), Image.Resampling.BOX); b = np.asarray(z).copy(); b[..., 3] = (b[..., 3] > 127)*255; Image.fromarray(b).save(RA/f"alisa-dung-{k:02}-{cao}.png")
+        im, ao = a02(k)
+        for cao in (96, 138):
+            h = round(336*cao/322); w = round(224*h/336); q = h/336; z = np.asarray(im.resize((w, h), Image.Resampling.BOX)).copy(); z[..., 3] = (z[..., 3] > 127)*255; v = np.asarray(ao.resize((w, h), Image.Resampling.BOX)) > 170; yy, xx = np.mgrid[0:h, 0:w]; b = 7 if cao > 100 else 5; ke = v & (((xx+yy//7) % b == 2) | ((yy-xx//9) % b == 3)); z[ke, :3] = (z[ke, :3]*.35+np.array(rgb("#b9794c"))*.65).astype(np.uint8)
+            z = Image.fromarray(z); d = ImageDraw.Draw(z); M = [(round(MAT[k][j]*q), round(MAT[k][j+1]*q)) for j in range(0, len(MAT[k]), 2)]; R1 = 4 if cao > 100 else 3; den_ = "#1c1518"
+            for j, (x, y) in enumerate(M): d.ellipse((x-R1+(j == 1), y-R1, x+R1, y+R1), outline=den_)
+            if len(M) == 2: d.line((M[0][0]+R1, M[0][1]-1, M[1][0]-R1+1, M[1][1]), fill=den_)
+            d.line((M[0][0]-R1, M[0][1], M[0][0]-R1-3, M[0][1]+1), fill=den_); z.save(RA/f"alisa-dung-{k:02}-{cao}.png")
 
 
 if __name__ == "__main__":

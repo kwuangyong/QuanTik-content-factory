@@ -82,7 +82,10 @@ def _than():
 def _dau_alisa(e, m):
     """Đầu Alisa gốc, bỏ áo blazer. e là mắt, m là miệng."""
     f = ar("cu_alisa").copy(); f.alpha_composite(ar("cu_alisa_eyes", e), (254, 134)); f.alpha_composite(ar("cu_alisa_mouth", m), (318, 216)); f = f.transpose(Image.Transpose.FLIP_LEFT_RIGHT); a = np.asarray(f).copy(); yy, xx = np.mgrid[0:H, 0:W]; x, y = xx//4, yy//4
-    giu = (y <= 62) | ((x <= 71) & (y <= 70)) | ((y <= 67) & ((x <= 74) | (y <= 69-(x-74)*.36))) | ((x >= 91) & (y <= 69)) | ((x >= 93+(y-70)*1.1) & (y <= 75) & (x >= 93)); a[~giu] = 0; o = Image.new("RGBA", (W, 416)); o.alpha_composite(_than().resize((640, 416), Image.Resampling.NEAREST)); o.alpha_composite(Image.fromarray(a)); d = ImageDraw.Draw(o); [d.rectangle((4*x_, 4*y_, 4*x_+3, 4*y_+3), fill="#5a2226") for x_, y_ in ((70, 68), (71, 68), (72, 68), (73, 68), (74, 68), (75, 68), (76, 68))]; return o
+    giu = (y <= 62) | ((x <= 71) & (y <= 70)) | ((y <= 67) & ((x <= 74) | (y <= 69-(x-74)*.36))) | ((x >= 91) & (y <= 69)) | ((x >= 93+(y-70)*1.1) & (y <= 75) & (x >= 93)); a[~giu] = 0; o = Image.new("RGBA", (W, 416)); o.alpha_composite(_than().resize((640, 416), Image.Resampling.NEAREST)); o.alpha_composite(Image.fromarray(a)); d = ImageDraw.Draw(o); [d.rectangle((4*x_, 4*y_, 4*x_+3, 4*y_+3), fill="#5a2226") for x_, y_ in ((70, 68), (71, 68), (72, 68), (73, 68), (74, 68), (75, 68), (76, 68))]; return kinh_tron(o)
+def kinh_tron(o):
+    """Kính tròn của A02 trên cận mặt, vẽ theo lưới 4 điểm ảnh."""
+    l = Image.new("RGBA", (160, 104)); d = ImageDraw.Draw(l); den_ = "#1c1518"; d.ellipse((55, 33, 71, 50), outline=den_, width=1); d.ellipse((75, 36, 96, 57), outline=den_, width=1); d.line((71, 42, 75, 44), fill=den_, width=2); d.line((96, 45, 99, 46), fill=den_, width=2); d.arc((57, 35, 69, 48), 200, 260, fill="#ffffff"); d.arc((77, 38, 94, 55), 200, 250, fill="#ffffff"); o.alpha_composite(l.resize((640, 416), Image.Resampling.NEAREST)); return o
 def alisa_can(t, mat=0, mieng=0):
     im = K.mo("", 300, 60, t=t); e = nang(t, "a"); a = _dau_alisa(3 if chop(t, 1) and mat != 4 else mat, (2 if e > .75 else 1) if e > .3 else mieng); y = round(1.2*math.sin(t*1.2+1))+2; im.alpha_composite(a.crop((0, 0, W-60, H-y)), (60, y)); return im
 
