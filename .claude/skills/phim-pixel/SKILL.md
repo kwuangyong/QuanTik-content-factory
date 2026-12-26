@@ -3,6 +3,8 @@ name: phim-pixel
 description: Làm phim tài liệu dài 16:9 cho kênh YouTube QuanTik theo phong cách phim "Claude Shannon" và "Một ngày của Quant", với Long và Alisa dẫn chuyện trong thế giới hi-bit pixel, giọng đọc tiếng Việt, nhạc tự soạn, phụ đề và số liệu do code tính. Có khung phim mẫu chạy được ngay, quy trình từ kịch bản tới MP4 và danh sách lỗi đã gặp. Dùng khi người dùng muốn làm phim dài, video YouTube kể chuyện, hồ sơ nhân vật quant, tập tiếp theo của "Hồ sơ Quant", hoặc nói "làm giống phim Claude Shannon". Cần dựng thêm bối cảnh 3D thì dùng kèm hibit-pixel. Video dọc ngắn và carousel thuộc quantik-video-factory.
 ---
 
+> Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](../../../docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp.
+
 # Phim pixel dài của QuanTik
 
 Bản tham chiếu đã duyệt: **Claude Shannon**, 8 phút 17 giây. Xem [bản thu nhỏ](tham-khao/claude-shannon-480p.mp4), [bảng khung hình](tham-khao/bang-khung.jpg) và code ở `episodes/claude-shannon/`. Đọc [phong cách](phong-cach.md) trước khi viết hoặc dựng.

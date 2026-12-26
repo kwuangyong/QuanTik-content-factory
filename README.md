@@ -1,5 +1,7 @@
 # QuanTik Content Factory
 
+> Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp.
+
 Skill Claude Code `quantik-video-factory`: dựng video ngắn và carousel cho mạng xã hội của QuanTik (TikTok, Reels, YouTube Shorts, Facebook). Video giải thích công thức và thuật ngữ quant finance, gồm code Python chạy thật, chart, 3D xoay, phụ đề, giọng đọc tiếng Việt. Mỗi video kèm caption cho từng nền tảng và một phiếu QA.
 
 Mọi con số trong lời thoại đều do code tính ra. QA chặn số gõ tay, cụm từ hô hào mua bán và chữ tràn khung trước khi đăng.
