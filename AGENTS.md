@@ -1,5 +1,7 @@
 # AGENTS.md — QuanTik content factory
 
+> Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp.
+
 Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việc trong repo này.
 
 

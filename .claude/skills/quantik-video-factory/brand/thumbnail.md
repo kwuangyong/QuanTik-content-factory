@@ -1,5 +1,7 @@
 # Thumbnail QuanTik: quy chuẩn thiết kế
 
+> Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](../../../../docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp. Mẫu bên dưới dành cho ảnh dọc của series. Bìa YouTube dài 16:9 áp dụng C02.
+
 Đọc file này trước khi làm hoặc sửa thumbnail (người hoặc agent: Claude Code, Codex…).
 Ảnh mẫu đã duyệt: `brand/thumbnail-refs/` (`sharpe.jpg`, `monte-carlo.jpg`, `tutorial-a-z.jpg`).
 Code: `pipeline/thumbnail.py`. Lệnh:
