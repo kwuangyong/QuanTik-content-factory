@@ -114,7 +114,8 @@ Xây máy trạng thái hoạt họa cho mascot (và nhân vật phụ), mỗi c
 - Biểu cảm (mắt, miệng, lông mày, tư thế, dấu hiệu ký tự pixel): tò mò, ngạc nhiên, hiểu ra, băn khoăn, lo lắng, sợ, vui, tự hào, bối rối, thất vọng, quyết tâm, cười/lắc đầu.
 - Điều khiển bằng thẻ trong kịch bản: ví dụ [walk_right], [point:chart], [emote:surprise], [look:up]; lời đọc quyết định cảm xúc (câu hỏi → nghiêng đầu, bất ngờ → giật lùi, kết luận → gật).
 - Mascot đi qua lại trong cảnh, tương tác với thế giới ví dụ, không đứng cố định ở một chỗ cả video. Có thể ra ngoài khung để nhường cảnh lịch sử/minh họa.
-- Cảnh toán/code/mô hình: mascot thu nhỏ ở góc hoặc đứng bên cạnh, biểu cảm nhẹ, không che số, không gây xao nhãng, ưu tiên nhìn vào nội dung.
+- Cảnh toán, mã và mô hình ưu tiên dữ liệu. Chỉ đưa Long hoặc Alisa vào khi có lựa chọn, phản ứng hay hành động làm thay đổi cách hiểu.
+- Với phim Hi-Bit Pixel, áp dụng [quy chuẩn dựng và phản biện toàn tập](kiem-tra-long-alisa.md) từ lúc lập bảng cảnh đến khi kiểm tra bản xuất.
 - Kiểm tra: xuất chuỗi khung liên tiếp, xác nhận không giật, không jitter pixel, chân không trượt trên nền khi đi, hướng nhìn khớp hành động. Dùng 30 fps.
 
 ═══════════════ PHẦN G. ÂM THANH ═══════════════
