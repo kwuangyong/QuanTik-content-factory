@@ -23,7 +23,7 @@ def nang(t, who):
     if not l or l["who"] != ("t" if who == "n" else who): return 0.
     e = K._nang(); k = int(t*FPS); return float(e[k]) if k < len(e) else 0.
 K.nang = nang
-KHO = [DAY/"nen", DAY.parent/"claude-shannon/nen", GOC/"nen"]       # tìm nền theo thứ tự: của phim này, rồi hai kho có sẵn
+KHO = [DAY/"nen", DAY.parent/"claude-shannon/nen", DAY.parent/"brownian-motion/nen", GOC/"nen"]
 @lru_cache(16)
 def _nen(ten): return Image.open(next(k/f"{ten}.png" for k in KHO if (k/f"{ten}.png").exists())).convert("RGBA")
 def nen(ten): return _nen(ten).copy()

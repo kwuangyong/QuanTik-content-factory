@@ -4,7 +4,8 @@ python3 film.py xuat [số luồng]       xuất cả phim, đoạn nào có r�
 python3 film.py lai <giây a> <giây b> xuất lại riêng một khoảng, sau khi sửa cảnh ở đó
 python3 film.py anh <giây> <tệp>      một khung hình
 """
-import os, subprocess
+import os, subprocess, sys
+from pathlib import Path
 from canh import *
 
 P, C = OUT/"work/phan", 150                                      # mỗi đoạn 150 khung, tức 5 giây
@@ -43,6 +44,9 @@ def ghep_phim():
 
 if __name__ == "__main__":
     lenh = sys.argv[1]
+    if lenh == "review":
+        subprocess.run([sys.executable, "-m", "v2.longform", "review", str(RA), str(OUT/"review")],
+                       cwd=Path(__file__).resolve().parents[2], check=True)
     if lenh == "anh": khung(float(sys.argv[2]))[0].save(sys.argv[3])
     if lenh == "xuat": xuat(int(sys.argv[2]) if len(sys.argv) > 2 else os.cpu_count() or 4)
     if lenh == "lai": a, b = (int(float(x)*FPS) for x in sys.argv[2:4]); [(P/f"{j:03}.mp4").unlink(missing_ok=True) for j in range(max(0, a-9)//C, min(Nk-1, b+9)//C+1)]; xuat()

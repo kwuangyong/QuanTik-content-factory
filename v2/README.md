@@ -2,6 +2,30 @@
 
 Đây là quy trình dựng thử và phản biện cho tập mới. Giữ các bước duyệt kịch bản, nguồn và QA của tập. Cài Python 3.10+, Pillow >= 9.1 và FFmpeg có libx264.
 
+## Video dài 16:9
+
+Hai chuẩn mặc định là [Claude Shannon](../episodes/claude-shannon/README.md) và [Hạt bụi](../episodes/brownian-motion/README.md). Hạt bụi được lấy nguyên thư mục tập và kịch bản từ commit `7293e2a61f417fa61747091ebe715bc192868c07`. Đây là bản tham chiếu về kỹ thuật, README của tập vẫn ghi chờ duyệt. Bản MP4 Hạt bụi không có trong Git.
+
+Từ gốc repo, kiểm tra tài nguyên rồi tạo tập mới một lần.
+
+```bash
+python -m v2.longform check
+python -m v2.longform new ten-tap "Tên tập"
+```
+
+Cả lệnh mới và lệnh cũ tao_phim.py tạo cùng một mẫu [phim dài](../.claude/skills/phim-pixel/SKILL.md), có studio.json ghi đường dẫn tham chiếu từ gốc, cùng hibit/canh_3d.py của [bộ dựng Blender](../.claude/skills/hibit-pixel/SKILL.md). Lệnh check chỉ kiểm tra tài nguyên trên đĩa. Xem hướng dẫn từng bộ để cài thư viện và giọng. Không ghi đè tập cũ.
+
+1. Astra đọc [phong cách](../.claude/skills/phim-pixel/phong-cach.md), xem bảng khung Shannon và mã cảnh Hạt bụi. Ghi vào shot list điều người xem cần nhận ra, hành động thể hiện điều đó và thời điểm lời đọc khớp với hình.
+2. Sol dùng nen(tên) tra lần lượt nền của tập, Shannon, Hạt bụi và quant-workflow-long. Giữ hình hi-bit 640×360, phóng NEAREST ba lần, đặt chữ sau khi phóng. Chỉ tạo nền mới khi cần. Sửa hibit/canh_3d.py rồi chạy ở gốc repo, dùng thư mục render riêng cho mỗi tập.
+
+```bash
+python .claude/skills/hibit-pixel/scripts/render.py episodes/ten-tap/hibit/canh_3d.py social-output/ten-tap/raw 8
+python .claude/skills/hibit-pixel/scripts/xuat.py social-output/ten-tap/raw episodes/ten-tap/nen
+```
+
+3. Dựng thử chương đầu theo phim-pixel. Khi đã chốt bố cục, render lại nền mới với 64 mẫu rồi xuất lại pixel. Dùng timeline giọng thật và chạy soat.py trước khi xuất. Sau film.py xuat, chạy `python film.py review` trong thư mục tập mới. Với tập cũ, chạy từ gốc `python -m v2.longform review VIDEO OUTDIR`.
+4. Terra xem các cảnh bị đánh dấu trong review.json, contact_sheet.jpg và longform.json. Sai độ phân giải, fps hoặc lệch thời lượng từ 0,2 giây trả mã khác 0. Ngay cả khi không có lỗi kỹ thuật, human_review vẫn là pending. Đối chiếu hình với lời, ghi bằng chứng theo timecode rồi chuyển Astra duyệt sửa.
+
 ## Phân công
 
 Khi người dùng yêu cầu chạy nhóm, điều phối viên gọi ba agent ở .codex/agents nếu môi trường hỗ trợ. Nếu thiếu model, báo rõ vai trò nào chưa chạy. Các lệnh Python chạy cục bộ và không gọi API.

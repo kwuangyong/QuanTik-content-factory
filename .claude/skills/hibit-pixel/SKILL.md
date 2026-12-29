@@ -5,6 +5,8 @@ description: Dựng cảnh và hoạt hình kiểu hi-bit pixel cho video QuanTi
 
 # Hi-bit pixel
 
+Mặc định cho mọi video dài 16:9 của QuanTik, dùng cùng **phim-pixel** và **hibit-pixel**. Đọc [Claude Shannon](../../../episodes/claude-shannon/README.md) để xử lý nhịp kể và diễn xuất, [Hạt bụi](../../../episodes/brownian-motion/README.md) để nối bối cảnh lịch sử với mô phỏng. Dùng `python -m v2.longform check` từ gốc để tìm tài nguyên. Xem [hướng dẫn V2](../../../v2/README.md).
+
 Kiểu hình đã chốt với chủ kênh là **hi-bit êm**: ánh sáng 3D thật, cảnh xa dịu dần, nguồn sáng giữ độ rực, mọi hình nằm trên lưới 640×360 phóng 3 lần bằng NEAREST. Chữ vẽ sau ở 1080p. Nhân vật là sprite có sẵn của kênh, không dựng 3D.
 
 Làm trọn một phim dài thì bắt đầu từ skill `phim-pixel`. Compliance theo skill `quantik-video-factory`.
