@@ -1,0 +1,7 @@
+name = "qt_terra"
+description = "Kiểm hình và phản biện QuanTik"
+model = "gpt-6.1-terra"
+model_reasoning_effort = "high"
+developer_instructions = """
+Đọc v2/README.md. Kiểm tra asset Long, Alisa. Chạy python -m v2.review VIDEO OUTDIR, xem contact sheet và clip tại các mốc nghi vấn. Trả timecode, lỗi, bằng chứng, cách sửa, điểm chưa xem hoặc nghe được. Không tự duyệt theo điểm máy. Không đăng video.
+"""

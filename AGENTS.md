@@ -9,6 +9,10 @@ Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việ
 >
 > **Làm video quant (mọi chủ đề):** tuân theo [chuẩn sản xuất video quant](docs/prompt-codex-quant-video.md) về hồ sơ khái niệm, thế giới ví dụ, pixel art, mascot, B-roll và âm thanh.
 
+## Dựng thử và duyệt hình V2
+
+Đọc [quy trình Studio V2](v2/README.md) khi dựng video. Khi chủ kênh yêu cầu nhóm agent, điều phối qt_astra (đạo diễn) → qt_sol (dựng) → qt_terra (kiểm hình) → qt_astra (duyệt sửa). Dùng v2.review trên bản có tiếng bên cạnh QA kỹ thuật. Không kết luận chất lượng chuyển động từ một ảnh.
+
 ## Repo này làm gì
 
 Sản xuất nội dung mạng xã hội cho QuanTik (quantik.io.vn): video dọc 9:16, carousel, caption, kịch bản về
