@@ -2,7 +2,7 @@
 
 > Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp.
 
-Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việc trong repo này.
+Quy trình dùng chung cho Codex, Claude Code, Antigravity, Muse và công cụ khác có quyền đọc repo.
 
 
 > **Trước khi viết kịch bản, caption hoặc hook:** đọc [luật nội dung và quy trình duyệt](docs/luat-noi-dung.md) cùng [quy định nội dung QuanTik và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md). Nghiên cứu gốc nằm trong `docs/research/`.
@@ -13,7 +13,7 @@ Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việ
 
 Với video dài, ưu tiên [phim-pixel](.claude/skills/phim-pixel/SKILL.md) cùng [hibit-pixel](.claude/skills/hibit-pixel/SKILL.md). Hai chuẩn mặc định là Claude Shannon và Hạt bụi. Chạy `python -m v2.longform check` bên trong repo, đọc cả hai nguồn và lập storyboard trước khi dựng. Giữ quy trình riêng cho Shorts, carousel và hướng dẫn sản phẩm.
 
-Đọc [quy trình Studio V2](v2/README.md) khi dựng video. Khi chủ kênh yêu cầu nhóm agent, điều phối qt_astra (đạo diễn) → qt_sol (dựng) → qt_terra (kiểm hình) → qt_astra (duyệt sửa). Dùng v2.review trên bản có tiếng bên cạnh QA kỹ thuật. Không kết luận chất lượng chuyển động từ một ảnh.
+Đọc [quy trình Studio V2](v2/README.md) khi dựng video. Ba vai trò chung là đạo diễn, dựng phim và kiểm hình. Một công cụ có thể làm tuần tự hoặc bàn giao cho công cụ khác. Chỉ khi chạy Codex và chủ kênh yêu cầu nhóm agent, áp dụng [phân tầng riêng của Codex](.codex/README.md). Các công cụ khác tự chọn model và cách thực hiện. Dùng v2.review trên bản có tiếng bên cạnh QA kỹ thuật. Không kết luận chất lượng chuyển động từ một ảnh.
 
 ## Repo này làm gì
 
