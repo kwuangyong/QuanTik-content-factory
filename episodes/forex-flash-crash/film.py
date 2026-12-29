@@ -66,6 +66,8 @@ if __name__ == "__main__":
             q = OUT/f"work/parts/{j:03}.mp4"
             if not q.exists(): encode(q.with_suffix(".tmp.mp4"), j*C, min(N, j*C+C)); q.with_suffix(".tmp.mp4").replace(q)
         print("xong", k)
+    if cmd == "review":
+        subprocess.run([sys.executable, "-m", "v2.review", str(OUT/"preview.mp4"), str(OUT/"review")], cwd=ROOT, check=True)
     if cmd == "join":
         parts = sorted((OUT/"work/parts").glob("[0-9][0-9][0-9].mp4")); (OUT/"work/list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(OUT/"work/list.txt"), "-i", str(OUT/"work/mix.wav"), "-i", str(OUT/"subtitles.srt"), "-map", "0:v", "-map", "1:a", "-map", "2:s", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-c:s", "mov_text", "-metadata:s:a:0", "language=vie", "-metadata:s:s:0", "language=vie", "-disposition:s:0", "0", "-t", f"{TL['total']:.3f}", "-movflags", "+faststart", str(OUT/"preview.mp4")], check=True)

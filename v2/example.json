@@ -1,0 +1,25 @@
+{
+  "duration": 6,
+  "shots": [
+    {
+      "start": 0, "end": 2, "cue": 0.4,
+      "pose": "reach",
+      "camera_start": [1, 0.5, 0.5], "camera_end": [1.2, 0.55, 0.5],
+      "action": "The keeper reaches for the bell cord.",
+      "voice": "Wait!"
+    },
+    {
+      "start": 2, "end": 3.5, "cue": 2.2,
+      "pose": "pull",
+      "camera_start": [1.5, 0.6, 0.5], "camera_end": [1.5, 0.6, 0.6],
+      "action": "The cord snaps free in the keeper’s hands."
+    },
+    {
+      "start": 3.5, "end": 6, "cue": 4,
+      "pose": "sit",
+      "camera_start": [1.3, 0.5, 0.6], "camera_end": [1, 0.5, 0.5],
+      "action": "The keeper lands on the floor as the bell rolls past.",
+      "voice": "That works too."
+    }
+  ]
+}

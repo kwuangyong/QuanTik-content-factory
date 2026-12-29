@@ -1,0 +1,1 @@
+"""QuanTik Studio."""

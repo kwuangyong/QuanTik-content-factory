@@ -2,6 +2,12 @@
 
 Rút từ phim Claude Shannon, bản chủ kênh duyệt ngày 24/12/2026.
 
+## Hai chuẩn cho mỗi phim dài
+
+- **Claude Shannon** dẫn dắt bằng một vật hoặc câu đố. Cho người xem dự đoán, giữ thời gian chờ, rồi để hành động trả lời. Xem cách mê cung trở thành bằng chứng trực quan.
+- **Hạt bụi** đi từ bàn nghiên cứu tới chuyển động hạt và thị trường. Biến một chi tiết quan sát được thành biến số trên hình trước khi hiện phương trình. Đánh dấu cảnh tái dựng và dữ liệu mô phỏng.
+- Khi lập storyboard, ghi cảnh nào cần hai người đối thoại, cảnh nào cần để người xem quan sát. Chọn bối cảnh phù hợp với câu chuyện mới. Không buộc phim nào cũng dùng mê cung hoặc kính hiển vi.
+
 ## Kể chuyện
 
 - **Mở bằng một hình ảnh, không mở bằng lời chào.** Phim Shannon mở bằng chữ "Claude" trong ô chat, không logo mở màn.

@@ -1,11 +1,13 @@
 ---
 name: phim-pixel
-description: Làm phim tài liệu dài 16:9 cho kênh YouTube QuanTik theo phong cách phim "Claude Shannon" và "Một ngày của Quant", với Long và Alisa dẫn chuyện trong thế giới hi-bit pixel, giọng đọc tiếng Việt, nhạc tự soạn, phụ đề và số liệu do code tính. Có khung phim mẫu chạy được ngay, quy trình từ kịch bản tới MP4 và danh sách lỗi đã gặp. Dùng khi người dùng muốn làm phim dài, video YouTube kể chuyện, hồ sơ nhân vật quant, tập tiếp theo của "Hồ sơ Quant", hoặc nói "làm giống phim Claude Shannon". Cần dựng thêm bối cảnh 3D thì dùng kèm hibit-pixel. Video dọc ngắn và carousel thuộc quantik-video-factory.
+description: Làm phim tài liệu dài 16:9 cho kênh YouTube QuanTik theo phong cách phim "Claude Shannon" và "Hạt bụi", với Long và Alisa dẫn chuyện trong thế giới hi-bit pixel, giọng đọc tiếng Việt, nhạc tự soạn, phụ đề và số liệu do code tính. Có khung phim mẫu chạy được ngay, quy trình từ kịch bản tới MP4 và danh sách lỗi đã gặp. Dùng khi người dùng muốn làm phim dài, video YouTube kể chuyện, hồ sơ nhân vật quant, tập tiếp theo của "Hồ sơ Quant", hoặc nói "làm giống phim Claude Shannon". Cần dựng thêm bối cảnh 3D thì dùng kèm hibit-pixel. Video dọc ngắn và carousel thuộc quantik-video-factory.
 ---
 
 > Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](../../../docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp.
 
 # Phim pixel dài của QuanTik
+
+Mặc định cho mọi video dài 16:9 của QuanTik, dùng cùng **phim-pixel** và **hibit-pixel**. Đọc [Claude Shannon](../../../episodes/claude-shannon/README.md) để xử lý nhịp kể và diễn xuất, [Hạt bụi](../../../episodes/brownian-motion/README.md) để nối bối cảnh lịch sử với mô phỏng. Dùng `python -m v2.longform check` từ gốc để tìm tài nguyên. Xem [hướng dẫn V2](../../../v2/README.md).
 
 Bản tham chiếu đã duyệt: **Claude Shannon**, 8 phút 17 giây. Xem [bản thu nhỏ](tham-khao/claude-shannon-480p.mp4), [bảng khung hình](tham-khao/bang-khung.jpg) và code ở `episodes/claude-shannon/`. Đọc [phong cách](phong-cach.md) trước khi viết hoặc dựng.
 
@@ -39,7 +41,7 @@ Chạy trong thư mục phim. Làm **bản thử chương 1 trước**, để ch
 1. **Kịch bản.** Viết `script.md`, tra nguồn, chủ kênh duyệt lời.
 2. **Mốc giờ ước tính.** `python3 voice_film.py uoc`. Nhờ bước này dựng và soát hình được ngay, không phải chờ thu lời.
 3. **Thu lời chạy nền** trong lúc dựng hình: `python3 voice_film.py synth 0 1`, rồi `check`, rồi `mix`.
-4. **Bối cảnh.** Dùng nền có sẵn trước, `nen("tên")` tự tìm trong cả ba kho. Thiếu mới dựng bằng skill `hibit-pixel`, nháp 6 tới 10 mẫu rồi mới render bản đẹp.
+4. **Bối cảnh.** Dùng nền có sẵn trước, `nen("tên")` tự tìm trong cả bốn kho. Thiếu mới dựng bằng skill `hibit-pixel`, nháp 6 tới 10 mẫu rồi mới render bản đẹp.
 5. **Dựng cảnh** trong `canh.py`, soát bằng `python3 soat.py /tmp/soat`. Thêm số chương ở cuối lệnh để chỉ soát chương đó. Mở ảnh ra xem, đừng chỉ đọc danh sách lỗi.
 6. **Soát lời** bằng mô hình nghe lớn: `python3 voice_film.py soat`. Khâu này lâu nhất. Phim 8 phút mất khoảng một giờ trên máy 4 nhân.
 7. **Âm thanh**: `python3 am_thanh.py`.

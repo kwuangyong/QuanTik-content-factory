@@ -2,12 +2,18 @@
 
 > Trước khi làm nội dung YouTube, đọc [quy chuẩn YouTube QuanTik](docs/quy-chuan-youtube.md) và dùng phiếu kiểm tra từ tiêu đề, bìa, hook đến SEO và liên kết xem tiếp.
 
-Hướng dẫn cho mọi coding agent (Codex, Claude Code, Cursor…) làm việc trong repo này.
+Quy trình dùng chung cho Codex, Claude Code, Antigravity, Muse và công cụ khác có quyền đọc repo.
 
 
 > **Trước khi viết kịch bản, caption hoặc hook:** đọc [luật nội dung và quy trình duyệt](docs/luat-noi-dung.md) cùng [quy định nội dung QuanTik và nguồn chính sách nền tảng](.claude/skills/quantik-video-factory/brand/compliance.md). Nghiên cứu gốc nằm trong `docs/research/`.
 >
 > **Làm video quant (mọi chủ đề):** tuân theo [chuẩn sản xuất video quant](docs/prompt-codex-quant-video.md) về hồ sơ khái niệm, thế giới ví dụ, pixel art, mascot, B-roll và âm thanh.
+
+## Dựng thử và duyệt hình V2
+
+Với video dài, ưu tiên [phim-pixel](.claude/skills/phim-pixel/SKILL.md) cùng [hibit-pixel](.claude/skills/hibit-pixel/SKILL.md). Hai chuẩn mặc định là Claude Shannon và Hạt bụi. Chạy `python -m v2.longform check` bên trong repo, đọc cả hai nguồn và lập storyboard trước khi dựng. Giữ quy trình riêng cho Shorts, carousel và hướng dẫn sản phẩm.
+
+Đọc [quy trình Studio V2](v2/README.md) khi dựng video. Ba vai trò chung là đạo diễn, dựng phim và kiểm hình. Một công cụ có thể làm tuần tự hoặc bàn giao cho công cụ khác. Chỉ khi chạy Codex và chủ kênh yêu cầu nhóm agent, áp dụng [phân tầng riêng của Codex](.codex/README.md). Các công cụ khác tự chọn model và cách thực hiện. Dùng v2.review trên bản có tiếng bên cạnh QA kỹ thuật. Không kết luận chất lượng chuyển động từ một ảnh.
 
 ## Repo này làm gì
 
@@ -28,7 +34,7 @@ Chọn nhánh theo yêu cầu:
 | --- | --- | --- |
 | Làm tiếp Quant Edu hoặc làm một tập trong lộ trình 100 tập | [`QUANT_EDU.md`](QUANT_EDU.md) và [quy trình nhóm sản xuất](docs/quy-trinh-san-xuat-quant-edu.md) | Tra tập, tìm sprite mascot của chủ kênh và giao việc theo các mốc duyệt |
 | Video/carousel giải thích một mô hình, chỉ số, thuật ngữ quant | `SKILL.md` → `knowledge/`, `styles/` | `cd pipeline && python batch.py --topics <id> --styles <style>` |
-| **Phim dài 16:9** kể chuyện với Long và Alisa, kiểu phim Claude Shannon | [skill phim-pixel](.claude/skills/phim-pixel/SKILL.md) | `python3 .claude/skills/phim-pixel/scripts/tao_phim.py <mã-phim> "Tên phim"` |
+| **Phim dài 16:9** kể chuyện với Long và Alisa, theo Claude Shannon và Hạt bụi | [skill phim-pixel](.claude/skills/phim-pixel/SKILL.md) | `python3 .claude/skills/phim-pixel/scripts/tao_phim.py <mã-phim> "Tên phim"` |
 | Nền hoặc cảnh **hi-bit pixel** (Blender rồi ép pixel) | [skill hibit-pixel](.claude/skills/hibit-pixel/SKILL.md) | `render.py` → `xuat.py` → `ghep.py` |
 | Video "dark truth" tiếng Anh (tiền, địa vị, áp lực xã hội), hoạt hoạ không chart — trụ cột 5 | `pillars/dark-truth/PILLAR.md`, `styles/dark-story/spec.md` | `cd pipeline && python make.py escape-velocity --as dark-story,chart-story` |
 | Video **hướng dẫn dùng sản phẩm** (đăng ký, quét toàn sàn, phân tích Quant…) | `tutorial/README.md` | `bash tutorial/run.sh <workdir>` |
