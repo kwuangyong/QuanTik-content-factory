@@ -1,7 +1,7 @@
 numpy>=1.26
 matplotlib>=3.8
 pillow>=10
-vieneu==3.8.5  # mặc định: Hải Đăng (VieNeu-TTS v3 Turbo)
+vieneu==3.8.5  # mặc định: Xuân Vĩnh (VieNeu-TTS v3 Turbo)
 tokenizers<1     # vieneu 3.8.5 gọi Tokenizer.encode, bản 1.0 đã bỏ hàm này
 edge-tts>=6.1   # giọng đọc neural tiếng Việt (cần Internet tới speech.platform.bing.com)
 gTTS>=2.5       # dự phòng (cần Internet tới translate.google.com)
