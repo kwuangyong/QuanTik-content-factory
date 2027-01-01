@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 
-VOICE = "Hải Đăng"
+VOICE = "Xuân Vĩnh"
 DEFAULT_VOICE = "male"
 LABEL = f"VieNeu-TTS · {VOICE} (nam miền Bắc)"
 
